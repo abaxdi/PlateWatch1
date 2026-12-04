@@ -27,7 +27,7 @@
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     $('#appeal').textContent = Z.appeal(s) + '/' + Z.appealNeed(s);
-    const ready = s.habs.length >= 6 && s.habs.some(Z.habReady);
+    const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
     const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
@@ -144,7 +144,11 @@
     if (P.kind === 'decor' && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
     cancelPlace();
   };
-  setInterval(() => { const P = R.placing; if (P) $('#placeOk').disabled = P.ok === false; }, 120);
+  const placeWhy = P => { // why the ghost is red, in plain words
+    for (let y = P.y; y < P.y + P.h; y++) for (let x = P.x; x < P.x + P.w; x++) { if (x < 0 || y < 0 || x >= Z.CFG.mapW || y >= Z.CFG.mapH || !Z.unlocked(x, y)) return "Can't build here: not your land yet"; if (Z.isWater(x) !== (P.zone === 'ocean')) return P.zone === 'ocean' ? 'Sea animals need Coral Bay water' : 'This needs dry land'; }
+    return "Can't build here: something is in the way";
+  };
+  setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
 
   /* ---------- habitat panel ---------- */
   const stars = (n, max) => '<span class="stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(Math.max(0, (max || Z.MAX_STARS) - n)) + '</i></span>';

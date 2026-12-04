@@ -21,8 +21,9 @@
   R.centerOn = (wx, wy) => { const p = P(wx, wy); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; R.clampCam(); };
   R.clampCam = () => {
     const z = R.cam.z, m = 2 * T, l = P(0, C.mapH * T).x - m, r = P(C.mapW * T, 0).x + m, b = P(C.mapW * T, C.mapH * T).y + m;
-    R.cam.x = Math.min(Math.max(R.cam.x, l), Math.max(l, r - W / z));
-    R.cam.y = Math.min(Math.max(R.cam.y, -m * 2), Math.max(-m * 2, b - H / z));
+    // a map smaller than the screen is centred instead of pinned to the top-left
+    R.cam.x = r - l < W / z ? (l + r) / 2 - W / 2 / z : Math.min(Math.max(R.cam.x, l), r - W / z);
+    R.cam.y = b + m * 2 < H / z ? (b - m * 2) / 2 - H / 2 / z : Math.min(Math.max(R.cam.y, -m * 2), b - H / z);
   };
   const toIso = (sx, sy) => ({ x: sx / R.cam.z + R.cam.x, y: sy / R.cam.z + R.cam.y });
   R.toWorld = (sx, sy) => { const i = toIso(sx, sy); return unP(i.x, i.y); };
@@ -216,8 +217,9 @@
     }
     // ---- upright things, back to front ----
     upright();
-    for (const [cx, cy] of signs) {
+    for (const [cx, cy] of Z.S.habs.length ? signs : []) { // no expansion signs before the first habitat
       const info = Z.chunkInfo(cx, cy), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = q.x, sy = q.y, can = info.lvl <= Z.S.lvl;
+      if (!can) { c.fillStyle = 'rgba(60,40,20,.55)'; c.beginPath(); c.roundRect(sx - 30, sy - 26, 60, 26, 13); c.fill(); c.fillStyle = '#fff'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🔒 Lv ' + info.lvl, sx, sy - 12); continue; }
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -235,7 +237,9 @@
         c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★'.repeat(st), bx, by + 1);
       } });
       const prop = Z.art.PROPS[sp.ground];
-      if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.prop(c, prop, q.x, q.y, T * .8, t) }); }
+      if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
+      const prop2 = Z.art.PROPS2[sp.ground];
+      if (prop2) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
       for (let i = 0; i < o.o.n; i++) {
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
@@ -307,8 +311,7 @@
     });
     cv.addEventListener('pointermove', e => {
       if (!pts.has(e.pointerId)) {
-        if (R.placing && e.pointerType === 'mouse') hoverPlace(e.offsetX, e.offsetY);
-        return;
+        return; // no hover-follow: the ghost moves only on tap or press-drag (mouse works like touch)
       }
       pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
       if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d); return; }
@@ -333,7 +336,7 @@
     cv.addEventListener('pointerdown', e => { // start dragging the ghost if pressing on it
       const P = R.placing; if (!P || P.x == null) return;
       const w = R.toWorld(e.offsetX, e.offsetY), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
-      if (gx >= P.x && gy >= P.y && gx < P.x + P.w && gy < P.y + P.h) P.grab = true;
+      if (gx >= P.x - 1 && gy >= P.y - 1 && gx < P.x + P.w && gy < P.y + P.h) P.grab = true; // one tile toward the back: the drawn fence and animal stand up there
     });
   }
   function zoomAt(sx, sy, z) {
@@ -350,9 +353,19 @@
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
+    // nursery heart bubble
+    const ctr = o => P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T);
+    const nb = Z.S.builds.find(n => { if (!n.job || Z.breedLeft(n) !== 0) return false; const q = ctr(Z.objects().find(x => x.k === 'build' && x.o === n) || n); return Math.abs(ip.x - q.x) <= 28 && ip.y >= q.y - T * 2.2 - 28 && ip.y <= q.y - T * 2.2 + 30; });
+    if (nb) { Z.emit('ui:build', nb); return; }
+    // upright sprites (trees, lamps, buildings) stand above their footprint: hit-test their drawn box, frontmost first
+    const DS = 1.2, TT = T * DS, up = Z.objects().filter(o => o.k === 'decor' || o.k === 'build').map(o => {
+      const q = ctr(o); if (o.k === 'build') return { o, q, x0: q.x - TT, x1: q.x + TT, y0: q.y - TT * 1.6, y1: q.y + T * K2 };
+      const d = Z.DC[o.o.t]; return { o, q, x0: q.x - d.w * TT / 2, x1: q.x + d.w * TT / 2, y0: q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), y1: q.y + T * K2 * d.h };
+    }).filter(b => ip.x >= b.x0 && ip.x <= b.x1 && ip.y >= b.y0 && ip.y <= b.y1).sort((a, b) => b.q.y - a.q.y)[0];
+    const hitObj = up && up.o;
     const tr = Z.S.trash.find(q => q.x === gx && q.y === gy);
     if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; }
-    const o = Z.objectAt(gx, gy);
+    const ot = Z.objectAt(gx, gy), o = ot && ot.k === 'hab' && hitObj && P((ot.x + ot.w / 2) * T, (ot.y + ot.h / 2) * T).y > up.q.y ? ot : hitObj || ot;
     if (o && o.k === 'hab') {
       if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
       R.selected = o.o; Z.emit('ui:hab', o.o); return;
@@ -365,7 +378,7 @@
   R.startPlacing = p => {
     R.placing = p;
     const cxy = R.toWorld(W / 2, H / 2), spot = Z.findSpot(p.w, p.h, p.zone);
-    if (spot) { p.x = spot.x; p.y = spot.y; R.centerOn((p.x + p.w / 2) * T, (p.y + p.h / 2) * T); }
+    if (spot) { p.x = spot.x; p.y = spot.y; const s = R.toScreen((p.x + p.w / 2) * T, (p.y + p.h / 2) * T); if (s.x < 60 || s.y < 120 || s.x > W - 60 || s.y > H - 140) R.centerOn((p.x + p.w / 2) * T, (p.y + p.h / 2) * T); } // only move the camera if the spot is off screen
     else { p.x = Math.round(cxy.x / T - p.w / 2); p.y = Math.round(cxy.y / T - p.h / 2); }
   };
 })(window.Z);

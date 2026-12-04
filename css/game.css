@@ -36,6 +36,9 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 #placebar { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; background: var(--cream); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.2); z-index: 6; max-width: calc(100vw - 20px); }
 #placebar[hidden] { display: none; }
 #placeName { font-weight: 600; font-size: 15px; }
+#placeText { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+#placeHint { font-size: 12px; color: #7d6647; }
+#placeHint.bad { color: #c0392b; font-weight: 600; }
 .go, .ghost, .act { height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .go { background: var(--green); color: #fff; box-shadow: 0 4px 0 #2e8644; }
 .go[disabled] { background: #b9b2a5; box-shadow: 0 4px 0 #958e82; cursor: not-allowed; }
