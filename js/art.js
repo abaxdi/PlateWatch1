@@ -113,7 +113,7 @@
       }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 400) SPR.delete(SPR.keys().next().value); SPR.set(k, e);
+      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e);
     }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };

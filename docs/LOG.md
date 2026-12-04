@@ -22,7 +22,11 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
   5. [Econ #1, #2] ECON.jobXp 0 → .02 (late jobs move the XP bar: d12–14 level-ups 0/1/0 → 2/2/2 in the seat's sweep);
      xpNeed(5) halved (L6 4.0h → 2.0h). Sweep after both, seeds 12345/777/4242: final L24/L23/L24, whale 180/183/180h,
      peak 1.70/1.03/1.48M, zero_buy 10/17/10 %. Revert rule: final ≤ 24, whale ≤ 336h, peak ≤ 2M on all seeds.
-- Perf: paving and ground baked into the chunk cache (fps_z1 28 → 35).
+- Perf: paving and ground baked into the chunk cache (fps_z1 28 → 35). The baked outlines made the first ~1 s after a big zoom
+  jump slow (overview 39 → 23): now ≤2 pen/chunk bakes per frame with a flat placeholder, crop box reused per animal (no pixel
+  readback), standing pose only below zoom .6, sprite cache 400 → 1200. Result: fps (.4) 23 → 33–40 PASS; fps_z1 24–29 measured
+  0.3 s after jumping from .4 (steady 34–35). Headless run-to-run noise is about ±7 fps.
+- Result: 19/20 targets (fps_z1 cold-jump FAIL, see backlog). js_errors 0, smoke 0.
 
 ## Cycle 7 — 2026-12-04 — effort-weighted jobs, walking sprites, tap + save fixes
 - Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 7 · Advocate 5 = avg 5.83 (cycle 6: 5.50).
