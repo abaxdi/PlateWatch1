@@ -83,15 +83,24 @@
     requestAnimationFrame(loop);
   }
   // upright fence along one pen edge: posts every tile, two rails (pts are iso px along the edge)
+  const TANK_H = T * .4; // tanks stand this tall: their water surface is raised by it
   function fenceEdge(a, b, n, ocean) {
-    if (ocean) { // tank: a low stone wall topped with a glass panel
-      const wh = T * .16, gh = T * .3;
-      c.fillStyle = '#b9c6cf'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - wh); c.lineTo(a.x, a.y - wh); c.closePath(); c.fill();
-      c.strokeStyle = '#8fa0ac'; c.lineWidth = 1.5; c.stroke();
-      c.fillStyle = 'rgba(190,235,255,.28)'; c.beginPath(); c.moveTo(a.x, a.y - wh); c.lineTo(b.x, b.y - wh); c.lineTo(b.x, b.y - wh - gh); c.lineTo(a.x, a.y - wh - gh); c.closePath(); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = T * .035; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y - wh - gh); c.lineTo(b.x, b.y - wh - gh); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .025; c.beginPath(); c.moveTo(a.x + (b.x - a.x) * .15, a.y + (b.y - a.y) * .15 - wh - gh * .25); c.lineTo(a.x + (b.x - a.x) * .3, a.y + (b.y - a.y) * .3 - wh - gh * .8); c.stroke();
-      for (let i = 0; i <= n; i += Math.max(1, n)) { const k = i / n, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#9fb0bc'; c.beginPath(); c.roundRect(x - T * .04, y - wh - gh, T * .08, wh + gh, 2); c.fill(); }
+    if (ocean) { // tank: raised water box. Front faces: stone plinth + glass showing the water body; a low glass rail on the rim
+      const th = TANK_H, ph = th * .38, front = ocean === 'front', gh = T * .16;
+      if (front) {
+        c.fillStyle = '#93a2ad'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - ph); c.lineTo(a.x, a.y - ph); c.closePath(); c.fill();
+        c.strokeStyle = '#7a8994'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a.x, a.y - ph * .5); c.lineTo(b.x, b.y - ph * .5); c.stroke();
+        const wg = c.createLinearGradient(0, Math.min(a.y, b.y) - th, 0, Math.max(a.y, b.y) - ph); wg.addColorStop(0, 'rgba(70,180,230,.82)'); wg.addColorStop(1, 'rgba(25,95,160,.9)');
+        c.fillStyle = wg; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - th); c.lineTo(a.x, a.y - th); c.closePath(); c.fill();
+        c.fillStyle = '#e8d4a0'; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - ph - T * .06); c.lineTo(a.x, a.y - ph - T * .06); c.closePath(); c.fill();
+        for (let k = .2; k < 1; k += .3) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - ph - T * .05; c.strokeStyle = '#3f9a6a'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5, y - T * .1, x - 2, y - T * .2); c.stroke(); }
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .05; c.beginPath(); c.moveTo(a.x + (b.x - a.x) * .12, a.y + (b.y - a.y) * .12 - ph - T * .02); c.lineTo(a.x + (b.x - a.x) * .2, a.y + (b.y - a.y) * .2 - th + T * .03); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y - th); c.lineTo(b.x, b.y - th); c.stroke();
+      }
+      const y0 = th; // rim rail at the water line
+      c.fillStyle = 'rgba(200,240,255,.22)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = T * .03; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y - y0 - gh); c.lineTo(b.x, b.y - y0 - gh); c.stroke();
+      for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#9fb0bc'; c.beginPath(); c.roundRect(x - T * .035, y - y0 - gh, T * .07, gh + (front ? y0 : 0), 2); c.fill(); }
       return;
     }
     const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
@@ -132,7 +141,7 @@
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, seed);
       if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv); anySet('h' + seed, cv);
     }
-    const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y, (w + h) * T * K1, (w + h) * T * K2);
+    const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y - (sp.zone === 'ocean' ? TANK_H : 0), (w + h) * T * K1, (w + h) * T * K2);
   }
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
   const CGC = new Map();
@@ -248,8 +257,9 @@
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
       items.push({ y: pc.top.y, f: () => { fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
+      const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
-        fenceEdge(pc.left, pc.bottom, o.w, oc); fenceEdge(pc.bottom, pc.right, o.h, oc);
+        fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf);
         const st = o.o.stars || 0; if (!st) return;
         const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
@@ -271,12 +281,19 @@
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         const gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my;
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
-        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh, sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
+        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = i >= o.o.n - (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
-        items.push({ y: q.y, f: () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir)) });
+        const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
+        if (!oc) { items.push({ y: q.y, f: draw }); continue; }
+        items.push({ y: q.y, f: () => { draw();
+          const wl = ay - sizeA * .22; // water line on the body: everything below it is under water
+          c.save(); c.beginPath(); c.moveTo(pc.top.x, pc.top.y - TANK_H); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip();
+          c.fillStyle = 'rgba(45,150,210,.55)'; c.fillRect(ax - sizeA * 2.5, wl, sizeA * 5, sizeA * 2);
+          c.restore();
+          c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ax, wl, sizeA * (.55 + .05 * Math.sin(t * 2 + seed)), sizeA * .12, 0, 0, Math.PI * 2); c.stroke(); } });
       }
     }
 
