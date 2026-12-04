@@ -476,10 +476,10 @@
   };
   // the drawn pixel box of a decor (relative to the x,y passed to decor/decorCached), measured once: taps hit what you see
   const DBOX = new Map();
-  A.decorBox = (id, T) => {
-    const k = id + '|' + T; let e = DBOX.get(k); if (e) return e;
+  A.decorBox = (idv, T) => {
+    const [id, vs] = idv.split(':'), v = +vs || 0, k = idv + '|' + T; let e = DBOX.get(k); if (e) return e;
     const d = Z.DC[id], mx = T * .5, my = T * 1.6, cv = document.createElement('canvas'); cv.width = Math.ceil(d.w * T + mx * 2); cv.height = Math.ceil(d.h * T + my + T * .3);
-    const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0); const b = crop(cv);
+    const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0, v); const b = crop(cv);
     e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height }; DBOX.set(k, e); return e;
   };
   A.decor = (c, id, x, y, T, t, v = 0) => {

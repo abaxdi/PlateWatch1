@@ -108,6 +108,7 @@
     if (icon === 'heart') Z.art.heart(c, x, by - 2, 12); else Z.art.coin(c, x, by - 2, 13);
   }
   // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
+  const VARD = new Set(['tree', 'flowers', 'bush']); // decor with 3 drawn variants (by id % 3)
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
   const anySet = (k, cv) => { ANY.delete(k); ANY.set(k, cv); if (ANY.size > 120) ANY.delete(ANY.keys().next().value); }; // latest canvas per chunk / pen only
   function isoHab(sp, x, y, w, h, seed) {
@@ -265,11 +266,11 @@
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
-        const art = i < (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours first
+        const art = i >= o.o.n - (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         items.push({ y: q.y, f: () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir)) });
       }
     }
-    const VARD = new Set(['tree', 'flowers', 'bush']);
+
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
     for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.building(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, !!o.o.job) }); }
@@ -371,7 +372,7 @@
     // upright sprites (trees, lamps, buildings) stand above their footprint: hit-test their drawn box, frontmost first
     const DS = 1.2, TT = T * DS, up = Z.objects().filter(o => o.k === 'decor' || o.k === 'build').map(o => {
       const q = ctr(o); if (o.k === 'build') return { o, q, x0: q.x - TT, x1: q.x + TT, y0: q.y - TT * 1.6, y1: q.y + T * K2 };
-      const d = Z.DC[o.o.t], dx = q.x - d.w * TT / 2, dy = q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), bx = Z.art.decorBox(o.o.t, TT); // same anchor as the draw
+      const d = Z.DC[o.o.t], dx = q.x - d.w * TT / 2, dy = q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), bx = Z.art.decorBox(o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), TT); // same anchor as the draw
       return { o, q, x0: dx - bx.ox, x1: dx - bx.ox + bx.w, y0: dy - bx.oy, y1: dy - bx.oy + bx.h };
     }).filter(b => ip.x >= b.x0 && ip.x <= b.x1 && ip.y >= b.y0 && ip.y <= b.y1).sort((a, b) => b.q.y - a.q.y)[0];
     const hitObj = up && up.o;

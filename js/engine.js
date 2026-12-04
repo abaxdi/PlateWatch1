@@ -33,6 +33,11 @@
   Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
   Z.MAX_PENS = 3; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
   Z.pensOf = (s, sp) => s.habs.filter(h => h.sp === sp).length;
+  // no pen with room and no new pen allowed: a Nursery baby (or a stored one) can only be released, for a small refund
+  Z.noRoom = sp => Z.pensOf(Z.S, sp) >= Z.MAX_PENS && !Z.S.habs.some(h => h.sp === sp && h.n < Z.habCap(h));
+  Z.releaseValue = sp => Math.round(Z.breedCost(sp) * .5);
+  Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
+    s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
   Z.habCost = sp => Math.round(Z.SP[sp].cost * C.habPriceMult);
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
@@ -263,10 +268,12 @@
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (rare && !room) { // pens full: the rare moves in and one common adult goes to storage
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
-      if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n); Z.S.inv[r] = (Z.S.inv[r] || 0) + 1;
+      if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n);
+        if (Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
         Z.emit('baby', { sp: r, placed: true, rare, swapped: true }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
     }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
+    else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); }
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
   };

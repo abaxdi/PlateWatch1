@@ -72,7 +72,7 @@
     let cards = '';
     const inv = Object.entries(s.inv).filter(([, n]) => n > 0);
     if (inv.length && (shopTab === 'land' || shopTab === 'ocean')) {
-      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ${n} waiting · free in an existing pen</div><button class="go" data-place-inv="${id}">New pen · ${fmt(Z.penFee(id))}</button></div>`).join('');
+      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ${n} waiting · free in an existing pen</div>${Z.noRoom(id) ? `<button class="go" data-release-inv="${id}">No room · release (+${fmt(Z.releaseValue(id))})</button>` : `<button class="go" data-place-inv="${id}">New pen · ${fmt(Z.penFee(id))}</button>`}</div>`).join('');
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
       cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).map(p => {
@@ -106,6 +106,7 @@
     const d = b.dataset;
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
+    if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
@@ -273,6 +274,7 @@
     }
     if (t === 'goal') toast('Goal done: ' + d.g.text + '!', 'gold');
     if (t === 'ui:hint') toast(d, 'good');
+    if (t === 'released' && d.bred) toast('All ' + Z.SP[d.sp].name + ' habitats are full: the baby went to a partner zoo (+' + fmt(d.coins) + ' coins)', 'good');
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
