@@ -241,6 +241,7 @@
     if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.SP[a].name + 's';
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
+    if (a !== b && Z.noRoom(r)) return 'All ' + Z.SP[r].name + ' habitats are full';
     if (a !== b && (Z.S.inv[r] || 0) > 0) return 'A ' + Z.SP[r].name + ' is already waiting in storage: place it first';
     return null;
   };
