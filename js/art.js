@@ -51,6 +51,15 @@
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
   const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
+  // crop a canvas to its visible pixels (drawing big mostly-transparent canvases is the main frame cost)
+  const crop = cv => {
+    const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+    for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    if (x1 < 0) { x0 = y0 = 0; x1 = y1 = 0; }
+    const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+    out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height); return { cv: out, x0, y0 };
+  };
+  A.step = step;
   // fr: 0 = standing, 1/2 = the two extreme walk poses (sin(10t) = ±1), so walkers step at play zoom
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
   A.animalCached = (c, art, x, y, size, dir, px, fr = 0) => {
@@ -386,10 +395,11 @@
   A.decorCached = (c, id, x, y, T, t, px) => {
     if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);
     const d = Z.DC[id], sc = step(px), k = id + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
-    let cv = DGC.get(k);
-    if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0); DGC.set(k, cv); }
-    c.drawImage(cv, x - mx, y - my, d.w * T + mx * 2, d.h * T + my + T * .3);
+    let e = DGC.get(k);
+    if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0);
+      const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); }
+    c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
   A.decor = (c, id, x, y, T, t) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;

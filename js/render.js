@@ -104,6 +104,18 @@
     c.beginPath(); c.moveTo(x - 6, by + 17); c.lineTo(x, by + 26); c.lineTo(x + 6, by + 17); c.fill();
     if (icon === 'heart') Z.art.heart(c, x, by - 2, 12); else Z.art.coin(c, x, by - 2, 13);
   }
+  // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
+  const HIC = new Map();
+  function isoHab(sp, x, y, w, h, seed) {
+    const sc = Z.art.step(R.cam.z * dpr), k = sp.id + '|' + w + '|' + h + '|' + seed + '|' + sc;
+    let cv = HIC.get(k);
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.width = Math.ceil((w + h) * T * K1 * sc); cv.height = Math.ceil((w + h) * T * K2 * sc);
+      const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, seed);
+      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv);
+    }
+    const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y, (w + h) * T * K1, (w + h) * T * K2);
+  }
   function draw(t) {
     Z.art.sprBudget = 4;
     const z = R.cam.z, e = -R.cam.x * z * dpr, f = -R.cam.y * z * dpr;
@@ -146,7 +158,8 @@
     }
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
-    for (const o of habs) Z.art.habitatCached(c, Z.SP[o.o.sp], o.x * T, o.y * T, o.w, o.h, T, t, o.o.id, R.cam.z * dpr);
+    for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') Z.art.habitat(c, sp, o.x * T, o.y * T, o.w, o.h, T, t, o.o.id); }
+    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone !== 'ocean') isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground();
     for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
     const PL = R.placing; let okp = false;
     if (PL && PL.x != null) {
