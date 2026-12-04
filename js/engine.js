@@ -288,7 +288,7 @@
     { k: 'litter', text: n => 'Clean up ' + n + ' pieces of litter', stat: s => s.stats.trash, n: () => 4 },
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
-  const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems } }; };
+  const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id)).slice(0, 3);
@@ -298,7 +298,7 @@
         s.jobN = (s.jobN || 0) + 1;
         const cands = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!cands.length) break;
         const d = cands[s.jobN % cands.length];
-        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward / 100) * 100), gems: 1 });
+        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100), gems: 1, xp: Math.round(Z.xpNeed(s.lvl) * (Z.ECON.jobXp || 0)) });
       }
     }
     return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);

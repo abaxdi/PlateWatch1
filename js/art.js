@@ -51,20 +51,24 @@
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
   const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
-  A.animalCached = (c, art, x, y, size, dir, px) => {
+  // fr: 0 = standing, 1/2 = the two extreme walk poses (sin(10t) = ±1), so walkers step at play zoom
+  A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
+  A.animalCached = (c, art, x, y, size, dir, px, fr = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
-    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, k = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc;
+    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc, k = base + '|' + fr;
     let e = SPR.get(k);
+    if (!e && A.sprBudget <= 0) { e = SPR.get(base + '|0'); if (!e) { A.animal(c, art, x, y, size, 3, dir, false); return; } }
     if (!e) {
+      A.sprBudget--;
       const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, 3, dir, false); // t=3: spout phase is off, the spout is drawn live by A.spout
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, fr ? (fr === 1 ? Math.PI / 20 : 3 * Math.PI / 20) : 3, dir, fr > 0); // t=3: spout phase is off, the spout is drawn live by A.spout
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
       const d = g.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
       for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
       if (x1 < 0) { x0 = y0 = 0; x1 = y1 = 0; }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 160) SPR.clear(); SPR.set(k, e);
+      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 400) SPR.delete(SPR.keys().next().value); SPR.set(k, e);
     }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
