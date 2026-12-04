@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/S] (cycle 13) Orcas/sharks/whales too big for their tanks, overhanging the glass; size sea animals to the tank — screenshot
+- DONE c14: sea animals sized to their tanks (no overhang)
 - [high/M] (cycle 13) Facility-style art beyond the nursery yard (keeper shed / feeding station props per pen) — Art #2
 - [med/M] (cycle 13) Petting corner + a 2nd-pen price step — Advocate #3
 - [med/S] (cycle 13) Progress-bar line "Next: X at Lv N"; add 21-day metrics to targets.json — Loop #2

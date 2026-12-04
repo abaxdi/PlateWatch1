@@ -297,7 +297,7 @@
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
-        const sz = Math.min(1, isoW * .21 / half, isoW / (cols + 1) * (oc ? .62 : .52) / half); // fits its slot across the diamond, never over the fence
+        const sz = Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (cols + 1) * (oc ? .46 : .52) / half); // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
         const mx = cols > 1 ? cw * .22 : Math.max(0, o.w * T / 2 - T * .7), my = cols > 1 ? ch * .22 : Math.max(0, o.h * T / 2 - T * .7);
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
