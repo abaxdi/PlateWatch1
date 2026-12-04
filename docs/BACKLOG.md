@@ -2,6 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (cycle 8) Bot counts a finished zoo job as progress (keep old metric report-only) — Econ #3
 - [med/S] (cycle 8) Hover outline for mouse placement, drawn separately from the ghost — QA #1 follow-up
 - [med/M] (cycle 8) Ocean pen floors: bake the lagoon floor and draw one batched ripple path — Art
 - ~~[low/S] (cycle 8) Toasts stack when babies grow at once~~ DONE cycle 8 (one merged toast)

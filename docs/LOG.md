@@ -6,7 +6,7 @@ Branch: `claude/brave-meitner-3vvsnb`
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
 ## Cycle 8 — 2026-12-04 — isometric art pass, baby animals, QA tap fixes
-- Council: Econ (pending) · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5.
+- Council: Econ 6 · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5 = avg 5.50 (cycle 7: 5.83; art bar raised to top isometric builders).
 - Picks:
   1. [Loop/Advocate] Baby animals: new animals (free, crossbred, claimed) start as babies at half income and grow up in
      2×cycle (10 min – 3 h) with a toast. Saved in h.kids and pruned on load.
@@ -19,6 +19,9 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
   4. [QA #1–4] On desktop the ghost followed the mouse with no button held, so Place went grey on the way to the button
      (removed). Taps now hit upright trees, lamps and buildings by their drawn box (frontmost first) instead of the floor
      tile behind. The nursery's heart bubble is tappable. A zoomed-out map is centred instead of pinned to the top-left.
+  5. [Econ #1, #2] ECON.jobXp 0 → .02 (late jobs move the XP bar: d12–14 level-ups 0/1/0 → 2/2/2 in the seat's sweep);
+     xpNeed(5) halved (L6 4.0h → 2.0h). Sweep after both, seeds 12345/777/4242: final L24/L23/L24, whale 180/183/180h,
+     peak 1.70/1.03/1.48M, zero_buy 10/17/10 %. Revert rule: final ≤ 24, whale ≤ 336h, peak ≤ 2M on all seeds.
 - Perf: paving and ground baked into the chunk cache (fps_z1 28 → 35).
 
 ## Cycle 7 — 2026-12-04 — effort-weighted jobs, walking sprites, tap + save fixes
