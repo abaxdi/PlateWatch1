@@ -202,11 +202,11 @@
     open(`<h2>Nursery</h2>${body}<div class="row"><button class="ghost" data-move="build:${n.id}">Move</button></div>`, () => nursery(n));
   }
   function wildPanel() {
-    const s = Z.S, xpOf = c => Math.ceil(c * Z.ECON.xpPerCoinSpent * (Z.ECON.fundXp || 1));
+    const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
     open(`<h2>Wild projects</h2><p>Your zoo helps wild animals. Each project costs part of your zoo's income and gives XP.</p>
       <div class="stat"><span>Projects <b>${s.stats.fund || 0}</b></span><span>Donated <b>${fmt(s.stats.fundCoins || 0)}</b></span></div>
-      ${Z.FUND.map(p => { const c = Z.fundCost(p.id); return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(xpOf(c))} XP</small></span><button class="act" data-fund="${p.id}" ${c > s.coins ? 'disabled' : ''}>${coinIc}${fmt(c)}</button></div>`; }).join('')}
+      ${Z.FUND.map(p => { const c = Z.fundCost(p.id); return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(Z.fundXp(p.id))} XP (${Math.round(p.xpPct * 100)}% of a level)</small></span><button class="act" data-fund="${p.id}" ${c > s.coins ? 'disabled' : ''}>${coinIc}${fmt(c)}</button></div>`; }).join('')}
       <div class="row"><button class="ghost" data-menu="1">Back</button></div>`, wildPanel);
   }
   function decorPanel(o) {
