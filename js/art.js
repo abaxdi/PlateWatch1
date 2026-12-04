@@ -102,13 +102,13 @@
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(ol, 0, 0);
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
       // the box is measured once per animal+facing (pixel readback is slow) and reused, in units of u, for every size and pose
-      const ck = sprIds.get(art) + '|' + (dir < 0 ? -1 : 1), us = u * sc; let x0, y0, x1, y1, cb = CROPS.get(ck);
+      const ck = sprIds.get(art) + '|' + (dir < 0 ? -1 : 1) + '|' + fr, us = u * sc; let x0, y0, x1, y1, cb = CROPS.get(ck); // per pose: hop frames reach higher
       if (cb) { x0 = Math.max(0, Math.floor(cb[0] * us) - 2); y0 = Math.max(0, Math.floor(cb[1] * us) - 2); x1 = Math.min(cv.width - 1, Math.ceil(cb[2] * us) + 2); y1 = Math.min(cv.height - 1, Math.ceil(cb[3] * us) + 2); }
       else {
         const d = g.getImageData(0, 0, cv.width, cv.height).data; x0 = cv.width; y0 = cv.height; x1 = -1; y1 = -1;
         for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
         if (x1 < 0) { x0 = y0 = 0; x1 = y1 = 0; }
-        const m = .25 * us; CROPS.set(ck, [(x0 - m) / us, (y0 - m) / us, (x1 + m) / us, (y1 + m) / us]); // margin for walk poses
+        const m = .06 * us; CROPS.set(ck, [(x0 - m) / us, (y0 - m) / us, (x1 + m) / us, (y1 + m) / us]); // margin for walk poses
         x0 = Math.max(0, Math.floor(x0 - m)); y0 = Math.max(0, Math.floor(y0 - m)); x1 = Math.min(cv.width - 1, Math.ceil(x1 + m)); y1 = Math.min(cv.height - 1, Math.ceil(y1 + m));
       }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;

@@ -2,6 +2,15 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 9) Rare colour variants (1 in 12 same-species breeds; palette swap; +50%; album slot) + hidden crossbreeds shown as ??? with hints; 2 new late pairs — Advocate #1
+- [high/S] (cycle 9) Cap 3 habitats per species; delete hidden repeatMult — Advocate #2 (3rd raise)
+- [med/S] (cycle 9) Litter only until g5, then trashMax 2 / every 15 min; drop litter job — Advocate #3
+- [high/S] (cycle 9) Days 5–9 savings pile-up: report zero_buy_d5_9 + peak_coins_d5_9; sweep ★6 at L17, ★7 at L19 — Econ #1
+- [high/S] (cycle 9) sweep.mjs and playtest disagree (whale 180 vs 207h): seed the playtest bot like the sweep — Econ #2
+- [med/S] (cycle 9) Gem-only decor (Rainbow arch 40 gems, Golden statue 120 gems); gems 211 at day 14 — Econ #3
+- [med/S] (cycle 9) "Next: Blue Whale at Lv 20" teaser line with XP bar under the goals — Loop #1 follow-up
+- [med/S] (cycle 9) Whale as a coin chase (gate 19, cost ×1.5) — Loop #2
+- [low/S] (cycle 9) After the 2-tree goal, decor placement keeps a 3rd ghost up — FTUE minor
 - [high/M] (cycle 8) fps_z1 24–29 right after a .4 → 1 jump (steady 34): pre-bake the walk poses of visible species in idle frames; animals are ~25% of frame cost — playtest
 - [med/S] (cycle 8) Bot counts a finished zoo job as progress (keep old metric report-only) — Econ #3
 - [med/S] (cycle 8) Hover outline for mouse placement, drawn separately from the ghost — QA #1 follow-up

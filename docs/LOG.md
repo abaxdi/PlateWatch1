@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 9 — 2026-12-04 — dead goal slots, QA tap/leak fixes, animal + decor art, FTUE first minutes
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 6 · Advocate 5 = avg 5.67 (cycle 8: 5.50).
+- Picks:
+  1. [Loop #1] Goals that need a level you don't have yet (whale, orca, shark, album 21) no longer fill the 3 slots, so zoo
+     jobs fill them (before: 48h before L20 with 3 goals you couldn't start). Jobs done 77 → 181, so jobXp .02 → .01
+     (final level hit 25 with .02).
+  2. [QA #1–3] Decor taps use the measured pixel box of the drawing (flower beds stole taps from the pen behind; palm fronds
+     missed). The cycle-8 fallback bake cache kept every chunk/pen canvas forever (leak): now the latest per chunk/pen, max 120.
+     Baby timestamps are clamped when the clock moves back. Crop boxes are measured per pose (hop ears were clipped).
+  3. [Art #1–3] Tapered legs with paws, star-shaped lion mane, cream polar bear with shoulder hump, long muzzle and black nose;
+     3 variants each of trees (size, green, fruit), flower beds and bushes; floats near each other stack 28px apart and
+     "Built!" is bigger with a white outline.
+  4. [FTUE #1–3] Litter goal = 1 piece, spawned on screen when it appears (was 0/3 for ~4.5 min on phones); g2/g4 XP 30/20 and
+     first level at 90 XP (goal-followers were 107/110 after 3 min); Shop opens on the current goal's tab; tapping locked
+     land before the first pen says "tap Shop"; goal XP formatted (183k XP); appeal over target shows "Max N".
+- Result: 19/20. whale 207 → 153h; final L23 → L24; level2 0.5 min; unspent 1.95M (cap 2M); fps .4 33 → 38; fps_z1 27 (cold jump,
+  backlog); js_errors 0; smoke 0. A comment typo commented out a declaration mid-cycle (777 errors) — caught by the playtest.
+- Revert rules: final ≤ 24, whale ≥ 150h, unspent ≤ 2M (all hold, unspent with little margin).
+- Not done (backlog): Advocate rare variants + hidden crossbreeds, cap 3 pens per species, cut litter after tutorial; Econ
+  mid-week-1 savings pile-up metric + earlier ★6/★7, sweep/playtest parity, gem decor.
+
 ## Cycle 8 — 2026-12-04 — isometric art pass, baby animals, QA tap fixes
 - Council: Econ 6 · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5 = avg 5.50 (cycle 7: 5.83; art bar raised to top isometric builders).
 - Picks:
