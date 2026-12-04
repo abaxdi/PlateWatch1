@@ -305,7 +305,7 @@
     const own = sp && (/\bstar/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);
     if (own) { R.selected = own; R.centerOn((own.x + own.w / 2) * T, (own.y + own.h / 2) * T); habPanel(own); const b = $('#sheetBody [data-add]'); if (b && !/\bstar/.test(txt)) b.classList.add('pulse'); }
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
-    else if (/tree|decor|appeal/.test(txt)) shop('decor');
+    else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/nursery/.test(txt)) shop('build');
     else if (/expand|coral bay/.test(txt)) {

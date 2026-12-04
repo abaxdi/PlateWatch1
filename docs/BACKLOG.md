@@ -2,17 +2,22 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 11) Week 3 has no sink: peak coins d15 2.27M → d18 7.0M (21-day probe); add a 21-day sweep check (peak_coins_d15_21 ≤ 3M) + Conservation Fund (L20+, tiered donations → XP + plaque, goals 3/10/25) — Econ #2
+- [med/S] (cycle 11) Late no-progress 44–72% on days 11–13 (35% overall hides it); count a finished job or star as progress — Econ #2
+- [high/M] (cycle 11) Advocate c11: collect job → choice jobs; trashMaxLate 0; retire starter pens; rare pity counter; ??? recipes; water decor
+- [med/M] (cycle 11) Ocean animals: pen slots in a row + diving pose — Art #2
+- [med/M] (cycle 11) Iso nursery building + chibi visitors — Art #3
+- [med/S] (cycle 11) Star polish steps (visible upgrade per star) — Loop #1
+- [low/S] (cycle 11) Pulse the For-sale sign for 3 s after the expand goal centres it — FTUE #3 follow-up
 - [high/M] (cycle 9) Hidden crossbreeds: hide the recipe list, ??? with one-line hints; 2 new late pairs (polar bear+panda, seal+turtle); rare colours DONE c10 — Advocate #1
 - [med/S] (cycle 9) Litter only until g5, then trashMax 2 / every 15 min; drop litter job — Advocate #3
 - [high/S] (cycle 9) Days 5–9 savings pile-up: report zero_buy_d5_9 + peak_coins_d5_9; sweep ★6 at L17, ★7 at L19 — Econ #1
-- [med/S] (cycle 9) Gem-only decor (Rainbow arch 40 gems, Golden statue 120 gems); gems 211 at day 14 — Econ #3
 - [med/S] (cycle 9) "Next: Blue Whale at Lv 20" teaser line with XP bar under the goals — Loop #1 follow-up
 - [med/S] (cycle 9) Whale as a coin chase (gate 19, cost ×1.5) — Loop #2
 - [low/S] (cycle 9) After the 2-tree goal, decor placement keeps a 3rd ghost up — FTUE minor
 - [high/M] (cycle 8) fps_z1 24–29 right after a .4 → 1 jump (steady 34): pre-bake the walk poses of visible species in idle frames; animals are ~25% of frame cost — playtest
 - [med/S] (cycle 8) Bot counts a finished zoo job as progress (keep old metric report-only) — Econ #3
 - [med/S] (cycle 8) Hover outline for mouse placement, drawn separately from the ghost — QA #1 follow-up
-- [med/M] (cycle 8) Ocean pen floors: bake the lagoon floor and draw one batched ripple path — Art
 - ~~[low/S] (cycle 8) Toasts stack when babies grow at once~~ DONE cycle 8 (one merged toast)
 - [high/S] (cycle 7) Last 2 days flat (75% no-progress after L22): job XP ≈ 2–3% of xpNeed (15% gave L31–33); count any star as
   progress in bot — Loop #1
