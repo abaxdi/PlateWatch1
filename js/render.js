@@ -125,8 +125,9 @@
     const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
     let e = TKC.get(k);
     if (!e) {
-      if ((bakeBudget <= 0 || Z.art.over())) { e = ANY.get('t' + o.o.id); if (!e) { isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); return; } }
-      else { bakeBudget--; Z.art.baked++; const b0 = performance.now();
+      if ((bakeBudget <= 0 || Z.art.over())) e = ANY.get('t' + o.o.id); // out of bakes: this tank at any resolution
+      if (!e) { // a tank is never drawn without its glass walls: bake now even over budget
+ bakeBudget--; Z.art.baked++; const b0 = performance.now();
         const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
         const g = cvs.getContext('2d'), pc = penCorners(0, 0, o.w, o.h);
         g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, ox * sc, (oy - TANK_H) * sc); Z.art.habitat(g, sp, 0, 0, o.w, o.h, T, 0, o.o.id); // the floor, raised

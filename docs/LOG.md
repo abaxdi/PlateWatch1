@@ -25,6 +25,9 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Revert rules: all 20 targets; 21-day peak coins ≤ 3M; 14-day final ≤ 24.
 - Result: 20/20. whale 180 → 180h; final L22; no-progress 32 → 28%; unspent peak 0.82M → 0.28M; fps .4 38 → 44;
   fps_z1 31 → 38 (cold 19–23 → 28). 21-day sweeps: final L24–25, peak d15–21 0.65–0.68M. 14-day 3 seeds: L22 ×3, whale 177–192h.
+- Bug found in the day-14 screenshot: during a re-bake, an un-baked tank fell back to a bare water floor with no glass walls
+  (big tanks looked like open sea). Fixed: a tank always bakes if it has no cached copy at any resolution. Rerun: 20/20, fps_z1 36, cold 30.
+- Seen, not fixed: orcas/sharks too big for their tanks, overhanging the walls → next cycle.
 - Reverts: one-resolution cache for z ≤ 1 tried (fps .4 fell to 21–24), reverted. A 4 ms frame-start bake deadline starved the caches, reverted.
 
 ## Cycle 12 — 2026-12-04 — sea animals in tanks on land, Conservation Centre, iso buildings
