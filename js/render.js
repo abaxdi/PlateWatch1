@@ -2,6 +2,7 @@
 (function (Z) {
   const C = Z.CFG, T = C.tile;
   const HALF = { quad: 1.15, hopper: .7, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
+  const rnd = Math.random.bind(Math); // render's own randomness: never consumes the seeded game/bot RNG (keeps playtests deterministic)
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
   let cv, c, W = 0, H = 0, dpr = 1;
 
@@ -36,10 +37,10 @@
     const want = Math.min(4 + Z.S.habs.length * 2 + Math.floor(Z.appeal(Z.S) / 10), 40);
     while (R.visitors.length < want) {
       for (let k = 0; k < 30; k++) {
-        const x = Math.floor(Math.random() * C.oceanX), y = Math.floor(Math.random() * C.mapH);
+        const x = Math.floor(rnd() * C.oceanX), y = Math.floor(rnd() * C.mapH);
         if (freeLand(x, y)) {
-          const r = n => n[Math.floor(Math.random() * n.length)];
-          R.visitors.push({ x: (x + .5) * T, y: (y + .7) * T, tx: null, seed: Math.random() * 9, shirt: r(SHIRTS), pants: r(['#34495e', '#2c3e50', '#7f8c8d', '#5d4037']), skin: r(SKINS), hair: r(HAIR), balloon: Math.random() < .2 ? r(SHIRTS) : null, wait: 0, dir: 1 });
+          const r = n => n[Math.floor(rnd() * n.length)];
+          R.visitors.push({ x: (x + .5) * T, y: (y + .7) * T, tx: null, seed: rnd() * 9, shirt: r(SHIRTS), pants: r(['#34495e', '#2c3e50', '#7f8c8d', '#5d4037']), skin: r(SKINS), hair: r(HAIR), balloon: rnd() < .2 ? r(SHIRTS) : null, wait: 0, dir: 1 });
           break;
         }
       }
@@ -52,9 +53,9 @@
         const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T), opts = [];
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { if (freeLand(gx + a, gy + b)) opts.push([gx + a, gy + b]); });
         if (!opts.length || !freeLand(gx, gy)) { v.dead = true; continue; }
-        const o = opts[Math.floor(Math.random() * opts.length)];
-        v.tx = (o[0] + .2 + Math.random() * .6) * T; v.ty = (o[1] + .3 + Math.random() * .6) * T;
-        if (Math.random() < .25) v.wait = 1 + Math.random() * 3;
+        const o = opts[Math.floor(rnd() * opts.length)];
+        v.tx = (o[0] + .2 + rnd() * .6) * T; v.ty = (o[1] + .3 + rnd() * .6) * T;
+        if (rnd() < .25) v.wait = 1 + rnd() * 3;
       }
       const dx = v.tx - v.x, dy = v.ty - v.y, d = Math.hypot(dx, dy) || 1, sp = 28 * dt;
       v.x += dx / d * Math.min(sp, d); v.y += dy / d * Math.min(sp, d); if (Math.abs(dx) > .5) v.dir = dx > 0 ? 1 : -1;

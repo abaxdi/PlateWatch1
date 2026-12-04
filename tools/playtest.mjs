@@ -107,7 +107,8 @@ const m = {
   'late_buys_avg_d10_14': +((l => l.reduce((a, s) => a + s.buys, 0) / Math.max(1, l.length))(sum.sessions.filter(s => s.at >= 9 * 86400))).toFixed(2),
   'zero_buy_sessions_d10_14_pct': (l => Math.round(l.filter(s => !s.buys).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
   'album': sum.album,
-  'late_unspent_coins': sum.coins,
+  'late_unspent_coins': Math.max(sum.coins, ...sum.sessions.filter(s => s.at >= 9 * 86400).map(s => s.coins)),
+  'album_pct': Math.round(sum.album / sum.albumMax * 100),
   'fps': fps,
   'js_errors': errors.length,
   'smoke_failures': smoke.filter(s => !s.pass).length,
@@ -122,7 +123,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'late_buys_avg_d10_14', 'zero_buy_sessions_d10_14_pct', 'later_sessions_busy_pct', 'album'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'later_sessions_busy_pct', 'album'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');

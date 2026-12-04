@@ -28,7 +28,8 @@ TOP ISSUES (max 3, most important first):
 1. <problem> | EVIDENCE: <metric/screenshot/file:line> | FIX: <concrete change> | IMPACT: high/med/low | EFFORT: S/M/L
 KEEP: <one thing that works and must not be broken>
 ```
-Rules for seats: cite evidence for every issue; no vague advice ("make it more fun"); propose a concrete fix;
+Rules for seats: check docs/BACKLOG.md first and only re-raise a queued item with new evidence or a sharper, smaller fix (added cycle 5);
+cite evidence for every issue; no vague advice ("make it more fun"); propose a concrete fix;
 never propose real-money purchases, ads, or anything that pressures children to spend.
 
 ## Chair (Claude, after reading all six)
