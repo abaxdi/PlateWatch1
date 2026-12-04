@@ -56,12 +56,12 @@ const sp = await sctx.newPage(); watch(sp);
 const plain = 'file://' + path.join(root, 'index.html');
 await sp.goto(plain); await sp.waitForTimeout(300);
 const e0 = errors.length;
-await sp.evaluate(() => { const s = Z.newState(); s.coins = 1000; s.habs.push({ id: 90, sp: 'koala', x: 6, y: 6, n: 1, stars: 0, paid: 500, last: Date.now() }, { id: 91, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); s.decor.push({ id: 92, t: 'moonrock', x: 12, y: 12 }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
+await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.coins = 1000; s.habs.push({ id: 90, sp: 'koala', x: 6, y: 6, n: 1, stars: 0, paid: 500, last: Date.now() }, { id: 91, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); s.decor.push({ id: 92, t: 'moonrock', x: 12, y: 12 }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
 await sp.reload(); await sp.waitForTimeout(800);
 check('save: unknown content dropped and refunded, no errors', await sp.evaluate(() => Z.S.habs.length === 1 && Z.S.coins === 1500 && Z.S.decor.length === 0) && errors.length === e0);
-await sp.evaluate(() => { const s = Z.newState(); s.habs.push({ id: 5, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s).slice(0, -5)); });
+await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs.push({ id: 5, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s).slice(0, -5)); });
 await sp.reload(); await sp.waitForTimeout(300);
-await sp.evaluate(() => Z.save());
+await sp.evaluate(() => { Z.save(); document.dispatchEvent(new Event('visibilitychange')); });
 check('save: unreadable save is never overwritten', await sp.evaluate(() => { const r = localStorage.getItem(Z.SAVE_KEY); let bad = false; try { JSON.parse(r); } catch (e) { bad = true; } return bad && r === localStorage.getItem(Z.SAVE_KEY + '-bak') && Z.noSave === true; }));
 await sp.evaluate(() => localStorage.clear()); await sctx.close();
 
