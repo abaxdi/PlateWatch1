@@ -118,29 +118,47 @@
   }
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
   const CGC = new Map();
+  const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
   function chunkGround(cx, cy, paved) {
-    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3;
+    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
+    const TM = !un && !sea ? Math.round(T * 1.7) : 0; // locked land gets wild trees, which stand up above the chunk
     let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
     const k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
     if (!cv) {
-      cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2) * sc);
-      const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, M * sc);
+      cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2 + TM) * sc);
+      const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, (M + TM) * sc);
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-        const gx = cx * n + x, gy = cy * n + y, wtr = Z.isWater(gx);
-        g.fillStyle = wtr ? ((gx + gy) & 1 ? '#57c0e8' : '#4fb8e0') : ((gx + gy) & 1 ? '#95d468' : '#8ccd5f');
+        const gx = cx * n + x, gy = cy * n + y, wtr = Z.isWater(gx), hv = hash(gx, gy);
+        g.fillStyle = wtr ? Z.art.shade('#52bce4', (hv - .5) * .06) : Z.art.shade('#8fd062', (hv - .5) * .09);
         g.fillRect(x * T - (x ? 0 : 3), y * T - (y ? 0 : 3), T + (x === n - 1 ? 3 : .6) + (x ? 0 : 3), T + (y === n - 1 ? 3 : .6) + (y ? 0 : 3));
-        if (!wtr && (gx * 7 + gy * 13) % 5 === 0) { g.fillStyle = '#7fc155'; g.fillRect(x * T + 18, y * T + 22, 5, 9); g.fillRect(x * T + 26, y * T + 30, 5, 7); }
+      }
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { // soft noise blobs, grass tufts, the odd wildflower
+        const gx = cx * n + x, gy = cy * n + y; if (Z.isWater(gx)) continue;
+        for (let j = 0; j < 3; j++) { const h1 = hash(gx * 3 + j, gy * 5 + j), h2 = hash(gy * 7 + j, gx * 11 + j); g.fillStyle = j % 2 ? 'rgba(154,216,110,.55)' : 'rgba(127,193,85,.45)'; g.beginPath(); g.ellipse(x * T + h1 * T, y * T + h2 * T, T * (.22 + h1 * .2), T * (.14 + h2 * .12), 0, 0, 7); g.fill(); }
+        g.strokeStyle = '#6fb24a'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath();
+        for (let j = 0; j < 3; j++) { const tx = x * T + hash(gx + j * 17, gy) * (T - 12) + 6, ty = y * T + hash(gx, gy + j * 13) * (T - 12) + 6; g.moveTo(tx - 4, ty - 5); g.lineTo(tx, ty + 2); g.lineTo(tx + 1, ty - 7); g.moveTo(tx, ty + 2); g.lineTo(tx + 5, ty - 4); }
+        g.stroke();
+        if (hash(gx * 13, gy * 7) < .12) { const fx = x * T + T * .3 + hash(gx, gy * 3) * T * .4, fy = y * T + T * .3 + hash(gx * 5, gy) * T * .4; for (let j = 0; j < 3; j++) { g.fillStyle = j === 1 ? '#ffd23f' : '#ffffff'; g.beginPath(); g.arc(fx + j * 5, fy + (j % 2) * 4, 2.4, 0, 7); g.fill(); } }
       }
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') {
         const X = x * T, Y = y * T; g.fillStyle = '#e6d8b8'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); g.fillStyle = '#efe4c9';
         for (const [a, b] of [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]]) g.fillRect(X + a, Y + b, T / 2 - 5, T / 2 - 5);
       }
-      if (!un) { g.fillStyle = 'rgba(25,45,30,.42)'; g.fillRect(-3, -3, n * T + 6, n * T + 6); }
+      if (!un) {
+        g.fillStyle = sea ? 'rgba(10,50,90,.35)' : 'rgba(110,140,80,.38)'; g.fillRect(-3, -3, n * T + 6, n * T + 6);
+        if (!sea) { // wild land: a few trees, bushes and rocks, standing up (drawn in screen space, back to front)
+          g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);
+          const spots = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hv = hash(cx * n + x + 101, cy * n + y + 37); if (hv < .34) spots.push([x, y, hv]); }
+          spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
+          for (const [x, y, hv] of spots) { const q = P((x + .5) * T, (y + .5) * T), TT = T * (1.05 + hv * .5);
+            if (hv < .2) Z.art.decor(g, 'tree', q.x - TT / 2, q.y - TT * .85, TT, 0); else if (hv < .29) Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0); else Z.art.prop(g, 'rock', q.x, q.y, T * .55, 0); }
+        }
+      }
       for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
       CGC.set(k, cv);
     }
-    const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M, cv.width / sc, cv.height / sc);
+    const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / sc, cv.height / sc);
   }
   function draw(t) {
     Z.art.sprBudget = 4;
@@ -157,7 +175,9 @@
     // island sides (front faces under the land and the sea edge)
     upright();
     const D = T * .45, side = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.closePath(); c.fill(); };
-    side(P(0, C.mapH * T), P(C.oceanX * T, C.mapH * T), '#9c6b3f');
+    { const a = P(0, C.mapH * T), b = P(C.oceanX * T, C.mapH * T), gr = c.createLinearGradient(0, a.y, 0, a.y + D); gr.addColorStop(0, '#a8743f'); gr.addColorStop(1, '#6e4a2a');
+      side(a, b, gr); c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 6); c.lineTo(a.x, a.y + 6); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 4; c.beginPath(); c.moveTo(a.x, a.y + D + 2); c.lineTo(b.x, b.y + D + 2); c.stroke(); }
     side(P(C.oceanX * T, C.mapH * T), P(C.mapW * T, C.mapH * T), '#2b7fb0'); side(P(C.mapW * T, C.mapH * T), P(C.mapW * T, 0), '#2676a6');
     // ground (drawn on the grid, shown as diamonds)
     ground();
@@ -173,8 +193,9 @@
     for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
       const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
     c.stroke();
-    c.fillStyle = '#f0d9a0'; c.fillRect(C.oceanX * T - 10, 0, 16, C.mapH * T);
-    c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(C.oceanX * T + 6, 0, 4, C.mapH * T);
+    c.fillStyle = '#f0d9a0'; c.fillRect(C.oceanX * T - T * .3, 0, T * .45, C.mapH * T); // beach, wet sand, foam
+    c.fillStyle = '#e3c88a'; c.fillRect(C.oceanX * T + T * .05, 0, T * .1, C.mapH * T);
+    c.fillStyle = 'rgba(255,255,255,' + (.5 + .15 * Math.sin(t * 1.5)) + ')'; c.fillRect(C.oceanX * T + T * .15 + Math.sin(t * 1.5) * 2, 0, 5, C.mapH * T);
     const n = C.chunk, signs = [];
     for (let cy = 0; cy < C.mapH / n; cy++) for (let cx = 0; cx < C.mapW / n; cx++) {
       const key = cx + ',' + cy; if (Z.S.chunks.includes(key) || !Z.chunkBuyable(key)) continue;
