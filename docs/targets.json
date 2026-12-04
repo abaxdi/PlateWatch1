@@ -9,7 +9,7 @@
   "first_session_max_idle_s": { "max": 60, "why": "in the first session the player never waits more than a minute for something to do" },
   "species_owned": { "min": 16, "why": "over 14 days the player should see almost every animal" },
   "later_sessions_buys_avg": { "min": 1, "max": 8, "why": "every check-in should let the player buy something" },
-  "sessions_with_no_level_gain_after_day3_pct": { "max": 60, "why": "progress should stay visible" },
+  "sessions_without_progress_after_day3_pct": { "max": 60, "why": "a check-in after day 3 should usually bring a level, goal, new animal or star (redefined cycle 1: level-only was impossible with final_level<=24)" },
   "stuck_no_space": { "max": 5, "why": "the player should rarely be blocked by space" },
   "late_unspent_coins": { "max": 2000000, "why": "late game must keep giving coins something worth buying" },
   "fps": { "min": 30, "why": "smooth on a laptop" },

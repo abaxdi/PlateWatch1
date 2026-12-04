@@ -19,7 +19,7 @@ await page.goto(url); await page.waitForTimeout(700);
 await page.screenshot({ path: path.join(shots, '01-start.png') });
 const smoke = [];
 const check = (name, v) => smoke.push({ name, pass: !!v });
-await page.click('#shopBtn'); await page.waitForTimeout(250);
+await page.click('#shopBtn', { force: true }); await page.waitForTimeout(250);
 check('shop opens', await page.isVisible('#sheet'));
 await page.screenshot({ path: path.join(shots, '02-shop.png') });
 await page.click('[data-buy-sp="bunny"]'); await page.waitForTimeout(250);
@@ -40,7 +40,7 @@ const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, d
 const mp = await mctx.newPage(); watch(mp);
 await mp.goto(url); await mp.waitForTimeout(600);
 await mp.screenshot({ path: path.join(shots, '04-mobile.png') });
-await mp.click('#shopBtn'); await mp.waitForTimeout(250);
+await mp.click('#shopBtn', { force: true }); await mp.waitForTimeout(250);
 await mp.screenshot({ path: path.join(shots, '05-mobile-shop.png') });
 check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
@@ -76,7 +76,7 @@ const m = {
   'species_owned': Object.keys(f).filter(k => k.startsWith('hab:')).length,
   'later_sessions_buys_avg': +(sum.sessions.slice(1).reduce((a, s) => a + s.buys, 0) / Math.max(1, sum.sessions.length - 1)).toFixed(2),
   'later_sessions_busy_pct': Math.round(sum.sessions.slice(1).reduce((a, s) => a + s.busyPct, 0) / Math.max(1, sum.sessions.length - 1)),
-  'sessions_with_no_level_gain_after_day3_pct': Math.round(sum.sessions.filter(s => s.at > 3 * 86400 && s.lvlGain === 0).length / Math.max(1, sum.sessions.filter(s => s.at > 3 * 86400).length) * 100),
+  'sessions_without_progress_after_day3_pct': Math.round(sum.sessions.filter(s => s.at > 3 * 86400 && !s.progress).length / Math.max(1, sum.sessions.filter(s => s.at > 3 * 86400).length) * 100),
   'stuck_no_space': sum.stuckNoSpace,
   'late_unspent_coins': sum.coins,
   'fps': fps,

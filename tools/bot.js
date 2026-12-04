@@ -7,7 +7,9 @@
   const advance = sec => { Z.timeOffset += sec * 1000; };
   const simT = () => (Z.now() - Z.S.created) / 1000; // seconds since game start
 
-  B.reset = () => { Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; };
+  // deterministic randomness so runs are comparable between cycles
+  B.seed = n => { let x = n >>> 0 || 1; Math.random = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
+  B.reset = () => { B.seed(12345); const base = Date.now(); Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; };
 
   function act(session) {
     const s = Z.S; let did = 0;
@@ -17,16 +19,16 @@
     const n = s.builds.find(b => b.t === 'nursery');
     if (n && n.job && Z.breedLeft(n) === 0) { Z.claimBaby(n.id); did++; }
     for (const [sp, k] of Object.entries(s.inv)) if (k > 0) {
-      const room = s.habs.find(h => h.sp === sp && h.n < Z.SP[sp].cap);
+      const room = s.habs.find(h => h.sp === sp && h.n < Z.habCap(h));
       if (room) { Z.addAnimal(room.id, true); did++; }
       else { const p = Z.SP[sp], spot = Z.findSpot(p.w, p.h, p.zone); if (spot && Z.buyHabitat(sp, spot.x, spot.y, true).ok) { did++; mark('place:' + sp); } }
     }
     if (n && !n.job) {
       const own = Z.ownedSpecies();
       let pick = null;
-      for (const h of Z.HYBRIDS) if (!Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5) { pick = [h.a, h.b]; break; }
+      for (const h of Z.HYBRIDS.slice().sort((a, b) => (Z.count(s, a.r) + (s.inv[a.r] || 0)) - (Z.count(s, b.r) + (s.inv[b.r] || 0)))) if (!Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5) { pick = [h.a, h.b]; break; }
       if (!pick) {
-        const cands = own.filter(sp => !Z.canBreed(sp, sp) && s.habs.some(h => h.sp === sp && h.n < Z.SP[sp].cap) && Z.breedCost(sp) < s.coins * .3)
+        const cands = own.filter(sp => !Z.canBreed(sp, sp) && s.habs.some(h => h.sp === sp && h.n < Z.habCap(h)) && Z.breedCost(sp) < s.coins * .3)
           .sort((a, b) => Z.SP[b].inc / Z.SP[b].cyc - Z.SP[a].inc / Z.SP[a].cyc);
         if (cands[0]) pick = [cands[0], cands[0]];
       }
@@ -38,7 +40,7 @@
       const opts = [];
       for (const p of Z.SPECIES) {
         if (p.hybrid || p.lvl > s.lvl) continue;
-        const rate = p.inc * Z.collectsPerDay(p.cyc), room = s.habs.find(h => h.sp === p.id && h.n < p.cap);
+        const rate = p.inc * Z.collectsPerDay(p.cyc), room = s.habs.find(h => h.sp === p.id && h.n < Z.habCap(h));
         let mult = 1;
         if (!Z.count(s, p.id)) mult *= 3;                                  // players chase new animals
         if (goalTxt.includes(p.name.toLowerCase())) mult *= 4;            // and goals
@@ -56,17 +58,40 @@
         if (o.k === 'add') { if (Z.addAnimal(o.h.id).ok) { did++; done = true; session.buys = (session.buys || 0) + 1; } break; }
         let spot = Z.findSpot(o.p.w, o.p.h, o.p.zone);
         if (!spot && expand(o.p.zone)) spot = Z.findSpot(o.p.w, o.p.h, o.p.zone);
-        if (!spot && o.p.zone === 'land') { // replace the weakest habitat per tile
-          const worst = s.habs.filter(h => Z.SP[h.sp].zone === 'land' && !Z.SP[h.sp].hybrid)
+        if (!spot) { // replace the weakest habitat per tile in that zone
+          const worst = s.habs.filter(h => Z.SP[h.sp].zone === o.p.zone && !Z.SP[h.sp].hybrid)
             .map(h => ({ h, tr: Z.SP[h.sp].inc * Z.collectsPerDay(Z.SP[h.sp].cyc) * Z.SP[h.sp].cap / (Z.SP[h.sp].w * Z.SP[h.sp].h) }))
             .sort((a, b) => a.tr - b.tr)[0];
-          if (worst && worst.tr < o.tileRate * .5 && !session.sold) { Z.sell('hab', worst.h.id); session.sold = 1; mark('sold:' + worst.h.sp); spot = Z.findSpot(o.p.w, o.p.h, o.p.zone); }
+          // find the window whose occupants are fewest and all low-level, then clear it
+          let bestW = null;
+          for (let y = 0; y <= Z.CFG.mapH - o.p.h; y++) for (let x = 0; x <= Z.CFG.mapW - o.p.w; x++) {
+            let okw = true; const occ = new Set();
+            for (let i = x; i < x + o.p.w && okw; i++) for (let j = y; j < y + o.p.h; j++) {
+              if (!Z.unlocked(i, j) || (o.p.zone === 'ocean') !== Z.isWater(i)) { okw = false; break; }
+              const r = Z.objectAt(i, j); if (!r) continue;
+              if (r.k !== 'hab' || Z.SP[r.o.sp].hybrid || Z.SP[r.o.sp].lvl >= o.p.lvl - 2) { okw = false; break; }
+              occ.add(r.o);
+            }
+            if (okw && (!bestW || occ.size < bestW.size)) bestW = occ;
+          }
+          if (bestW && bestW.size <= 4 && !session.sold) { for (const h of bestW) { Z.sell('hab', h.id); mark('sold:' + h.sp); } session.sold = 1; spot = Z.findSpot(o.p.w, o.p.h, o.p.zone); }
         }
-        if (!spot) { session.blocked = true; continue; }
+        if (!spot) { session.wanted = true; continue; }
         if (Z.buyHabitat(o.p.id, spot.x, spot.y).ok) { did++; done = true; session.buys = (session.buys || 0) + 1; mark('hab:' + o.p.id); }
         break;
       }
-      if (!done) break;
+      if (!done) {
+        // nothing new to buy/place: spend on the best star upgrade (income gained per coin),
+        // but keep saving for the next animal the player doesn't own yet (players chase new animals)
+        const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0];
+        const reserve = want ? Z.habCost(want.id) : 0;
+        const up = s.habs.filter(h => (h.stars || 0) < Z.MAX_STARS).map(h => {
+          const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
+          return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
+        }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
+        if (up && Z.upgradeHab(up.h.id).ok) { did++; session.stars = (session.stars || 0) + 1; continue; }
+        break;
+      }
     }
     // goal: trees
     if (goalTxt.includes('tree') && s.coins >= Z.DC.tree.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('tree', sp.x, sp.y).ok) did++; }
@@ -96,14 +121,15 @@
     Z.on((t, d) => { if (t === 'levelup') B.log.levels[d.lvl] = Math.round(simT()); });
     for (const ses of sessions) {
       if (simT() < ses.at) advance(ses.at - simT());
-      const startLvl = Z.S.lvl; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
+      const startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
       for (let t = 0; t < ses.len; t += step) {
         Z.spawnTrash();
         const d = act(ses); steps++; if (d) { busy++; maxIdle = Math.max(maxIdle, t - lastAct); lastAct = t; }
         advance(step);
       }
-      if (ses.blocked) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
-      B.log.sessions.push({ at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
+      if (ses.wanted && !ses.buys) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
+      const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0;
+      B.log.sessions.push({ at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };

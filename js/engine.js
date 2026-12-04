@@ -16,7 +16,7 @@
       v: 1, coins: C.startCoins, gems: C.startGems, xp: 0, lvl: 1,
       chunks: C.startChunks.slice(), habs: [], decor: [], builds: [], trash: [],
       inv: {}, goals: [], nextId: 1, lastTrash: t, created: t,
-      stats: { collects: 0, trash: 0, bred: 0, coinsEarned: 0 },
+      stats: { collects: 0, trash: 0, bred: 0, coinsEarned: 0, stars: 0 },
       tut: 0,
     };
   };
@@ -99,36 +99,56 @@
     if (!Z.canPlace(x, y, p.w, p.h, p.zone)) return no("Can't build there");
     if (!free) { const e = pay(Z.habCost(sp)); if (e) return no(e); }
     else s.inv[sp]--;
-    const h = { id: s.nextId++, sp, x, y, n: 1, last: Z.now() };
+    const h = { id: s.nextId++, sp, x, y, n: 1, stars: 0, paid: free ? 0 : Z.habCost(sp), last: Z.now() };
+    if (!s.habs.length && !s.stats.collects) h.last = Z.now() - (p.cyc - 5) * 1000; // first habitat pays in 5s
     s.habs.push(h); clearTrashUnder(x, y, p.w, p.h);
-    Z.addXp(Math.ceil(Z.habCost(sp) * Z.ECON.xpPerCoinSpent));
+    if (!free) Z.addXp(Math.ceil(Z.habCost(sp) * Z.ECON.xpPerCoinSpent));
     Z.emit('built', { hab: h }); Z.checkGoals();
     return ok({ hab: h });
   };
   Z.addAnimal = (hid, free) => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     const p = Z.SP[h.sp];
-    if (h.n >= p.cap) return no('Habitat is full');
+    if (h.n >= Z.habCap(h)) return no('Habitat is full');
     if (free) { if (!(Z.S.inv[h.sp] > 0)) return no('None in storage'); Z.S.inv[h.sp]--; }
-    else { if (p.hybrid) return no('Only from the Nursery'); const e = pay(p.cost); if (e) return no(e); }
-    h.n++; Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
+    else { if (p.hybrid) return no('Only from the Nursery'); const e = pay(p.cost); if (e) return no(e); h.paid = (h.paid || 0) + p.cost; }
+    h.n++; if (!free) Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
     Z.emit('added', { hab: h }); Z.checkGoals(); return ok();
   };
   Z.collect = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
-    const coins = Math.round(p.inc * h.n * Z.incomeMult(s)), xp = p.xp * h.n;
+    const coins = Math.round(p.inc * h.n * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
+  };
+  Z.collectAll = () => {
+    let coins = 0, xp = 0, n = 0;
+    for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; } }
+    return ok({ coins, xp, n });
+  };
+  /* ---------- habitat stars (late-game coin sink) ---------- */
+  Z.MAX_STARS = 5;
+  Z.starMult = h => 1 + (h.stars || 0) * 0.2;
+  Z.habCap = h => Z.SP[h.sp].cap + ((h.stars || 0) >= 2 ? 1 : 0) + ((h.stars || 0) >= 4 ? 1 : 0);
+  Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(2, (h.stars || 0) + 1));
+  Z.upgradeHab = hid => {
+    const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
+    if ((h.stars || 0) >= Z.MAX_STARS) return no('Already 5 stars');
+    const c = Z.upgradeCost(h), e = pay(c); if (e) return no(e);
+    h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
+    Z.addXp(Math.ceil(c * Z.ECON.xpPerCoinSpent));
+    Z.emit('upgraded', { hab: h }); Z.checkGoals(); return ok({ stars: h.stars });
   };
   Z.sell = (kind, id) => {
     const s = Z.S, list = kind === 'hab' ? s.habs : kind === 'decor' ? s.decor : s.builds;
     const i = list.findIndex(o => o.id === id); if (i < 0) return no('Not found');
     const o = list[i];
     if (kind === 'build' && o.job) return no('Nursery is busy');
-    let v = kind === 'hab' ? (Z.SP[o.sp].hybrid ? Z.SP[o.sp].cost : Z.habCost(o.sp)) + Z.SP[o.sp].cost * (o.n - 1)
+    // refund only what was actually paid (free nursery babies are worth nothing when sold)
+    let v = kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1))
       : kind === 'decor' ? Z.DC[o.t].cost : Z.BD[o.t].cost;
     v = Math.round(v * C.sellRefund); s.coins += v; list.splice(i, 1);
     Z.emit('sold', { kind, coins: v }); return ok({ coins: v });
@@ -160,7 +180,7 @@
 
   /* ---------- expansion ---------- */
   Z.chunkBuyable = key => {
-    const s = Z.S; if (s.chunks.includes(key)) return false;
+    const s = Z.S; if (typeof key !== 'string' || !/^\d,\d$/.test(key) || s.chunks.includes(key)) return false;
     const [cx, cy] = key.split(',').map(Number);
     if (cx < 0 || cy < 0 || cx >= C.mapW / C.chunk || cy >= C.mapH / C.chunk) return false;
     return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => s.chunks.includes((cx + a) + ',' + (cy + b)));
@@ -210,7 +230,7 @@
     const n = Z.S.builds.find(q => q.id === bid); if (!n || !n.job) return no('Nothing here');
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
     const r = n.job.r; n.job = null; Z.S.stats.bred++;
-    const room = Z.S.habs.find(h => h.sp === r && h.n < Z.SP[r].cap);
+    const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (room) { room.n++; Z.emit('baby', { sp: r, placed: true }); }
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; Z.emit('baby', { sp: r, placed: false }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
@@ -265,9 +285,19 @@
     try {
       const raw = localStorage.getItem(Z.SAVE_KEY); if (!raw) return false;
       const s = JSON.parse(raw); if (!s || s.v !== 1) return false;
-      Z.S = Object.assign(Z.newState(), s); return true;
+      Z.S = Object.assign(Z.newState(), s);
+      for (const h of Z.S.habs) { if (h.stars == null) h.stars = 0; }
+      Z.S.stats = Object.assign(Z.newState().stats, s.stats || {});
+      Z.clampClocks(); return true;
     } catch (e) { return false; }
   };
   Z.reset = () => { Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
-  Z.tick = () => { Z.spawnTrash(); };
+  // a device clock moved backwards must not freeze timers
+  Z.clampClocks = () => {
+    const s = Z.S, now = Z.now();
+    for (const h of s.habs) if (h.last > now) h.last = now;
+    for (const b of s.builds) if (b.job && b.job.start > now) b.job.start = now;
+    if (s.lastTrash > now) s.lastTrash = now;
+  };
+  Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); };
 })(window.Z);

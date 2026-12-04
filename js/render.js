@@ -110,7 +110,14 @@
         const vx = Math.cos(ph) * Math.cos(seed), moving = Math.abs(vx) > .35 && sp.zone !== 'ocean' && ((ph % 7) < 5);
         items.push({ y: ay, f: () => Z.art.animal(c, sp.art, ax, ay, T * .62, t + seed, vx >= 0 ? 1 : -1, moving) });
       }
-      items.push({ y: (o.y + o.h) * T - 1, f: () => Z.art.fence(c, o.x * T, o.y * T, o.w, o.h, T, sp.zone === 'ocean') });
+      items.push({ y: (o.y + o.h) * T - 1, f: () => {
+        Z.art.fence(c, o.x * T, o.y * T, o.w, o.h, T, sp.zone === 'ocean');
+        const st = o.o.stars || 0; if (!st) return;
+        const bx = (o.x + o.w / 2) * T, by = (o.y + o.h) * T - T * .12, w = st * 13 + 12;
+        c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
+        c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('★'.repeat(st), bx, by + 1);
+      } });
     }
     for (const o of objs.filter(o => o.k === 'decor')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.decor(c, o.o.t, o.x * T, o.y * T, T, t) });
     for (const o of objs.filter(o => o.k === 'build')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.building(c, o.o.t, o.x * T, o.y * T, T, t, !!o.o.job) });

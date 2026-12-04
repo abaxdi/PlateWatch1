@@ -17,7 +17,7 @@ window.Z = window.Z || {};
   // ---- economy curves (tuned by the loop; see docs/targets.json) ----
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
-  Z.ECON = { roiBase: 6.6, roiDecay: 0.9, hybridRoi: 1.4, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 150, xpGrowth: 1.55,
+  Z.ECON = { roiBase: 6.6, roiDecay: 0.875, hybridRoi: 1.4, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 150, xpGrowth: 1.65,
     landBase: 300, landGrowth: 2.2, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300 };
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
@@ -28,11 +28,11 @@ window.Z = window.Z || {};
     // ---------- land ----------
     { id: 'bunny', name: 'Bunny', zone: 'land', lvl: 1, cost: 40, w: 2, h: 2, cap: 4, cyc: 30, inc: 3, xp: 1, ground: 'grass',
       art: { t: 'hopper', b: '#d9c3a5', l: '#f6ede1', a: '#f29bb0', ears: 'long', s: 0.55 } },
-    { id: 'duck', name: 'Duck', zone: 'land', lvl: 1, cost: 90, w: 2, h: 2, cap: 4, cyc: 60, inc: 7, xp: 1, ground: 'pond',
+    { id: 'duck', name: 'Duck', zone: 'land', lvl: 1, cost: 90, w: 2, h: 2, cap: 2, cyc: 60, inc: 7, xp: 1, ground: 'pond',
       art: { t: 'bird', b: '#f7e7b0', l: '#fff8dc', a: '#f39c12', s: 0.55, duck: 1 } },
     { id: 'donkey', name: 'Donkey', zone: 'land', lvl: 2, cost: 200, w: 2, h: 2, cap: 3, cyc: 120, inc: 14, xp: 2, ground: 'dirt',
       art: { t: 'quad', b: '#8d8a87', l: '#d8d3cd', a: '#4b4542', ears: 'tall', mane: 'short', s: 0.75 } },
-    { id: 'penguin', name: 'Penguin', zone: 'land', lvl: 3, cost: 400, w: 2, h: 2, cap: 4, cyc: 300, inc: 32, xp: 3, ground: 'snow',
+    { id: 'penguin', name: 'Penguin', zone: 'land', lvl: 3, cost: 400, w: 2, h: 2, cap: 2, cyc: 300, inc: 32, xp: 3, ground: 'snow',
       art: { t: 'bird', b: '#22272e', l: '#f7f7f7', a: '#f5a623', s: 0.6, penguin: 1 } },
     { id: 'kangaroo', name: 'Kangaroo', zone: 'land', lvl: 4, cost: 750, w: 3, h: 3, cap: 3, cyc: 600, inc: 60, xp: 4, ground: 'sand',
       art: { t: 'hopper', b: '#c27a46', l: '#e9c39d', a: '#6b3d1f', ears: 'pointy', s: 0.9, roo: 1 } },
@@ -108,14 +108,14 @@ window.Z = window.Z || {};
   Z.chunkInfo = (cx, cy) => {
     const E = Z.ECON, ocean = cx * Z.CFG.chunk >= Z.CFG.oceanX, own = Z.S ? Z.S.chunks : Z.CFG.startChunks;
     const n = own.filter(k => (+k.split(',')[0] * Z.CFG.chunk >= Z.CFG.oceanX) === ocean).length - (ocean ? 0 : Z.CFG.startChunks.length);
-    if (ocean) return { ocean, lvl: 10 + n * 2, cost: Math.round(E.oceanBase * Math.pow(E.oceanGrowth, n)) };
-    return { ocean, lvl: 2 + Math.floor(n * 1.5), cost: Math.round(E.landBase * Math.pow(E.landGrowth, n)) };
+    if (ocean) return { ocean, lvl: 10 + n, cost: Math.round(E.oceanBase * Math.pow(E.oceanGrowth, n)) };
+    return { ocean, lvl: Math.min(12, 2 + Math.floor(n * 1.5)), cost: Math.round(E.landBase * Math.pow(E.landGrowth, n)) };
   };
 
   // goals: shown three at a time, in order
   Z.GOALS = [
     { id: 'g1', text: 'Build a Bunny habitat', chk: s => Z.count(s, 'bunny') >= 1, r: { coins: 50, xp: 5 } },
-    { id: 'g2', text: 'Collect coins 3 times', chk: s => s.stats.collects >= 3, r: { coins: 60, xp: 5 } },
+    { id: 'g2', text: 'Collect coins 2 times', chk: s => s.stats.collects >= 2, r: { coins: 60, xp: 5 } },
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck pond', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 6 } },
     { id: 'g5', text: 'Clean up 3 pieces of litter', chk: s => s.stats.trash >= 3, r: { coins: 60, gems: 1 } },
@@ -135,6 +135,16 @@ window.Z = window.Z || {};
     { id: 'g19', text: 'Build a Dolphin lagoon', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
     { id: 'g20', text: 'Crossbreed a Liger', chk: s => Z.count(s, 'liger') + (s.inv.liger || 0) >= 1, r: { coins: 8000, gems: 4 } },
     { id: 'g21', text: 'Build an Orca tank', chk: s => Z.count(s, 'orca') >= 1, r: { coins: 15000, gems: 4 } },
+    { id: 'g23', text: 'Give a habitat its first star', chk: s => (s.stats.stars || 0) >= 1, r: { coins: 2000, gems: 2 } },
+    { id: 'g24', text: 'Build a Giraffe habitat', chk: s => Z.count(s, 'giraffe') >= 1, r: { coins: 5000, gems: 2 } },
+    { id: 'g25', text: 'Own 12 different animals', chk: s => new Set(s.habs.map(h => h.sp)).size >= 12, r: { coins: 8000, gems: 3 } },
+    { id: 'g26', text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
+    { id: 'g27', text: 'Reach 10 habitat stars', chk: s => (s.stats.stars || 0) >= 10, r: { coins: 15000, gems: 3 } },
+    { id: 'g28', text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
     { id: 'g22', text: 'Welcome a Blue Whale', chk: s => Z.count(s, 'whale') >= 1, r: { coins: 40000, gems: 10 } },
+    { id: 'g29', text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
+    { id: 'g30', text: 'Own every animal (21)', chk: s => new Set(s.habs.map(h => h.sp)).size >= 21, r: { coins: 100000, gems: 10 } },
+    { id: 'g31', text: 'Reach 40 habitat stars', chk: s => (s.stats.stars || 0) >= 40, r: { coins: 200000, gems: 10 } },
+    { id: 'g32', text: 'Make a 5-star Blue Whale lagoon', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 5), r: { coins: 500000, gems: 20 } },
   ];
 })(window.Z);
