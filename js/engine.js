@@ -342,7 +342,7 @@
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
-    const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl)).slice(0, 3); // goals you can't start yet don't block slots: zoo jobs fill them
+    const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after))).slice(0, 3); // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => j && JOBS.some(d => d.k === j.k)); // retired job kinds (litter) drop out of old saves
     if (fixed.length < 3 && s.lvl >= 6) {
