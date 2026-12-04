@@ -21,10 +21,14 @@
   R.centerOn = (wx, wy) => { const p = P(wx, wy); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; R.clampCam(); };
   R.clampCam = () => {
     if (!isFinite(R.cam.x) || !isFinite(R.cam.y) || !(R.cam.z > 0)) { console.error('camera was not a number; reset'); R.cam.z = R.cam.z > 0 ? R.cam.z : 1; const p = P(10 * T, 10 * T); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; }
-    const z = R.cam.z, m = 2 * T, l = P(0, C.mapH * T).x - m, r = P(C.mapW * T, 0).x + m, b = P(C.mapW * T, C.mapH * T).y + m;
-    // a map smaller than the screen is centred instead of pinned to the top-left
+    // pan limits follow the island (owned plots + the one being built + the next one), not the whole map: the zoo can't be lost at sea
+    const z = R.cam.z, m = 2 * T, n = C.chunk, ks = Z.S ? [...Z.S.chunks, Z.S.land && Z.S.land.key, Z.nextChunk && Z.nextChunk()].filter(Boolean) : ['0,0'];
+    let l = 1e9, r = -1e9, tp = 1e9, b = -1e9;
+    for (const k of ks) { const [cx, cy] = k.split(',').map(Number); for (const [a, d] of [[cx, cy], [cx + 1, cy], [cx, cy + 1], [cx + 1, cy + 1]]) { const q = P(a * n * T, d * n * T); l = Math.min(l, q.x); r = Math.max(r, q.x); tp = Math.min(tp, q.y); b = Math.max(b, q.y); } }
+    l -= m; r += m; tp -= m * 2; b += m;
+    // an island smaller than the screen is centred instead of pinned to a corner
     R.cam.x = r - l < W / z ? (l + r) / 2 - W / 2 / z : Math.min(Math.max(R.cam.x, l), r - W / z);
-    R.cam.y = b + m * 2 < H / z ? (b - m * 2) / 2 - H / 2 / z : Math.min(Math.max(R.cam.y, -m * 2), b - H / z);
+    R.cam.y = b - tp < H / z ? (tp + b) / 2 - H / 2 / z : Math.min(Math.max(R.cam.y, tp), b - H / z);
   };
   const toIso = (sx, sy) => ({ x: sx / R.cam.z + R.cam.x, y: sy / R.cam.z + R.cam.y });
   R.toWorld = (sx, sy) => { const i = toIso(sx, sy); return unP(i.x, i.y); };
@@ -283,7 +287,7 @@
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); c.fillText(bld ? time(Z.landLeft()) : fmt(info.cost) + ' coins', sx, sy - 16);
-      if (bld) { const f = 1 - Z.landLeft() / Z.S.land.dur; c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
+      if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
         for (const [dx, dy] of [[-1.6, .9], [1.7, .6]]) { const bx = sx + dx * T, by = sy + dy * T; c.fillStyle = '#f2b632'; c.beginPath(); c.moveTo(bx, by - 30); c.lineTo(bx + 13, by); c.lineTo(bx - 13, by); c.closePath(); c.fill(); c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5a3a1a'; c.fillRect(bx - 1.5, by - 22, 3, 11); c.fillRect(bx - 1.5, by - 8, 3, 3); } } // builders' warning cones
     }
     const items = [];
@@ -374,7 +378,7 @@
   }
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n.toLocaleString('en-US');
   Z.fmt = fmt;
-  const time = ms => { const s = Math.ceil(ms / 1000); if (s < 60) return s + 's'; const m = Math.floor(s / 60); if (m < 60) return m + 'm'; const h = Math.floor(m / 60); return h + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); };
+  const time = ms => { const s = Math.ceil(ms / 1000); if (s < 60) return s + 's'; const m = Math.floor(s / 60); if (m < 60) return m + 'm' + (s % 60 ? ' ' + (s % 60) + 's' : ''); const h = Math.floor(m / 60); return h + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); }; // same as the panels
 
   /* ---------- input: drag to pan, pinch / wheel to zoom, tap to act ---------- */
   function input() {
@@ -452,7 +456,7 @@
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }
     if (o && o.k === 'decor') { Z.emit('ui:decor', o.o); return; }
-    if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy)) { Z.emit(Z.S.habs.length ? 'ui:chunk' : 'ui:hint', Z.S.habs.length ? Z.chunkOf(gx, gy) : 'Build your first habitat first: tap Shop'); return; }
+    if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy) && [Z.S.land && Z.S.land.key, Z.nextChunk()].includes(Z.chunkOf(gx, gy))) { Z.emit(Z.S.habs.length ? 'ui:chunk' : 'ui:hint', Z.S.habs.length ? Z.chunkOf(gx, gy) : 'Build your first habitat first: tap Shop'); return; } // only the next plot (or the one being built) opens the builders: other sea is just sea
     R.selected = null;
   }
   R.startPlacing = p => {

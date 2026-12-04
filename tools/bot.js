@@ -105,9 +105,11 @@
     // decor with spare change (keeps ~10% of wallet)
     const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1 && (d.gems || 0) <= s.gems) /* gem decor only when the gems are there (c14: it always picked the 120-gem statue and bought nothing for 11 days) */.sort((a, b) => b.appeal / (b.w * b.h) - a.appeal / (a.w * a.h) || b.appeal / b.cost - a.appeal / a.cost)[0];
     if (dec && Z.appeal(s) < Z.appealNeed(s)) { const sp = Z.findSpot(dec.w, dec.h, 'land'); if (sp && Z.buyDecor(dec.id, sp.x, sp.y).ok) did++; }
-    // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet)
+    // keep the builders busy first (c18 Econ: donations ate the coins and the island stopped at 35/56)
+    if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5 || (s.lvl >= Z.FUND_LVL && Z.chunkInfo().cost <= s.coins)) expand('land');
+    // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
     if (s.lvl >= Z.FUND_LVL) {
-      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = want ? Z.habCost(want.id) : 0;
+      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0);
       if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
       for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }

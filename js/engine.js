@@ -226,7 +226,7 @@
   Z.landTick = () => { const s = Z.S; if (!s.land || Z.now() < s.land.end) return;
     const k = s.land.key; s.land = null; if (!s.chunks.includes(k)) s.chunks.push(k);
     Z.emit('expand', { key: k, ocean: false }); Z.checkGoals(); };
-  Z.rushLand = () => { const s = Z.S; if (!s.land) return no('Nothing is being built'); const g = Z.rushCost(Z.landLeft());
+  Z.rushLand = () => { const s = Z.S; if (!s.land) return no('Nothing is being built'); if (!Z.landLeft()) { Z.landTick(); return no('Already built'); } const g = Z.rushCost(Z.landLeft());
     if (s.gems < g) return no('Need ' + g + ' gems'); s.gems -= g; s.land.end = Z.now(); Z.landTick(); return ok(); };
 
   /* ---------- breeding ---------- */
@@ -339,7 +339,7 @@
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
   Z.fundCost = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p || p.gems) return 0; return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
-  Z.fundXp = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p) return 0; return Math.ceil(Z.xpNeed(Z.S.lvl) * p.xpPct * (Z.ECON.fundXp || 1)); }; // a fixed share of the current level
+  Z.fundXp = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p) return 0; return p.gems ? Math.ceil(Z.xpNeed(Z.S.lvl) * p.xpPct * (Z.ECON.fundXp || 1)) : Math.ceil(Z.fundCost(id) * (Z.ECON.fundXpPerCoin || .25)); }; // coin projects: XP follows what you pay (c18: share-of-level XP made projects 9× better than land by day 21) // a fixed share of the current level
   Z.donate = id => {
     const s = Z.S, p = Z.FUND.find(q => q && q.id === id); if (!p) return no('Unknown project');
     if (s.lvl < Z.FUND_LVL) return no('Wild projects open at level ' + Z.FUND_LVL);
@@ -402,7 +402,7 @@
       S.rares = Array.isArray(S.rares) ? [...new Set(S.rares.filter(k => has(Z.RARE, k)))] : [];
       S.chunks = Array.isArray(S.chunks) ? [...new Set(S.chunks.filter(k => typeof k === 'string' && /^\d,\d$/.test(k)))] : fresh.chunks;
       if (!S.chunks.length) S.chunks = fresh.chunks;
-      S.land = S.land && typeof S.land.key === 'string' && /^\d,\d$/.test(S.land.key) && num(S.land.end) && num(S.land.dur) && !S.chunks.includes(S.land.key) ? { key: S.land.key, end: S.land.end, dur: S.land.dur } : null;
+      S.land = S.land && typeof S.land.key === 'string' && /^\d,\d$/.test(S.land.key) && num(S.land.end) && num(S.land.dur) && S.land.dur > 0 && S.land.dur <= Z.ECON.landTimeCap * 1000 && !S.chunks.includes(S.land.key) ? { key: S.land.key, end: S.land.end, dur: S.land.dur } : null;
       if (!Array.isArray(S.goals)) S.goals = [];
       S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
@@ -430,6 +430,7 @@
     for (const h of s.habs) { if (h.last > now) h.last = now; if (h.kids) h.kids = h.kids.map(k => Math.min(k, now)); } // babies too (clock moved back)
     for (const b of s.builds) if (b.job && b.job.start > now) b.job.start = now;
     if (s.lastTrash > now) s.lastTrash = now;
+    if (s.land && s.land.end - now > s.land.dur) s.land.end = now + s.land.dur; // land too
   };
   Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); Z.growUp(); Z.landTick(); };
 })(window.Z);
