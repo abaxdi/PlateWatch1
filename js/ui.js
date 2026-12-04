@@ -201,7 +201,7 @@
   }
   function fundPanel(b) {
     const s = Z.S, xpOf = c => Math.ceil(c * Z.ECON.xpPerCoinSpent * (Z.ECON.fundXp || 1));
-    open(`<h2>Conservation Centre</h2><p>Your zoo helps wild animals. Each project costs part of a day's zoo income and gives XP.</p>
+    open(`<h2>Conservation Centre</h2><p>Your zoo helps wild animals. Each project costs about one or more rounds of zoo income and gives XP.</p>
       <div class="stat"><span>Projects <b>${s.stats.fund || 0}</b></span><span>Donated <b>${fmt(s.stats.fundCoins || 0)}</b></span></div>
       ${Z.FUND.map(p => { const c = Z.fundCost(p.id); return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(xpOf(c))} XP</small></span><button class="act" data-fund="${p.id}" ${c > s.coins ? 'disabled' : ''}>${coinIc}${fmt(c)}</button></div>`; }).join('')}
       <div class="row"><button class="ghost" data-move="build:${b.id}">Move</button></div>`, () => fundPanel(b));

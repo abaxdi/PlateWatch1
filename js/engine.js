@@ -331,7 +331,7 @@
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
-  Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); return Math.max(10000, Math.round(Z.dailyIncome(Z.S) * p.k / 1000) * 1000); };
+  Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
   Z.donate = id => {
     const s = Z.S, p = Z.FUND.find(q => q.id === id); if (!p) return no('Unknown project');
     if (!s.builds.some(b => b.t === 'fund')) return no('Build the Conservation Centre first');
