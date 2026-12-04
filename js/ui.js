@@ -26,7 +26,8 @@
     if (shown.coins !== s.coins) { $('#coins').textContent = fmt(s.coins); shown.coins = s.coins; }
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
-    $('#appeal').textContent = Z.appeal(s) + '/' + Z.appealNeed(s);
+    if (!s.trash.length && Z.activeGoals().some(g => g.id === 'g5')) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
+    $('#appeal').textContent = Z.appeal(s) >= Z.appealNeed(s) ? 'Max ' + Z.appealNeed(s) : Z.appeal(s) + '/' + Z.appealNeed(s); // over the cap adds nothing, so don't show 280/264
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
@@ -267,6 +268,7 @@
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
     if (t === 'goal') toast('Goal done: ' + d.g.text + '!', 'gold');
+    if (t === 'ui:hint') toast(d, 'good');
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
@@ -278,7 +280,10 @@
     if (!t.startsWith('ui:')) Z.save();
   });
 
-  $('#shopBtn').onclick = () => shop();
+  // Shop opens on the tab the current goal needs (a species' zone, decor, buildings), otherwise the last tab used
+  const goalTab = () => { for (const g of Z.activeGoals()) { const t = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
+      if (sp && !/\bstar/.test(t)) return sp.zone; if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery/.test(t)) return 'build'; } };
+  $('#shopBtn').onclick = () => shop(goalTab());
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
     toast('Collected ' + fmt(r.coins) + ' coins from ' + r.n + ' habitat' + (r.n > 1 ? 's' : ''), 'gold', 'collect');
@@ -297,7 +302,7 @@
     else if (/nursery/.test(txt)) shop('build');
     else if (/expand|coral bay/.test(txt)) toast('Tap a "For sale" sign at the edge of your zoo', 'good');
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
-    else if (/litter/.test(txt)) toast('Tap litter lying on the grass to clean it', 'good');
+    else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter on the grass to clean it', 'good'); }
     else if (/level|different animals|every animal/.test(txt)) shop('land');
     else if (/album/.test(txt)) menu();
     else if (/collect/.test(txt)) toast('Tap a habitat when a coin bubble shows above it', 'good');

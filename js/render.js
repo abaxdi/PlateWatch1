@@ -383,7 +383,7 @@
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }
     if (o && o.k === 'decor') { Z.emit('ui:decor', o.o); return; }
-    if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy)) { Z.emit('ui:chunk', Z.chunkOf(gx, gy)); return; }
+    if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy)) { Z.emit(Z.S.habs.length ? 'ui:chunk' : 'ui:hint', Z.S.habs.length ? Z.chunkOf(gx, gy) : 'Build your first habitat first: tap Shop'); return; }
     R.selected = null;
   }
   R.startPlacing = p => {

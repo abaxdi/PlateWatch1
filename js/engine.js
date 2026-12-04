@@ -285,6 +285,15 @@
       }
     }
   };
+  // drop one piece of litter on a free tile near (cx, cy) — used when the litter goal appears, so it can be done right away
+  Z.spawnTrashNear = (cx, cy) => {
+    const s = Z.S;
+    for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const x = Math.round(cx) + dx, y = Math.round(cy) + dy;
+      if (x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !Z.objectAt(x, y) && !s.trash.some(t => t.x === x && t.y === y)) { s.trash.push({ id: s.nextId++, x, y, k: 0 }); Z.emit('trash'); return true; }
+    }
+    return false;
+  };
   Z.cleanTrash = id => {
     const s = Z.S, i = s.trash.findIndex(t => t.id === id); if (i < 0) return no('Gone');
     s.trash.splice(i, 1); const c = 5 + s.lvl * 3;

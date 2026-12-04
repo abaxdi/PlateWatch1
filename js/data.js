@@ -119,10 +119,10 @@ window.Z = window.Z || {};
   // goals: shown three at a time, in order
   Z.GOALS = [
     { id: 'g1', text: 'Build a Bunny habitat', chk: s => Z.count(s, 'bunny') >= 1, r: { coins: 50, xp: 12 } },
-    { id: 'g2', text: 'Collect coins 2 times', chk: s => s.stats.collects >= 2, prog: s => [s.stats.collects, 2], r: { coins: 60, xp: 12 } },
+    { id: 'g2', text: 'Collect coins 2 times', chk: s => s.stats.collects >= 2, prog: s => [s.stats.collects, 2], r: { coins: 60, xp: 30 } },
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
-    { id: 'g4', text: 'Build a Duck pond', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 6 } },
-    { id: 'g5', text: 'Clean up 3 pieces of litter', chk: s => s.stats.trash >= 3, prog: s => [s.stats.trash, 3], r: { coins: 60, gems: 1 } },
+    { id: 'g4', text: 'Build a Duck pond', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
+    { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
     { id: 'g6', text: 'Have 4 bunnies', chk: s => Z.count(s, 'bunny') >= 4, prog: s => [Z.count(s, 'bunny'), 4], r: { coins: 120, xp: 10 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, r: { coins: 150, gems: 1 } },
     { id: 'g8', text: 'Build a Penguin habitat', chk: s => Z.count(s, 'penguin') >= 1, r: { coins: 250, xp: 15 } },

@@ -165,14 +165,14 @@
       if (a.spots) [[.62, -.55], [.8, -.95], [.72, -1.25]].forEach(([sx, sy]) => ellNo(c, sx * u, by + sy * u, u * .08, u * .07, a.spots));
       c.strokeStyle = a.a; c.lineWidth = u * .08; c.beginPath(); c.moveTo(hx - u * .2, hy + u * .1); c.lineTo(u * .38, by - u * .3); c.stroke();
     }
-    if (a.mane === 'lion') { const pts = []; for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2, rr2 = u * (k % 2 ? .48 : .64); pts.push(hx - u * .05 + Math.cos(an) * rr2, hy + Math.sin(an) * rr2); }
+    if (a.mane === 'lion') { const pts = []; for (let k = 0; k < 44; k++) { const an = k / 44 * Math.PI * 2, rr2 = u * (k % 2 ? .52 : .6); pts.push(hx - u * .05 + Math.cos(an) * rr2, hy + Math.sin(an) * rr2); }
       poly(c, pts, A.shade(a.a, -.1)); ellNo(c, hx - u * .05, hy, u * .44, u * .44, a.a); }
     if (a.mane === 'small') ell(c, hx - u * .05, hy, u * .44, u * .44, a.a);
     if (a.mane === 'brush') { c.fillStyle = a.a; for (let k = 0; k < 6; k++) { const mx = hx - u * .15 - k * u * .08, my = hy - u * .22 + k * u * .07; poly(c, [mx - u * .05, my + u * .06, mx, my - u * .12, mx + u * .05, my + u * .06], a.a, false); } }
     if (a.mane === 'short' || a.mane === 'stripe') {
       c.strokeStyle = a.a; c.lineWidth = u * .12; c.beginPath(); c.moveTo(hx - u * .1, hy - u * .3); c.quadraticCurveTo(u * .45, by - u * .55, u * .2, by - u * .42); c.stroke();
     }
-    if (a.bear) ell(c, u * .35, by - u * .32, u * .42, u * .3, a.b); // shoulder hump
+    if (a.bear) ellNo(c, u * .3, by - u * .3, u * .45, u * .26, a.b); // shoulder hump, merged into the body (no outline)
     const hr = u * (a.chunky ? .4 : .34);
     // ears behind head
     const ear = (ex, ey) => {
