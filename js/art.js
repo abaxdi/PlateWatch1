@@ -36,7 +36,7 @@
     ellNo(c, x, y, r, r * 1.15, '#1c1612');
     ellNo(c, x + r * .35, y - r * .4, r * .38, r * .38, '#fff');
   }
-  function shadow(c, rx, ry) { ellNo(c, 0, 0, rx, ry, 'rgba(0,0,0,.18)'); }
+  function shadow(c, rx, ry) { if (A.baking) { A.bakeShadow = [rx, ry]; return; } ellNo(c, 0, 0, rx, ry, 'rgba(0,0,0,.18)'); }
   A.shade = (hex, f) => { // f<0 darker, f>0 lighter
     const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
     const t = f < 0 ? 0 : 255, p = Math.abs(f);
@@ -62,6 +62,7 @@
   };
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
+  const OCEAN_ART = new Set(['cetacean', 'shark', 'whale', 'seal', 'turtle']);
   const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
   // crop a canvas to its visible pixels (drawing big mostly-transparent canvases is the main frame cost)
   const crop = cv => {
@@ -82,7 +83,22 @@
     if (!e) {
       A.sprBudget--;
       const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, fr ? (fr === 1 ? Math.PI / 20 : 3 * Math.PI / 20) : 3, dir, fr > 0); // t=3: spout phase is off, the spout is drawn live by A.spout
+      const g = cv.getContext('2d'); g.scale(sc, sc);
+      A.baking = true; A.bakeShadow = null;
+      try { A.animal(g, art, u * 3.5, u * 5.5, sz, fr ? (fr === 1 ? Math.PI / 20 : 3 * Math.PI / 20) : 3, dir, fr > 0); } finally { A.baking = false; } // t=3: spout phase is off, the spout is drawn live by A.spout
+      const sea = OCEAN_ART.has(art.t), fx = u * 3.5 * sc, fy = u * 5.5 * sc;
+      if (sea) { // half-submerged: tint the lower body, then a foam ring at the waterline
+        const wl = fy - u * .32 * sc; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(40,140,200,.5)'; g.fillRect(0, wl, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
+      }
+      // bold silhouette: stamp the sprite 8 times around, fill that dark, then put the sprite back on top
+      const r = Math.max(1.5, u * .05) * sc, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d');
+      for (let k8 = 0; k8 < 8; k8++) og.drawImage(cv, Math.cos(k8 * Math.PI / 4) * r, Math.sin(k8 * Math.PI / 4) * r);
+      og.globalCompositeOperation = 'source-in'; og.fillStyle = '#2b1b12'; og.fillRect(0, 0, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.drawImage(cv, 0, 0);
+      og.globalCompositeOperation = 'destination-over';
+      if (sea) { og.strokeStyle = 'rgba(255,255,255,.75)'; og.lineWidth = Math.max(1.5, u * .06 * sc); og.beginPath(); og.ellipse(fx, fy - u * .32 * sc, u * 1.15 * sc, u * .18 * sc, 0, 0, 7); og.stroke(); og.fillStyle = 'rgba(30,110,170,.25)'; og.fill(); }
+      else if (A.bakeShadow) { og.fillStyle = 'rgba(40,30,20,.28)'; og.beginPath(); og.ellipse(fx, fy, A.bakeShadow[0] * sc, A.bakeShadow[1] * .8 * sc, 0, 0, 7); og.fill(); }
+      og.globalCompositeOperation = 'source-over';
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(ol, 0, 0);
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
       const d = g.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
       for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
