@@ -2,6 +2,11 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/L] (cycle 17, owner research) One habitat per species holding up to 4: buy 2, breed the 3rd/4th (breeding becomes essential)
+- [high/M] (cycle 17, owner research) More nursery nests + separate crossbreeding slots
+- [high/L] (cycle 17, owner request since v1) Special second island unlocked by a crossbreed, own currency/rules
+- [med/M] (cycle 17, owner research) Late animals on 12–48h timers so two visits a day lose little
+- [med/M] (cycle 17, owner research) Fruit trees that earn coins (max 4 each)
 - [high/M] (cycle 16) Week 3: land and stars run out (21d zerobuy 44%, 30/30 chunks from 216h); add a 6-chunk wild-edge row (mapH 25→30, L21+, 2M×1.4^n) + 21-day targets — Econ #1
 - [med/S] (cycle 16) Wild projects dominate XP after L20 (76% of week-3 XP); fundXp = fundCost × 0.3 — Econ #2
 - [med/S] (cycle 16) Orca earns less per tile than giraffe (3 collects/day); orca cyc 14400 → 10800 — Econ #3
@@ -16,7 +21,7 @@ Format: [impact/effort] item — source/evidence
 - DONE c15: [high/S] (cycle 14) Appeal need = 6×habs, so decor stops paying; no decor bought d3–14; base it on land owned, pill shows "+24% coins" — Advocate #1
 - DONE c15: [high/S] (cycle 14) Late stars go to cheap obsolete pens; whale ★3 1.92M unreachable; ★6/★7 only lvl ≥ 11, cost base 1.75 for lvl ≥ 16 — Econ #1
 - [med/S] (cycle 14) Income/tile dips at elephant and shark; caps elephant 3→4, shark 2→3, orca 2→3 — Econ #2
-- [med/S] (cycle 14) landCap 1.5M → 5M + 21-day targets (stuck ≤ 8, zero_buy d15–21 ≤ 40) — Econ #3
+- DONE c17 (land rework, cap kept 1.5M by sweep): landCap / week-3 land
 - [high/M] (cycle 14) Wild projects in instalments (chip in 50% of wallet, progress bar) + a decor reward per project — Loop #2 / Advocate #2
 - [med/S] (cycle 14) 2nd Nursery at L15; cap breed time at 2h50m — Loop #3
 - [med/S] (cycle 14) Retire starter pens from L10 (100% refund) — Advocate #3

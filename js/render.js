@@ -171,9 +171,10 @@
   const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
   function chunkGround(cx, cy, paved) {
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
-    const TM = !un && !sea ? Math.round(T * 1.7) : 0; // locked land gets wild trees, which stand up above the chunk
+    const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
+    const TM = 0;
     let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
-    const bk = cx + ',' + cy + '|' + un + '|' + pv, k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
+    const bk = cx + ',' + cy + '|' + un + bld + '|' + pv, k = cx + ',' + cy + '|' + un + bld + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { cv = ANY.get('c' + cx + ',' + cy);
       if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
@@ -198,7 +199,11 @@
         const X = x * T, Y = y * T; g.fillStyle = '#e6d8b8'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); g.fillStyle = '#efe4c9';
         for (const [a, b] of [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]]) g.fillRect(X + a, Y + b, T / 2 - 5, T / 2 - 5);
       }
-      if (!un) {
+      if (bld) { // builders at work: raw sand with darker patches
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hv = hash(cx * n + x + 7, cy * n + y + 3); g.fillStyle = Z.art.shade('#e8cf8e', (hv - .5) * .12); g.fillRect(x * T - .3, y * T - .3, T + .6, T + .6);
+          if (hv < .3) { g.fillStyle = 'rgba(150,110,60,.35)'; g.beginPath(); g.ellipse(x * T + T / 2, y * T + T / 2, T * .3, T * .2, 0, 0, 7); g.fill(); } }
+      }
+      if (!un && !bld) {
         g.fillStyle = sea ? 'rgba(10,50,90,.35)' : 'rgba(110,140,80,.38)'; g.fillRect(-3, -3, n * T + 6, n * T + 6);
         if (!sea) { // wild land: a few trees, bushes and rocks, standing up (drawn in screen space, back to front)
           g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);
@@ -228,10 +233,17 @@
     // island sides (front faces under the land and the sea edge)
     upright();
     const D = T * .45, side = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.closePath(); c.fill(); };
-    { const a = P(0, C.mapH * T), b = P(C.oceanX * T, C.mapH * T), gr = c.createLinearGradient(0, a.y, 0, a.y + D); gr.addColorStop(0, '#a8743f'); gr.addColorStop(1, '#6e4a2a');
-      side(a, b, gr); c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 6); c.lineTo(a.x, a.y + 6); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 4; c.beginPath(); c.moveTo(a.x, a.y + D + 2); c.lineTo(b.x, b.y + D + 2); c.stroke(); }
-    side(P(C.oceanX * T, C.mapH * T), P(C.mapW * T, C.mapH * T), '#2b7fb0'); side(P(C.mapW * T, C.mapH * T), P(C.mapW * T, 0), '#2676a6');
+    { // the island's coast follows the plots you own: earth faces under every edge that meets the sea, then a foam line
+      const n = C.chunk, own = new Set(Z.S.chunks); if (Z.S.land) own.add(Z.S.land.key);
+      const edges = [];
+      for (const k of own) { const [cx, cy] = k.split(',').map(Number);
+        if (!own.has(cx + ',' + (cy + 1))) edges.push([P(cx * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, (cy + 1) * n * T), '#a8743f', '#6e4a2a']);
+        if (!own.has((cx + 1) + ',' + cy)) edges.push([P((cx + 1) * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, cy * n * T), '#8f6236', '#5c3e22']); }
+      for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
+        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 6); c.lineTo(a.x, a.y + 6); c.fill(); }
+      c.strokeStyle = 'rgba(255,255,255,' + (.45 + .15 * Math.sin(t * 1.5)) + ')'; c.lineWidth = 4; c.beginPath();
+      for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 3); c.lineTo(b.x, b.y + D + 3); } c.stroke();
+    }
     // ground (drawn on the grid, shown as diamonds)
     ground();
     // walkways: free land (or a flower bed / bench / lamp) next to a pen or building is paved; baked into the chunk ground cache
@@ -246,9 +258,6 @@
     for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
       const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
     c.stroke();
-    c.fillStyle = '#f0d9a0'; c.fillRect(C.oceanX * T - T * .3, 0, T * .45, C.mapH * T); // beach, wet sand, foam
-    c.fillStyle = '#e3c88a'; c.fillRect(C.oceanX * T + T * .05, 0, T * .1, C.mapH * T);
-    c.fillStyle = 'rgba(255,255,255,' + (.5 + .15 * Math.sin(t * 1.5)) + ')'; c.fillRect(C.oceanX * T + T * .15 + Math.sin(t * 1.5) * 2, 0, 5, C.mapH * T);
     const n = C.chunk, signs = [];
     for (const key of [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built)
       const [cx, cy] = key.split(',').map(Number);

@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 17 — 2026-12-05 — land rework from the owner's genre research (island expansion)
+- Source: the owner's mechanics report on the genre (land is the bottleneck; one expansion builds at a time on a timer;
+  the island grows outward through fixed shapes; plots are sea until built). Mechanics only, no names/art/numbers copied.
+- Picks:
+  1. Land: one "Expand" action instead of free per-plot "For sale" signs. The island grows outward in a fixed order
+     (nearest plot first), one plot builds at a time with a timer (10m × 1.45^n, cap 12h), gem "Finish now", XP on start.
+     Map 30×25 → 40×35 (30 → 56 plots). Level gates on land removed. Bot keeps its builders busy when it can pay half its wallet.
+     Sweep (2 seeds × timer 1.3/1.45 × cap 1.5M/5M): 1.45 + 1.5M → blocked 1/8–1/15, zerobuy 20–27% (5M cap: 37–43%).
+  2. Look: un-owned plots are sea; the coast (earth faces + foam) follows owned plots; a plot being built is a sandbank
+     with warning cones and a progress bar on the sign.
+- Revert rules: all 20 targets; stuck_no_space ≤ 5.
+- Result: 20/20. whale 168 → 174h; final L23; stuck_no_space 1; plots owned at day 14: 30/30 (all, by day 9) → 35/56;
+  fps .4 51 → 42; fps_z1 38 → 37.
+- Reverts: none.
+
 ## Cycle 16 — 2026-12-04 — litter on screen, level-3 dead end, 3 QA bugs, swimming tanks, rare counter
 - Council (on the cycle-15 build): Econ 7 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 → avg 6.33 (c14 6.00).
 - Picks:
