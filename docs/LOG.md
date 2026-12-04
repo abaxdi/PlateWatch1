@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 10 — 2026-12-04 — rare colours, 3-pen cap, playtest = sweep
+- Council: none this cycle. It built the unbuilt top picks of the cycle-9 council (reports under an hour old); cycle 11 runs the full council.
+- Picks:
+  1. [Advocate #2, 3rd raise] Max 3 habitats per species (shop card "3/3 built", engine refuses the 4th, inventory waits).
+     The hidden −10%/pen income penalty is gone. Old saves with more pens keep them.
+  2. [Econ #2] Game rules have their own RNG (Z.rand); drawing keeps Math.random. The playtest draws between bot segments,
+     which was consuming the bot's seeded stream, so playtest and sweep disagreed (whale 207 vs 180h). Now 168 vs 159–168h.
+  3. [Advocate #1, part] Rare colour variants: a same-species Nursery baby is rare 1 time in 12 (18 palettes: Golden Bunny,
+     White Tiger, White Lion, Pink Dolphin, Snow Orca…), earns +50%, shows a ✨ toast, a pen-panel line and an Album
+     section "Rare colours n/18" with ??? silhouettes. Saved per pen (h.rare) and in storage (invRare); load clamps both.
+  4. Retune: pens earn 100% now, so roiBase 6.6 → 5.0 (sweep 5.0/5.6/6.1; 6.1 gave whale 144h, peak 3.3M).
+- Result: 20/20 (first time). whale 153 → 168h; final L24 → L23; unspent 1.95M → 1.41M; L10 27h; fps .4 36; fps_z1 31.
+  Sweep 3 seeds: whale 159/168/159h, final L23 ×3, peak 1.49–1.72M, zero_buy 7–17%.
+- Revert rules: whale 150–336h, final ≤ 24, unspent ≤ 2M on playtest and all 3 sweep seeds (all hold).
+
 ## Cycle 9 — 2026-12-04 — dead goal slots, QA tap/leak fixes, animal + decor art, FTUE first minutes
 - Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 6 · Advocate 5 = avg 5.67 (cycle 8: 5.50).
 - Picks:
