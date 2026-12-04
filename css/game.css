@@ -91,6 +91,7 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
 .levelup .num { font-size: 72px; font-weight: 700; color: var(--teal); line-height: 1; margin: 8px 0; }
 
 @media (max-width: 600px) {
+  .hero h2 { font-size: 22px; margin-right: 58px; } .hero canvas { width: 96px; height: 80px; }
   .pill { height: 36px; font-size: 15px; padding-right: 10px; }
   .ic { width: 22px; height: 22px; }
   .xpbar { width: 46px; }

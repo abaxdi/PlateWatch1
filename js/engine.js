@@ -344,7 +344,7 @@
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       for (const h of S.habs) {
-        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) S.coins += Z.SP[h.sp].cost * Z.CFG.habPriceMult * Math.pow(2, k + 1); h.stars = Z.maxStars(h); } /* refund stars above the tier cap */ if (!int(h.n) || h.n < 1) h.n = 1; h.n = Math.min(h.n, Z.habCap(h)); if (!num(h.last)) h.last = Z.now();
+        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) { const v = Z.upgradeCost({ ...h, stars: k }); S.coins += v; h.paid = Math.max(0, h.paid - v); } h.stars = Z.maxStars(h); } /* refund stars above the tier cap, and take them off what a sale refunds */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }

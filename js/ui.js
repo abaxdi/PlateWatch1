@@ -30,10 +30,10 @@
     const ready = s.habs.length >= 6 && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
-    const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join();
+    const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gems' : '', g.r.xp ? g.r.xp + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${gs.length - 1} more goal${gs.length > 2 ? 's' : ''}</button>` : '');
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? g.r.xp + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
     }
   }
 
@@ -278,7 +278,9 @@
     if (el.dataset.more) { $('#goals').classList.toggle('open'); return; }
     const g = Z.activeGoals().find(q => q.id === el.dataset.goal); if (!g) return;
     const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
-    if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
+    const own = sp && /\bstar/.test(txt) && Z.S.habs.find(h => h.sp === sp.id);
+    if (own) { R.selected = own; habPanel(own); }
+    else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|decor|appeal/.test(txt)) shop('decor');
     else if (/breed|crossbreed|bab(y|ies)/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/nursery/.test(txt)) shop('build');

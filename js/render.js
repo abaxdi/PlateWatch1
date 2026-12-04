@@ -247,6 +247,9 @@
   function tap(sx, sy) {
     const w = R.toWorld(sx, sy), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
+    // coin bubbles poke above their pen into the tile above: hit-test them first
+    const bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const p = Z.SP[h.sp], bx = (h.x + p.w / 2) * T; return Math.abs(w.x - bx) <= 26 && w.y >= h.y * T - 26 && w.y <= h.y * T + 30; });
+    if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
     const tr = Z.S.trash.find(q => q.x === gx && q.y === gy);
     if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; }
     const o = Z.objectAt(gx, gy);
