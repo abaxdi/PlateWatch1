@@ -46,7 +46,7 @@ await mp.click('.x'); await mp.waitForTimeout(500);
 await mp.evaluate(() => { const r = Z.buyHabitat('bunny', 8, 8); Z.S.habs[0].last = Z.now(); });
 const mh = await mp.evaluate(() => { const h = Z.S.habs[0], p = Z.R.toScreen((h.x + 1) * 64, (h.y + 1) * 64); return p; });
 await mp.touchscreen.tap(mh.x, mh.y); await mp.waitForTimeout(600);
-check('mobile: touch-tap habitat keeps its panel open', await mp.isVisible('#sheet'));
+check('mobile: touch-tap habitat keeps its panel open', await mp.isVisible('#sheet') && /Bunny/.test(await mp.textContent('#sheetBody')) && !(await mp.isVisible('[data-buy-sp]')));
 await mp.screenshot({ path: path.join(shots, '05b-mobile-panel.png') });
 check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
@@ -64,9 +64,9 @@ await sp.reload(); await sp.waitForTimeout(300);
 await sp.evaluate(() => { Z.save(); document.dispatchEvent(new Event('visibilitychange')); });
 check('save: unreadable save is never overwritten', await sp.evaluate(() => { const r = localStorage.getItem(Z.SAVE_KEY); let bad = false; try { JSON.parse(r); } catch (e) { bad = true; } let bakOk = false; try { bakOk = JSON.parse(localStorage.getItem(Z.SAVE_KEY + '-bak')).coins === 1000; } catch (e) {} return bad && bakOk && Z.noSave === true; }));
 const e1 = errors.length;
-await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs = [null, { id: 3, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }]; s.decor = [null]; s.trash = null; s.inv = null; localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
+await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs = [null, { id: 3, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }]; s.decor = [null, { id: 4, t: 'toString', x: 12, y: 12 }]; s.album = ['bunny', 'constructor', 'koala']; s.trash = null; s.inv = null; localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
 await sp.reload(); await sp.waitForTimeout(600);
-check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 1; }) && errors.length === e1);
+check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 1 && Z.S.decor.length === 0 && Z.S.album.length === 1 && Number.isFinite(Z.appeal(Z.S)) && Number.isFinite(Z.S.coins); }) && errors.length === e1);
 await sp.evaluate(() => localStorage.clear()); await sctx.close();
 
 // ---------- 3. bot plays N days ----------
@@ -81,6 +81,8 @@ sum = await run(days * 86400); await snap('08-final-land.png', 10, 10, .6); awai
 await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); await page.waitForTimeout(300);
 await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
 const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+await page.evaluate(() => { Z.R.cam.z = 1; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(300);
+const fpsZ1 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await browser.close();
 
 // ---------- 4. metrics vs targets ----------
@@ -106,10 +108,13 @@ const m = {
   'stuck_no_buy_strict': sum.stuckStrict,
   'late_buys_avg_d10_14': +((l => l.reduce((a, s) => a + s.buys, 0) / Math.max(1, l.length))(sum.sessions.filter(s => s.at >= 9 * 86400))).toFixed(2),
   'zero_buy_sessions_d10_14_pct': (l => Math.round(l.filter(s => !s.buys).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
+  'zero_spend_d10_14_pct': (l => Math.round(l.filter(s => !s.buys && !s.ups).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
+  'jobs_done': sum.jobsDone,
   'album': sum.album,
   'late_unspent_coins': Math.max(sum.coins, ...sum.sessions.filter(s => s.at >= 9 * 86400).map(s => s.coins)),
   'album_pct': Math.round(sum.album / sum.albumMax * 100),
   'fps': fps,
+  'fps_z1': fpsZ1,
   'js_errors': errors.length,
   'smoke_failures': smoke.filter(s => !s.pass).length,
 };
@@ -123,7 +128,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'later_sessions_busy_pct', 'album'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');

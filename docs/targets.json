@@ -72,7 +72,7 @@
  },
  "zero_buy_sessions_d10_14_pct": {
   "max": 40,
-  "why": "added cycle 5 (evolve): week 2 must still give most check-ins something to buy; was 83% with all other targets green"
+  "why": "added cycle 5 (evolve): week 2 must still give most check-ins an animal or habitat to buy; was 73-83% with all other targets green. Star upgrades do NOT count (Econ: counting them hides the hoard); zero_spend_d10_14_pct is report-only"
  },
  "late_buys_avg_d10_14": {
   "min": 1,
@@ -81,5 +81,9 @@
  "album_pct": {
   "min": 90,
   "why": "added cycle 5: by day 14 the Album should be almost complete (collection is the long goal)"
+ },
+ "fps_z1": {
+  "min": 30,
+  "why": "added cycle 5 (QA): play zoom 1.0 on the day-14 zoo; zoom .4 alone hid an 18-21 fps cliff"
  }
 }

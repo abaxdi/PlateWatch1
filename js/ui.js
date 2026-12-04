@@ -57,7 +57,7 @@
   function markSeen() { if (shopOpen) Z.SPECIES.forEach(p => { if (p.lvl <= Z.S.lvl) seen.add(p.id); }); shopOpen = false; }
   function close() { markSeen(); $('#sheet').hidden = true; sheetRefresh = null; R.selected = null; flushLevel(); }
   Z.closeSheet = close;
-  $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]') && performance.now() - openedAt > 400) close(); });
+  $('#sheet').addEventListener('click', e => { const t = e.target.closest('[data-close]'); if (t && (t.classList.contains('x') || performance.now() - openedAt > 400)) close(); }); // the X always works; the scrim ignores the opening tap's ghost click
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) close(); else if (R.placing) cancelPlace(); } });
 
   /* ---------- shop ---------- */
@@ -147,20 +147,20 @@
   setInterval(() => { const P = R.placing; if (P) $('#placeOk').disabled = P.ok === false; }, 120);
 
   /* ---------- habitat panel ---------- */
-  const stars = n => '<span class="stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(Z.MAX_STARS - n) + '</i></span>';
+  const stars = (n, max) => '<span class="stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(Math.max(0, (max || Z.MAX_STARS) - n)) + '</i></span>';
   function habPanel(h) {
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
-    const per = Math.round(p.inc * h.n * Z.incomeMult(Z.S) * Z.starMult(h) * Z.repeatMult(Z.S, h.sp)), maxed = h.stars >= Z.MAX_STARS, uc = Z.upgradeCost(h);
-    open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0)}
+    const per = Math.round(p.inc * h.n * Z.incomeMult(Z.S) * Z.starMult(h) * Z.repeatMult(Z.S, h.sp)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
+    open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>Animals <b>${h.n}/${cap}</b></span><span>Pays <b>${fmt(per)}</b> every <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
       <p data-left-hab="${h.id}">${left > 0 ? 'Coins ready in <b>' + time(left) + '</b>' : 'Coins are ready — tap the habitat to collect.'}</p>
       <div class="row">
         ${inv > 0 && !full ? `<button class="go" data-add="${h.id}" data-free="1">Add from Nursery (${inv})</button>` : ''}
         ${!p.hybrid ? `<button class="act" data-add="${h.id}" ${full || p.cost > Z.S.coins ? 'disabled' : ''}>${full ? 'Habitat full' : 'Add ' + p.name + ' · ' + fmt(p.cost)}</button>` : ''}
-        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? '5 stars!' : 'Add a star · ' + fmt(uc)}</button>
-        ${left > 0 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
+        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? 'All ' + Z.maxStars(h) + ' stars!' : 'Add a star · ' + fmt(uc)}</button>
+        ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
       </div>
@@ -276,7 +276,7 @@
   $('#goals').addEventListener('click', e => {
     const el = e.target.closest('.goal'); if (!el) return;
     if (el.dataset.more) { $('#goals').classList.toggle('open'); return; }
-    const g = Z.GOALS.find(q => q.id === el.dataset.goal); if (!g) return;
+    const g = Z.activeGoals().find(q => q.id === el.dataset.goal); if (!g) return;
     const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
     if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|decor|appeal/.test(txt)) shop('decor');
@@ -286,9 +286,11 @@
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
     else if (/litter/.test(txt)) toast('Tap litter lying on the grass to clean it', 'good');
     else if (/level|different animals|every animal/.test(txt)) shop('land');
+    else if (/album/.test(txt)) menu();
     else if (/collect/.test(txt)) toast('Tap a habitat when a coin bubble shows above it', 'good');
   });
   $('#menuBtn').onclick = menu;
+  $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast('Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ': decor raises it. Full appeal = +' + Math.round(Z.CFG.appealIncomeAt100 * 100) + '% coins from every animal.', 'good', 'appeal'); shop('decor'); };
   $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ': ' + fmt(Z.S.xp) + ' / ' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP');
 
   /* ---------- boot ---------- */

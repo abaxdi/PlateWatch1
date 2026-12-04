@@ -87,7 +87,7 @@
         // but keep saving for the next animal the player doesn't own yet (players chase new animals)
         const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0];
         const reserve = want ? Z.habCost(want.id) : 0;
-        const up = s.habs.filter(h => (h.stars || 0) < Z.MAX_STARS).map(h => {
+        const up = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).map(h => {
           const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
         }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
@@ -132,11 +132,11 @@
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0;
-      B.log.sessions.push({ at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
+      B.log.sessions.push({ at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };
-  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, album: (Z.S.album || []).length, albumMax: Z.SPECIES.length, sessions: B.log.sessions });
+  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, jobsDone: Z.S.stats.jobs || 0, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, album: (Z.S.album || []).length, albumMax: Z.SPECIES.length, sessions: B.log.sessions });
 
   // standard schedule: day 1 = one 20-min first session + 5 x 5-min check-ins; later days 6 x 5-min check-ins (08:00-23:00)
   B.schedule = days => {

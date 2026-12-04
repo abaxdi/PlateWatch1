@@ -41,13 +41,14 @@
 
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
-  A.animalCached = (c, art, x, y, size, dir) => {
+  A.animalCached = (c, art, x, y, size, dir, px) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
-    const sz = Math.max(4, Math.round(size)), u = sz * art.s, k = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1);
+    const sc = px <= .6 ? .6 : px <= 1.2 ? 1.2 : 2; // resolution step matched to screen pixels per world unit (zoom × dpr)
+    const sz = Math.max(4, Math.round(size)), u = sz * art.s, k = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc;
     let e = SPR.get(k);
-    if (!e) { const sc = .6, cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
+    if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, 0, dir, false);
-      e = { cv, ox: u * 3.5, oy: u * 5.5, w: u * 7, h: u * 6 }; if (SPR.size > 400) SPR.clear(); SPR.set(k, e); }
+      e = { cv, ox: u * 3.5, oy: u * 5.5, w: u * 7, h: u * 6 }; if (SPR.size > 160) SPR.clear(); SPR.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 

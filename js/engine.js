@@ -15,7 +15,7 @@
     return {
       v: 1, coins: C.startCoins, gems: C.startGems, xp: 0, lvl: 1,
       chunks: C.startChunks.slice(), habs: [], decor: [], builds: [], trash: [],
-      inv: {}, goals: [], album: [], nextId: 1, lastTrash: t, created: t,
+      inv: {}, goals: [], album: [], jobs: [], nextId: 1, lastTrash: t, created: t,
       stats: { collects: 0, trash: 0, bred: 0, coinsEarned: 0, stars: 0 },
       tut: 0,
     };
@@ -140,12 +140,14 @@
   };
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
+  // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; return !Z.ECON.starTiers ? Z.MAX_STARS : L <= 3 ? 2 : L <= 9 ? 4 : 5; };
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Math.floor(c / 3); return c + ((h.stars || 0) >= 2 ? b : 0) + ((h.stars || 0) >= 4 ? b : 0); };
   Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(2, (h.stars || 0) + 1));
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
-    if ((h.stars || 0) >= Z.MAX_STARS) return no('Already 5 stars');
+    if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
     const c = Z.upgradeCost(h), e = pay(c); if (e) return no(e);
     h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
     Z.addXp(Math.ceil(c * Z.ECON.xpPerCoinSpent));
@@ -279,10 +281,31 @@
   };
 
   /* ---------- goals ---------- */
-  Z.activeGoals = () => Z.GOALS.filter(g => !Z.S.goals.includes(g.id)).slice(0, 3);
+  // after the fixed list: repeatable "zoo jobs" fill the empty goal slots (no streaks, no timers, rewards scale with the zoo)
+  const JOBS = [
+    { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, s.habs.length * 3) },
+    { k: 'star', text: () => 'Add a star to any habitat', stat: s => Z.totalStars(s), n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
+    { k: 'litter', text: n => 'Clean up ' + n + ' pieces of litter', stat: s => s.stats.trash, n: () => 4 },
+    { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
+  ];
+  const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems } }; };
+  const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
+  Z.activeGoals = () => {
+    const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id)).slice(0, 3);
+    if (!Array.isArray(s.jobs)) s.jobs = [];
+    if (fixed.length < 3 && s.lvl >= 6) {
+      while (fixed.length + s.jobs.length < 3) {
+        s.jobN = (s.jobN || 0) + 1;
+        const cands = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!cands.length) break;
+        const d = cands[s.jobN % cands.length];
+        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward / 100) * 100), gems: 1 });
+      }
+    }
+    return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);
+  };
   Z.checkGoals = () => {
     for (const g of Z.activeGoals()) if (g.chk(Z.S)) {
-      Z.S.goals.push(g.id);
+      if (g.job) { Z.S.jobs = Z.S.jobs.filter(j => j.id !== g.id); Z.S.stats.jobs = (Z.S.stats.jobs || 0) + 1; } else Z.S.goals.push(g.id);
       const r = g.r; Z.S.coins += r.coins || 0; Z.S.gems += r.gems || 0;
       if (r.xp) Z.addXp(r.xp);
       Z.emit('goal', { g });
@@ -303,24 +326,26 @@
     if (!s || typeof s !== 'object' || s.v !== 1 || !Array.isArray(s.habs)) return fail();
     try {
       const S = Z.S = Object.assign(Z.newState(), s), fresh = Z.newState(); let refund = 0;
-      const num = v => Number.isFinite(v);
+      const num = v => Number.isFinite(v), int = v => Number.isInteger(v);
+      const has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); // 'toString' etc. are not content
       const arr = (v, okf) => Array.isArray(v) ? v.filter(o => o && typeof o === 'object' && okf(o)) : [];
       // drop content this version no longer has (refund what was paid) and anything malformed
-      S.habs = arr(S.habs, h => { if (Z.SP[h.sp] && num(h.x) && num(h.y)) return true; if (!Z.SP[h.sp]) refund += +h.paid || 0; return false; });
-      S.decor = arr(S.decor, d => Z.DC[d.t] && num(d.x) && num(d.y));
-      S.builds = arr(S.builds, b => Z.BD[b.t] && num(b.x) && num(b.y));
+      S.habs = arr(S.habs, h => { if (has(Z.SP, h.sp) && int(h.x) && int(h.y)) return true; if (!has(Z.SP, h.sp) && num(+h.paid)) refund += +h.paid; return false; });
+      S.decor = arr(S.decor, d => has(Z.DC, d.t) && int(d.x) && int(d.y));
+      S.builds = arr(S.builds, b => has(Z.BD, b.t) && int(b.x) && int(b.y));
       S.trash = arr(S.trash, t => num(t.x) && num(t.y));
-      for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !Z.SP[b.job.r])) b.job = null;
+      for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !has(Z.SP, b.job.r))) b.job = null;
       if (!S.inv || typeof S.inv !== 'object' || Array.isArray(S.inv)) S.inv = {};
-      for (const k of Object.keys(S.inv)) if (!Z.SP[k] || !num(S.inv[k])) delete S.inv[k];
+      for (const k of Object.keys(S.inv)) if (!has(Z.SP, k) || !num(S.inv[k])) delete S.inv[k];
       S.chunks = Array.isArray(S.chunks) ? [...new Set(S.chunks.filter(k => typeof k === 'string' && /^\d,\d$/.test(k)))] : fresh.chunks;
       if (!S.chunks.length) S.chunks = fresh.chunks;
       if (!Array.isArray(S.goals)) S.goals = [];
-      if (!Array.isArray(S.album)) S.album = [];
+      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems));
+      S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       for (const h of S.habs) {
-        if (!num(h.n) || h.n < 1) h.n = 1; if (!num(h.stars)) h.stars = 0; if (!num(h.last)) h.last = Z.now();
-        if (h.paid == null) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
+        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) S.coins += Z.SP[h.sp].cost * Z.CFG.habPriceMult * Math.pow(2, k + 1); h.stars = Z.maxStars(h); } // refund stars above the tier cap if (!int(h.n) || h.n < 1) h.n = 1; h.n = Math.min(h.n, Z.habCap(h)); if (!num(h.last)) h.last = Z.now();
+        if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
       S.coins += refund;
