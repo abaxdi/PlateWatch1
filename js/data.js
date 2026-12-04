@@ -84,9 +84,9 @@ window.Z = window.Z || {};
   Z.applyEcon();
 
   Z.HYBRIDS = [
-    { a: 'zebra', b: 'donkey', r: 'zonkey' },
-    { a: 'lion', b: 'tiger', r: 'liger' },
-    { a: 'dolphin', b: 'orca', r: 'wholphin' },
+    { a: 'zebra', b: 'donkey', r: 'zonkey', hint: 'two hoofed grazers, one of them striped' },
+    { a: 'lion', b: 'tiger', r: 'liger', hint: 'two big cats' },
+    { a: 'dolphin', b: 'orca', r: 'wholphin', hint: 'two clever sea hunters' },
   ];
 
   Z.DECOR = [

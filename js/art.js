@@ -527,28 +527,36 @@
   };
   A.building = (c, id, x, y, T, t, busy) => {
     L = Math.max(1, T * .03);
-    // iso box: base diamond centred on (cx, by) (by = front corner), half-width hw, half-height hh, wall height H
-    const box = (cx, by, hw, hh, H, wall, roof, rh) => {
-      const lx = cx - hw, rx = cx + hw, my = by - hh, ty = by - 2 * hh;
-      ellNo(c, cx, my + T * .05, hw * 1.15, hh * 1.25, 'rgba(0,0,0,.18)');
-      poly(c, [lx, my, cx, by, cx, by - H, lx, my - H], wall);
-      poly(c, [cx, by, rx, my, rx, my - H, cx, by - H], A.shade(wall, -.14));
-      const o = 1.12, ap = my - H - rh; // hip roof with overhang
-      poly(c, [cx - hw * o, my - H + hh * .05, cx, by - H + hh * (o - 1) * 2, cx, ap + hh * .2, cx - hw * .2, ap], roof);
-      poly(c, [cx, by - H + hh * (o - 1) * 2, cx + hw * o, my - H + hh * .05, cx + hw * .2, ap, cx, ap + hh * .2], A.shade(roof, -.16));
-      poly(c, [cx - hw * .2, ap, cx + hw * .2, ap, cx, ap + hh * .2], A.shade(roof, .15));
-      return { lx, rx, my, ty, H };
-    };
+    // the Nursery is an open animal-care yard, not a house: straw patch, low wooden fence, a thatched shelter on posts, a baby-bottle sign
     const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
     if (id === 'nursery') {
-      box(cx, by, hw, hh, T * .62, '#fff3e0', '#f48fb1', T * .5);
-      // door on the right wall, window on the left wall
-      poly(c, [cx + hw * .3, by - hh * .3, cx + hw * .62, by - hh * .62, cx + hw * .62, by - hh * .62 - T * .4, cx + hw * .3, by - hh * .3 - T * .4], '#c58c52');
-      poly(c, [cx - hw * .7, by - hh * .7 - T * .2, cx - hw * .3, by - hh * .3 - T * .2, cx - hw * .3, by - hh * .3 - T * .45, cx - hw * .7, by - hh * .7 - T * .45], '#bfe6ff');
-      ell(c, cx, by - T * 1.2, T * .2, T * .2, '#fff');
-      c.fillStyle = '#e91e63'; c.font = 'bold ' + Math.round(T * .26) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♥', cx, by - T * 1.19);
-      for (const [fx, col] of [[-.95, '#ff6b8b'], [-.75, '#ffd23f'], [.85, '#b084f5']]) ellNo(c, cx + hw * fx, by - hh * (1 - Math.abs(fx)) + T * .04, T * .06, T * .05, col);
-      if (busy) { const b = Math.sin(t * 4) * T * .05; ell(c, cx + hw * .9, by - T * 1.35 + b, T * .14, T * .14, '#ffffff'); }
+      const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh]; // (u,v) in [0,1]^2 across the footprint; (1,1) = front corner
+      const dia = (u0, v0, u1, v1) => [...D(u0, v0), ...D(u1, v0), ...D(u1, v1), ...D(u0, v1)];
+      ellNo(c, cx, by - hh, hw * 1.1, hh * 1.2, 'rgba(0,0,0,.15)');
+      poly(c, dia(.04, .04, .96, .96), '#e8cc78', false);
+      c.strokeStyle = '#c9a24a'; c.lineWidth = Math.max(1, T * .02);
+      for (let k = 0; k < 26; k++) { const u = .1 + ((k * 37) % 80) / 100, v = .1 + ((k * 53) % 80) / 100, [px, py] = D(u, v); c.beginPath(); c.moveTo(px - T * .05, py); c.lineTo(px + T * .04, py - T * .02); c.stroke(); }
+      const fence = (a, b, n) => { const [ax, ay] = D(...a), [bx, by2] = D(...b), fh = T * .2;
+        c.strokeStyle = '#8a5a2e'; c.lineWidth = T * .045; c.lineCap = 'round';
+        for (const hgt of [.45, .9]) { c.beginPath(); c.moveTo(ax, ay - fh * hgt); c.lineTo(bx, by2 - fh * hgt); c.stroke(); }
+        for (let k = 0; k <= n; k++) { const f = k / n, px = ax + (bx - ax) * f, py = ay + (by2 - ay) * f; c.fillStyle = '#8a5a2e'; c.beginPath(); c.roundRect(px - T * .03, py - fh, T * .06, fh, 2); c.fill(); c.fillStyle = '#c08a52'; c.fillRect(px - T * .03, py - fh, T * .06, T * .03); } };
+      fence([0, 1], [0, 0], 4); fence([0, 0], [1, 0], 4);
+      // thatched shelter over the back half: 4 posts, a hay bed, a straw hip roof
+      const S0 = .08, S1 = .55, ph = T * .55, post = (u, v) => { const [px, py] = D(u, v); rr(c, px - T * .035, py - ph, T * .07, ph, 2, '#9a6a3a'); };
+      post(S0, S0); post(S1, S0); post(S0, S1);
+      { const [hx, hy] = D((S0 + S1) / 2, (S0 + S1) / 2); ell(c, hx, hy - T * .02, hw * .34, hh * .3, '#f2d98c'); ellNo(c, hx - T * .08, hy - T * .06, hw * .14, hh * .1, '#fff0b8'); ell(c, hx + T * .1, hy - T * .12, T * .1, T * .09, '#ffffff'); ellNo(c, hx + T * .06, hy - T * .14, T * .05, T * .03, '#ffd1dc'); }
+      post(S1, S1);
+      { const o = .06, [lx, ly] = D(S0 - o, S1 + o), [tx, ty] = D(S0 - o, S0 - o), [rx2, ry] = D(S1 + o, S0 - o), [fx, fy] = D(S1 + o, S1 + o), [ax2, ay2] = D((S0 + S1) / 2, (S0 + S1) / 2), rh = ph + T * .45;
+        poly(c, [lx, ly - ph, fx, fy - ph, ax2, ay2 - rh], '#d9a84e'); poly(c, [fx, fy - ph, rx2, ry - ph, ax2, ay2 - rh], '#b98a36');
+        c.strokeStyle = 'rgba(120,80,20,.45)'; c.lineWidth = Math.max(1, T * .02); for (let k = 1; k < 4; k++) { const f = k / 4; c.beginPath(); c.moveTo(lx + (fx - lx) * f, ly - ph + (fy - ly) * f); c.lineTo(ax2, ay2 - rh); c.stroke(); c.beginPath(); c.moveTo(fx + (rx2 - fx) * f, fy - ph + (ry - fy) * f); c.lineTo(ax2, ay2 - rh); c.stroke(); }
+        ell(c, ax2, ay2 - rh + T * .02, T * .16, T * .16, '#ffffff'); c.fillStyle = '#e91e63'; c.font = 'bold ' + Math.round(T * .2) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♥', ax2, ay2 - rh + T * .03); }
+      // the baby being bred sleeps in the straw; a "z" floats up
+      if (busy) { const sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) Z.art.animal(c, sp.art, bx, byy, T * .34, 0, 1, false);
+        const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); }
+      // baby-bottle sign at the front-left
+      { const [sx, sy] = D(.15, .95); rr(c, sx - T * .025, sy - T * .55, T * .05, T * .55, 2, '#8a5a2e'); ell(c, sx, sy - T * .62, T * .16, T * .16, '#fffaf0');
+        rr(c, sx - T * .05, sy - T * .66, T * .1, T * .14, 3, '#cfe9ff'); rr(c, sx - T * .055, sy - T * .7, T * .11, T * .04, 2, '#f48fb1'); ellNo(c, sx, sy - T * .73, T * .03, T * .03, '#f48fb1'); }
+      fence([0, 1], [1, 1], 4); fence([1, 1], [1, 0], 4);
     }
   };
   A.trash = (c, k, x, y, T, t) => {
