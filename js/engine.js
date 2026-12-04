@@ -334,12 +334,12 @@
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
-  Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
+  Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); if (p.gems) return 0; return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
   Z.fundXp = id => { const p = Z.FUND.find(q => q.id === id); return Math.ceil(Z.xpNeed(Z.S.lvl) * p.xpPct * (Z.ECON.fundXp || 1)); }; // a fixed share of the current level
   Z.donate = id => {
     const s = Z.S, p = Z.FUND.find(q => q.id === id); if (!p) return no('Unknown project');
     if (s.lvl < Z.FUND_LVL) return no('Wild projects open at level ' + Z.FUND_LVL);
-    const c = Z.fundCost(id), e = pay(c); if (e) return no(e);
+    const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
     const xp = Z.fundXp(id);
     s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp });

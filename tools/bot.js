@@ -108,6 +108,7 @@
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet)
     if (s.lvl >= Z.FUND_LVL) {
       const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = want ? Z.habCost(want.id) : 0;
+      if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
       for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }
     // proactively expand if land is cramped
