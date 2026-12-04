@@ -100,6 +100,8 @@ window.Z = window.Z || {};
     { id: 'statue', name: 'Lion statue', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25 },
     { id: 'arch', name: 'Flower arch', lvl: 14, cost: 15000, w: 2, h: 2, xp: 120, appeal: 60 },
     { id: 'lighthouse', name: 'Lighthouse', lvl: 18, cost: 50000, w: 2, h: 2, xp: 300, appeal: 130 },
+    { id: 'rainbow', name: 'Rainbow arch', lvl: 10, cost: 0, gems: 40, w: 2, h: 2, xp: 50, appeal: 40 },
+    { id: 'gstatue', name: 'Golden elephant', lvl: 15, cost: 0, gems: 120, w: 2, h: 2, xp: 150, appeal: 100 },
   ];
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
@@ -138,7 +140,9 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck pond', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Have 4 bunnies', chk: s => Z.count(s, 'bunny') >= 4, prog: s => [Z.count(s, 'bunny'), 4], r: { coins: 120, xp: 10 } },
+    { id: 'g6', text: 'Add bunnies to your habitat: have 4', chk: s => Z.count(s, 'bunny') >= 4, prog: s => [Z.count(s, 'bunny'), 4], r: { coins: 120, xp: 10 } },
+    { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
+    { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, r: { coins: 150, gems: 1 } },
     { id: 'g8', text: 'Build a Penguin habitat', chk: s => Z.count(s, 'penguin') >= 1, r: { coins: 250, xp: 15 } },
     { id: 'g9', text: 'Expand your zoo', chk: s => s.chunks.length > 4, r: { coins: 200, gems: 1 } },
@@ -167,7 +171,7 @@ window.Z = window.Z || {};
     { id: 'g30', lvl: 20, text: 'Complete the Animal Album (21)', chk: s => s.album.length >= 21, prog: s => [s.album.length, 21], r: { coins: 100000, gems: 10 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g34', lvl: 18, text: 'Make a 3-star Orca tank', chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), r: { coins: 150000, gems: 5 } },
-    { id: 'g36', text: 'Find 8 rare colours', chk: s => (s.rares || []).length >= 8, prog: s => [(s.rares || []).length, 8], r: { coins: 150000, gems: 10 } },
+    { id: 'g36', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
     { id: 'g32', lvl: 20, text: 'Make a 3-star Blue Whale lagoon', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), r: { coins: 500000, gems: 20 } },
   ];
 })(window.Z);

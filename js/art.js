@@ -513,6 +513,15 @@
       for (let k = 0; k < 3; k++) { const y1 = fy - T * (.25 + k * .45), w1 = T * (.35 - k * .05); poly(c, [fx - w1, y1, fx - w1 + T * .03, y1 - T * .2, fx + w1 - T * .03, y1 - T * .2, fx + w1, y1], '#e8574a', false); }
       rr(c, fx - T * .2, fy - T * 1.75, T * .4, T * .3, 4, '#ffe58a'); poly(c, [fx - T * .28, fy - T * 1.75, fx, fy - T * 2.0, fx + T * .28, fy - T * 1.75], '#3c4650');
       ellNo(c, fx, fy - T * 1.6, T * (.5 + .1 * Math.sin(t * 2)), T * .25, 'rgba(255,230,120,.25)'); }
+    if (id === 'rainbow') { const fx = x + T, fy = y + T * 1.75, cols = ['#ff5a5f', '#ff9f3d', '#ffd23f', '#5cc46a', '#4aa3f0', '#9b6cf0'];
+      ellNo(c, fx, fy, T * .95, T * .14, 'rgba(0,0,0,.15)'); c.lineCap = 'butt';
+      cols.forEach((col, i) => { c.strokeStyle = col; c.lineWidth = T * .1; c.beginPath(); c.arc(fx, fy - T * .1, T * (.85 - i * .1), Math.PI, 0); c.stroke(); });
+      for (const sx of [-1, 1]) { ell(c, fx + sx * T * .72, fy - T * .1, T * .24, T * .16, '#ffffff'); ell(c, fx + sx * T * .55, fy - T * .02, T * .2, T * .14, '#f3f6fb'); }
+      for (let i = 0; i < 4; i++) { const ph = (t * .7 + i / 4) % 1; ellNo(c, fx + Math.cos(i * 1.9) * T * .5, fy - T * (.4 + .6 * ph), T * .035, T * .035, 'rgba(255,255,255,' + (1 - ph) + ')'); } }
+    if (id === 'gstatue') { const fx = x + T, fy = y + T * 1.6; ellNo(c, fx, fy + T * .02, T * .75, T * .14, 'rgba(0,0,0,.18)');
+      rr(c, fx - T * .62, fy - T * .45, T * 1.24, T * .45, 4, '#8a6db8'); rr(c, fx - T * .66, fy - T * .52, T * 1.32, T * .12, 3, '#a58ad0');
+      Z.art.animal(c, Object.assign({}, Z.SP.elephant.art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }), fx - T * .05, fy - T * .52, T * .42, 0, 1, false);
+      const sp = .5 + .5 * Math.sin(t * 3); ellNo(c, fx + T * .3, fy - T * .95, T * .05 * sp, T * .05 * sp, '#fffbe0'); ellNo(c, fx - T * .25, fy - T * .8, T * .04 * (1 - sp), T * .04 * (1 - sp), '#fffbe0'); }
     if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; rr(c, fx - T * .6, fy - T * .5, T * 1.2, T * .5, 4, '#c9c3b8'); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#d6d0c4', l: '#e8e3d9', a: '#b3ab9c' }), fx - T * .1, fy - T * .5, T * .75, 0, 1, false); }
   };
   A.building = (c, id, x, y, T, t, busy) => {

@@ -196,7 +196,7 @@
     const d = Z.DC[t]; if (!d) return no('Unknown');
     if (d.lvl > Z.S.lvl) return no('Locked');
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
-    const e = pay(d.cost); if (e) return no(e);
+    const e = pay(d.cost, d.gems); if (e) return no(e);
     const o = { id: Z.S.nextId++, t, x, y }; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
     Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o });
   };
@@ -241,6 +241,7 @@
     if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.SP[a].name + 's';
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
+    if (a !== b && (Z.S.inv[r] || 0) > 0) return 'A ' + Z.SP[r].name + ' is already waiting in storage: place it first';
     return null;
   };
   Z.startBreed = (bid, a, b) => {
@@ -338,7 +339,7 @@
         s.jobN = (s.jobN || 0) + 1;
         const cands = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!cands.length) break;
         const d = cands[s.jobN % cands.length];
-        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100), gems: 1, xp: Math.round(Z.xpNeed(s.lvl) * (Z.ECON.jobXp || 0)) });
+        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (Z.ECON.jobXp || 0)) });
       }
     }
     return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);
