@@ -206,6 +206,9 @@
     const s = Z.S;
     open(`<h2>Wildtide Zoo</h2><p>Animals earn coins on a timer — tap a habitat when the coin bubble shows. Spend coins on new animals, land and decor. Decor raises appeal, which boosts every animal's income. Build the Nursery at level 4 to breed babies and rare crossbreeds. Open Coral Bay at level 10 for sea animals.</p>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
+      <h3>Animal Album · ${s.album.length}/${Z.SPECIES.length}</h3>
+      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? 'Crossbreed' : 'Level ' + p.lvl}</span>`).join('')}</div>
+      <p class="hint">Animals stay in your Album even after you sell their habitat.</p>
       <p>Your zoo saves in this browser.</p>
       <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
@@ -268,7 +271,7 @@
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
     toast('Collected ' + fmt(r.coins) + ' coins from ' + r.n + ' habitat' + (r.n > 1 ? 's' : ''), 'gold', 'collect');
-    for (const h of Z.S.habs.slice(0, 60)) if (h.last > Z.now() - 1500) { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T + 10, '+', '#ffd23f', 'coin'); }
+    r.each.slice(0, 60).forEach(({ h, coins }, i) => { const p = Z.SP[h.sp]; setTimeout(() => R.collected({ x: h.x, y: h.y, w: p.w, h: p.h, o: h }, coins, 0), i * 40); });
   };
   $('#goals').addEventListener('click', e => {
     const el = e.target.closest('.goal'); if (!el) return;

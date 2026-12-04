@@ -2,14 +2,26 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (cycle 3) fps 28 < 30 at overview: cache static decor + fences per chunk to offscreen layers; profile first — playtest + CPU profile
+- [high/M] (cycle 4) Week 2 is empty: 83% of day 10–14 check-ins buy nothing. Candidates: Conservation Fund sink (no income, XP + trophies), star cap tied to level (★6–8 at L19+), Keeper's Day — Econ #1/#2, Loop #1
+- [high/S] (cycle 4) Stars are cheapest on ducks/bunnies (5★ duck 8k vs whale ★1 480k); base star cost on player level or cap small pens at ★2 — Advocate #2
+- [med/S] (cycle 4) Orca 4h timer misses every other 3h check-in; collectsPerDay should use the check-in gap; snap orca to 3h — Loop #2 (sweep)
+- [med/S] (cycle 4) Late Nursery: cap breed time ~2h50m; "send to a partner zoo" for babies with no room — Loop #3
+- [med/S] (cycle 4) Whale per-tile still wins at the repeat floor; whale roiMult 0.7 — Econ #3
+- [med/S] (cycle 4) Toasts cover sheet buttons on phones (move toasts to top while a sheet/placebar is open); welcome toast lingers — FTUE #1
+- [med/S] (cycle 4) Appeal pill "0/30" unexplained on touch; make it a button with an explainer — FTUE #2
+- [med/S] (cycle 4) First shop: locked cards at .55 opacity are unreadable; dim only picture/price; show unlocked first — FTUE #3
+- [med/S] (cycle 4) Snow-pen iceberg is a flat triangle; rocks/bamboo plain; polar bear needs bear muzzle/hump — Art #3
+- [low/S] (cycle 4) Two whales in a 5x4 lagoon overlap; tail crosses fence — cycle-4 screenshot 09
+- [low/S] (cycle 4) checkGoals only checks goals active at its start; visitors' freeLand rebuilds objects() — QA notes
+
+- ~~[high/M] (cycle 3) fps 28 < 30~~ DONE cycle 4 (sprite cache, 42 fps) at overview: cache static decor + fences per chunk to offscreen layers; profile first — playtest + CPU profile
 - [high/M] (cycle 3) Collect juice: coin-fly to HUD pill, pen squash/hop, spark burst, staggered floats, collect-all sum — Art #1 (again)
 - [high/M] (cycle 3) Ground: noise grass, auto-paths around pens that visitors walk, wild locked land, tree/flower variants — Art #2
 - [high/M] (cycle 3) Endless goals after the list ends + daily Keeper's Day (3 tasks, midnight reset, no streak pressure) + welcome-back card — Loop #1/#3
 - [high/M] (cycle 3) Habitats store up to 3h of coins (fill bar) so night/gaps aren't wasted; late cycles ≤3h — Loop #2 (needs sweep)
 - [high/S] (cycle 3) Replace repeat penalty with a visible variety bonus (+3% zoo income per species) — Advocate #2
 - [med/S] (cycle 3) Gems: hide "Finish now" under 10 min; gem-only decor; rare colour variants from the Nursery — Advocate #3
-- [med/S] (cycle 3) Pen-mates overlap in 4x4 pens (slots per animal); polar bear reads as sheep (bear muzzle/hump) — Art #3
+- ~~[med/S] (cycle 3) Pen-mates overlap~~ PARTLY DONE cycle 4 (slots; bear art still open) in 4x4 pens (slots per animal); polar bear reads as sheep (bear muzzle/hump) — Art #3
 - [med/S] (cycle 3) First shop open: "Start here" subtitle + pulse Bunny card; welcome line in first goal; harness 05b should show the mobile habitat panel — FTUE #3
 - [low/S] (cycle 3) Decor ghost jumps to map centre after placing; search from last spot and follow with camera — QA #3
 

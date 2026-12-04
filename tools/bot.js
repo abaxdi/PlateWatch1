@@ -136,7 +136,7 @@
     }
     return B.summary();
   };
-  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, sessions: B.log.sessions });
+  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, album: (Z.S.album || []).length, sessions: B.log.sessions });
 
   // standard schedule: day 1 = one 20-min first session + 5 x 5-min check-ins; later days 6 x 5-min check-ins (08:00-23:00)
   B.schedule = days => {

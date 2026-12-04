@@ -2,7 +2,7 @@
 (function (Z) {
   const C = Z.CFG, T = C.tile;
   const HALF = { quad: 1.15, hopper: .7, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
-  const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null };
+  const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
   let cv, c, W = 0, H = 0, dpr = 1;
 
   R.init = canvas => {
@@ -22,7 +22,10 @@
   R.toWorld = (sx, sy) => ({ x: sx / R.cam.z + R.cam.x, y: sy / R.cam.z + R.cam.y });
   R.toScreen = (wx, wy) => ({ x: (wx - R.cam.x) * R.cam.z, y: (wy - R.cam.y) * R.cam.z });
 
-  R.float = (wx, wy, text, color, icon) => R.fx.push({ wx, wy, text, color, icon, t0: performance.now() });
+  R.float = (wx, wy, text, color, icon, delay) => R.fx.push({ wx, wy, text, color, icon, t0: performance.now() + (delay || 0) });
+  // collect feedback: animals hop, the coin bubble pops into sparks
+  R.collected = (o, coins, xp) => { const bx = (o.x + o.w / 2) * T, by = o.y * T + 4; R.bump[o.o.id] = performance.now(); R.pops.push({ x: bx, y: by, t0: performance.now() });
+    R.float(bx, by + 6, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) R.float(bx, by + 34, '+' + xp + ' XP', '#7fe3ff', null, 220); };
 
   /* ---------- visitors ---------- */
   const SHIRTS = ['#e74c3c', '#3498db', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22', '#ff6fa7'];
@@ -113,13 +116,19 @@
         const seed = o.o.id * 31 + i * 17, sw = sp.zone === 'ocean' ? .5 : 1;
         // keep the sprite inside its fence: shrink oversized animals, limit wander by half-width, give pen-mates lanes
         const half = T * .62 * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0);
-        const sz = Math.min(1, (o.w * T * .42) / half), hw = half * sz;
-        const mx = Math.max(0, o.w * T / 2 - hw - T * .2), my = Math.max(0, (o.h * T - T * 1.2) / 2);
-        const lane = o.o.n > 1 ? (i / (o.o.n - 1) - .5) * my * 1.6 : 0;
-        const ph = t * .25 * sw + seed;
-        const ax = o.x * T + o.w * T / 2 + Math.sin(ph) * mx * Math.cos(seed), ay = o.y * T + o.h * T / 2 + T * .4 + lane + Math.sin(ph * .7 + seed) * my * .25;
+        // pen-mates get a slot on a small grid (odd rows shifted), wander a little around it, shrink only if the cell is too small
+        const n = o.o.n, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), col = i % cols, row = Math.floor(i / cols);
+        const iw = o.w * T - T * .5, ih = o.h * T - T * 1.0, cw = iw / cols, ch = ih / rows;
+        const sz = Math.min(1, (o.w * T * .42) / half, cols > 1 ? cw * .95 / half : 1), hw = half * sz;
+        const off = rows > 1 && row % 2 ? cw * .25 : 0;
+        const sx0 = o.x * T + T * .25 + cw * (col + .5) + off, sy0 = o.y * T + T * .75 + ch * (row + .5) + T * .25;
+        const mx = cols > 1 ? cw * .3 : Math.max(0, o.w * T / 2 - hw - T * .2), my = ch * .2;
+        const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
+        const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
+        const ax = Math.min(o.x * T + o.w * T - hw - T * .1, Math.max(o.x * T + hw + T * .1, sx0 + Math.sin(ph) * mx * Math.cos(seed))), ay = sy0 + Math.sin(ph * .7 + seed) * my - hop;
         const vx = Math.cos(ph) * Math.cos(seed), moving = Math.abs(vx) > .35 && sp.zone !== 'ocean' && ((ph % 7) < 5);
-        items.push({ y: ay, f: () => Z.art.animal(c, sp.art, ax, ay, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1, moving) });
+        const far = R.cam.z < .6; // zoomed out: draw a cached still sprite (big fps win, detail not visible anyway)
+        items.push({ y: ay + hop, f: () => far ? Z.art.animalCached(c, sp.art, ax, ay, T * .62 * sz, vx >= 0 ? 1 : -1) : Z.art.animal(c, sp.art, ax, ay, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1, moving) });
       }
       items.push({ y: (o.y + o.h) * T - 1, f: () => {
         Z.art.fence(c, o.x * T, o.y * T, o.w, o.h, T, sp.zone === 'ocean');
@@ -169,10 +178,15 @@
     }
     // floating text
     const now = performance.now();
+    R.pops = R.pops.filter(p => now - p.t0 < 300);
+    for (const p of R.pops) { const k = (now - p.t0) / 300; c.globalAlpha = 1 - k;
+      for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = 10 + k * 30; c.fillStyle = j % 2 ? '#ffd23f' : '#fff6c2'; c.beginPath(); c.arc(p.x + Math.cos(an) * r, p.y + Math.sin(an) * r, 5 * (1 - k) + 1, 0, 7); c.fill(); }
+      c.globalAlpha = 1; }
     R.fx = R.fx.filter(f => now - f.t0 < 1400);
     for (const f of R.fx) {
-      const k = (now - f.t0) / 1400, y = f.wy - k * 50;
-      c.globalAlpha = 1 - k * k; c.font = 'bold 22px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (now < f.t0) continue;
+      const k = (now - f.t0) / 1400, y = f.wy - k * 50, pop = 1 + .45 * Math.max(0, 1 - k * 6);
+      c.globalAlpha = 1 - k * k; c.font = 'bold ' + Math.round(22 * pop) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.lineWidth = 5; c.strokeStyle = 'rgba(0,0,0,.45)'; c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
       if (f.icon === 'coin') Z.art.coin(c, f.wx - c.measureText(f.text).width / 2 - 6, y, 10);
       c.globalAlpha = 1;
@@ -235,7 +249,7 @@
     if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; }
     const o = Z.objectAt(gx, gy);
     if (o && o.k === 'hab') {
-      if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.float((o.x + o.w / 2) * T, o.y * T + 10, '+' + fmt(r.coins), '#ffd23f', 'coin'); R.float((o.x + o.w / 2) * T, o.y * T + 40, '+' + r.xp + ' XP', '#7fe3ff'); } return; }
+      if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
       R.selected = o.o; Z.emit('ui:hab', o.o); return;
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }

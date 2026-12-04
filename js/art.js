@@ -39,6 +39,18 @@
     const f = A['d_' + art.t]; if (f) f(c, art, u, t, moving); c.restore();
   };
 
+  // still sprite cache for zoomed-out views (keyed by species art, size and facing)
+  const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
+  A.animalCached = (c, art, x, y, size, dir) => {
+    if (!sprIds.has(art)) sprIds.set(art, ++sprN);
+    const sz = Math.max(4, Math.round(size)), u = sz * art.s, k = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1);
+    let e = SPR.get(k);
+    if (!e) { const sc = .6, cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, 0, dir, false);
+      e = { cv, ox: u * 3.5, oy: u * 5.5, w: u * 7, h: u * 6 }; if (SPR.size > 400) SPR.clear(); SPR.set(k, e); }
+    c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
+  };
+
   A.d_quad = (c, a, u, t, mv) => {
     const step = mv ? Math.sin(t * 10) : 0, bob = mv ? Math.abs(Math.sin(t * 10)) * u * .05 : Math.sin(t * 2) * u * .015;
     const ch = a.chunky ? 1.18 : 1, dk = A.shade(a.b, -.18);

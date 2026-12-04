@@ -15,7 +15,7 @@
     return {
       v: 1, coins: C.startCoins, gems: C.startGems, xp: 0, lvl: 1,
       chunks: C.startChunks.slice(), habs: [], decor: [], builds: [], trash: [],
-      inv: {}, goals: [], nextId: 1, lastTrash: t, created: t,
+      inv: {}, goals: [], album: [], nextId: 1, lastTrash: t, created: t,
       stats: { collects: 0, trash: 0, bred: 0, coinsEarned: 0, stars: 0 },
       tut: 0,
     };
@@ -33,7 +33,7 @@
   Z.repeatMult = (s, sp) => Math.max(0.6, 1 - 0.1 * (s.habs.filter(h => h.sp === sp).length - 1));
   Z.habCost = sp => Math.round(Z.SP[sp].cost * C.habPriceMult);
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
-  Z.penFee = sp => Math.round(Z.SP[sp].cost * (Z.SP[sp].hybrid ? C.habPriceMult : C.habPriceMult - 1));
+  Z.penFee = sp => Math.round(Z.SP[sp].cost * (C.habPriceMult - 1));
   Z.isWater = x => x >= C.oceanX;
   Z.chunkOf = (x, y) => Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk);
   Z.unlocked = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && Z.S.chunks.includes(Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk));
@@ -110,6 +110,7 @@
     const h = { id: s.nextId++, sp, x, y, n: 1, stars: 0, paid: cost, last: Z.now() };
     if (!s.habs.length && !s.stats.collects) h.last = Z.now() - (p.cyc - 5) * 1000; // first habitat pays in 5s
     s.habs.push(h); clearTrashUnder(x, y, p.w, p.h);
+    if (!s.album.includes(sp)) s.album.push(sp); // the Animal Album keeps every species you ever owned
     if (!free) Z.addXp(Math.ceil(Z.habCost(sp) * Z.ECON.xpPerCoinSpent));
     Z.emit('built', { hab: h }); Z.checkGoals();
     return ok({ hab: h });
@@ -133,9 +134,9 @@
     return ok({ coins, xp });
   };
   Z.collectAll = () => {
-    let coins = 0, xp = 0, n = 0;
-    for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; } }
-    return ok({ coins, xp, n });
+    let coins = 0, xp = 0, n = 0; const each = [];
+    for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; each.push({ h, coins: r.coins }); } }
+    return ok({ coins, xp, n, each });
   };
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
@@ -296,27 +297,38 @@
     let raw = null;
     try { raw = localStorage.getItem(Z.SAVE_KEY); } catch (e) { return false; }
     if (!raw) return false;
-    try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {}
+    const fail = () => { Z.noSave = true; Z.loadFailed = true; Z.S = Z.newState(); return false; }; // never overwrite what we could not read
     let s;
-    try { s = JSON.parse(raw); } catch (e) { s = null; }
-    if (!s || typeof s !== 'object' || s.v !== 1 || !Array.isArray(s.habs)) {
-      // never overwrite a save we could not read: stop saving for this page load, keep the backup
-      Z.noSave = true; Z.loadFailed = true; return false;
-    }
-    Z.S = Object.assign(Z.newState(), s);
-    const S = Z.S; let refund = 0;
-    // drop content this version no longer has, refunding what was paid
-    S.habs = (S.habs || []).filter(h => { if (Z.SP[h.sp]) return true; refund += h.paid || 0; return false; });
-    S.decor = (S.decor || []).filter(d => Z.DC[d.t]); // decor cost is not stored; nothing to refund
-    S.builds = (S.builds || []).filter(b => Z.BD[b.t]);
-    for (const b of S.builds) if (b.job && !(Z.SP[b.job.r])) b.job = null;
-    for (const k of Object.keys(S.inv || {})) if (!Z.SP[k]) delete S.inv[k];
-    S.chunks = (S.chunks || []).filter(k => /^\d,\d$/.test(k));
-    if (!Array.isArray(S.goals)) S.goals = [];
-    for (const h of S.habs) { if (h.stars == null) h.stars = 0; if (h.paid == null) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); }
-    if (!(S.coins >= 0)) S.coins = 0; S.coins += refund;
-    S.stats = Object.assign(Z.newState().stats, s.stats || {});
-    Z.clampClocks(); return true;
+    try { s = JSON.parse(raw); } catch (e) { return fail(); }
+    if (!s || typeof s !== 'object' || s.v !== 1 || !Array.isArray(s.habs)) return fail();
+    try {
+      const S = Z.S = Object.assign(Z.newState(), s), fresh = Z.newState(); let refund = 0;
+      const num = v => Number.isFinite(v);
+      const arr = (v, okf) => Array.isArray(v) ? v.filter(o => o && typeof o === 'object' && okf(o)) : [];
+      // drop content this version no longer has (refund what was paid) and anything malformed
+      S.habs = arr(S.habs, h => { if (Z.SP[h.sp] && num(h.x) && num(h.y)) return true; if (!Z.SP[h.sp]) refund += +h.paid || 0; return false; });
+      S.decor = arr(S.decor, d => Z.DC[d.t] && num(d.x) && num(d.y));
+      S.builds = arr(S.builds, b => Z.BD[b.t] && num(b.x) && num(b.y));
+      S.trash = arr(S.trash, t => num(t.x) && num(t.y));
+      for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !Z.SP[b.job.r])) b.job = null;
+      if (!S.inv || typeof S.inv !== 'object' || Array.isArray(S.inv)) S.inv = {};
+      for (const k of Object.keys(S.inv)) if (!Z.SP[k] || !num(S.inv[k])) delete S.inv[k];
+      S.chunks = Array.isArray(S.chunks) ? [...new Set(S.chunks.filter(k => typeof k === 'string' && /^\d,\d$/.test(k)))] : fresh.chunks;
+      if (!S.chunks.length) S.chunks = fresh.chunks;
+      if (!Array.isArray(S.goals)) S.goals = [];
+      if (!Array.isArray(S.album)) S.album = [];
+      for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
+      for (const h of S.habs) {
+        if (!num(h.n) || h.n < 1) h.n = 1; if (!num(h.stars)) h.stars = 0; if (!num(h.last)) h.last = Z.now();
+        if (h.paid == null) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
+        if (!S.album.includes(h.sp)) S.album.push(h.sp);
+      }
+      S.coins += refund;
+      S.stats = Object.assign(fresh.stats, s.stats && typeof s.stats === 'object' ? s.stats : {});
+      Z.clampClocks();
+      try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded
+      return true;
+    } catch (e) { return fail(); }
   };
   Z.reset = () => { Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
   // a device clock moved backwards must not freeze timers

@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 4 — 2026-12-04 — fps, Animal Album, collect feel, pen layout
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 6 · Advocate 5 = avg 5.67 (cycle 3: 5.33). Up.
+- Picks:
+  1. [QA #1–3] fps: cache animal sprites when zoomed out (< .6) — QA measured 23–27 → 30–40 fps. Save hardening: back up only
+     a save that passed validation; type-check every field; any exception → keep the save, don't overwrite. Hybrid pen fee = 0.5× cost like others.
+  2. [Advocate #1/#3, Loop #1, Econ #2] Late game: Animal Album (species ever owned, kept when sold); "own N animals" goals read the album.
+     Final goals re-scoped to be reachable in week 2 (40 stars → 25; 5★ whale → 3★ whale; + Orca ★3). Report days 10–14 buys and zero-buy %.
+  3. [Art #1, #2] Collect feel (S): XP float delayed, text pops, animals hop, bubble pops. Pen-mates get grid slots instead of one lane.
+- Revert rules: day-1 pacing PASS; whale_h 150–336; final_level 19–24; js_errors 0; smoke 0; fps ≥ 30; screenshots 08/09/10 still read.
+- Built: all three picks. Collect-all now pops every pen with its own amount (staggered). Album shown in Menu (silhouettes for unknown).
+  Report-only metrics added: late_buys_avg_d10_14, zero_buy_sessions_d10_14_pct, album (next cycle = evolve cycle: decide targets).
+- Result: 15/16 → 16/16 (first full pass). fps 28 → 42; no-progress after day 3 34% → 29%; late coins 1.74M → 0.81M;
+  album 20/21 (the live-pen count showed 13/21 before); day-1 pacing unchanged; whale 192h; final L22; 10/10 smoke; 0 errors.
+  buys/session 5.55 → 4.95 (still in band). Late week is still empty: days 10–14 average 1.33 buys/check-in, 83% of check-ins buy nothing.
+- Screenshots: 4x4 pens read as separate animals; sea is mixed. Two whales in one lagoon overlap and a tail crosses the fence.
+- Revert rules: all hold. No reverts.
+
 ## Cycle 3 — 2026-12-04 — save safety, more land, phone readability
 - Council: Econ 5 · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5 = avg 5.33 (cycle 2: 5.00). Up.
 - Picks:

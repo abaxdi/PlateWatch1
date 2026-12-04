@@ -116,3 +116,6 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
 .stars { color: var(--gold-d); font-size: 20px; letter-spacing: 2px; } .stars i { font-style: normal; color: #e3d6bd; }
 .hint { font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
+.album .chip { height: 44px; font-size: 14px; }
+.album .chip.unknown { color: #a8946f; }
+.album .chip.unknown canvas { filter: brightness(0) opacity(.25); }

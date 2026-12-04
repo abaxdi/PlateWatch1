@@ -62,7 +62,11 @@ check('save: unknown content dropped and refunded, no errors', await sp.evaluate
 await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs.push({ id: 5, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s).slice(0, -5)); });
 await sp.reload(); await sp.waitForTimeout(300);
 await sp.evaluate(() => { Z.save(); document.dispatchEvent(new Event('visibilitychange')); });
-check('save: unreadable save is never overwritten', await sp.evaluate(() => { const r = localStorage.getItem(Z.SAVE_KEY); let bad = false; try { JSON.parse(r); } catch (e) { bad = true; } return bad && r === localStorage.getItem(Z.SAVE_KEY + '-bak') && Z.noSave === true; }));
+check('save: unreadable save is never overwritten', await sp.evaluate(() => { const r = localStorage.getItem(Z.SAVE_KEY); let bad = false; try { JSON.parse(r); } catch (e) { bad = true; } let bakOk = false; try { bakOk = JSON.parse(localStorage.getItem(Z.SAVE_KEY + '-bak')).coins === 1000; } catch (e) {} return bad && bakOk && Z.noSave === true; }));
+const e1 = errors.length;
+await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs = [null, { id: 3, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }]; s.decor = [null]; s.trash = null; s.inv = null; localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
+await sp.reload(); await sp.waitForTimeout(600);
+check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 1; }) && errors.length === e1);
 await sp.evaluate(() => localStorage.clear()); await sctx.close();
 
 // ---------- 3. bot plays N days ----------
@@ -100,6 +104,9 @@ const m = {
   'sessions_without_progress_after_day3_pct': Math.round(sum.sessions.filter(s => s.at > 3 * 86400 && !s.progress).length / Math.max(1, sum.sessions.filter(s => s.at > 3 * 86400).length) * 100),
   'stuck_no_space': sum.stuckNoSpace,
   'stuck_no_buy_strict': sum.stuckStrict,
+  'late_buys_avg_d10_14': +((l => l.reduce((a, s) => a + s.buys, 0) / Math.max(1, l.length))(sum.sessions.filter(s => s.at >= 9 * 86400))).toFixed(2),
+  'zero_buy_sessions_d10_14_pct': (l => Math.round(l.filter(s => !s.buys).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
+  'album': sum.album,
   'late_unspent_coins': sum.coins,
   'fps': fps,
   'js_errors': errors.length,
@@ -115,7 +122,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'late_buys_avg_d10_14', 'zero_buy_sessions_d10_14_pct', 'later_sessions_busy_pct', 'album'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');
