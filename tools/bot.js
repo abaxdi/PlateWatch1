@@ -32,6 +32,10 @@
           .sort((a, b) => Z.SP[b].inc / Z.SP[b].cyc - Z.SP[a].inc / Z.SP[a].cyc);
         if (cands[0]) pick = [cands[0], cands[0]];
       }
+      if (!pick) { // late game: roll for rare colours you don't have yet (full pens are fine: a rare swaps in)
+        const rc = own.filter(sp => Z.RARE[sp] && !(s.rares || []).includes(sp) && !Z.canBreed(sp, sp) && Z.breedCost(sp) < s.coins * .3).sort((a, b) => Z.SP[a].cost - Z.SP[b].cost);
+        if (rc[0]) pick = [rc[0], rc[0]];
+      }
       if (pick && Z.startBreed(n.id, pick[0], pick[1]).ok) { did++; mark('breed:' + pick.join('+')); }
     }
     // spend
@@ -116,6 +120,7 @@
     return false;
   }
   function mark(k) { if (!(k in B.log.firsts)) B.log.firsts[k] = Math.round(simT()); }
+  if (!B.hooked) { B.hooked = 1; Z.on((t, d) => { if (!B.log) return; if (t === 'goal' && d.g && !d.g.job) mark('goal:' + d.g.id); if (t === 'baby' && d.rare) mark('rare:' + d.sp); }); }
 
   /* play: sessions = [{at: secondsFromStart, len: seconds}] ; step = seconds between actions */
   B.play = (sessions, step) => {
@@ -136,7 +141,7 @@
     }
     return B.summary();
   };
-  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, jobsDone: Z.S.stats.jobs || 0, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, album: (Z.S.album || []).length, albumMax: Z.SPECIES.length, sessions: B.log.sessions });
+  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, jobsDone: Z.S.stats.jobs || 0, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, album: (Z.S.album || []).length, rares: (Z.S.rares || []).length, goalsOutH: Z.GOALS.every(g => Z.S.goals.includes(g.id)) ? +(Math.max(...Object.entries(B.log.firsts).filter(([k]) => k.startsWith('goal:')).map(([, v]) => v)) / 3600).toFixed(1) : null, albumMax: Z.SPECIES.length, sessions: B.log.sessions });
 
   // standard schedule: day 1 = one 20-min first session + 5 x 5-min check-ins; later days 6 x 5-min check-ins (08:00-23:00)
   B.schedule = days => {

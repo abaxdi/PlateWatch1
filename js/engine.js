@@ -261,6 +261,11 @@
     const rare = same && Z.RARE[r] && Z.rand() < Z.rareChance; // a same-species pair can make a rare colour
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
+    if (rare && !room) { // pens full: the rare moves in and one common adult goes to storage
+      const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
+      if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n); Z.S.inv[r] = (Z.S.inv[r] || 0) + 1;
+        Z.emit('baby', { sp: r, placed: true, rare, swapped: true }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
+    }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });

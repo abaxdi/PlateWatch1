@@ -157,6 +157,7 @@ window.Z = window.Z || {};
     { id: 'g23', text: 'Give a habitat its first star', chk: s => Z.totalStars(s) >= 1, r: { coins: 2000, gems: 2 } },
     { id: 'g24', text: 'Build a Giraffe habitat', chk: s => Z.count(s, 'giraffe') >= 1, r: { coins: 5000, gems: 2 } },
     { id: 'g25', text: 'Collect 12 animals in your Album', chk: s => s.album.length >= 12, prog: s => [s.album.length, 12], r: { coins: 8000, gems: 3 } },
+    { id: 'g35', text: 'Find 2 rare colours', chk: s => (s.rares || []).length >= 2, prog: s => [(s.rares || []).length, 2], r: { coins: 20000, gems: 3 } },
     { id: 'g26', text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
     { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
     { id: 'g28', lvl: 16, text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
@@ -166,6 +167,7 @@ window.Z = window.Z || {};
     { id: 'g30', lvl: 20, text: 'Complete the Animal Album (21)', chk: s => s.album.length >= 21, prog: s => [s.album.length, 21], r: { coins: 100000, gems: 10 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g34', lvl: 18, text: 'Make a 3-star Orca tank', chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), r: { coins: 150000, gems: 5 } },
+    { id: 'g36', text: 'Find 8 rare colours', chk: s => (s.rares || []).length >= 8, prog: s => [(s.rares || []).length, 8], r: { coins: 150000, gems: 10 } },
     { id: 'g32', lvl: 20, text: 'Make a 3-star Blue Whale lagoon', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), r: { coins: 500000, gems: 20 } },
   ];
 })(window.Z);

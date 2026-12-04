@@ -111,6 +111,8 @@ const m = {
   'zero_spend_d10_14_pct': (l => Math.round(l.filter(s => !s.buys && !s.ups).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
   'jobs_done': sum.jobsDone,
   'album': sum.album,
+  'rares': sum.rares,
+  'fixed_goals_out_h': sum.goalsOutH,
   'late_unspent_coins': Math.max(sum.coins, ...sum.sessions.filter(s => s.at >= 9 * 86400).map(s => s.coins)),
   'album_pct': Math.round(sum.album / sum.albumMax * 100),
   'fps': fps,
@@ -128,7 +130,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');

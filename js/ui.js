@@ -278,7 +278,7 @@
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
         toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up! Full coins from now on.' : n + ' babies grew up! Full coins from now on.', 'good'); }, 50);
     }
-    if (t === 'baby' && d.rare) toast('✨ Rare! A ' + Z.RARE[d.sp].name + (d.placed ? ' joined its family' : ' is waiting in the Shop') + ' (+50% coins)', 'good', 'baby');
+    if (t === 'baby' && d.rare) toast('✨ Rare! A ' + Z.RARE[d.sp].name + (d.swapped ? ' moved in (a common one went to storage)' : d.placed ? ' joined its family' : ' is waiting in the Shop') + ' (+50% coins)', 'good', 'baby');
     else if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
     if (t === 'expand' && d.ocean) toast('Coral Bay is open! Sea animals are in the Shop.', 'good');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
@@ -303,7 +303,7 @@
     if (own) { R.selected = own; habPanel(own); }
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|decor|appeal/.test(txt)) shop('decor');
-    else if (/breed|crossbreed|bab(y|ies)/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
+    else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/nursery/.test(txt)) shop('build');
     else if (/expand|coral bay/.test(txt)) toast('Tap a "For sale" sign at the edge of your zoo', 'good');
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
