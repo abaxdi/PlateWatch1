@@ -86,6 +86,7 @@
     }
     if (a.mane === 'lion') { ell(c, hx - u * .05, hy, u * .55, u * .55, a.a); for (let k = 0; k < 10; k++) { const an = k / 10 * Math.PI * 2; ellNo(c, hx - u * .05 + Math.cos(an) * u * .5, hy + Math.sin(an) * u * .5, u * .14, u * .14, a.a); } }
     if (a.mane === 'small') ell(c, hx - u * .05, hy, u * .44, u * .44, a.a);
+    if (a.mane === 'brush') { c.fillStyle = a.a; for (let k = 0; k < 6; k++) { const mx = hx - u * .15 - k * u * .08, my = hy - u * .22 + k * u * .07; poly(c, [mx - u * .05, my + u * .06, mx, my - u * .12, mx + u * .05, my + u * .06], a.a, false); } }
     if (a.mane === 'short' || a.mane === 'stripe') {
       c.strokeStyle = a.a; c.lineWidth = u * .12; c.beginPath(); c.moveTo(hx - u * .1, hy - u * .3); c.quadraticCurveTo(u * .45, by - u * .55, u * .2, by - u * .42); c.stroke();
     }
@@ -94,6 +95,7 @@
     const ear = (ex, ey) => {
       if (a.ears === 'round') { ell(c, ex, ey, hr * .32, hr * .32, a.panda ? '#1f1f1f' : a.b); ellNo(c, ex, ey, hr * .17, hr * .17, a.panda ? '#1f1f1f' : a.l); }
       if (a.ears === 'tall') { poly(c, [ex - hr * .2, ey + hr * .2, ex, ey - hr * .6, ex + hr * .2, ey + hr * .2], a.b); }
+      if (a.ears === 'donkey') { ell(c, ex - hr * .05, ey - hr * .45, hr * .22, hr * .72, a.b, -.35); ellNo(c, ex - hr * .05, ey - hr * .42, hr * .1, hr * .5, a.l, -.35); }
       if (a.ears === 'pointy') { poly(c, [ex - hr * .22, ey + hr * .15, ex + hr * .05, ey - hr * .45, ex + hr * .22, ey + hr * .15], a.b); }
       if (a.ears === 'fan') { ell(c, ex - hr * .55, ey + hr * .55, hr * .7, hr * .85, A.shade(a.b, -.08)); ellNo(c, ex - hr * .5, ey + hr * .55, hr * .45, hr * .6, '#d9b8b8'); }
     };
@@ -110,7 +112,7 @@
       c.strokeStyle = OUT; c.lineWidth = L; c.stroke();
       poly(c, [hx + hr * .55, hy + hr * .45, hx + hr * .95, hy + hr * .65, hx + hr * .6, hy + hr * .75], '#fffaf0');
     } else {
-      const long = a.ears === 'tall' || a.neck;
+      const long = a.ears === 'tall' || a.ears === 'donkey' || a.neck;
       ell(c, hx + hr * (long ? .7 : .55), hy + hr * .3, hr * (long ? .55 : .45), hr * .38, a.l);
       ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * .13, hr * .1, a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
     }
@@ -172,20 +174,29 @@
   };
 
   A.d_seal = (c, a, u, t) => {
-    const r = Math.sin(t * 1.6) * .06;
-    ellNo(c, 0, 0, u * .85, u * .18, 'rgba(255,255,255,.35)');
+    const r = Math.sin(t * 1.6) * .05;
+    ellNo(c, 0, 0, u * .75, u * .16, 'rgba(255,255,255,.35)');
     c.save(); c.rotate(r);
-    ell(c, -u * .25, -u * .3, u * .7, u * .3, a.b);
-    poly(c, [-u * .9, -u * .3, -u * 1.15, -u * .5, -u * 1.15, -u * .1], a.a);
-    ellNo(c, -u * .2, -u * .16, u * .5, u * .12, a.l);
-    ell(c, u * .1, -u * .15, u * .2, u * .08, a.a, .5);
-    const hx = u * .45, hy = -u * .62;
-    ell(c, hx, hy, u * .28, u * .26, a.b);
-    ell(c, hx + u * .2, hy + u * .08, u * .14, u * .1, a.l);
-    ellNo(c, hx + u * .3, hy + u * .02, u * .05, u * .04, '#222');
-    c.strokeStyle = 'rgba(30,30,30,.5)'; c.lineWidth = 1;
-    for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .25, hy + u * .1); c.lineTo(hx + u * .5, hy + u * .1 + k * u * .06); c.stroke(); }
-    eye(c, hx + u * .07, hy - u * .06, u * .06);
+    // rear flippers splayed in a V
+    poly(c, [-u * .7, -u * .22, -u * 1.05, -u * .5, -u * .95, -u * .2], a.a);
+    poly(c, [-u * .7, -u * .2, -u * 1.08, -u * .05, -u * .85, u * .02], a.a);
+    // C-curve body: low at the back, chest raised
+    c.beginPath(); c.moveTo(-u * .75, -u * .2);
+    c.quadraticCurveTo(-u * .5, -u * .05, u * .05, -u * .08);
+    c.quadraticCurveTo(u * .45, -u * .12, u * .48, -u * .7);
+    c.quadraticCurveTo(u * .35, -u * 1.0, u * .1, -u * .75);
+    c.quadraticCurveTo(-u * .25, -u * .48, -u * .75, -u * .38); c.closePath();
+    c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.save(); c.clip(); ellNo(c, u * .2, -u * .25, u * .45, u * .2, a.l, -.4); c.restore();
+    ell(c, u * .25, -u * .2, u * .22, u * .08, a.a, .7); // front flipper
+    const hx = u * .38, hy = -u * 1.0;
+    ell(c, hx, hy, u * .27, u * .24, a.b);
+    ell(c, hx + u * .2, hy + u * .07, u * .15, u * .11, a.l);
+    ellNo(c, hx + u * .3, hy + u * .01, u * .055, u * .045, '#222');
+    c.fillStyle = 'rgba(40,40,40,.55)'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(hx + u * (.17 + k * .06), hy + u * .1, u * .015, 0, 7); c.fill(); }
+    c.strokeStyle = 'rgba(30,30,30,.45)'; c.lineWidth = 1;
+    for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .28, hy + u * .1); c.lineTo(hx + u * .55, hy + u * .08 + k * u * .07); c.stroke(); }
+    eye(c, hx + u * .05, hy - u * .06, u * .065);
     c.restore();
   };
 
@@ -219,7 +230,11 @@
     if (a.whale) { c.strokeStyle = A.shade(a.l, -.15); c.lineWidth = 1; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(u * .1 * k, u * (.12 + i * .05)); c.lineTo(u * .8 * k, u * (.06 + i * .04)); c.stroke(); } }
     c.restore();
     if (a.beak) ell(c, u * 1.0 * k, u * .06, u * .2, u * .07, a.b);
-    poly(c, [-u * .1 * k, -u * .32, u * .1 * k, -u * (a.orca ? .85 : .6), u * .25 * k, -u * .28], a.a === '#ffffff' ? a.b : a.a);
+    if (a.beak) { // falcate (swept-back, curved) fin
+      c.beginPath(); c.moveTo(-u * .05 * k, -u * .3); c.quadraticCurveTo(u * .02, -u * .5, -u * .22, -u * .68); c.quadraticCurveTo(u * .25, -u * .5, u * .3 * k, -u * .26); c.closePath();
+      c.fillStyle = a.a; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+      c.strokeStyle = '#2b3a46'; c.lineWidth = Math.max(1, u * .025); c.beginPath(); c.moveTo(u * 1.12 * k, u * .1); c.quadraticCurveTo(u * .95 * k, u * .17, u * .75 * k, u * .1); c.stroke();
+    } else poly(c, [-u * .1 * k, -u * .32, u * .1 * k, -u * (a.orca ? .85 : .6), u * .25 * k, -u * .28], a.a === '#ffffff' ? a.b : a.a);
     ell(c, u * .1 * k, u * .14, u * .2, u * .07, A.shade(a.b, -.15), .5);
     eye(c, u * .6 * k, -u * .02, u * .055);
     c.restore();
@@ -236,16 +251,52 @@
     ellNo(c, 0, u * .05, u * 1.1, u * .18, 'rgba(255,255,255,.3)');
     c.save(); c.translate(0, -u * .3); c.rotate(sw * .3);
     c.save(); c.translate(-u * .9, 0); c.rotate(sw * 2);
-    poly(c, [0, 0, -u * .3, -u * .45, -u * .15, 0, -u * .3, u * .3], a.b); c.restore();
-    c.beginPath(); c.moveTo(-u * .95, 0); c.quadraticCurveTo(-u * .2, -u * .38, u * .65, -u * .12);
-    c.quadraticCurveTo(u * 1.0, -u * .02, u * .95, u * .08); c.quadraticCurveTo(u * .2, u * .32, -u * .95, 0); c.closePath();
+    poly(c, [0, -u * .02, -u * .32, -u * .6, -u * .2, -u * .02, -u * .26, u * .22, 0, u * .06], a.b); c.restore(); // big top lobe
+    c.beginPath(); c.moveTo(-u * .95, 0); c.quadraticCurveTo(-u * .2, -u * .4, u * .7, -u * .1);
+    c.lineTo(u * 1.05, u * .02); c.quadraticCurveTo(u * .2, u * .32, -u * .95, 0); c.closePath();
     c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
-    c.save(); c.clip(); ellNo(c, u * .2, u * .22, u * .85, u * .16, a.l); c.restore();
-    poly(c, [-u * .15, -u * .28, u * .05, -u * .75, u * .25, -u * .22], a.b);
-    poly(c, [u * .1, u * .1, -u * .05, u * .4, u * .3, u * .14], a.a);
-    c.strokeStyle = a.a; c.lineWidth = 1; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(u * (.45 + i * .06), -u * .08); c.lineTo(u * (.42 + i * .06), u * .06); c.stroke(); }
-    eye(c, u * .7, -u * .04, u * .045);
+    c.save(); c.clip();
+    c.beginPath(); c.moveTo(-u, u * .3); for (let i = 0; i <= 10; i++) c.lineTo(-u + i * u * .2, u * (i % 2 ? .02 : .1)); c.lineTo(u * 1.1, u * .3); c.closePath(); c.fillStyle = a.l; c.fill();
     c.restore();
+    poly(c, [-u * .2, -u * .28, -u * .05, -u * .8, u * .25, -u * .22], a.b);                 // tall straight dorsal
+    poly(c, [u * .1, u * .1, -u * .1, u * .42, u * .32, u * .14], a.a);
+    c.strokeStyle = a.a; c.lineWidth = Math.max(1, u * .025);
+    for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(u * (.38 + i * .05), -u * .1); c.lineTo(u * (.36 + i * .05), u * .04); c.stroke(); }
+    c.strokeStyle = '#3a2a2a'; c.lineWidth = Math.max(1, u * .03); c.beginPath(); c.moveTo(u * .95, u * .07); c.quadraticCurveTo(u * .8, u * .13, u * .62, u * .08); c.stroke();
+    c.fillStyle = '#fff'; for (let i = 0; i < 3; i++) poly(c, [u * (.7 + i * .07), u * .085, u * (.735 + i * .07), u * .14, u * (.77 + i * .07), u * .085], '#fff', false);
+    ellNo(c, u * .75, -u * .05, u * .045, u * .045, '#111');
+    c.restore();
+  };
+
+  /* -------- blue whale: its own shape — fat blunt head, tiny fin, wide flat flukes -------- */
+  A.d_whale = (c, a, u, t) => {
+    const sw = Math.sin(t * 1.2) * .05;
+    ellNo(c, 0, u * .05, u * 1.35, u * .2, 'rgba(255,255,255,.3)');
+    c.save(); c.translate(0, -u * .35); c.rotate(sw * .3);
+    c.save(); c.translate(-u * 1.15, -u * .02); c.rotate(sw * 1.5);
+    c.beginPath(); c.moveTo(u * .05, 0); c.quadraticCurveTo(-u * .25, -u * .05, -u * .45, -u * .2); c.quadraticCurveTo(-u * .3, 0, -u * .45, u * .2); c.quadraticCurveTo(-u * .25, u * .05, u * .05, 0);
+    c.fillStyle = a.a; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke(); c.restore();
+    c.beginPath(); c.moveTo(-u * 1.15, -u * .02);
+    c.quadraticCurveTo(-u * .5, -u * .3, u * .35, -u * .42);           // back rises toward the head
+    c.quadraticCurveTo(u * 1.25, -u * .45, u * 1.2, u * .02);           // big blunt rounded head
+    c.quadraticCurveTo(u * 1.15, u * .38, u * .4, u * .36);             // deep jaw
+    c.quadraticCurveTo(-u * .5, u * .26, -u * 1.15, u * .02); c.closePath();
+    c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.save(); c.clip();
+    ellNo(c, u * .45, u * .3, u * .85, u * .16, a.l);
+    c.strokeStyle = A.shade(a.l, -.18); c.lineWidth = Math.max(1, u * .02);
+    for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(u * .05, u * (.2 + i * .035)); c.quadraticCurveTo(u * .6, u * (.24 + i * .035), u * 1.1, u * (.16 + i * .03)); c.stroke(); }
+    for (let i = 0; i < 9; i++) ellNo(c, u * (-.8 + i * .2), -u * (.05 + (i % 3) * .06), u * .035, u * .02, A.shade(a.b, .2)); // mottling
+    c.restore();
+    c.strokeStyle = A.shade(a.b, -.35); c.lineWidth = Math.max(1, u * .025); c.beginPath(); c.moveTo(u * 1.15, u * .1); c.quadraticCurveTo(u * .9, u * .2, u * .55, u * .16); c.stroke(); // mouth line
+    poly(c, [-u * .62, -u * .2, -u * .5, -u * .32, -u * .45, -u * .22], a.a);   // tiny dorsal nub, far back
+    ell(c, u * .2, u * .32, u * .28, u * .07, a.a, .35);                        // flipper
+    eye(c, u * .62, u * .1, u * .05);
+    c.restore();
+    const ph = (t % 6) / 6; if (ph < .35) { // spout from the blowhole
+      const h = Math.sin(ph / .35 * Math.PI) * u * .9; c.fillStyle = 'rgba(220,240,255,.85)';
+      for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(u * .75 + Math.sin(i * 1.7) * u * .15, -u * .8 - h * (i / 7), u * (.07 + i * .015), 0, 7); c.fill(); }
+    }
   };
 
   /* -------- habitat ground fill (top of a habitat) -------- */
@@ -296,6 +347,16 @@
     if (id === 'bush') { ellNo(c, cx, by, T * .32, T * .09, 'rgba(0,0,0,.18)'); ell(c, cx, by - T * .25, T * .33, T * .27, '#3f8f3a'); ellNo(c, cx - T * .1, by - T * .35, T * .12, T * .08, '#5aae4c'); ellNo(c, cx + T * .12, by - T * .2, T * .05, T * .05, '#e74c5b'); }
     if (id === 'palm') { ellNo(c, cx, by, T * .3, T * .08, 'rgba(0,0,0,.18)'); c.strokeStyle = '#a0703c'; c.lineWidth = T * .1; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx, by); c.quadraticCurveTo(cx + T * .15, by - T * .5, cx + T * .05, by - T * .95); c.stroke(); for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + (i - 2) * .7 + Math.sin(t + i) * .04; ell(c, cx + T * .05 + Math.cos(an) * T * .3, by - T * .95 + Math.sin(an) * T * .18 + T * .08, T * .3, T * .08, '#3f9a45', an); } }
     if (id === 'fountain') { const W = 2 * T, fx = x + T, fy = y + T * 1.3; ell(c, fx, fy, W * .42, W * .22, '#b8c2cc'); ellNo(c, fx, fy - T * .04, W * .36, W * .17, '#62c4ea'); rr(c, fx - T * .08, fy - T * .7, T * .16, T * .7, 3, '#cfd6dc'); for (let i = 0; i < 8; i++) { const ph = (t * 1.4 + i / 8) % 1; ellNo(c, fx + Math.cos(i * .8) * T * .4 * ph, fy - T * .75 + T * .9 * ph * ph - T * .3 * ph, T * .04, T * .04, 'rgba(200,240,255,.9)'); } }
+    if (id === 'arch') { const fx = x + T, fy = y + T * 1.75, cols = ['#ff6b8b', '#ffd23f', '#ffffff', '#b084f5'];
+      ellNo(c, fx, fy, T * .9, T * .14, 'rgba(0,0,0,.15)');
+      c.strokeStyle = '#4e9a3a'; c.lineWidth = T * .16; c.lineCap = 'round'; c.beginPath(); c.arc(fx, fy - T * .55, T * .7, Math.PI, 0); c.lineTo(fx + T * .7, fy); c.moveTo(fx - T * .7, fy - T * .55); c.lineTo(fx - T * .7, fy); c.stroke();
+      for (let i = 0; i < 14; i++) { const an = Math.PI + i / 13 * Math.PI; ellNo(c, fx + Math.cos(an) * T * .7, fy - T * .55 + Math.sin(an) * T * .7, T * .07, T * .07, cols[i % 4]); } }
+    if (id === 'lighthouse') { const fx = x + T, fy = y + T * 1.8;
+      ellNo(c, fx, fy, T * .7, T * .14, 'rgba(0,0,0,.18)');
+      poly(c, [fx - T * .38, fy, fx - T * .22, fy - T * 1.45, fx + T * .22, fy - T * 1.45, fx + T * .38, fy], '#ffffff');
+      for (let k = 0; k < 3; k++) { const y1 = fy - T * (.25 + k * .45), w1 = T * (.35 - k * .05); poly(c, [fx - w1, y1, fx - w1 + T * .03, y1 - T * .2, fx + w1 - T * .03, y1 - T * .2, fx + w1, y1], '#e8574a', false); }
+      rr(c, fx - T * .2, fy - T * 1.75, T * .4, T * .3, 4, '#ffe58a'); poly(c, [fx - T * .28, fy - T * 1.75, fx, fy - T * 2.0, fx + T * .28, fy - T * 1.75], '#3c4650');
+      ellNo(c, fx, fy - T * 1.6, T * (.5 + .1 * Math.sin(t * 2)), T * .25, 'rgba(255,230,120,.25)'); }
     if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; rr(c, fx - T * .6, fy - T * .5, T * 1.2, T * .5, 4, '#c9c3b8'); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#d6d0c4', l: '#e8e3d9', a: '#b3ab9c' }), fx - T * .1, fy - T * .5, T * .75, 0, 1, false); }
   };
   A.building = (c, id, x, y, T, t, busy) => {

@@ -24,8 +24,13 @@
 
   /* ---------- helpers ---------- */
   Z.count = (s, sp) => s.habs.reduce((n, h) => n + (h.sp === sp ? h.n : 0), 0);
+  Z.totalStars = s => s.habs.reduce((n, h) => n + (h.stars || 0), 0);
   Z.appeal = s => s.decor.reduce((n, d) => n + Z.DC[d.t].appeal, 0);
-  Z.incomeMult = s => 1 + Math.min(Z.appeal(s), C.appealCap) / C.appealCap * C.appealIncomeAt100;
+  // appeal needed for the full bonus grows with the zoo (6 per habitat, at least 30)
+  Z.appealNeed = s => Math.max(30, 6 * s.habs.length);
+  Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100;
+  // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
+  Z.repeatMult = (s, sp) => Math.max(0.6, 1 - 0.1 * (s.habs.filter(h => h.sp === sp).length - 1));
   Z.habCost = sp => Math.round(Z.SP[sp].cost * C.habPriceMult);
   Z.isWater = x => x >= C.oceanX;
   Z.chunkOf = (x, y) => Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk);
@@ -119,7 +124,7 @@
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
-    const coins = Math.round(p.inc * h.n * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
+    const coins = Math.round(p.inc * h.n * Z.incomeMult(s) * Z.starMult(h) * Z.repeatMult(s, h.sp)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
@@ -131,8 +136,8 @@
   };
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
-  Z.starMult = h => 1 + (h.stars || 0) * 0.2;
-  Z.habCap = h => Z.SP[h.sp].cap + ((h.stars || 0) >= 2 ? 1 : 0) + ((h.stars || 0) >= 4 ? 1 : 0);
+  Z.starMult = h => 1 + (h.stars || 0) * 0.25;
+  Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Math.floor(c / 3); return c + ((h.stars || 0) >= 2 ? b : 0) + ((h.stars || 0) >= 4 ? b : 0); };
   Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(2, (h.stars || 0) + 1));
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
@@ -223,6 +228,7 @@
   Z.rushCost = ms => Math.max(1, Math.ceil(ms / 1000 / C.rushSecPerGem));
   Z.rushBreed = bid => {
     const n = Z.S.builds.find(q => q.id === bid); if (!n || !n.job) return no('Nothing to rush');
+    if (!Z.breedLeft(n)) return no('Already done');
     const e = pay(0, Z.rushCost(Z.breedLeft(n))); if (e) return no(e);
     n.job.start -= n.job.dur; return ok();
   };
@@ -237,6 +243,7 @@
   };
   Z.rushHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
+    if (Z.habReady(h)) return no('Already ready');
     const e = pay(0, Z.rushCost(Z.habLeft(h))); if (e) return no(e);
     h.last -= Z.SP[h.sp].cyc * 1000; return ok();
   };
@@ -286,7 +293,7 @@
       const raw = localStorage.getItem(Z.SAVE_KEY); if (!raw) return false;
       const s = JSON.parse(raw); if (!s || s.v !== 1) return false;
       Z.S = Object.assign(Z.newState(), s);
-      for (const h of Z.S.habs) { if (h.stars == null) h.stars = 0; }
+      for (const h of Z.S.habs) { if (h.stars == null) h.stars = 0; if (h.paid == null) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); }
       Z.S.stats = Object.assign(Z.newState().stats, s.stats || {});
       Z.clampClocks(); return true;
     } catch (e) { return false; }

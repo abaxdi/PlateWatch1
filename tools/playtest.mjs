@@ -42,6 +42,12 @@ await mp.goto(url); await mp.waitForTimeout(600);
 await mp.screenshot({ path: path.join(shots, '04-mobile.png') });
 await mp.click('#shopBtn', { force: true }); await mp.waitForTimeout(250);
 await mp.screenshot({ path: path.join(shots, '05-mobile-shop.png') });
+await mp.click('.x'); await mp.waitForTimeout(500);
+await mp.evaluate(() => { const r = Z.buyHabitat('bunny', 8, 8); Z.S.habs[0].last = Z.now(); });
+const mh = await mp.evaluate(() => { const h = Z.S.habs[0], p = Z.R.toScreen((h.x + 1) * 64, (h.y + 1) * 64); return p; });
+await mp.touchscreen.tap(mh.x, mh.y); await mp.waitForTimeout(600);
+check('mobile: touch-tap habitat keeps its panel open', await mp.isVisible('#sheet'));
+await mp.screenshot({ path: path.join(shots, '05b-mobile-panel.png') });
 check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
 // ---------- 3. bot plays N days ----------

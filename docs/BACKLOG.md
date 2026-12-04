@@ -2,10 +2,16 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (cycle 1) Monoculture at the top tier: elephants fill land, whales fill the sea (08-final-land). Needs variety: diminishing income for repeated species (−15% per extra habitat, min 40%) and/or appeal variety bonus (+3 per distinct species) — Advocate #1
-- [high/M] (cycle 1) Art: whale reads as shark; dolphin≈shark; seal = grey fish; donkey/zonkey read as cats — Art #1 (exact fixes in cycle-1 council notes)
+- [high/M] (cycle 2) stuck_no_space 31 — TOP PICK cycle 3: land gate/price vs income; bot "wanted" logic; consider bigger chunks or cheaper first ocean
+- [high/M] (cycle 2) After the whale there is nothing to chase; L20+ goals out of reach — Loop/Advocate (prestige pens, rare variants, Keeper's Day)
+- [med/S] (cycle 2) Gems have no use besides rush — Advocate
+- [med/S] (cycle 2) Decor variety: trees + flower beds spam; cap 1x1 decor appeal or diminishing appeal per repeated decor — Art/Econ
+- [med/S] (cycle 2) Same-species breeding at 0.6× cost; measure late unspent as peak over days 10–14 — Econ
+
+- ~~[high/M] (cycle 1) Monoculture~~ PARTLY DONE cycle 2 (repeat penalty) at the top tier: elephants fill land, whales fill the sea (08-final-land). Needs variety: diminishing income for repeated species (−15% per extra habitat, min 40%) and/or appeal variety bonus (+3 per distinct species) — Advocate #1
+- ~~[high/M] (cycle 1) Art: whale~~ DONE cycle 2 — reads as shark; dolphin≈shark; seal = grey fish; donkey/zonkey read as cats — Art #1 (exact fixes in cycle-1 council notes)
 - [high/M] (cycle 1) Collect feels flat: coin fly to HUD, pen squash, animal hop, particles, staggered bubbles — Art #2
-- [med/S] (cycle 1) Big animals overflow their pen (elephants spill over fences at 08-final-land) — clamp wander range by sprite size
+- ~~[med/S] (cycle 1) Big animals overflow~~ DONE cycle 2 — their pen (elephants spill over fences at 08-final-land) — clamp wander range by sprite size
 - [med/M] (cycle 1) Ground/paths: checkerboard looks like a spreadsheet; add paths visitors walk on, noise grass, wild locked land — Art #3
 - [med/M] (cycle 1) Keeper's Day: 3 daily tasks reset at local midnight, rewards scale with level — Loop #2 / Advocate #3
 - [med/S] (cycle 1) More crossbreeds for days 3–7 (e.g. seal+turtle style ocean pair) — Advocate #3

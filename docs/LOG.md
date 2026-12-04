@@ -5,6 +5,26 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 2 — 2026-12-04 — phone fixes, anti-monoculture, ocean art
+- Council: Econ 5 · Loop 5 · Art 5 · FTUE 4 · QA 6 · Advocate 5 = avg 5.00 (cycle 1: 5.33). One drop; a second drop in a row triggers a stabilise cycle.
+- Picks:
+  1. [FTUE/QA] CRITICAL: on phones a tap opened the habitat sheet, then the browser's compatibility click closed it ~2ms later.
+     Sheet ignores close-clicks within 400ms of opening; new smoke test "mobile: touch-tap habitat keeps its panel open".
+     Also: rushHab/rushBreed refuse when already done (gem was charged for nothing); `paid` migrated on old saves;
+     star goals count live stars (sold ones no longer count); level-up waits until placement ends; "bunnies" goal routing.
+  2. [Econ/Advocate] Monoculture: repeat penalty −10% income per extra habitat of the same species (floor 60%), shown in the panel;
+     appeal need scales with zoo size (6 per habitat, min 30); stars +25% each; capacity bonus at ★2/★4 proportional (cap/3);
+     late ROI decay split (0.93 above L9) so late animals out-earn the giraffe per tile; crossbreeds +15% ROI;
+     late decor: Flower arch (L14, 15k, +60) and Lighthouse (L18, 50k, +130). Animals are clamped inside their pens, in lanes.
+  3. [Art] New blue whale (blunt head, nub fin, flukes, throat grooves, spout); dolphin (curved fin, beak, smile);
+     shark (countershade, gills, teeth, big upper tail lobe); seal (C-curve, rear flippers, whiskers); donkey/zonkey (long ears, brush mane).
+- Tuning: sweep xpGrowth 1.65/1.70/1.75 → keep 1.65 (1.75 never reaches the whale). Level 1 needs 110 XP (was 160) because L2 slipped to 3.08 min.
+- Revert rules: day-1 pacing, js_errors 0, smoke 0: all hold. No reverts.
+- Result: 15/16 → 15/16. L2 2.5→2.0m, L5 14→18.5m, L10 30h, whale 174→198h, final L22→21, late coins 1.0M→1.57M,
+  no-progress sessions 8%→40% (still in target; stars now cost more of the run), species 18, fps 33, 0 errors, 7/7 smoke.
+- Still failing: stuck_no_space 22→31. Next cycle's top pick.
+- Seen in screenshots: monoculture reduced but elephants/polar bears/whales still repeat; decor is mostly trees + flower beds.
+
 ## Cycle 1 — 2026-12-04 — council #1
 - Seat scores: Econ 5 · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5 → avg 5.33
 - Picks:

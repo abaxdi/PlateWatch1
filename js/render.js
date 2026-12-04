@@ -1,6 +1,7 @@
 /* Wildtide Zoo — world rendering, camera, input. */
 (function (Z) {
   const C = Z.CFG, T = C.tile;
+  const HALF = { quad: 1.15, hopper: .7, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null };
   let cv, c, W = 0, H = 0, dpr = 1;
 
@@ -8,7 +9,8 @@
     cv = canvas; c = cv.getContext('2d');
     const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
     new ResizeObserver(fit).observe(cv); fit();
-    R.cam.z = W < 600 ? .75 : 1; R.centerOn(10 * T, 10 * T);
+    R.cam.z = W < 600 ? .62 : 1; R.centerOn(10 * T, 10 * T);
+    if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
     input(); requestAnimationFrame(loop);
   };
   R.centerOn = (wx, wy) => { R.cam.x = wx - W / 2 / R.cam.z; R.cam.y = wy - H / 2 / R.cam.z; R.clampCam(); };
@@ -105,10 +107,15 @@
       const sp = Z.SP[o.o.sp];
       for (let i = 0; i < o.o.n; i++) {
         const seed = o.o.id * 31 + i * 17, sw = sp.zone === 'ocean' ? .5 : 1;
-        const ph = t * .25 * sw + seed, mx = (o.w - 1.6) * T * .5, my = (o.h - 1.3) * T * .5;
-        const ax = o.x * T + o.w * T / 2 + Math.sin(ph) * mx * Math.cos(seed), ay = o.y * T + o.h * T / 2 + T * .35 + Math.sin(ph * .7 + seed) * my * .8;
+        // keep the sprite inside its fence: shrink oversized animals, limit wander by half-width, give pen-mates lanes
+        const half = T * .62 * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0);
+        const sz = Math.min(1, (o.w * T * .42) / half), hw = half * sz;
+        const mx = Math.max(0, o.w * T / 2 - hw - T * .2), my = Math.max(0, (o.h * T - T * 1.2) / 2);
+        const lane = o.o.n > 1 ? (i / (o.o.n - 1) - .5) * my * 1.6 : 0;
+        const ph = t * .25 * sw + seed;
+        const ax = o.x * T + o.w * T / 2 + Math.sin(ph) * mx * Math.cos(seed), ay = o.y * T + o.h * T / 2 + T * .4 + lane + Math.sin(ph * .7 + seed) * my * .25;
         const vx = Math.cos(ph) * Math.cos(seed), moving = Math.abs(vx) > .35 && sp.zone !== 'ocean' && ((ph % 7) < 5);
-        items.push({ y: ay, f: () => Z.art.animal(c, sp.art, ax, ay, T * .62, t + seed, vx >= 0 ? 1 : -1, moving) });
+        items.push({ y: ay, f: () => Z.art.animal(c, sp.art, ax, ay, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1, moving) });
       }
       items.push({ y: (o.y + o.h) * T - 1, f: () => {
         Z.art.fence(c, o.x * T, o.y * T, o.w, o.h, T, sp.zone === 'ocean');

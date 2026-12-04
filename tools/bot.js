@@ -42,7 +42,8 @@
         if (p.hybrid || p.lvl > s.lvl) continue;
         const rate = p.inc * Z.collectsPerDay(p.cyc), room = s.habs.find(h => h.sp === p.id && h.n < Z.habCap(h));
         let mult = 1;
-        if (!Z.count(s, p.id)) mult *= 3;                                  // players chase new animals
+        if (!Z.count(s, p.id)) mult *= 3;
+        if (!room) mult *= Z.repeatMult({ habs: s.habs.concat([{ sp: p.id }]) }, p.id);                                  // players chase new animals
         if (goalTxt.includes(p.name.toLowerCase())) mult *= 4;            // and goals
         if (room) opts.push({ k: 'add', p, cost: p.cost, val: rate / p.cost * mult, h: room });
         else opts.push({ k: 'hab', p, cost: Z.habCost(p.id), val: rate / Z.habCost(p.id) * mult, tileRate: rate * p.cap / (p.w * p.h) });
@@ -89,15 +90,15 @@
           const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
         }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
-        if (up && Z.upgradeHab(up.h.id).ok) { did++; session.stars = (session.stars || 0) + 1; continue; }
+        if (up && Z.upgradeHab(up.h.id).ok) { did++; if (up.h.stars === 1 || up.h.stars === 5) session.stars = (session.stars || 0) + 1; continue; }
         break;
       }
     }
     // goal: trees
     if (goalTxt.includes('tree') && s.coins >= Z.DC.tree.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('tree', sp.x, sp.y).ok) did++; }
     // decor with spare change (keeps ~10% of wallet)
-    const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1).sort((a, b) => b.appeal / b.cost - a.appeal / a.cost)[0];
-    if (dec && Z.appeal(s) < Z.CFG.appealCap) { const sp = Z.findSpot(dec.w, dec.h, 'land'); if (sp && Z.buyDecor(dec.id, sp.x, sp.y).ok) did++; }
+    const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1).sort((a, b) => b.appeal / (b.w * b.h) - a.appeal / (a.w * a.h) || b.appeal / b.cost - a.appeal / a.cost)[0];
+    if (dec && Z.appeal(s) < Z.appealNeed(s)) { const sp = Z.findSpot(dec.w, dec.h, 'land'); if (sp && Z.buyDecor(dec.id, sp.x, sp.y).ok) did++; }
     // proactively expand if land is cramped
     if (!Z.findSpot(3, 3, 'land')) expand('land');
     if (s.lvl >= 10 && !Z.findSpot(4, 3, 'ocean')) expand('ocean');
