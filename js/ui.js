@@ -33,7 +33,7 @@
     const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? g.r.xp + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
     }
   }
 
