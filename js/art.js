@@ -108,7 +108,7 @@
         const d = g.getImageData(0, 0, cv.width, cv.height).data; x0 = cv.width; y0 = cv.height; x1 = -1; y1 = -1;
         for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
         if (x1 < 0) { x0 = y0 = 0; x1 = y1 = 0; }
-        const m = .12 * us; CROPS.set(ck, [(x0 - m) / us, (y0 - m) / us, (x1 + m) / us, (y1 + m) / us]); // margin for walk poses
+        const m = .25 * us; CROPS.set(ck, [(x0 - m) / us, (y0 - m) / us, (x1 + m) / us, (y1 + m) / us]); // margin for walk poses
         x0 = Math.max(0, Math.floor(x0 - m)); y0 = Math.max(0, Math.floor(y0 - m)); x1 = Math.min(cv.width - 1, Math.ceil(x1 + m)); y1 = Math.min(cv.height - 1, Math.ceil(y1 + m));
       }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
@@ -468,6 +468,14 @@
       const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0);
       const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
+  };
+  // the drawn pixel box of a decor (relative to the x,y passed to decor/decorCached), measured once: taps hit what you see
+  const DBOX = new Map();
+  A.decorBox = (id, T) => {
+    const k = id + '|' + T; let e = DBOX.get(k); if (e) return e;
+    const d = Z.DC[id], mx = T * .5, my = T * 1.6, cv = document.createElement('canvas'); cv.width = Math.ceil(d.w * T + mx * 2); cv.height = Math.ceil(d.h * T + my + T * .3);
+    const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0); const b = crop(cv);
+    e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height }; DBOX.set(k, e); return e;
   };
   A.decor = (c, id, x, y, T, t) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;

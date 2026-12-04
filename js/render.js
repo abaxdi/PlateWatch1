@@ -107,16 +107,17 @@
   }
   // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
+  const anySet = (k, cv) => { ANY.delete(k); ANY.set(k, cv); if (ANY.size > 120) ANY.delete(ANY.keys().next().value); }; // latest canvas per chunk / pen only
   function isoHab(sp, x, y, w, h, seed) {
     const sc = Z.art.step(R.cam.z * dpr), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
     let cv = HIC.get(k);
-    if (!cv && bakeBudget <= 0) { cv = ANY.get('h' + bk);
+    if (!cv && bakeBudget <= 0) { cv = ANY.get('h' + seed);
       if (!cv) { const a = P(x * T, y * T), b = P((x + w) * T, y * T), d = P((x + w) * T, (y + h) * T), e = P(x * T, (y + h) * T); // flat placeholder for one frame
         c.fillStyle = (Z.art.GROUND && Z.art.GROUND[sp.ground] || ['#9ccf6a'])[0]; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
     if (!cv) { bakeBudget--;
       cv = document.createElement('canvas'); cv.width = Math.ceil((w + h) * T * K1 * sc); cv.height = Math.ceil((w + h) * T * K2 * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, seed);
-      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv); ANY.set('h' + bk, cv);
+      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv); anySet('h' + seed, cv);
     }
     const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y, (w + h) * T * K1, (w + h) * T * K2);
   }
@@ -129,7 +130,7 @@
     let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
     const bk = cx + ',' + cy + '|' + un + '|' + pv, k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
-    if (!cv && bakeBudget <= 0) { cv = ANY.get('c' + bk);
+    if (!cv && bakeBudget <= 0) { cv = ANY.get('c' + cx + ',' + cy);
       if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
         c.fillStyle = sea ? '#52bce4' : '#8fd062'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
     if (!cv) { bakeBudget--;
@@ -163,7 +164,7 @@
         }
       }
       for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
-      CGC.set(k, cv); ANY.set('c' + bk, cv); cv.sc = sc;
+      CGC.set(k, cv); cv.bk = bk; cv.sc = sc; anySet('c' + cx + ',' + cy, cv);
     }
     const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / cv.sc, cv.height / cv.sc);
   }
@@ -366,7 +367,8 @@
     // upright sprites (trees, lamps, buildings) stand above their footprint: hit-test their drawn box, frontmost first
     const DS = 1.2, TT = T * DS, up = Z.objects().filter(o => o.k === 'decor' || o.k === 'build').map(o => {
       const q = ctr(o); if (o.k === 'build') return { o, q, x0: q.x - TT, x1: q.x + TT, y0: q.y - TT * 1.6, y1: q.y + T * K2 };
-      const d = Z.DC[o.o.t]; return { o, q, x0: q.x - d.w * TT / 2, x1: q.x + d.w * TT / 2, y0: q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), y1: q.y + T * K2 * d.h };
+      const d = Z.DC[o.o.t], dx = q.x - d.w * TT / 2, dy = q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), bx = Z.art.decorBox(o.o.t, TT); // same anchor as the draw
+      return { o, q, x0: dx - bx.ox, x1: dx - bx.ox + bx.w, y0: dy - bx.oy, y1: dy - bx.oy + bx.h };
     }).filter(b => ip.x >= b.x0 && ip.x <= b.x1 && ip.y >= b.y0 && ip.y <= b.y1).sort((a, b) => b.q.y - a.q.y)[0];
     const hitObj = up && up.o;
     const tr = Z.S.trash.find(q => q.x === gx && q.y === gy);
