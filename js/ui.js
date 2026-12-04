@@ -30,10 +30,10 @@
     const ready = s.habs.length >= 6 && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
-    const gs = Z.activeGoals(), key = gs.map(g => g.id).join();
+    const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join();
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gems' : '', g.r.xp ? g.r.xp + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${gs.length - 1} more goal${gs.length > 2 ? 's' : ''}</button>` : '');
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gems' : '', g.r.xp ? g.r.xp + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${gs.length - 1} more goal${gs.length > 2 ? 's' : ''}</button>` : '');
     }
   }
 
@@ -70,7 +70,7 @@
     let cards = '';
     const inv = Object.entries(s.inv).filter(([, n]) => n > 0);
     if (inv.length && (shopTab === 'land' || shopTab === 'ocean')) {
-      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ${n} waiting</div><button class="go" data-place-inv="${id}">Place free</button></div>`).join('');
+      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ${n} waiting · free in an existing pen</div><button class="go" data-place-inv="${id}">New pen · ${fmt(Z.penFee(id))}</button></div>`).join('');
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
       cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).map(p => {
@@ -104,7 +104,7 @@
     const d = b.dataset;
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
-    if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · free' }); return showPlace(); }
+    if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
     if (d.upgrade) { const r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else toast('Habitat now has ' + r.stars + ' star' + (r.stars > 1 ? 's' : '') + '!', 'gold'); return sheetRefresh && sheetRefresh(); }
@@ -299,5 +299,6 @@
   setInterval(Z.save, 5000);
   document.addEventListener('visibilitychange', Z.save);
   hud();
+  if (Z.loadFailed) setTimeout(() => toast("Your saved zoo couldn't be read. It is kept safe; this visit won't save.", 'bad'), 600);
   if (!Z.S.habs.length && !Z.noSave) setTimeout(() => toast('Welcome! Tap Shop and build your first Bunny habitat.', 'good'), 600);
 })(window.Z);

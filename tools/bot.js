@@ -70,12 +70,13 @@
             for (let i = x; i < x + o.p.w && okw; i++) for (let j = y; j < y + o.p.h; j++) {
               if (!Z.unlocked(i, j) || (o.p.zone === 'ocean') !== Z.isWater(i)) { okw = false; break; }
               const r = Z.objectAt(i, j); if (!r) continue;
-              if (r.k !== 'hab' || Z.SP[r.o.sp].hybrid || Z.SP[r.o.sp].lvl >= o.p.lvl - 2) { okw = false; break; }
+              const rp = Z.SP[r.o.sp], repeated = Z.repeatMult(s, r.o.sp) < 1, newSp = !Z.count(s, o.p.id);
+              if (r.k !== 'hab' || rp.hybrid || !(rp.lvl < o.p.lvl - 2 || (repeated && newSp && rp.lvl < o.p.lvl))) { okw = false; break; }
               occ.add(r.o);
             }
             if (okw && (!bestW || occ.size < bestW.size)) bestW = occ;
           }
-          if (bestW && bestW.size <= 4 && !session.sold) { for (const h of bestW) { Z.sell('hab', h.id); mark('sold:' + h.sp); } session.sold = 1; spot = Z.findSpot(o.p.w, o.p.h, o.p.zone); }
+          if (bestW && bestW.size <= 4 && (session.sold || 0) < 2) { for (const h of bestW) { Z.sell('hab', h.id); mark('sold:' + h.sp); } session.sold = (session.sold || 0) + 1; spot = Z.findSpot(o.p.w, o.p.h, o.p.zone); }
         }
         if (!spot) { session.wanted = true; continue; }
         if (Z.buyHabitat(o.p.id, spot.x, spot.y).ok) { did++; done = true; session.buys = (session.buys || 0) + 1; mark('hab:' + o.p.id); }
@@ -90,7 +91,7 @@
           const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
         }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
-        if (up && Z.upgradeHab(up.h.id).ok) { did++; if (up.h.stars === 1 || up.h.stars === 5) session.stars = (session.stars || 0) + 1; continue; }
+        if (up && Z.upgradeHab(up.h.id).ok) { did++; session.ups = (session.ups || 0) + 1; if (up.h.stars === 1 || up.h.stars === 5) session.stars = (session.stars || 0) + 1; continue; }
         break;
       }
     }
@@ -106,7 +107,7 @@
   }
   function expand(zone) {
     const s = Z.S, keys = [];
-    for (let cy = 0; cy < 4; cy++) for (let cx = 0; cx < 6; cx++) {
+    for (let cy = 0; cy < Z.CFG.mapH / Z.CFG.chunk; cy++) for (let cx = 0; cx < Z.CFG.mapW / Z.CFG.chunk; cx++) {
       const k = cx + ',' + cy, inf = Z.chunkInfo(cx, cy);
       if (Z.chunkBuyable(k) && inf.lvl <= s.lvl && (inf.ocean === (zone === 'ocean'))) keys.push([k, inf.cost]);
     }
@@ -128,13 +129,14 @@
         const d = act(ses); steps++; if (d) { busy++; maxIdle = Math.max(maxIdle, t - lastAct); lastAct = t; }
         advance(step);
       }
-      if (ses.wanted && !ses.buys) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
+      if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
+      if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0;
       B.log.sessions.push({ at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };
-  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, stuckNoSpace: B.log.stuckNoSpace || 0, sessions: B.log.sessions });
+  B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, sessions: B.log.sessions });
 
   // standard schedule: day 1 = one 20-min first session + 5 x 5-min check-ins; later days 6 x 5-min check-ins (08:00-23:00)
   B.schedule = days => {

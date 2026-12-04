@@ -24,6 +24,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 #goals { position: fixed; left: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 54px); display: flex; flex-direction: column; gap: 6px; z-index: 4; width: min(240px, 60vw); }
 .goal { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; background: rgba(255,248,234,.94); border-radius: 14px; padding: 8px 10px; font-size: 14px; line-height: 1.25; box-shadow: 0 2px 0 rgba(0,0,0,.15); border-left: 5px solid var(--gold); }
+.goal .gp { font-weight: 700; color: var(--teal); white-space: nowrap; }
 .goal small { display: block; color: #8a6a43; font-size: 13px; margin-top: 2px; }
 
 #bar { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; justify-content: center; gap: 10px; z-index: 5; pointer-events: none; }

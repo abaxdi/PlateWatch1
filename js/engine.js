@@ -32,6 +32,8 @@
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
   Z.repeatMult = (s, sp) => Math.max(0.6, 1 - 0.1 * (s.habs.filter(h => h.sp === sp).length - 1));
   Z.habCost = sp => Math.round(Z.SP[sp].cost * C.habPriceMult);
+  // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
+  Z.penFee = sp => Math.round(Z.SP[sp].cost * (Z.SP[sp].hybrid ? C.habPriceMult : C.habPriceMult - 1));
   Z.isWater = x => x >= C.oceanX;
   Z.chunkOf = (x, y) => Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk);
   Z.unlocked = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && Z.S.chunks.includes(Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk));
@@ -102,9 +104,10 @@
     if (!free && (p.hybrid || p.lvl > s.lvl)) return no('Locked');
     if (free && !(s.inv[sp] > 0)) return no('None to place');
     if (!Z.canPlace(x, y, p.w, p.h, p.zone)) return no("Can't build there");
-    if (!free) { const e = pay(Z.habCost(sp)); if (e) return no(e); }
-    else s.inv[sp]--;
-    const h = { id: s.nextId++, sp, x, y, n: 1, stars: 0, paid: free ? 0 : Z.habCost(sp), last: Z.now() };
+    const cost = free ? Z.penFee(sp) : Z.habCost(sp);
+    { const e = pay(cost); if (e) return no(e); }
+    if (free) s.inv[sp]--;
+    const h = { id: s.nextId++, sp, x, y, n: 1, stars: 0, paid: cost, last: Z.now() };
     if (!s.habs.length && !s.stats.collects) h.last = Z.now() - (p.cyc - 5) * 1000; // first habitat pays in 5s
     s.habs.push(h); clearTrashUnder(x, y, p.w, p.h);
     if (!free) Z.addXp(Math.ceil(Z.habCost(sp) * Z.ECON.xpPerCoinSpent));
@@ -288,15 +291,32 @@
   /* ---------- save ---------- */
   Z.noSave = false;
   Z.save = () => { if (Z.noSave) return; try { localStorage.setItem(Z.SAVE_KEY, JSON.stringify(Z.S)); } catch (e) {} };
+  Z.loadFailed = false;
   Z.load = () => {
-    try {
-      const raw = localStorage.getItem(Z.SAVE_KEY); if (!raw) return false;
-      const s = JSON.parse(raw); if (!s || s.v !== 1) return false;
-      Z.S = Object.assign(Z.newState(), s);
-      for (const h of Z.S.habs) { if (h.stars == null) h.stars = 0; if (h.paid == null) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); }
-      Z.S.stats = Object.assign(Z.newState().stats, s.stats || {});
-      Z.clampClocks(); return true;
-    } catch (e) { return false; }
+    let raw = null;
+    try { raw = localStorage.getItem(Z.SAVE_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {}
+    let s;
+    try { s = JSON.parse(raw); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object' || s.v !== 1 || !Array.isArray(s.habs)) {
+      // never overwrite a save we could not read: stop saving for this page load, keep the backup
+      Z.noSave = true; Z.loadFailed = true; return false;
+    }
+    Z.S = Object.assign(Z.newState(), s);
+    const S = Z.S; let refund = 0;
+    // drop content this version no longer has, refunding what was paid
+    S.habs = (S.habs || []).filter(h => { if (Z.SP[h.sp]) return true; refund += h.paid || 0; return false; });
+    S.decor = (S.decor || []).filter(d => Z.DC[d.t]); // decor cost is not stored; nothing to refund
+    S.builds = (S.builds || []).filter(b => Z.BD[b.t]);
+    for (const b of S.builds) if (b.job && !(Z.SP[b.job.r])) b.job = null;
+    for (const k of Object.keys(S.inv || {})) if (!Z.SP[k]) delete S.inv[k];
+    S.chunks = (S.chunks || []).filter(k => /^\d,\d$/.test(k));
+    if (!Array.isArray(S.goals)) S.goals = [];
+    for (const h of S.habs) { if (h.stars == null) h.stars = 0; if (h.paid == null) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); }
+    if (!(S.coins >= 0)) S.coins = 0; S.coins += refund;
+    S.stats = Object.assign(Z.newState().stats, s.stats || {});
+    Z.clampClocks(); return true;
   };
   Z.reset = () => { Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
   // a device clock moved backwards must not freeze timers

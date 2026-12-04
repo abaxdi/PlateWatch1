@@ -2,7 +2,7 @@
 window.Z = window.Z || {};
 (function (Z) {
   Z.CFG = {
-    tile: 64, mapW: 30, mapH: 20, chunk: 5,
+    tile: 64, mapW: 30, mapH: 25, chunk: 5,
     startCoins: 300, startGems: 10,
     oceanX: 20,                      // tiles with x >= oceanX are water
     startChunks: ['1,1', '2,1', '1,2', '2,2'],
@@ -61,7 +61,7 @@ window.Z = window.Z || {};
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 } },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 2, cyc: 14400, inc: 1800, xp: 32, ground: 'deep',
       art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
-    { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 20, cost: 160000, w: 5, h: 4, cap: 1, cyc: 21600, inc: 3000, xp: 45, ground: 'deep',
+    { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 20, cost: 160000, w: 5, h: 4, cap: 2, cyc: 21600, inc: 3000, xp: 45, ground: 'deep',
       art: { t: 'whale', b: '#4f78a8', l: '#c3d6ea', a: '#3d6491', s: 1.7 } },
     // ---------- hybrids (breeding only) ----------
     { id: 'zonkey', name: 'Zonkey', zone: 'land', lvl: 5, cost: 1600, w: 3, h: 3, cap: 3, cyc: 1800, inc: 220, xp: 8, ground: 'savanna', hybrid: 1,
@@ -118,18 +118,18 @@ window.Z = window.Z || {};
   // goals: shown three at a time, in order
   Z.GOALS = [
     { id: 'g1', text: 'Build a Bunny habitat', chk: s => Z.count(s, 'bunny') >= 1, r: { coins: 50, xp: 12 } },
-    { id: 'g2', text: 'Collect coins 2 times', chk: s => s.stats.collects >= 2, r: { coins: 60, xp: 12 } },
-    { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, r: { coins: 40, xp: 4 } },
+    { id: 'g2', text: 'Collect coins 2 times', chk: s => s.stats.collects >= 2, prog: s => [s.stats.collects, 2], r: { coins: 60, xp: 12 } },
+    { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck pond', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 6 } },
-    { id: 'g5', text: 'Clean up 3 pieces of litter', chk: s => s.stats.trash >= 3, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Have 4 bunnies', chk: s => Z.count(s, 'bunny') >= 4, r: { coins: 120, xp: 10 } },
+    { id: 'g5', text: 'Clean up 3 pieces of litter', chk: s => s.stats.trash >= 3, prog: s => [s.stats.trash, 3], r: { coins: 60, gems: 1 } },
+    { id: 'g6', text: 'Have 4 bunnies', chk: s => Z.count(s, 'bunny') >= 4, prog: s => [Z.count(s, 'bunny'), 4], r: { coins: 120, xp: 10 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, r: { coins: 150, gems: 1 } },
     { id: 'g8', text: 'Build a Penguin habitat', chk: s => Z.count(s, 'penguin') >= 1, r: { coins: 250, xp: 15 } },
     { id: 'g9', text: 'Expand your zoo', chk: s => s.chunks.length > 4, r: { coins: 200, gems: 1 } },
     { id: 'g10', text: 'Build the Nursery', chk: s => s.builds.some(b => b.t === 'nursery'), r: { coins: 300, xp: 20 } },
     { id: 'g11', text: 'Breed a baby animal', chk: s => s.stats.bred >= 1, r: { coins: 400, gems: 2 } },
     { id: 'g12', text: 'Build a Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
-    { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, r: { coins: 600, gems: 1 } },
+    { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', text: 'Build a Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
     { id: 'g16', text: 'Open Coral Bay (ocean)', chk: s => s.chunks.some(k => +k.split(',')[0] >= 4), r: { coins: 3000, gems: 3 } },
@@ -140,14 +140,15 @@ window.Z = window.Z || {};
     { id: 'g21', text: 'Build an Orca tank', chk: s => Z.count(s, 'orca') >= 1, r: { coins: 15000, gems: 4 } },
     { id: 'g23', text: 'Give a habitat its first star', chk: s => Z.totalStars(s) >= 1, r: { coins: 2000, gems: 2 } },
     { id: 'g24', text: 'Build a Giraffe habitat', chk: s => Z.count(s, 'giraffe') >= 1, r: { coins: 5000, gems: 2 } },
-    { id: 'g25', text: 'Own 12 different animals', chk: s => new Set(s.habs.map(h => h.sp)).size >= 12, r: { coins: 8000, gems: 3 } },
+    { id: 'g25', text: 'Own 12 different animals', chk: s => new Set(s.habs.map(h => h.sp)).size >= 12, prog: s => [new Set(s.habs.map(h => h.sp)).size, 12], r: { coins: 8000, gems: 3 } },
     { id: 'g26', text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
-    { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, r: { coins: 15000, gems: 3 } },
+    { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
     { id: 'g28', text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
     { id: 'g22', text: 'Welcome a Blue Whale', chk: s => Z.count(s, 'whale') >= 1, r: { coins: 40000, gems: 10 } },
+    { id: 'g33', text: 'Grow a whale pod (2 Blue Whales)', chk: s => Z.count(s, 'whale') >= 2, prog: s => [Z.count(s, 'whale'), 2], r: { coins: 80000, gems: 5 } },
     { id: 'g29', text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
-    { id: 'g30', text: 'Own every animal (21)', chk: s => new Set(s.habs.map(h => h.sp)).size >= 21, r: { coins: 100000, gems: 10 } },
-    { id: 'g31', text: 'Reach 40 habitat stars', chk: s => Z.totalStars(s) >= 40, r: { coins: 200000, gems: 10 } },
+    { id: 'g30', text: 'Own every animal (21)', chk: s => new Set(s.habs.map(h => h.sp)).size >= 21, prog: s => [new Set(s.habs.map(h => h.sp)).size, 21], r: { coins: 100000, gems: 10 } },
+    { id: 'g31', text: 'Reach 40 habitat stars', chk: s => Z.totalStars(s) >= 40, prog: s => [Z.totalStars(s), 40], r: { coins: 200000, gems: 10 } },
     { id: 'g32', text: 'Make a 5-star Blue Whale lagoon', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 5), r: { coins: 500000, gems: 20 } },
   ];
 })(window.Z);

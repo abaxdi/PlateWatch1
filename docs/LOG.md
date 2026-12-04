@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 3 — 2026-12-04 — PLAN (chair)
+- Council: Econ 5 · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5 = avg 5.33 (cycle 2: 5.00). Up.
+- Picks:
+  1. [QA #1, #2] Save safety: back up raw save, never overwrite a save that failed to load, drop+refund unknown species/decor/buildings;
+     fixture smoke test. Pen fee when a Nursery baby starts a NEW habitat (0.5× cost; hybrids 1.5× cost) — breeding was a 6× cheaper habitat.
+  2. [Econ #1–3, Advocate #1] stuck_no_space: the 6×4 map runs out at L18. Add a 5th chunk row (mapH 20→25: +4 land, +2 sea),
+     flatten land/sea price growth (sweep), whale cap 1→2, bot may replace repeated species; star spend counts as spending.
+  3. [FTUE #1–2, Art #3c] Phone start zoom 1.0 on the starter plot; shop previews scale to card size; goals show progress (1/2).
+- Revert rules: day-1 pacing targets (level2_min, level5_min, nursery_h, first_session_max_idle_s) stay PASS; whale_h 150–336;
+  final_level 19–24; js_errors 0; smoke 0. If pick 2 moves level10_h/ocean_open_h out of band, retune by sweep or revert it.
+
 ## Cycle 2 — 2026-12-04 — phone fixes, anti-monoculture, ocean art
 - Council: Econ 5 · Loop 5 · Art 5 · FTUE 4 · QA 6 · Advocate 5 = avg 5.00 (cycle 1: 5.33). One drop; a second drop in a row triggers a stabilise cycle.
 - Picks:

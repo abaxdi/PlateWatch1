@@ -9,7 +9,7 @@
     cv = canvas; c = cv.getContext('2d');
     const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
     new ResizeObserver(fit).observe(cv); fit();
-    R.cam.z = W < 600 ? .62 : 1; R.centerOn(10 * T, 10 * T);
+    R.cam.z = 1; R.centerOn(10 * T, 10 * T); // phones too: the first animals must be readable; pinch out to see more
     if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
     input(); requestAnimationFrame(loop);
   };

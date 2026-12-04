@@ -409,7 +409,7 @@
     const c = cv.getContext('2d'), d = window.devicePixelRatio || 1, W = cv.clientWidth || 72, H = cv.clientHeight || 72;
     cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
     if (kind === 'sp') {
-      const sp = Z.SP[id], sc = Math.min(1, 1.25 / Math.max(.6, sp.art.s));
+      const sp = Z.SP[id], sc = Math.min(1.8, Math.max(.7, 1 / sp.art.s)); // every animal fills its card, small ones included
       if (sp.zone === 'ocean') { ellNo(c, W / 2, H * .72, W * .45, H * .16, '#bfe6f5'); }
       A.animal(c, sp.art, W / 2 - (sp.art.t === 'quad' ? W * .06 : 0), H * .78, H * .34 * sc, 0, 1, false);
     } else if (kind === 'decor') { const dd = Z.DC[id], T = Math.min(W, H) / Math.max(dd.w, dd.h) * .85; A.decor(c, id, W / 2 - dd.w * T / 2, H / 2 - dd.h * T / 2 + T * .05, T, 0); }
