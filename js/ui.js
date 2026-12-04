@@ -110,7 +110,7 @@
     if (d.menu) return menu();
     if (d.wild) return wildPanel();
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
-    if (d.buyDecor) { R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
+    if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
     if (d.upgrade) { const r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else toast('Habitat now has ' + r.stars + ' star' + (r.stars > 1 ? 's' : '') + '!', 'gold'); return sheetRefresh && sheetRefresh(); }
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); else toast('New animal added!', 'good'); return sheetRefresh && sheetRefresh(); }
@@ -146,7 +146,7 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
@@ -313,7 +313,7 @@
     const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
     const room = sp && Z.S.habs.find(h => h.sp === sp.id && h.n < Z.habCap(h));
     const own = sp && (/\bstar/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);
-    if (own) { R.selected = own; R.centerOn((own.x + own.w / 2) * T, (own.y + own.h / 2) * T); habPanel(own); const b = $('#sheetBody [data-add]'); if (b && !/\bstar/.test(txt)) b.classList.add('pulse'); }
+    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } habPanel(own); const b = $('#sheetBody [data-add]'); if (b && !/\bstar/.test(txt)) b.classList.add('pulse'); }
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }

@@ -34,6 +34,14 @@ await page.mouse.click(hab.x, hab.y); await page.waitForTimeout(300);
 check('tap habitat (not ready) opens panel', await page.isVisible('#sheet'));
 await page.screenshot({ path: path.join(shots, '03-habitat-panel.png') });
 await page.click('.x'); await page.waitForTimeout(150);
+// every goal's tap route keeps the camera a real number (cycle 12: a pen goal set it to NaN and blanked the world)
+const goalRoutes = await page.evaluate(() => { const ag = Z.activeGoals, bad = [], cam0 = { ...Z.R.cam };
+  for (const g of Z.GOALS) { Z.activeGoals = () => [g]; const el = document.querySelector('#goals'), b = document.createElement('button'); b.className = 'goal'; b.dataset.goal = g.id; el.appendChild(b);
+    try { b.click(); } catch (e) { bad.push(g.id + ':' + e.message); } b.remove();
+    if (!isFinite(Z.R.cam.x) || !isFinite(Z.R.cam.y)) bad.push(g.id + ':camera'); Object.assign(Z.R.cam, cam0); const x = document.querySelector('#sheet .x'); if (x && document.querySelector('#sheet').offsetParent) x.click(); }
+  Z.activeGoals = ag; return bad; });
+check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goalRoutes.join(', ') + ')' : ''), goalRoutes.length === 0);
+await page.waitForTimeout(150);
 
 // ---------- 2. mobile layout ----------
 const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });

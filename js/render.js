@@ -20,6 +20,7 @@
   };
   R.centerOn = (wx, wy) => { const p = P(wx, wy); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; R.clampCam(); };
   R.clampCam = () => {
+    if (!isFinite(R.cam.x) || !isFinite(R.cam.y) || !(R.cam.z > 0)) { console.error('camera was not a number; reset'); R.cam.z = R.cam.z > 0 ? R.cam.z : 1; const p = P(10 * T, 10 * T); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; }
     const z = R.cam.z, m = 2 * T, l = P(0, C.mapH * T).x - m, r = P(C.mapW * T, 0).x + m, b = P(C.mapW * T, C.mapH * T).y + m;
     // a map smaller than the screen is centred instead of pinned to the top-left
     R.cam.x = r - l < W / z ? (l + r) / 2 - W / 2 / z : Math.min(Math.max(R.cam.x, l), r - W / z);
