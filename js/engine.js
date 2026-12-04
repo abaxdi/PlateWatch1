@@ -284,7 +284,7 @@
   // after the fixed list: repeatable "zoo jobs" fill the empty goal slots (no streaks, no timers, rewards scale with the zoo)
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, s.habs.length * 3) },
-    { k: 'star', text: () => 'Add a star to any habitat', stat: s => Z.totalStars(s), n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
+    { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
     { k: 'litter', text: n => 'Clean up ' + n + ' pieces of litter', stat: s => s.stats.trash, n: () => 4 },
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
@@ -344,7 +344,7 @@
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       for (const h of S.habs) {
-        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) S.coins += Z.SP[h.sp].cost * Z.CFG.habPriceMult * Math.pow(2, k + 1); h.stars = Z.maxStars(h); } // refund stars above the tier cap if (!int(h.n) || h.n < 1) h.n = 1; h.n = Math.min(h.n, Z.habCap(h)); if (!num(h.last)) h.last = Z.now();
+        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) S.coins += Z.SP[h.sp].cost * Z.CFG.habPriceMult * Math.pow(2, k + 1); h.stars = Z.maxStars(h); } /* refund stars above the tier cap */ if (!int(h.n) || h.n < 1) h.n = 1; h.n = Math.min(h.n, Z.habCap(h)); if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
