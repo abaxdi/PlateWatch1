@@ -79,10 +79,14 @@
       if (wtr) c.fillStyle = (x + y) % 2 ? '#4fb8e0' : '#55bfe6';
       else c.fillStyle = (x + y) % 2 ? '#8ccd5f' : '#93d266';
       c.fillRect(x * T, y * T, T + .5, T + .5);
-      if (!wtr && ((x * 7 + y * 13) % 5 === 0)) { c.fillStyle = '#7fc155'; c.fillRect(x * T + 18, y * T + 22, 4, 8); c.fillRect(x * T + 24, y * T + 26, 4, 6); }
-      if (wtr && ((x * 5 + y * 3) % 4 === 0)) { c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.beginPath(); const o = Math.sin(t + x + y) * 4; c.arc(x * T + 32 + o, y * T + 32, 9, 3.6, 5.8); c.stroke(); }
+      if (!wtr && z >= .5 && ((x * 7 + y * 13) % 5 === 0)) { c.fillStyle = '#7fc155'; c.fillRect(x * T + 18, y * T + 22, 4, 8); c.fillRect(x * T + 24, y * T + 26, 4, 6); }
       if (!un) { c.fillStyle = wtr ? 'rgba(10,40,70,.45)' : 'rgba(30,50,20,.45)'; c.fillRect(x * T, y * T, T + .5, T + .5); }
     }
+    // waves: one path for all visible water (one stroke instead of one per tile)
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.beginPath();
+    for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
+      const cx = x * T + 32 + Math.sin(t + x + y) * 4, cy = y * T + 32; c.moveTo(cx + 9 * Math.cos(3.6), cy + 9 * Math.sin(3.6)); c.arc(cx, cy, 9, 3.6, 5.8); }
+    c.stroke();
     // shoreline
     c.fillStyle = '#f0d9a0'; c.fillRect(C.oceanX * T - 8, y0 * T, 12, (y1 - y0) * T);
     // locked chunk borders and signs

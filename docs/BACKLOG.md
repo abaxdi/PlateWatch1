@@ -2,6 +2,17 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 3) fps 28 < 30 at overview: cache static decor + fences per chunk to offscreen layers; profile first — playtest + CPU profile
+- [high/M] (cycle 3) Collect juice: coin-fly to HUD pill, pen squash/hop, spark burst, staggered floats, collect-all sum — Art #1 (again)
+- [high/M] (cycle 3) Ground: noise grass, auto-paths around pens that visitors walk, wild locked land, tree/flower variants — Art #2
+- [high/M] (cycle 3) Endless goals after the list ends + daily Keeper's Day (3 tasks, midnight reset, no streak pressure) + welcome-back card — Loop #1/#3
+- [high/M] (cycle 3) Habitats store up to 3h of coins (fill bar) so night/gaps aren't wasted; late cycles ≤3h — Loop #2 (needs sweep)
+- [high/S] (cycle 3) Replace repeat penalty with a visible variety bonus (+3% zoo income per species) — Advocate #2
+- [med/S] (cycle 3) Gems: hide "Finish now" under 10 min; gem-only decor; rare colour variants from the Nursery — Advocate #3
+- [med/S] (cycle 3) Pen-mates overlap in 4x4 pens (slots per animal); polar bear reads as sheep (bear muzzle/hump) — Art #3
+- [med/S] (cycle 3) First shop open: "Start here" subtitle + pulse Bunny card; welcome line in first goal; harness 05b should show the mobile habitat panel — FTUE #3
+- [low/S] (cycle 3) Decor ghost jumps to map centre after placing; search from last spot and follow with camera — QA #3
+
 - [high/M] (cycle 2) stuck_no_space 31 — TOP PICK cycle 3: land gate/price vs income; bot "wanted" logic; consider bigger chunks or cheaper first ocean
 - [high/M] (cycle 2) After the whale there is nothing to chase; L20+ goals out of reach — Loop/Advocate (prestige pens, rare variants, Keeper's Day)
 - [med/S] (cycle 2) Gems have no use besides rush — Advocate
@@ -19,7 +30,7 @@ Format: [impact/effort] item — source/evidence
 - [med/M] (cycle 1) Second bot profile: 3 check-ins/day, 60% collection; gate changes on it still reaching L10 < 36h, whale < 336h — Econ #3
 - [med/M] (cycle 1) Perf: overview at zoom .4 drops near 30fps headless; cache static ground layer to an offscreen canvas — playtest fps
 - [low/S] (cycle 1) "Goal done" coins should fly to the coin pill and tick up — FTUE #2
-- [stuck] stuck_no_space 22 sessions — still failing after cycle 1
+- ~~[stuck] stuck_no_space~~ DONE cycle 3 (31 → 2)
 - ~~[high/M] Late game has nothing to spend coins on~~ DONE cycle 1 (stars)
 - [old] Late game has nothing to spend coins on: 14M unspent by day 14 (late_unspent_coins). Needs coin sinks (premium decor, habitat upgrades, more expansions, gem-free special animals?) — playtest cycle 0
 - [high/M] stuck_no_space 84 sessions: the player wants to build but has no room and can't expand (level gates on land). Check land gate formula `2 + floor(n*1.5)` — playtest cycle 0

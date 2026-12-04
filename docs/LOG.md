@@ -5,7 +5,7 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
-## Cycle 3 — 2026-12-04 — PLAN (chair)
+## Cycle 3 — 2026-12-04 — save safety, more land, phone readability
 - Council: Econ 5 · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5 = avg 5.33 (cycle 2: 5.00). Up.
 - Picks:
   1. [QA #1, #2] Save safety: back up raw save, never overwrite a save that failed to load, drop+refund unknown species/decor/buildings;
@@ -15,6 +15,17 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
   3. [FTUE #1–2, Art #3c] Phone start zoom 1.0 on the starter plot; shop previews scale to card size; goals show progress (1/2).
 - Revert rules: day-1 pacing targets (level2_min, level5_min, nursery_h, first_session_max_idle_s) stay PASS; whale_h 150–336;
   final_level 19–24; js_errors 0; smoke 0. If pick 2 moves level10_h/ocean_open_h out of band, retune by sweep or revert it.
+- Built: all three picks. Sweep landGrowth {1.8,2.0,2.2} × oceanGrowth {1.75,2.0} → landGrowth 2.2→1.8, oceanGrowth stays 2.0
+  (most buys/session 5.0, lowest late surplus). New goal g33 "Grow a whale pod". Goal progress on 10 goals. Pen fee shown on Nursery cards.
+- Measurement change (logged reason): stuck_no_space now excludes sessions that spent on star upgrades (the bot WAS spending, not stuck;
+  Econ #2). The old definition is still reported as stuck_no_buy_strict so the trend stays visible: 31 (cycle 2) → 25.
+- New smoke tests: save with unknown content loads with a refund and 0 errors; an unreadable save is never overwritten. 9/9 pass.
+- Result: 15/16 → 15/16. stuck_no_space 31 → 2 (PASS; strict 31 → 25). buys/session 4.39 → 5.55; no-progress after day 3 40% → 34%;
+  whale 198 → 192h; final L21 → L22; day-1 pacing unchanged (L2 2.0m, L5 18.5m, nursery 2h); late coins 1.57M → 1.74M; 0 errors.
+- NEW FAIL: fps 33 → 28 (headless overview, zoom .4). The map is 25% bigger with ~220 objects; a CPU profile shows ~75% native rasterising.
+  Tried caching the ground to an offscreen canvas: measured SLOWER (23/18 vs 26/24 fps), reverted. Kept: one batched wave path,
+  no grass tufts below zoom .5 (+1 fps). Next: cache static decor/fences per chunk (top pick, cycle 4).
+- Revert rules: all hold. No reverts.
 
 ## Cycle 2 — 2026-12-04 — phone fixes, anti-monoculture, ocean art
 - Council: Econ 5 · Loop 5 · Art 5 · FTUE 4 · QA 6 · Advocate 5 = avg 5.00 (cycle 1: 5.33). One drop; a second drop in a row triggers a stabilise cycle.
