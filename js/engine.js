@@ -162,10 +162,10 @@
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
-  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 && Z.ECON.starTiers === 1 ? 4 : top; }; // top-tier animals get ★6 at L19, ★7 at L21
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) : top; }; // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
-  Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(2, (h.stars || 0) + 1));
+  Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + 1)); // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
@@ -312,9 +312,9 @@
   // drop one piece of litter on a free tile near (cx, cy) — used when the litter goal appears, so it can be done right away
   Z.spawnTrashNear = (cx, cy) => {
     const s = Z.S;
-    for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-      const x = Math.round(cx) + dx, y = Math.round(cy) + dy;
-      if (x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !Z.objectAt(x, y) && !s.trash.some(t => t.x === x && t.y === y)) { s.trash.push({ id: s.nextId++, x, y, k: 0 }); Z.emit('trash'); return true; }
+    for (const strict of [1, 0]) for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { // strict: 1 tile clear of everything; else any free tile
+      const x = Math.round(cx) + dx, y = Math.round(cy) + 2 + dy; // a bit in front of the screen centre
+      if (x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && (strict ? [-1, 0, 1] : [0]).every(a => (strict ? [-1, 0, 1] : [0]).every(b => !Z.objectAt(x + a, y + b)))) /* on open grass, never under a pen coin bubble */ { s.trash.push({ id: s.nextId++, x, y, k: 0 }); Z.emit('trash'); return true; }
     }
     return false;
   };
@@ -328,7 +328,7 @@
   /* ---------- goals ---------- */
   // after the fixed list: repeatable "zoo jobs" fill the empty goal slots (no streaks, no timers, rewards scale with the zoo)
   const JOBS = [
-    { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, s.habs.length * 3) },
+    { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)) }, // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];

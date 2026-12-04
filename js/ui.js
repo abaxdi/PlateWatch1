@@ -27,7 +27,7 @@
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (!s.trash.length && Z.activeGoals().some(g => g.id === 'g5')) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
-    $('#appeal').textContent = Z.appeal(s) >= Z.appealNeed(s) ? 'Max ' + Z.appealNeed(s) : Z.appeal(s) + '/' + Z.appealNeed(s); // over the cap adds nothing, so don't show 280/264
+    $('#appeal').textContent = '+' + Math.round((Z.incomeMult(s) - 1) * 100) + '% coins' + (Z.appeal(s) >= Z.appealNeed(s) ? ' max' : ''); // what appeal does, not a half-full bar (Advocate c14)
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);

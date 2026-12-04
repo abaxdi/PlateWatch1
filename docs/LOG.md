@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 15 — 2026-12-04 — build cycle from the c14 council backlog (decor, stars, litter, jobs)
+- Council: none this cycle (c14 council is under an hour old); picks are its top unbuilt items.
+- Picks:
+  1. [Advocate #1] "No decor bought d3–14" was a bot bug: it always picked the 120-gem statue it couldn't afford. Bot now
+     filters by gems; heart pill shows what appeal does ("+50% coins max") instead of "161/336".
+  2. [Econ #1] Late ★6/★7 only for animals of lvl ≥ 10; top animals (lvl ≥ 16) stars cost ×1.75 per step instead of ×2
+     (sweep 3 seeds: final L22–23, whale 171–177h).
+  3. [FTUE #1] Litter spawns 2 tiles in front of the screen centre with a 1-tile clear margin (never under a coin bubble), else any free tile.
+  4. Seen in c15 screenshot: zoo job "Collect coins 156 times" → capped at 60 (1–2 check-ins).
+- Revert rules: all 20 targets; final ≤ 24; whale ≥ 150h.
+- Result: 20/20. whale 180 → 171h; final L22 → 23; no-progress 29 → 28%; jobs done 52 → 83; rares 7 → 12; unspent 0.45 → 0.55M; fps_z1 40 → 41.
+- Reverts: none.
+
 ## Cycle 14 — 2026-12-04 — close-zoom perf, tank taps, herd layout, late goal slots
 - Council (on the cycle-13 build): Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 5 → avg 6.00 (c13 5.50).
 - Picks:

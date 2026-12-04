@@ -103,7 +103,7 @@
     if (goalTxt.includes('tree') && s.coins >= Z.DC.tree.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('tree', sp.x, sp.y).ok) did++; }
     if (goalTxt.includes('bench') && s.coins >= Z.DC.bench.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('bench', sp.x, sp.y).ok) did++; }
     // decor with spare change (keeps ~10% of wallet)
-    const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1).sort((a, b) => b.appeal / (b.w * b.h) - a.appeal / (a.w * a.h) || b.appeal / b.cost - a.appeal / a.cost)[0];
+    const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1 && (d.gems || 0) <= s.gems) /* gem decor only when the gems are there (c14: it always picked the 120-gem statue and bought nothing for 11 days) */.sort((a, b) => b.appeal / (b.w * b.h) - a.appeal / (a.w * a.h) || b.appeal / b.cost - a.appeal / a.cost)[0];
     if (dec && Z.appeal(s) < Z.appealNeed(s)) { const sp = Z.findSpot(dec.w, dec.h, 'land'); if (sp && Z.buyDecor(dec.id, sp.x, sp.y).ok) did++; }
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet)
     if (s.lvl >= Z.FUND_LVL) {

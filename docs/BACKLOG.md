@@ -2,8 +2,8 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/S] (cycle 14) Appeal need = 6×habs, so decor stops paying; no decor bought d3–14; base it on land owned, pill shows "+24% coins" — Advocate #1
-- [high/S] (cycle 14) Late stars go to cheap obsolete pens; whale ★3 1.92M unreachable; ★6/★7 only lvl ≥ 11, cost base 1.75 for lvl ≥ 16 — Econ #1
+- DONE c15: [high/S] (cycle 14) Appeal need = 6×habs, so decor stops paying; no decor bought d3–14; base it on land owned, pill shows "+24% coins" — Advocate #1
+- DONE c15: [high/S] (cycle 14) Late stars go to cheap obsolete pens; whale ★3 1.92M unreachable; ★6/★7 only lvl ≥ 11, cost base 1.75 for lvl ≥ 16 — Econ #1
 - [med/S] (cycle 14) Income/tile dips at elephant and shark; caps elephant 3→4, shark 2→3, orca 2→3 — Econ #2
 - [med/S] (cycle 14) landCap 1.5M → 5M + 21-day targets (stuck ≤ 8, zero_buy d15–21 ≤ 40) — Econ #3
 - [high/M] (cycle 14) Wild projects in instalments (chip in 50% of wallet, progress bar) + a decor reward per project — Loop #2 / Advocate #2
@@ -11,7 +11,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (cycle 14) Retire starter pens from L10 (100% refund) — Advocate #3
 - [med/S] (cycle 14) Size order: giraffe 1.25, polar bear 1.05, panda .78, kangaroo .78 — Art #2
 - [med/S] (cycle 14) Sea animals dive (alpha .45, lower) in turns; mixed facing — Art #3
-- [med/S] (cycle 14) Litter spawns under the first pen's coin bubble; keep it 1 tile clear of objects — FTUE #1
+- DONE c15: [med/S] (cycle 14) Litter spawns under the first pen's coin bubble; keep it 1 tile clear of objects — FTUE #1
 - [med/S] (cycle 14) 390px: put a doable goal first, not "Collect coins" — FTUE #2
 - [med/S] (cycle 14) Mobile dpr 2 z1 = 20 fps; add fps_mobile_z1 report — QA #1
 - DONE c14: sea animals sized to their tanks (no overhang)
