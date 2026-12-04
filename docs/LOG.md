@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 12 — 2026-12-04 — sea animals in tanks on land, Conservation Centre, iso buildings
+- Picks (user direction + cycle-11 council backlog):
+  1. [User] Sea animals live in glass tanks on land (stone base, glass walls, tiled rim, water + coral inside). No sea plots:
+     the map is all land (oceanX 20 → 30), the sea is scenery past the edge. Shop tab "Coral Bay" → "Aquarium". Goals: g16
+     "Own 8 plots of land"; lagoon → tank. ocean_open_h now = first seal tank. landGrowth 1.8 → 1.5 (sweep 1.5/1.6/1.8 × 2 seeds).
+  2. [Econ c11 #2] Conservation Centre (L20, 400k): 3 projects at .25/.5/1 × one round of zoo income, XP only; goals g39–g42
+     (build, fund 3/10/25). First pricing used a daily-income model 6× what players hold → 0 donations; fixed.
+  3. [Art c11 #3] Iso Nursery and Conservation Centre buildings (walls, hip roof, door, windows) replace the flat sticker.
+- Revert rules: all 20 targets; 21-day peak coins ≤ 3M; stuck_no_space ≤ 5.
+- Result: 20/20. whale 180 → 180h; final L22; unspent 0.93 → 0.82M; fps .4 42 → 38; fps_z1 31; ocean (seal) 27h.
+  21-day sweeps: peak coins d15–21 3.0–3.6M → 1.08–1.12M; projects funded 25–33; final L24. 14-day 3 seeds: whale 177/183/195h, L22.
+- New report-only sweep columns: peak15-21, gems, funds.
+
 ## Cycle 11 — 2026-12-04 — goal dead end, ocean lagoons, crossbreed storage, gem decor
 - Council (6 seats): Econ 6 · Loop 5 · Art 6 · FTUE 5 · QA 6 · Advocate 5 → avg 5.50 (c9 5.67).
 - Picks:
