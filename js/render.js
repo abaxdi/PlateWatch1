@@ -116,6 +116,22 @@
     }
   }
   // the 4 inset corners of a pen in iso px: top (x0,y0), right (x1,y0), bottom (x1,y1), left (x0,y1)
+  // a tank's back rail and front wall, baked once per size and zoom step (big translucent fills are costly to redraw every frame)
+  const TKC = new Map();
+  function tankPart(o, front) {
+    const sc = Z.art.step(R.cam.z * dpr), k = o.w + '|' + o.h + '|' + front + '|' + sc, m = T * .2, top = TANK_H + T * .3;
+    const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
+    let e = TKC.get(k);
+    if (!e) {
+      if (bakeBudget <= 0) return false; bakeBudget--;
+      const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
+      const g = cvs.getContext('2d'); g.setTransform(sc, 0, 0, sc, ox * sc, oy * sc);
+      const prev = c; c = g; const pc = penCorners(0, 0, o.w, o.h);
+      try { if (front) { fenceEdge(pc.left, pc.bottom, o.w, 'front'); fenceEdge(pc.bottom, pc.right, o.h, 'front'); } else { fenceEdge(pc.left, pc.top, o.h, true); fenceEdge(pc.top, pc.right, o.w, true); } } finally { c = prev; }
+      if (TKC.size > 200) TKC.delete(TKC.keys().next().value); TKC.set(k, e = cvs);
+    }
+    const q = P(o.x * T, o.y * T); c.drawImage(e, q.x - ox, q.y - oy, bw, bh); return true;
+  }
   function penCorners(x, y, w, h) {
     const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
     return { top: P(x0, y0), right: P(x1, y0), bottom: P(x1, y1), left: P(x0, y1) };
@@ -256,10 +272,10 @@
     const items = [];
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
-      items.push({ y: pc.top.y, f: () => { fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
+      items.push({ y: pc.top.y, f: () => { if (oc && tankPart(o, false)) return; fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
       const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
-        fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf);
+        if (!(oc && tankPart(o, true))) { fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf); }
         const st = o.o.stars || 0; if (!st) return;
         const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
