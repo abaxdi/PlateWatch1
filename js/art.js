@@ -529,6 +529,8 @@
     L = Math.max(1, T * .03);
     // the Nursery is an open animal-care yard, not a house: straw patch, low wooden fence, a thatched shelter on posts, a baby-bottle sign
     const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
+    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animal(c, sp.art, bx, byy, T * .34, 0, 1, false);
+      const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); return; }
     if (id === 'nursery') {
       const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh]; // (u,v) in [0,1]^2 across the footprint; (1,1) = front corner
       const dia = (u0, v0, u1, v1) => [...D(u0, v0), ...D(u1, v0), ...D(u1, v1), ...D(u0, v1)];
@@ -550,14 +552,24 @@
         poly(c, [lx, ly - ph, fx, fy - ph, ax2, ay2 - rh], '#d9a84e'); poly(c, [fx, fy - ph, rx2, ry - ph, ax2, ay2 - rh], '#b98a36');
         c.strokeStyle = 'rgba(120,80,20,.45)'; c.lineWidth = Math.max(1, T * .02); for (let k = 1; k < 4; k++) { const f = k / 4; c.beginPath(); c.moveTo(lx + (fx - lx) * f, ly - ph + (fy - ly) * f); c.lineTo(ax2, ay2 - rh); c.stroke(); c.beginPath(); c.moveTo(fx + (rx2 - fx) * f, fy - ph + (ry - fy) * f); c.lineTo(ax2, ay2 - rh); c.stroke(); }
         ell(c, ax2, ay2 - rh + T * .02, T * .16, T * .16, '#ffffff'); c.fillStyle = '#e91e63'; c.font = 'bold ' + Math.round(T * .2) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♥', ax2, ay2 - rh + T * .03); }
-      // the baby being bred sleeps in the straw; a "z" floats up
-      if (busy) { const sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) Z.art.animal(c, sp.art, bx, byy, T * .34, 0, 1, false);
+      // the baby being bred sleeps in the straw; a "z" floats up (drawn live by buildingCached)
+      if (busy && !A.baking) { const sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) Z.art.animal(c, sp.art, bx, byy, T * .34, 0, 1, false);
         const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); }
       // baby-bottle sign at the front-left
       { const [sx, sy] = D(.15, .95); rr(c, sx - T * .025, sy - T * .55, T * .05, T * .55, 2, '#8a5a2e'); ell(c, sx, sy - T * .62, T * .16, T * .16, '#fffaf0');
         rr(c, sx - T * .05, sy - T * .66, T * .1, T * .14, 3, '#cfe9ff'); rr(c, sx - T * .055, sy - T * .7, T * .11, T * .04, 2, '#f48fb1'); ellNo(c, sx, sy - T * .73, T * .03, T * .03, '#f48fb1'); }
       fence([0, 1], [1, 1], 4); fence([1, 1], [1, 0], 4);
     }
+  };
+  // buildings are baked once per size/zoom step; only the moving bits (the sleeping baby) are drawn each frame
+  const BGC = new Map();
+  A.buildingCached = (c, id, x, y, T, t, busy, px) => {
+    const sc = step(px), k = id + '|' + T + '|' + sc; let e = BGC.get(k);
+    if (!e) { const mx = T * .3, my = T * 1.4, cv = document.createElement('canvas'); cv.width = Math.ceil((2 * T + mx * 2) * sc); cv.height = Math.ceil((2 * T + my + T * .3) * sc);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.baking = true; try { A.building(g, id, mx, my, T, 0, null); } finally { A.baking = false; }
+      const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; if (BGC.size > 40) BGC.clear(); BGC.set(k, e); }
+    c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
+    if (busy && id === 'nursery') A.building(c, 'nursery:baby', x, y, T, t, busy);
   };
   A.trash = (c, k, x, y, T, t) => {
     L = Math.max(1, T * .025); const cx = x + T / 2, cy = y + T * .62, b = Math.sin(t * 3 + k) * T * .02;

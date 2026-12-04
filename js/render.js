@@ -117,21 +117,26 @@
     }
   }
   // the 4 inset corners of a pen in iso px: top (x0,y0), right (x1,y0), bottom (x1,y1), left (x0,y1)
-  // a tank's back rail and front wall, baked once per size and zoom step (big translucent fills are costly to redraw every frame)
+  // a whole tank (raised water floor + back rail + front wall) baked into ONE image per tank and zoom step:
+  // three big mostly-transparent images per tank cost ~10 fps at zoom 1
   const TKC = new Map();
-  function tankPart(o, front) {
-    const sc = Z.art.step(R.cam.z * dpr), k = o.w + '|' + o.h + '|' + front + '|' + sc, m = T * .2, top = TANK_H + T * .3;
+  function tankFull(sp, o) {
+    const sc = Z.art.step(R.cam.z * dpr), k = o.o.id + '|' + sp.id + '|' + o.w + '|' + o.h + '|' + sc, m = T * .2, top = TANK_H + T * .3;
     const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
     let e = TKC.get(k);
     if (!e) {
-      if (bakeBudget <= 0) return false; bakeBudget--;
-      const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
-      const g = cvs.getContext('2d'); g.setTransform(sc, 0, 0, sc, ox * sc, oy * sc);
-      const prev = c; c = g; const pc = penCorners(0, 0, o.w, o.h);
-      try { if (front) { fenceEdge(pc.left, pc.bottom, o.w, 'front'); fenceEdge(pc.bottom, pc.right, o.h, 'front'); } else { fenceEdge(pc.left, pc.top, o.h, true); fenceEdge(pc.top, pc.right, o.w, true); } } finally { c = prev; }
-      if (TKC.size > 200) TKC.delete(TKC.keys().next().value); TKC.set(k, e = cvs);
+      if (bakeBudget <= 0) { e = ANY.get('t' + o.o.id); if (!e) { isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); return; } }
+      else { bakeBudget--;
+        const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
+        const g = cvs.getContext('2d'), pc = penCorners(0, 0, o.w, o.h);
+        g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, ox * sc, (oy - TANK_H) * sc); Z.art.habitat(g, sp, 0, 0, o.w, o.h, T, 0, o.o.id); // the floor, raised
+        g.setTransform(sc, 0, 0, sc, ox * sc, oy * sc);
+        const prev = c; c = g;
+        try { fenceEdge(pc.left, pc.top, o.h, true); fenceEdge(pc.top, pc.right, o.w, true); fenceEdge(pc.left, pc.bottom, o.w, 'front'); fenceEdge(pc.bottom, pc.right, o.h, 'front'); } finally { c = prev; }
+        if (TKC.size > 150) TKC.delete(TKC.keys().next().value); TKC.set(k, e = cvs); anySet('t' + o.o.id, cvs);
+      }
     }
-    const q = P(o.x * T, o.y * T); c.drawImage(e, q.x - ox, q.y - oy, bw, bh); return true;
+    const q = P(o.x * T, o.y * T); c.drawImage(e, q.x - ox, q.y - oy, bw, bh);
   }
   function penCorners(x, y, w, h) {
     const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
@@ -251,7 +256,7 @@
     }
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
-    upright(); for (const o of habs) isoHab(Z.SP[o.o.sp], o.x, o.y, o.w, o.h, o.o.id); ground(); // land and ocean floors are both baked
+    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); else isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground(); // floors baked; a tank is one image with its walls
     for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
     const PL = R.placing; let okp = false;
     if (PL && PL.x != null) {
@@ -273,10 +278,10 @@
     const items = [];
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
-      items.push({ y: pc.top.y, f: () => { if (oc && tankPart(o, false)) return; fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
+      if (!oc) items.push({ y: pc.top.y, f: () => { fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
       const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
-        if (!(oc && tankPart(o, true))) { fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf); }
+        if (!oc) { fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf); }
         const st = o.o.stars || 0; if (!st) return;
         const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
@@ -306,17 +311,15 @@
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
         items.push({ y: q.y, f: () => { draw();
-          const wl = ay - sizeA * .22; // water line on the body: everything below it is under water
-          c.save(); c.beginPath(); c.moveTo(pc.top.x, pc.top.y - TANK_H); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip();
-          c.fillStyle = 'rgba(45,150,210,.55)'; c.fillRect(ax - sizeA * 2.5, wl, sizeA * 5, sizeA * 2);
-          c.restore();
-          c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ax, wl, sizeA * (.55 + .05 * Math.sin(t * 2 + seed)), sizeA * .12, 0, 0, Math.PI * 2); c.stroke(); } });
+          const wl = ay - sizeA * .22; // water line on the body: the lower body is tinted as if under water
+          c.fillStyle = 'rgba(45,150,210,.5)'; c.beginPath(); c.ellipse(ax, wl + sizeA * .18, sizeA * .78, sizeA * .26, 0, 0, Math.PI * 2); c.fill();
+          if (R.cam.z >= .6) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ax, wl, sizeA * (.55 + .05 * Math.sin(t * 2 + seed)), sizeA * .12, 0, 0, Math.PI * 2); c.stroke(); } } });
       }
     }
 
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
     for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
-    for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.building(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null) }); }
+    for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
     for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitor(c, v, q.x, q.y, T * 1.1, t) }); }
     if (PL && PL.x != null) { const q = P((PL.x + PL.w / 2) * T, (PL.y + PL.h / 2) * T); items.push({ y: 1e9, f: () => {
