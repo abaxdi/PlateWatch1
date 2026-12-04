@@ -141,7 +141,7 @@
     if (P.kind === 'build') r = Z.buyBuilding(P.build, P.x, P.y);
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
-    R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f');
+    R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
     if (P.kind === 'decor' && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
     cancelPlace();
   };

@@ -50,7 +50,7 @@ window.Z = window.Z || {};
     { id: 'elephant', name: 'Elephant', zone: 'land', lvl: 11, cost: 15000, w: 4, h: 4, cap: 3, cyc: 7200, inc: 700, xp: 18, ground: 'dirt',
       art: { t: 'quad', b: '#9aa3ab', l: '#c3cad0', a: '#6b747c', ears: 'fan', trunk: 1, chunky: 1, s: 1.35 } },
     { id: 'polarbear', name: 'Polar Bear', zone: 'land', lvl: 13, cost: 24000, w: 4, h: 4, cap: 3, cyc: 10800, inc: 1000, xp: 22, ground: 'snow',
-      art: { t: 'quad', b: '#f3f1ea', l: '#ffffff', a: '#2b2b2b', ears: 'round', chunky: 1, s: 1.2 } },
+      art: { t: 'quad', b: '#efe6cf', l: '#fbf6e8', a: '#2b2b2b', ears: 'round', chunky: 1, bear: 1, s: 1.2 } },
     // ---------- ocean (Coral Bay) ----------
     { id: 'seal', name: 'Seal', zone: 'ocean', lvl: 10, cost: 6000, w: 3, h: 3, cap: 3, cyc: 3600, inc: 380, xp: 12, ground: 'water',
       art: { t: 'seal', b: '#7d8a96', l: '#b6c2cc', a: '#3b4650', s: 0.9 } },

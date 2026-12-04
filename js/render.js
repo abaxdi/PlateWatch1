@@ -31,8 +31,10 @@
   // where a pen's coin bubble sits (iso px): above the pen's back corner
   R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); return { x: q.x, y: q.y - K2 * (p.w + p.h) * T / 2 - 8 }; };
 
-  const floatIso = (x, y, text, color, icon, delay) => R.fx.push({ wx: x, wy: y, text, color, icon, t0: performance.now() + (delay || 0) });
-  R.float = (wx, wy, text, color, icon, delay) => { const p = P(wx, wy); floatIso(p.x, p.y - 30, text, color, icon, delay); };
+  const floatIso = (x, y, text, color, icon, delay, big) => { const t0 = performance.now() + (delay || 0); // floats near each other stack 28px apart
+    const n = R.fx.filter(f => Math.abs(f.t0 - t0) < 500 && Math.abs(f.wx - x) < 40 && Math.abs(f.wy0 - y) < 40).length;
+    R.fx.push({ wx: x, wy0: y, wy: y - n * 28, text, color, icon, t0, big }); };
+  R.float = (wx, wy, text, color, icon, delay, big) => { const p = P(wx, wy); floatIso(p.x, p.y - 30, text, color, icon, delay, big); };
   // collect feedback: animals hop, the coin bubble pops into sparks
   R.collected = (o, coins, xp) => { const b = R.bubble(o.o); R.bump[o.o.id] = performance.now(); R.pops.push({ x: b.x, y: b.y, t0: performance.now() });
     floatIso(b.x, b.y + 6, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) floatIso(b.x, b.y + 34, '+' + xp + ' XP', '#7fe3ff', null, 220); };
@@ -266,8 +268,9 @@
         items.push({ y: q.y, f: () => live ? Z.art.animal(c, sp.art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, sp.art, ax, ay - bob, sizeA, t + seed, dir)) });
       }
     }
+    const VARD = new Set(['tree', 'flowers', 'bush']);
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
-    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
+    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.building(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, !!o.o.job) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
     for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitor(c, v, q.x, q.y, T * 1.1, t) }); }
@@ -299,8 +302,8 @@
     for (const f of R.fx) {
       if (now < f.t0) continue;
       const k = (now - f.t0) / 1400, y = f.wy - k * 50, pop = 1 + .45 * Math.max(0, 1 - k * 6);
-      c.globalAlpha = 1 - k * k; c.font = 'bold ' + Math.round(22 * pop) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.lineWidth = 5; c.strokeStyle = 'rgba(0,0,0,.45)'; c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
+      c.globalAlpha = 1 - k * k; c.font = 'bold ' + Math.round(22 * pop * (f.big ? 1.3 : 1)) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = f.big ? 7 : 5; c.strokeStyle = f.big ? '#fff' : 'rgba(0,0,0,.45)'; if (f.big) { c.strokeText(f.text, f.wx + 10, y); c.lineWidth = 3; c.strokeStyle = 'rgba(0,0,0,.35)'; } c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
       if (f.icon === 'coin') Z.art.coin(c, f.wx - c.measureText(f.text).width / 2 - 6, y, 10);
       c.globalAlpha = 1;
     }

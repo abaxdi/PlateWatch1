@@ -122,11 +122,13 @@
     const step = mv ? Math.sin(t * 10) : 0, bob = mv ? Math.abs(Math.sin(t * 10)) * u * .05 : Math.sin(t * 2) * u * .015;
     const ch = a.chunky ? 1.18 : 1, dk = A.shade(a.b, -.18);
     shadow(c, u * .95, u * .22);
-    const legH = u * (a.neck ? .75 : .5), legW = u * (a.chunky ? .24 : .16), by = -legH - u * .28 * ch;
+    const legH = u * (a.neck ? .75 : a.bear ? .38 : .5), legW = u * (a.bear ? .3 : a.chunky ? .24 : .16), by = -legH - u * .28 * ch;
     const legC = a.panda ? '#1f1f1f' : null;
     [[-.55, 1, dk], [.4, -1, dk], [-.35, -1, a.b], [.6, 1, a.b]].forEach(([lx, ph, col]) => {
       const sw = step * ph * u * .08;
-      rr(c, lx * u - legW / 2 + sw, -legH - u * .05, legW, legH + u * .05, legW * .4, legC || col);
+      const lc = legC || col, x0 = lx * u + sw, tw = legW * .68, bw = legW * .48, top = by + u * .1; // tapered leg reaching up under the belly
+      poly(c, [x0 - tw, top, x0 + tw, top, x0 + bw, -u * .06, x0 - bw, -u * .06], lc);
+      ell(c, x0 + u * .03, -u * .05, legW * .62, u * .07, A.shade(lc, -.15));
       if (a.legStripes) for (let k = 1; k < 4; k++) rr(c, lx * u - legW / 2 + sw, -legH + k * legH * .22, legW, legH * .07, 0, a.legStripes, false);
       ellNo(c, lx * u + sw, -u * .02, legW * .6, u * .05, a.trunk ? '#e9e4dc' : A.shade(legC || col, -.25));
     });
@@ -163,16 +165,18 @@
       if (a.spots) [[.62, -.55], [.8, -.95], [.72, -1.25]].forEach(([sx, sy]) => ellNo(c, sx * u, by + sy * u, u * .08, u * .07, a.spots));
       c.strokeStyle = a.a; c.lineWidth = u * .08; c.beginPath(); c.moveTo(hx - u * .2, hy + u * .1); c.lineTo(u * .38, by - u * .3); c.stroke();
     }
-    if (a.mane === 'lion') { ell(c, hx - u * .05, hy, u * .55, u * .55, a.a); for (let k = 0; k < 10; k++) { const an = k / 10 * Math.PI * 2; ellNo(c, hx - u * .05 + Math.cos(an) * u * .5, hy + Math.sin(an) * u * .5, u * .14, u * .14, a.a); } }
+    if (a.mane === 'lion') { const pts = []; for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2, rr2 = u * (k % 2 ? .48 : .64); pts.push(hx - u * .05 + Math.cos(an) * rr2, hy + Math.sin(an) * rr2); }
+      poly(c, pts, A.shade(a.a, -.1)); ellNo(c, hx - u * .05, hy, u * .44, u * .44, a.a); }
     if (a.mane === 'small') ell(c, hx - u * .05, hy, u * .44, u * .44, a.a);
     if (a.mane === 'brush') { c.fillStyle = a.a; for (let k = 0; k < 6; k++) { const mx = hx - u * .15 - k * u * .08, my = hy - u * .22 + k * u * .07; poly(c, [mx - u * .05, my + u * .06, mx, my - u * .12, mx + u * .05, my + u * .06], a.a, false); } }
     if (a.mane === 'short' || a.mane === 'stripe') {
       c.strokeStyle = a.a; c.lineWidth = u * .12; c.beginPath(); c.moveTo(hx - u * .1, hy - u * .3); c.quadraticCurveTo(u * .45, by - u * .55, u * .2, by - u * .42); c.stroke();
     }
+    if (a.bear) ell(c, u * .35, by - u * .32, u * .42, u * .3, a.b); // shoulder hump
     const hr = u * (a.chunky ? .4 : .34);
     // ears behind head
     const ear = (ex, ey) => {
-      if (a.ears === 'round') { ell(c, ex, ey, hr * .32, hr * .32, a.panda ? '#1f1f1f' : a.b); ellNo(c, ex, ey, hr * .17, hr * .17, a.panda ? '#1f1f1f' : a.l); }
+      if (a.ears === 'round') { const er = a.bear ? .22 : .32; ell(c, ex, ey, hr * er, hr * er, a.panda ? '#1f1f1f' : a.b); ellNo(c, ex, ey, hr * er * .53, hr * er * .53, a.panda ? '#1f1f1f' : a.l); }
       if (a.ears === 'tall') { poly(c, [ex - hr * .2, ey + hr * .2, ex, ey - hr * .6, ex + hr * .2, ey + hr * .2], a.b); }
       if (a.ears === 'donkey') { ell(c, ex - hr * .05, ey - hr * .45, hr * .22, hr * .72, a.b, -.35); ellNo(c, ex - hr * .05, ey - hr * .42, hr * .1, hr * .5, a.l, -.35); }
       if (a.ears === 'pointy') { poly(c, [ex - hr * .22, ey + hr * .15, ex + hr * .05, ey - hr * .45, ex + hr * .22, ey + hr * .15], a.b); }
@@ -191,12 +195,12 @@
       c.strokeStyle = OUT; c.lineWidth = L; c.stroke();
       poly(c, [hx + hr * .55, hy + hr * .45, hx + hr * .95, hy + hr * .65, hx + hr * .6, hy + hr * .75], '#fffaf0');
     } else {
-      const long = a.ears === 'tall' || a.ears === 'donkey' || a.neck;
+      const long = a.ears === 'tall' || a.ears === 'donkey' || a.neck || a.bear;
       ell(c, hx + hr * (long ? .7 : .55), hy + hr * .3, hr * (long ? .55 : .45), hr * .38, a.l);
-      ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * .13, hr * .1, a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
+      ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * (a.bear ? .2 : .13), hr * (a.bear ? .15 : .1), a.bear ? '#1d1d1d' : a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
     }
     eye(c, hx + hr * .38, hy - hr * .15, hr * .13);
-    ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
+    if (!a.bear) ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
     c.restore();
   };
 
@@ -460,12 +464,13 @@
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
   const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue']);
-  A.decorCached = (c, id, x, y, T, t, px) => {
+  A.decorCached = (c, idv, x, y, T, t, px) => {
+    const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);
-    const d = Z.DC[id], sc = step(px), k = id + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
+    const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
     let e = DGC.get(k);
     if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0, v);
       const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
@@ -477,13 +482,20 @@
     const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0); const b = crop(cv);
     e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height }; DBOX.set(k, e); return e;
   };
-  A.decor = (c, id, x, y, T, t) => {
+  A.decor = (c, id, x, y, T, t, v = 0) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;
-    if (id === 'tree') { ellNo(c, cx, by, T * .32, T * .1, 'rgba(0,0,0,.18)'); rr(c, cx - T * .07, by - T * .45, T * .14, T * .45, 3, '#8b5a2b'); ell(c, cx, by - T * .62, T * .34, T * .3, '#4e9a3a'); ellNo(c, cx - T * .1, by - T * .72, T * .14, T * .1, '#6dbb4f'); }
-    if (id === 'flowers') { ell(c, cx, by - T * .12, T * .36, T * .16, '#6aa84f'); const cols = ['#ff6b8b', '#ffd23f', '#ffffff', '#b084f5', '#ff8a3d']; for (let i = 0; i < 7; i++) ellNo(c, cx + Math.cos(i * 2.4) * T * .24, by - T * .14 + Math.sin(i * 2.4) * T * .08, T * .055, T * .055, cols[i % 5]); }
+    if (id === 'tree') { // 3 variants: size, green, fruit; canopy is a cluster of three blobs
+      const k = [1, .88, 1.12][v], g = ['#4e9a3a', '#3f8a45', '#69a83a'][v], ty = by - T * .62 * k;
+      ellNo(c, cx, by, T * .32 * k, T * .1, 'rgba(0,0,0,.18)'); rr(c, cx - T * .07, by - T * .45 * k, T * .14, T * .45 * k, 3, '#8b5a2b');
+      ell(c, cx, ty - T * .1 * k, T * .26 * k, T * .22 * k, A.shade(g, -.15)); ell(c, cx - T * .14 * k, ty + T * .04 * k, T * .22 * k, T * .19 * k, g); ell(c, cx + T * .14 * k, ty + T * .05 * k, T * .22 * k, T * .19 * k, A.shade(g, .06));
+      ellNo(c, cx - T * .16 * k, ty - T * .02 * k, T * .1 * k, T * .07 * k, A.shade(g, .25)); ellNo(c, cx + T * .02, ty - T * .16 * k, T * .09 * k, T * .06 * k, A.shade(g, .2));
+      if (v === 2) for (const [fx, fy] of [[-.12, .1], [.15, .0], [.02, .14]]) ellNo(c, cx + T * fx, ty + T * fy, T * .035, T * .035, '#e74c5b'); }
+    if (id === 'flowers') { ell(c, cx, by - T * .12, T * .36, T * .16, '#6aa84f'); const cols = ['#ff6b8b', '#ffd23f', '#ffffff', '#b084f5', '#ff8a3d'], nb = [7, 5, 9][v]; for (let i = 0; i < nb; i++) ellNo(c, cx + Math.cos(i * 2.4) * T * .24 * (nb > 7 ? .9 + (i % 2) * .15 : 1), by - T * .14 + Math.sin(i * 2.4) * T * .08, T * .055, T * .055, cols[(i + v * 2) % 5]); }
     if (id === 'bench') { ellNo(c, cx, by, T * .36, T * .08, 'rgba(0,0,0,.18)'); rr(c, cx - T * .34, by - T * .3, T * .68, T * .1, 2, '#b07a45'); rr(c, cx - T * .34, by - T * .48, T * .68, T * .12, 2, '#c58c52'); rr(c, cx - T * .3, by - T * .2, T * .06, T * .2, 1, '#555'); rr(c, cx + T * .24, by - T * .2, T * .06, T * .2, 1, '#555'); }
     if (id === 'lamp') { ellNo(c, cx, by, T * .16, T * .06, 'rgba(0,0,0,.18)'); rr(c, cx - T * .04, by - T * .8, T * .08, T * .8, 2, '#3c4650'); ell(c, cx, by - T * .85, T * .13, T * .13, '#ffe58a'); ellNo(c, cx, by - T * .85, T * .3, T * .3, 'rgba(255,230,120,' + (.12 + .05 * Math.sin(t * 2)) + ')'); }
-    if (id === 'bush') { ellNo(c, cx, by, T * .32, T * .09, 'rgba(0,0,0,.18)'); ell(c, cx, by - T * .25, T * .33, T * .27, '#3f8f3a'); ellNo(c, cx - T * .1, by - T * .35, T * .12, T * .08, '#5aae4c'); ellNo(c, cx + T * .12, by - T * .2, T * .05, T * .05, '#e74c5b'); }
+    if (id === 'bush') { ellNo(c, cx, by, T * .34, T * .09, 'rgba(0,0,0,.18)'); const g = ['#3f8f3a', '#4a9a3e', '#367f3a'][v];
+      ell(c, cx - T * .12, by - T * .22, T * .22, T * .2, A.shade(g, -.08)); ell(c, cx + T * .1, by - T * .26, T * .25, T * .23, g); ellNo(c, cx + T * .02, by - T * .38, T * .12, T * .07, A.shade(g, .22));
+      if (v !== 1) for (const [fx, fy] of [[.12, -.2], [-.14, -.18], [.02, -.3]]) ellNo(c, cx + T * fx, by + T * fy, T * .04, T * .04, v ? '#ffd23f' : '#e74c5b'); }
     if (id === 'palm') { ellNo(c, cx, by, T * .3, T * .08, 'rgba(0,0,0,.18)'); c.strokeStyle = '#a0703c'; c.lineWidth = T * .1; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx, by); c.quadraticCurveTo(cx + T * .15, by - T * .5, cx + T * .05, by - T * .95); c.stroke(); for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + (i - 2) * .7 + Math.sin(t + i) * .04; ell(c, cx + T * .05 + Math.cos(an) * T * .3, by - T * .95 + Math.sin(an) * T * .18 + T * .08, T * .3, T * .08, '#3f9a45', an); } }
     if (id === 'fountain') { const W = 2 * T, fx = x + T, fy = y + T * 1.3; ell(c, fx, fy, W * .42, W * .22, '#b8c2cc'); ellNo(c, fx, fy - T * .04, W * .36, W * .17, '#62c4ea'); rr(c, fx - T * .08, fy - T * .7, T * .16, T * .7, 3, '#cfd6dc'); for (let i = 0; i < 8; i++) { const ph = (t * 1.4 + i / 8) % 1; ellNo(c, fx + Math.cos(i * .8) * T * .4 * ph, fy - T * .75 + T * .9 * ph * ph - T * .3 * ph, T * .04, T * .04, 'rgba(200,240,255,.9)'); } }
     if (id === 'arch') { const fx = x + T, fy = y + T * 1.75, cols = ['#ff6b8b', '#ffd23f', '#ffffff', '#b084f5'];
