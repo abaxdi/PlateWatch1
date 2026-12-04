@@ -1,7 +1,7 @@
 /* Wildtide Zoo — world rendering, camera, input. */
 (function (Z) {
   const C = Z.CFG, T = C.tile;
-  const HALF = { quad: 1.15, hopper: .7, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
+  const HALF = { quad: 1.15, hopper: .9, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
   const rnd = Math.random.bind(Math); // render's own randomness: never consumes the seeded game/bot RNG (keeps playtests deterministic)
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
   let cv, c, W = 0, H = 0, dpr = 1;
@@ -297,9 +297,9 @@
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
-        const sz = Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (cols + 1) * (oc ? .46 : .52) / half); // fits its slot across the diamond, never over the fence
+        const sz = Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half); // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
-        const mx = cols > 1 ? cw * .22 : Math.max(0, o.w * T / 2 - T * .7), my = cols > 1 ? ch * .22 : Math.max(0, o.h * T / 2 - T * .7);
+        const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : Math.max(0, o.w * T / 2 - T * .7), my = cols > 1 ? ch * wf : Math.max(0, o.h * T / 2 - T * .7);
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         const gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my;
@@ -307,7 +307,7 @@
         const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
-        const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
+        const live = hop > 0 || R.selected === o.o /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = i >= o.o.n - (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
@@ -425,7 +425,11 @@
     const hitObj = up && up.o;
     const tr = Z.S.trash.find(q => q.x === gx && q.y === gy);
     if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; }
-    const ot = Z.objectAt(gx, gy), o = ot && ot.k === 'hab' && hitObj && P((ot.x + ot.w / 2) * T, (ot.y + ot.h / 2) * T).y > up.q.y ? ot : hitObj || ot;
+    // tanks are drawn raised by TANK_H: a tap on the visible water belongs to that tank, frontmost first
+    const tw = R.toWorld(sx, sy + TANK_H * R.cam.z), tx = tw.x / T, ty = tw.y / T;
+    const tk = Z.S.habs.filter(h => Z.SP[h.sp].zone === 'ocean' && tx >= h.x && tx < h.x + Z.SP[h.sp].w && ty >= h.y && ty < h.y + Z.SP[h.sp].h).sort((a, b) => (b.x + b.y) - (a.x + a.y))[0];
+    const tko = tk && Z.objects().find(x => x.k === 'hab' && x.o === tk);
+    const ot = tko && !hitObj ? tko : Z.objectAt(gx, gy), o = ot && ot.k === 'hab' && hitObj && P((ot.x + ot.w / 2) * T, (ot.y + ot.h / 2) * T).y > up.q.y ? ot : hitObj || ot;
     if (o && o.k === 'hab') {
       if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
       R.selected = o.o; Z.emit('ui:hab', o.o); return;

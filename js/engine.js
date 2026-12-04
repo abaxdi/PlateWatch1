@@ -334,10 +334,10 @@
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
-  Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); if (p.gems) return 0; return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
-  Z.fundXp = id => { const p = Z.FUND.find(q => q.id === id); return Math.ceil(Z.xpNeed(Z.S.lvl) * p.xpPct * (Z.ECON.fundXp || 1)); }; // a fixed share of the current level
+  Z.fundCost = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p || p.gems) return 0; return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
+  Z.fundXp = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p) return 0; return Math.ceil(Z.xpNeed(Z.S.lvl) * p.xpPct * (Z.ECON.fundXp || 1)); }; // a fixed share of the current level
   Z.donate = id => {
-    const s = Z.S, p = Z.FUND.find(q => q.id === id); if (!p) return no('Unknown project');
+    const s = Z.S, p = Z.FUND.find(q => q && q.id === id); if (!p) return no('Unknown project');
     if (s.lvl < Z.FUND_LVL) return no('Wild projects open at level ' + Z.FUND_LVL);
     const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
     const xp = Z.fundXp(id);
@@ -346,10 +346,10 @@
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
-    const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after))).slice(0, 3); // goals you can't start yet don't block slots: zoo jobs fill them
+    const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after))).slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => j && JOBS.some(d => d.k === j.k)); // retired job kinds (litter) drop out of old saves
-    if (fixed.length < 3 && s.lvl >= 6) {
+    if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (fixed.length + s.jobs.length < 3) {
         s.jobN = (s.jobN || 0) + 1;
         const cands = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!cands.length) break;

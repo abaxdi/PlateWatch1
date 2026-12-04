@@ -114,7 +114,7 @@ window.Z = window.Z || {};
     { id: 'small', name: 'Plant a mangrove grove', k: .15, xpPct: .025 },
     { id: 'mid', name: 'Fund a sea turtle beach', k: .35, xpPct: .06 },
     { id: 'big', name: 'Protect a rainforest valley', k: .8, xpPct: .14 },
-    { id: 'pledge', name: 'Gem pledge for a sea reserve', gems: 30, xpPct: .025 },,
+    { id: 'pledge', name: 'Gem pledge for a sea reserve', gems: 30, xpPct: .025 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 
@@ -148,7 +148,7 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck pond', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Add bunnies to your habitat: have 4', chk: s => Z.count(s, 'bunny') >= 4, prog: s => [Z.count(s, 'bunny'), 4], r: { coins: 120, xp: 10 } },
+    { id: 'g6', text: 'Have 4 bunnies', chk: s => Z.count(s, 'bunny') >= 4, prog: s => [Z.count(s, 'bunny'), 4], r: { coins: 120, xp: 10 } },
     { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, r: { coins: 150, gems: 1 } },
@@ -186,7 +186,5 @@ window.Z = window.Z || {};
     { id: 'g40', lvl: 20, after: 'g39', text: 'Fund 3 wild projects', chk: s => (s.stats.fund || 0) >= 3, prog: s => [s.stats.fund || 0, 3], r: { coins: 100000, gems: 5 } },
     { id: 'g32', lvl: 20, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
-    { id: 'g42', lvl: 20, after: 'g41', text: 'Fund 25 wild projects', chk: s => (s.stats.fund || 0) >= 25, prog: s => [s.stats.fund || 0, 25], r: { coins: 500000, gems: 20 } },
-    { id: 'g45', lvl: 20, after: 'g42', text: 'Fund 50 wild projects', chk: s => (s.stats.fund || 0) >= 50, prog: s => [s.stats.fund || 0, 50], r: { coins: 900000, gems: 30 } },
   ];
 })(window.Z);

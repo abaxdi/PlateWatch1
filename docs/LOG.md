@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 14 — 2026-12-04 — close-zoom perf, tank taps, herd layout, late goal slots
+- Council (on the cycle-13 build): Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 5 → avg 6.00 (c13 5.50).
+- Picks:
+  1. [QA #1/#2/#3] Animals use cached sprites at every zoom (live paths at z ≥ 1.2 gave 11–15 fps → 30); taps on a tank's
+     raised water open that tank (was the pen behind it: 5 of 6 tanks wrong, now 18/18 points right); Z.FUND stray `,,` removed + guards.
+  2. [Art #1] Herds: slot size uses max(cols, rows), land .52 → .44, kangaroo tail counted (hopper .7 → .9), less wander for 5+.
+  3. [Loop #1 + Advocate #2] From L18 only 2 long goals hold slots, so one zoo job is always open; wild-project ladder ends at
+     "Fund 10" (g42/g45 cut). FTUE #3: g6 text "Have 4 bunnies". Sea animals sized to their tanks (c13 screenshot).
+- Revert rules: all 20 targets; jobs_done must rise; fps_z1 ≥ 30.
+- Result: 20/20. whale 180 → 180h; final L22; no-progress 28 → 29%; jobs done 22 → 52; unspent peak 0.28 → 0.45M;
+  fps .4 44 → 47; fps_z1 38 → 40; new report-only fps_z15 30.
+- Reverts: none.
+
 ## Cycle 13 — 2026-12-04 — NaN-camera fix, buildings cut, tanks baked, rare pity, wild projects
 - Council (on the cycle-12 build): Econ 6 · Loop 6 · Art 6 · FTUE 3 · QA 7 · Advocate 5 → avg 5.50 (c11 5.50).
 - Picks:
