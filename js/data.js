@@ -111,9 +111,9 @@ window.Z = window.Z || {};
   ];
   // Conservation Centre projects: cost scales with a day of zoo income, pays XP only (an uncapped late coin sink)
   Z.FUND = [
-    { id: 'small', name: 'Plant a mangrove grove', k: .5 },
-    { id: 'mid', name: 'Fund a sea turtle beach', k: 1 },
-    { id: 'big', name: 'Protect a rainforest valley', k: 2 },
+    { id: 'small', name: 'Plant a mangrove grove', k: .25 },
+    { id: 'mid', name: 'Fund a sea turtle beach', k: .5 },
+    { id: 'big', name: 'Protect a rainforest valley', k: 1 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 

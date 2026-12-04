@@ -110,7 +110,7 @@
       const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = want ? Z.habCost(want.id) : 0;
       let fb = s.builds.some(b => b.t === 'fund');
       if (!fb && s.coins - reserve >= Z.BD.fund.cost) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('fund', sp.x, sp.y).ok) { did++; mark('fund'); fb = true; } }
-      if (fb) for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .5); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
+      if (fb) for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }
     // proactively expand if land is cramped
     if (!Z.findSpot(3, 3, 'land')) expand('land');
