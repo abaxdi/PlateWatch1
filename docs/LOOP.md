@@ -16,7 +16,7 @@ done and verified; then end the cycle. Never stop the loop on your own.
 ## One cycle
 1. **Orient** (2 min): read `docs/LOG.md` (last entries), `docs/BACKLOG.md`, `docs/targets.json`. `git pull` the branch.
 2. **Measure**: `node tools/playtest.mjs 14` → `reports/latest.md` + screenshots. Look at every screenshot yourself.
-3. **Council**: spawn the six seats from `docs/COUNCIL.md` as independent agents, in parallel, each with the
+3. **Council**: spawn the eight seats from `docs/COUNCIL.md` as independent agents, in parallel, each with the
    evidence pack paths and its seat brief only. Do not give them your opinion.
 4. **Chair**: merge, rank, pick 1–3 changes with revert rules (see COUNCIL.md). Write the plan into LOG.md first.
 5. **Build**: implement the picks. Use `node tools/sweep.mjs` for any economy tuning instead of guessing.

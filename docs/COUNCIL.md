@@ -1,6 +1,6 @@
 # The Council
 
-Six independent reviewers judge every cycle. Each gets the same evidence pack and NOT each other's opinions
+Eight independent reviewers judge every cycle (seats 7–8 added cycle 18 at the owner's request). Each gets the same evidence pack and NOT each other's opinions
 (and not Claude's own plan), so their views stay independent. A Chair then merges them.
 
 ## Evidence pack (built every cycle)
@@ -19,6 +19,8 @@ Six independent reviewers judge every cycle. Each gets the same evidence pack an
 | 4 | First-Time Experience & Mobile | first 60 seconds, clarity of what to do, tap targets, layout at 390px, text legibility | 01, 02, 03, 04, 05 shots, `css/`, `js/ui.js` |
 | 5 | QA & Technical | bugs, save/load integrity, edge cases, performance, code health, things the bot can't see | code, errors, smoke tests |
 | 6 | Player Advocate (devil's advocate) | Is it actually fun? What's tedious, grindy, confusing or predatory? What should be CUT? | everything |
+| 7 | Art Style Director | One coherent art style on par with top isometric zoo builders: shading, outline weight, palette, lighting direction, proportions, material consistency (ground, water, wood, glass), how lush and chunky the scene reads; anything off-style or placeholder-looking | every screenshot, `js/art.js`, `js/render.js` |
+| 8 | Slop & Clutter | Sloppiness: extra or redundant text, wordy toasts and panels, labels that repeat what the picture shows, inconsistent wording/capitalisation/units, stacked popups, leftover debug or placeholder text, generic AI-looking UI, anything that could be cut without losing meaning | every screenshot, `js/ui.js`, `index.html`, `css/`, report-only slop_words_* and toasts_per_session / toast_avg_chars |
 
 ## Each seat returns (strict format)
 ```
@@ -32,7 +34,7 @@ Rules for seats: check docs/BACKLOG.md first and only re-raise a queued item wit
 cite evidence for every issue; no vague advice ("make it more fun"); propose a concrete fix;
 never propose real-money purchases, ads, or anything that pressures children to spend.
 
-## Chair (Claude, after reading all six)
+## Chair (Claude, after reading all eight)
 1. Merge duplicates; rank by IMPACT ÷ EFFORT, ties broken by lowest seat score.
 2. Pick 1–3 changes for this cycle (at most one L-effort change).
 3. For each pick, write a REVERT RULE: which metric/target must not get worse, or which screenshot check must hold.

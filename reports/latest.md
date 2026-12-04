@@ -25,7 +25,7 @@ Simulated 14 days. Final level 23, 619091 coins, 41 goals done.
 | album_pct | 100 | 90– | PASS |
 | fps_z1 | 37 | 30– | PASS |
 
-Report-only: stuck_no_buy_strict 8 · zero_spend_d10_14_pct 0 · jobs_done 94 · later_sessions_busy_pct 17 · album 21 · rares 7 · fixed_goals_out_h null · fps_z1_cold 33 · fps_z15 31
+Report-only: stuck_no_buy_strict 8 · zero_spend_d10_14_pct 0 · jobs_done 94 · later_sessions_busy_pct 17 · album 21 · rares 7 · fixed_goals_out_h null · fps_z1_cold 30 · fps_z15 32 · slop_words_start 27 · slop_words_shop 99 · slop_words_panel 56 · toasts_per_session 3.3 · toast_avg_chars 44
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.09h · L4: 0.20h · L5: 0.33h · L6: 2.03h · L7: 7.00h · L8: 10.00h · L9: 24.00h · L10: 27.00h · L11: 33.00h · L12: 39.00h · L13: 51.00h · L14: 57.00h · L15: 63.00h · L16: 78.00h · L17: 96.00h · L18: 111.00h · L19: 144.00h · L20: 174.00h · L21: 207.00h · L22: 252.00h · L23: 300.00h

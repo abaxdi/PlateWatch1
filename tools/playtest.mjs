@@ -17,11 +17,14 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, d
 const page = await ctx.newPage(); watch(page);
 await page.goto(url); await page.waitForTimeout(700);
 await page.screenshot({ path: path.join(shots, '01-start.png') });
+// slop meter (cycle 18, owner request): words of UI text visible on key screens; fewer is cleaner
+const words = () => page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent !== null && e.children.length === 0 && !/^(CANVAS|SCRIPT|STYLE)$/.test(e.tagName)).map(e => e.textContent.trim()).join(' ').split(/\s+/).filter(Boolean).length);
+const slop = { start: await words() };
 const smoke = [];
 const check = (name, v) => smoke.push({ name, pass: !!v });
 await page.click('#shopBtn', { force: true }); await page.waitForTimeout(250);
 check('shop opens', await page.isVisible('#sheet'));
-await page.screenshot({ path: path.join(shots, '02-shop.png') });
+await page.screenshot({ path: path.join(shots, '02-shop.png') }); slop.shop = await words();
 await page.click('[data-buy-sp="bunny"]'); await page.waitForTimeout(250);
 check('placement bar shows', await page.isVisible('#placebar'));
 await page.click('#placeOk'); await page.waitForTimeout(250);
@@ -32,7 +35,7 @@ await page.mouse.click(hab.x, hab.y); await page.waitForTimeout(250);
 check('tap habitat collects coins', await page.evaluate(() => Z.S.stats.collects === 1));
 await page.mouse.click(hab.x, hab.y); await page.waitForTimeout(300);
 check('tap habitat (not ready) opens panel', await page.isVisible('#sheet'));
-await page.screenshot({ path: path.join(shots, '03-habitat-panel.png') });
+await page.screenshot({ path: path.join(shots, '03-habitat-panel.png') }); slop.panel = await words();
 await page.click('.x'); await page.waitForTimeout(150);
 // every goal's tap route keeps the camera a real number (cycle 12: a pen goal set it to NaN and blanked the world)
 const goalRoutes = await page.evaluate(() => { const ag = Z.activeGoals, bad = [], cam0 = { ...Z.R.cam };
@@ -79,6 +82,7 @@ await sp.evaluate(() => localStorage.clear()); await sctx.close();
 
 // ---------- 3. bot plays N days ----------
 await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });
+await page.evaluate(() => { window.TOASTS = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => TOASTS.push((n.textContent || '').length)))).observe(document.querySelector('#toasts'), { childList: true }); });
 await page.evaluate(d => { BOT.reset(); BOT.sched = BOT.schedule(d); }, days);
 const t0 = Date.now();
 const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.screenshot({ path: path.join(shots, name) }); };
@@ -90,6 +94,7 @@ await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); 
 await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
 const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await page.evaluate(() => { Z.R.cam.z = 1; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(300);
+const toastStat = await page.evaluate(n => ({ per: +(TOASTS.length / Math.max(1, n)).toFixed(1), avg: Math.round(TOASTS.reduce((a, b) => a + b, 0) / Math.max(1, TOASTS.length)) }), sum.sessions.length);
 const fpsZ1Cold = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await page.waitForTimeout(1500); // play zoom after the one-time re-bake for the new resolution step (real zooming crosses it gradually)
 const fpsZ1 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
@@ -130,6 +135,8 @@ const m = {
   'fps': fps,
   'fps_z1': fpsZ1,
   'fps_z1_cold': fpsZ1Cold,
+  'slop_words_start': slop.start, 'slop_words_shop': slop.shop, 'slop_words_panel': slop.panel,
+  'toasts_per_session': toastStat.per, 'toast_avg_chars': toastStat.avg,
   'fps_z15': fpsZ15,
   'js_errors': errors.length,
   'smoke_failures': smoke.filter(s => !s.pass).length,
@@ -144,7 +151,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold', 'fps_z15'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold', 'fps_z15', 'slop_words_start', 'slop_words_shop', 'slop_words_panel', 'toasts_per_session', 'toast_avg_chars'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');
