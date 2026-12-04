@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 11 — 2026-12-04 — goal dead end, ocean lagoons, crossbreed storage, gem decor
+- Council (6 seats): Econ 6 · Loop 5 · Art 6 · FTUE 5 · QA 6 · Advocate 5 → avg 5.50 (c9 5.67).
+- Picks:
+  1. [FTUE #1, regression from c10 cap] "Have 4 bunnies" sent players to a "3/3 built" shop card (8m40s stall). Species goals now
+     open the pen with room and pulse "Add Bunny"; g6 text "Add bunnies to your habitat"; maxed card says "Tap a habitat to add more".
+  2. [FTUE #2] L2 had nothing to aim at: new goals g37 Build a Donkey habitat, g38 Place a bench (goal tap pulses the card). L3 at 0.09h.
+  3. [FTUE #3] Expand goal centres the camera on the nearest buyable land (or sea) plot.
+  4. [Econ #1] A crossbreed can't be bred while one waits in storage (bot burned 94% of nursery time on unplaceable ligers/wholphins);
+     g36 8 → 6 rare colours (done at 198h).
+  5. [Econ #3] Gem sinks: Rainbow arch (40 gems, L10) and Golden elephant statue (120 gems, L15); zoo jobs pay a gem every 2nd job.
+  6. [Art #1] Ocean pens: baked lagoon floors (sand rim, deep-to-light gradient, caustics, coral clumps).
+  7. [QA] cycle-11 QA fixes + rare loop + litter (committed earlier this cycle).
+- Result: 20/20. whale 168 → 180h; final L23 → L22; unspent 1.41M → 0.93M; no-progress 35 → 32%; fps .4 36 → 42; fps_z1 31.
+  Sweep 3 seeds (pre-bench fix): whale 192/195/195h, final L22 ×3, peak 0.48–0.77M.
+- Reverts: none. Note: Read tool caches images by path; screenshot to a new name when re-checking art.
+
 ## Cycle 10 — 2026-12-04 — rare colours, 3-pen cap, playtest = sweep
 - Council: none this cycle. It built the unbuilt top picks of the cycle-9 council (reports under an hour old); cycle 11 runs the full council.
 - Picks:
