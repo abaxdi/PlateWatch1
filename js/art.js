@@ -1,23 +1,35 @@
 /* Wildtide Zoo — all art is drawn in code here (no image files). */
 (function (Z) {
   const A = Z.art = {};
-  const OUT = 'rgba(40,30,25,.55)';
+  const OUT = 'rgba(38,26,20,.72)';
   let L = 1; // current outline width
 
+  // volume shading: every outlined shape gets a soft top-left light and a darker underside (chunky, toy-like look)
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const vol = (c, fill, x0, y0, x1, y1, rad) => {
+    if (!A.volume || typeof fill !== 'string' || !HEX.test(fill)) return fill;
+    let g;
+    if (rad) { g = c.createRadialGradient(x0, y0, 0, x0, y0, rad); g.addColorStop(0, A.shade(fill, .3)); g.addColorStop(.55, fill); g.addColorStop(1, A.shade(fill, -.28)); }
+    else { g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, A.shade(fill, .22)); g.addColorStop(.5, fill); g.addColorStop(1, A.shade(fill, -.25)); }
+    return g;
+  };
+  A.volume = true;
   function ell(c, x, y, rx, ry, fill, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.max(rx, .1), Math.max(ry, .1), rot || 0, 0, Math.PI * 2);
-    c.fillStyle = fill; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    rx = Math.max(rx, .1); ry = Math.max(ry, .1);
+    c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2);
+    c.fillStyle = vol(c, fill, x - rx * .35, y - ry * .45, 0, 0, Math.max(rx, ry) * 1.25); c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
   }
   function ellNo(c, x, y, rx, ry, fill, rot) {
     c.beginPath(); c.ellipse(x, y, Math.max(rx, .1), Math.max(ry, .1), rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
   }
   function poly(c, pts, fill, stroke) {
-    c.beginPath(); c.moveTo(pts[0], pts[1]);
-    for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
-    c.closePath(); c.fillStyle = fill; c.fill(); if (stroke !== false) { c.lineWidth = L; c.strokeStyle = OUT; c.stroke(); }
+    c.beginPath(); c.moveTo(pts[0], pts[1]); let y0 = pts[1], y1 = pts[1], xm = 0;
+    for (let i = 2; i < pts.length; i += 2) { c.lineTo(pts[i], pts[i + 1]); y0 = Math.min(y0, pts[i + 1]); y1 = Math.max(y1, pts[i + 1]); }
+    for (let i = 0; i < pts.length; i += 2) xm += pts[i] / (pts.length / 2);
+    c.closePath(); c.fillStyle = stroke === false ? fill : vol(c, fill, xm, y0, xm, y1); c.fill(); if (stroke !== false) { c.lineWidth = L; c.strokeStyle = OUT; c.stroke(); }
   }
   function rr(c, x, y, w, h, r, fill, stroke) {
-    c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill();
+    c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = stroke === false ? fill : vol(c, fill, x, y, x + w * .3, y + h); c.fill();
     if (stroke !== false) { c.lineWidth = L; c.strokeStyle = OUT; c.stroke(); }
   }
   function eye(c, x, y, r) {
@@ -359,13 +371,10 @@
         c.strokeStyle = 'rgba(255,255,255,' + (.25 + .15 * Math.sin(ph)) + ')'; c.lineWidth = 2;
         c.beginPath(); c.arc(px, py, T * .18, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
       }
-      if (sp.ground === 'water') { ellNo(c, x + W * .78, y + H * .25, T * .45, T * .28, '#a8a29a'); ellNo(c, x + W * .78, y + H * .21, T * .38, T * .18, '#c4bdb3'); }
     } else {
       for (let i = 0; i < w * h * 5; i++) ellNo(c, x + rnd() * W, y + rnd() * H, T * .07, T * .04, g[1]);
       if (sp.ground === 'pond') { ell(c, x + W * .55, y + H * .55, W * .32, H * .24, '#5cc4e6'); ellNo(c, x + W * .5, y + H * .5, W * .12, H * .06, 'rgba(255,255,255,.4)'); }
-      if (sp.ground === 'snow') { ell(c, x + W * .7, y + H * .65, W * .2, H * .14, '#a9dcf2'); poly(c, [x + W * .1, y + H * .6, x + W * .25, y + H * .3, x + W * .4, y + H * .6], '#ffffff'); }
-      if (sp.ground === 'bamboo' || sp.ground === 'jungle') for (let i = 0; i < 3; i++) { const bx = x + W * (.15 + i * .07); rr(c, bx, y + H * .1, T * .08, H * .45, 3, '#6aa84f'); }
-      if (sp.ground === 'savanna' || sp.ground === 'sand') { ell(c, x + W * .8, y + H * .3, T * .3, T * .2, '#a89c8a'); }
+      if (sp.ground === 'snow') ell(c, x + W * .62, y + H * .62, W * .22, H * .16, '#a9dcf2');
     }
     c.restore();
   };
@@ -379,6 +388,18 @@
       const g = cv.getContext('2d'); g.scale(sc, sc); A.habitat(g, sp, 0, 0, w, h, T, 0, seed); if (HGC.size > 150) HGC.clear(); HGC.set(k, cv); }
     c.drawImage(cv, x, y, w * T, h * T);
   };
+  // upright props standing in a pen (iso view): (x,y) = the prop's base point in screen px, s = scale
+  A.prop = (c, kind, x, y, s, t) => {
+    L = Math.max(1, s * .03);
+    ellNo(c, x, y, s * .42, s * .14, 'rgba(0,0,0,.18)');
+    if (kind === 'iceberg') { poly(c, [x - s * .42, y, x - s * .3, y - s * .4, x - s * .18, y - s * .3, x - s * .05, y - s * .78, x + s * .12, y - s * .45, x + s * .24, y - s * .55, x + s * .42, y], '#f4fbff'); poly(c, [x - s * .05, y - s * .78, x + s * .12, y - s * .45, x + s * .24, y - s * .55, x + s * .42, y, x + s * .05, y], '#cfe7f5', false); }
+    if (kind === 'rock') { ell(c, x, y - s * .2, s * .38, s * .26, '#a99d8b'); ellNo(c, x - s * .12, y - s * .3, s * .14, s * .07, 'rgba(255,255,255,.35)'); ell(c, x + s * .3, y - s * .08, s * .16, s * .12, '#958a79'); }
+    if (kind === 'bamboo') for (let i = 0; i < 4; i++) { const bx = x + (i - 1.5) * s * .16, hh = s * (.9 + (i % 2) * .35); rr(c, bx - s * .05, y - hh, s * .1, hh, 3, '#6aa84f'); for (let k = 1; k < 4; k++) rr(c, bx - s * .06, y - hh * k / 4, s * .12, s * .03, 1, '#4f8a3a', false); ell(c, bx + s * .1, y - hh * .8, s * .12, s * .04, '#7fc35c', -.5); }
+    if (kind === 'acacia') { rr(c, x - s * .05, y - s * .8, s * .1, s * .8, 3, '#8b5a2b'); ell(c, x, y - s * .9, s * .55, s * .16, '#6b9a3a'); ellNo(c, x - s * .15, y - s * .97, s * .25, s * .06, '#86b54c'); }
+    if (kind === 'log') { rr(c, x - s * .4, y - s * .22, s * .8, s * .22, s * .1, '#9b6a3c'); ell(c, x + s * .38, y - s * .11, s * .08, s * .11, '#d1a777'); }
+    if (kind === 'boulder') { ell(c, x, y - s * .25, s * .34, s * .3, '#9fa6ad'); ellNo(c, x - s * .1, y - s * .38, s * .12, s * .07, 'rgba(255,255,255,.35)'); }
+  };
+  A.PROPS = { snow: 'iceberg', savanna: 'acacia', sand: 'rock', bamboo: 'bamboo', jungle: 'log', dirt: 'rock', water: 'boulder' };
   A.fence = (c, x, y, w, h, T, ocean) => {
     const pad = T * .12, col = ocean ? '#e8e2d6' : '#9b6a3c', top = ocean ? '#ffffff' : '#c08a52';
     c.lineWidth = T * .06; c.strokeStyle = col;

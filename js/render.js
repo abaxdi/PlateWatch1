@@ -158,6 +158,18 @@
     upright();
     for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy);
     ground();
+    // walkways: free land (or a flower bed / bench / lamp) next to a pen or building is paved
+    const occ = new Int8Array(C.mapW * C.mapH); // 1 = pen/building, 2 = paving-friendly decor, 3 = other decor
+    for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
+    const pave = []; for (let y = y0; y < y1; y++) for (let x = x0; x < Math.min(x1, C.oceanX); x++) {
+      const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || !Z.unlocked(x, y)) continue;
+      let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) { near = true; break; } }
+      if (near) pave.push(x, y);
+    }
+    if (pave.length) {
+      c.fillStyle = '#e6d8b8'; c.beginPath(); for (let i = 0; i < pave.length; i += 2) c.rect(pave[i] * T - .3, pave[i + 1] * T - .3, T + .6, T + .6); c.fill();
+      c.fillStyle = '#efe4c9'; c.beginPath(); for (let i = 0; i < pave.length; i += 2) { const x = pave[i] * T, y = pave[i + 1] * T; c.rect(x + 3, y + 3, T / 2 - 5, T / 2 - 5); c.rect(x + T / 2 + 2, y + 3, T / 2 - 5, T / 2 - 5); c.rect(x + 3, y + T / 2 + 2, T / 2 - 5, T / 2 - 5); c.rect(x + T / 2 + 2, y + T / 2 + 2, T / 2 - 5, T / 2 - 5); } c.fill();
+    }
     c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.beginPath();
     for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
       const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
@@ -202,12 +214,14 @@
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
         c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★'.repeat(st), bx, by + 1);
       } });
+      const prop = Z.art.PROPS[sp.ground];
+      if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.prop(c, prop, q.x, q.y, T * .8, t) }); }
       for (let i = 0; i < o.o.n; i++) {
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * .7, ih = o.h * T - T * .7, cw = iw / cols, ch = ih / rows;
-        const sz = Math.min(1, isoW * .25 / half, isoW / (cols + 1) * .62 / half); // fits its slot across the diamond, never over the fence
+        const sz = Math.min(1, isoW * .21 / half, isoW / (cols + 1) * .62 / half); // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
         const mx = cols > 1 ? cw * .3 : Math.max(0, o.w * T / 2 - T * .6), my = cols > 1 ? ch * .3 : Math.max(0, o.h * T / 2 - T * .6);
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
