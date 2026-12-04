@@ -278,10 +278,11 @@
   }
   Z.spawnTrash = () => {
     const s = Z.S, now = Z.now();
-    let n = Math.floor((now - s.lastTrash) / (C.trashEverySec * 1000));
+    const tut = !s.goals.includes('g5'), every = (tut ? C.trashEverySec : C.trashEveryLate) * 1000, max = tut ? C.trashMax : C.trashMaxLate; // busywork only while it teaches
+    let n = Math.floor((now - s.lastTrash) / every);
     if (n <= 0) return;
-    s.lastTrash += n * C.trashEverySec * 1000;
-    n = Math.min(n, C.trashMax - s.trash.length);
+    s.lastTrash += n * every;
+    n = Math.min(n, max - s.trash.length);
     for (let k = 0; k < n; k++) {
       for (let tries = 0; tries < 40; tries++) {
         const x = Math.floor(Z.rand() * C.oceanX), y = Math.floor(Z.rand() * C.mapH);
@@ -312,7 +313,6 @@
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, s.habs.length * 3) },
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
-    { k: 'litter', text: n => 'Clean up ' + n + ' pieces of litter', stat: s => s.stats.trash, n: () => 4 },
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
@@ -320,6 +320,7 @@
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl)).slice(0, 3); // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
+    s.jobs = s.jobs.filter(j => j && JOBS.some(d => d.k === j.k)); // retired job kinds (litter) drop out of old saves
     if (fixed.length < 3 && s.lvl >= 6) {
       while (fixed.length + s.jobs.length < 3) {
         s.jobN = (s.jobN || 0) + 1;

@@ -8,7 +8,7 @@ window.Z = window.Z || {};
     startChunks: ['1,1', '2,1', '1,2', '2,2'],
     habPriceMult: 1.5,               // new habitat = species cost * this (includes first animal)
     sellRefund: 0.25,
-    trashEverySec: 90, trashMax: 6,
+    trashEverySec: 90, trashMax: 6, trashEveryLate: 900, trashMaxLate: 2,
     appealCap: 100, appealIncomeAt100: 0.5, // +50% income at 100 appeal
     gemsPerLevel: 1, gemsEvery5: 3,
     rushSecPerGem: 600,
