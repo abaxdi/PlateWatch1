@@ -215,8 +215,7 @@
     }
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
-    for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') Z.art.habitat(c, sp, o.x * T, o.y * T, o.w, o.h, T, t, o.o.id); }
-    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone !== 'ocean') isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground();
+    upright(); for (const o of habs) isoHab(Z.SP[o.o.sp], o.x, o.y, o.w, o.h, o.o.id); ground(); // land and ocean floors are both baked
     for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
     const PL = R.placing; let okp = false;
     if (PL && PL.x != null) {

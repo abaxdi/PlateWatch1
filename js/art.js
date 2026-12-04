@@ -393,12 +393,18 @@
     rr(c, x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25, g[0], false);
     c.save(); c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.clip();
     let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-    if (sp.zone === 'ocean') {
-      for (let i = 0; i < w * h; i++) {
-        const px = x + rnd() * W, py = y + rnd() * H, ph = t * 1.2 + i;
-        c.strokeStyle = 'rgba(255,255,255,' + (.25 + .15 * Math.sin(ph)) + ')'; c.lineWidth = 2;
-        c.beginPath(); c.arc(px, py, T * .18, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
-      }
+    if (sp.zone === 'ocean') { // a built lagoon: sand rim, shallow-to-deep gradient, coral and weed, caustics (all baked)
+      const deep = sp.ground === 'deep', rim = T * .2;
+      c.fillStyle = '#ecd29a'; c.fillRect(x, y, W, H);
+      c.strokeStyle = '#c9a66b'; c.lineWidth = 3; c.beginPath(); c.roundRect(x + pad + rim, y + pad + rim, W - (pad + rim) * 2, H - (pad + rim) * 2, T * .2); c.stroke();
+      c.beginPath(); c.roundRect(x + pad + rim, y + pad + rim, W - (pad + rim) * 2, H - (pad + rim) * 2, T * .2); c.clip();
+      const lg = c.createRadialGradient(x + W / 2, y + H / 2, 0, x + W / 2, y + H / 2, Math.max(W, H) * .55);
+      lg.addColorStop(0, deep ? '#2a7fb5' : '#3aa6d6'); lg.addColorStop(1, '#7fdcf0'); c.fillStyle = lg; c.fillRect(x, y, W, H);
+      for (let i = 0; i < w * h * 1.5; i++) { const px = x + rnd() * W, py = y + rnd() * H; ellNo(c, px, py, T * .16, T * .05, 'rgba(255,255,255,.16)'); } // caustics
+      const n = 3 + Math.floor(rnd() * 3);
+      for (let i = 0; i < n; i++) { const side = i % 4, f = .15 + rnd() * .7, px = side < 2 ? x + W * f : x + (side === 2 ? W * .14 : W * .86), py = side < 2 ? y + (side ? H * .86 : H * .14) : y + H * f;
+        if (i % 3 === 2) { c.strokeStyle = '#3f9a6a'; c.lineWidth = 4; c.lineCap = 'round'; for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(px + k * 6, py + 8); c.quadraticCurveTo(px + k * 10, py - 6, px + k * 4, py - 18); c.stroke(); } }
+        else { const col = i % 3 ? '#ffb067' : '#ff8fa3'; ellNo(c, px, py, T * .14, T * .1, A.shade(col, -.15)); ellNo(c, px - 4, py - 3, T * .08, T * .06, col); ellNo(c, px + 6, py - 1, T * .06, T * .05, A.shade(col, .15)); } }
     } else {
       // lit patch top-left, then ground-specific texture, a worn gate patch, and a dark rim under the fence (all baked)
       const lg = c.createRadialGradient(x + W * .3, y + H * .3, 0, x + W * .3, y + H * .3, Math.max(W, H) * .6); lg.addColorStop(0, A.shade(g[0], .12)); lg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = lg; c.fillRect(x, y, W, H);
@@ -421,7 +427,6 @@
   // land ground never changes: draw it once per habitat (and resolution step), then blit. Ocean ripples animate, so they stay live.
   const HGC = new Map();
   A.habitatCached = (c, sp, x, y, w, h, T, t, seed, px) => {
-    if (sp.zone === 'ocean') return A.habitat(c, sp, x, y, w, h, T, t, seed);
     const sc = step(px), k = sp.id + '|' + w + '|' + h + '|' + seed + '|' + T + '|' + sc;
     let cv = HGC.get(k);
     if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil(w * T * sc); cv.height = Math.ceil(h * T * sc);
