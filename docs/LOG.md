@@ -5,6 +5,20 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 7 — 2026-12-04 — effort-weighted jobs, walking sprites, tap + save fixes
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 7 · Advocate 5 = avg 5.83 (cycle 6: 5.50).
+- Picks:
+  1. [FTUE #1–3, QA #1, #3] Bug bundle: coin bubbles are hit-tested before the tile (on phones a tap on the bubble opened the pen
+     above); load-time star/animal clamp refunds now come off h.paid (sell refunded them twice); star goals that name a species
+     open your pen instead of the shop; goal toggle says "Show fewer"; "1 gem"; phone habitat title clears the sticky ×.
+  2. [Econ #1, Advocate #1, Loop #1] ECON.jobW {litter .1, collect .5, star 1, breed 1.5}: jobs paid ~40% of all coins and the
+     4-tap litter job ~14%. Sweep (3 seeds): zero_buy 10/10/23 → 7/7/7 %, peak 1.11/2.21/1.98M → 1.07/1.68/1.69M,
+     whale and final level unchanged. Job XP (jobXp .15) tried and REVERTED: final level L31–33 (rule ≤ 24). Knob left at 0.
+  3. [Art #1] Cached sprites get 2 walk poses (sin(10t) = ±1), so walkers step at play zoom; ≤4 new sprite builds per frame
+     (falls back to the standing pose, then vector) and oldest-first eviction at 400 instead of clear() (QA c6 #2 hitch).
+- Result: 20/20. zero_buy d10–14 10 → 7 %; late peak 1.11M → 1.07M; fps .4 57 → 58; z1 51 → 53; jobs_done 86 → 77.
+- Revert rules: jobW off if zero_buy > 40 or peak > 2M on any seed; walk frames off if fps_z1 < 30.
+
 ## Cycle 6 — 2026-12-04 — week-2 buys fixed, save regression fixed, phone shop header
 - Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 5 · Advocate 5 = avg 5.50 (cycle 5: 5.67).
 - Picks:

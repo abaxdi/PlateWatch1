@@ -2,6 +2,17 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (cycle 7) Last 2 days flat (75% no-progress after L22): job XP ≈ 2–3% of xpNeed (15% gave L31–33); count any star as
+  progress in bot — Loop #1
+- [med/S] (cycle 7) starLate/capLate reach every species ≥L4 (kangaroo ★7 stars cheapest); gate on species lvl ≥ 11 — QA #2
+- [med/S] (cycle 7) collectsPerDay vs 3h check-ins: orca cyc 14400 → 10800, cap breed time 2h50m — Econ #2, Loop #2
+- [med/S] (cycle 7) L5→L6 wall: halve xpNeed for L5 only — Econ #3
+- [med/S] (cycle 7) Welcome-back card: ready pens + coin sum, waiting baby, next goal — Loop #3
+- [med/S] (cycle 7) Coin-fly to the HUD + float lanes — Art #2 (re-raised)
+- [med/S] (cycle 7) Polar bear: cream tint, shoulder hump, black nose; jagged iceberg (4th raise) — Art #3
+- [med/S] (cycle 7) Starter pens late: hide bubbles on lvl ≤ 3 species after L8; retire-with-refund — Advocate #3
+- [high/S] (cycle 7) Hard cap 3 habitats per species (6 tiger pens on land now) — Advocate #2 (re-raised)
+
 - [high/S] (cycle 6) Zoo jobs pay the same for any task: litter job pays ~350k vs Album goal 100k; drop litter job, cap job coins vs
   cheapest open goal; trash 90s → 600s — Advocate #1. Jobs give no XP: 20% of xpNeed per job, count jobs as progress — Loop #1
 - [high/S] (cycle 6) Sell-and-clone still optimal: final ocean has 2 of 6 species; hard cap 3 habitats per species — Advocate #2
