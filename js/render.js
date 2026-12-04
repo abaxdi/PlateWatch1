@@ -116,6 +116,26 @@
     }
     const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y, (w + h) * T * K1, (w + h) * T * K2);
   }
+  // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
+  const CGC = new Map();
+  function chunkGround(cx, cy) {
+    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), k = cx + ',' + cy + '|' + un + '|' + sc, M = 3;
+    let cv = CGC.get(k);
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2) * sc);
+      const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, M * sc);
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const gx = cx * n + x, gy = cy * n + y, wtr = Z.isWater(gx);
+        g.fillStyle = wtr ? ((gx + gy) & 1 ? '#57c0e8' : '#4fb8e0') : ((gx + gy) & 1 ? '#95d468' : '#8ccd5f');
+        g.fillRect(x * T - (x ? 0 : 3), y * T - (y ? 0 : 3), T + (x === n - 1 ? 3 : .6) + (x ? 0 : 3), T + (y === n - 1 ? 3 : .6) + (y ? 0 : 3));
+        if (!wtr && (gx * 7 + gy * 13) % 5 === 0) { g.fillStyle = '#7fc155'; g.fillRect(x * T + 18, y * T + 22, 5, 9); g.fillRect(x * T + 26, y * T + 30, 5, 7); }
+      }
+      if (!un) { g.fillStyle = 'rgba(25,45,30,.42)'; g.fillRect(-3, -3, n * T + 6, n * T + 6); }
+      for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
+      CGC.set(k, cv);
+    }
+    const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M, cv.width / sc, cv.height / sc);
+  }
   function draw(t) {
     Z.art.sprBudget = 4;
     const z = R.cam.z, e = -R.cam.x * z * dpr, f = -R.cam.y * z * dpr;
@@ -135,15 +155,9 @@
     side(P(C.oceanX * T, C.mapH * T), P(C.mapW * T, C.mapH * T), '#2b7fb0'); side(P(C.mapW * T, C.mapH * T), P(C.mapW * T, 0), '#2676a6');
     // ground (drawn on the grid, shown as diamonds)
     ground();
-    for (const pass of [0, 1, 2, 3]) {
-      c.fillStyle = ['#8ccd5f', '#95d468', '#4fb8e0', '#57c0e8'][pass]; c.beginPath();
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const wtr = Z.isWater(x); if ((pass >> 1) !== (wtr ? 1 : 0) || ((x + y) & 1) !== (pass & 1)) continue; c.rect(x * T, y * T, T + .6, T + .6); }
-      c.fill();
-    }
-    if (z >= .5) { c.fillStyle = '#7fc155'; c.beginPath(); for (let y = y0; y < y1; y++) for (let x = x0; x < Math.min(x1, C.oceanX); x++) if ((x * 7 + y * 13) % 5 === 0) { c.rect(x * T + 18, y * T + 22, 5, 9); c.rect(x * T + 26, y * T + 30, 5, 7); } c.fill(); }
-    c.beginPath();
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (!Z.unlocked(x, y)) c.rect(x * T, y * T, T + .6, T + .6);
-    c.fillStyle = 'rgba(25,45,30,.42)'; c.fill();
+    upright();
+    for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy);
+    ground();
     c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.beginPath();
     for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
       const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
