@@ -108,6 +108,7 @@
     { const e = pay(cost); if (e) return no(e); }
     if (free) s.inv[sp]--;
     const h = { id: s.nextId++, sp, x, y, n: 1, stars: 0, paid: cost, last: Z.now() };
+    if (free) h.kids = [Z.now()];
     if (!s.habs.length && !s.stats.collects) h.last = Z.now() - (p.cyc - 5) * 1000; // first habitat pays in 5s
     s.habs.push(h); clearTrashUnder(x, y, p.w, p.h);
     if (!s.album.includes(sp)) s.album.push(sp); // the Animal Album keeps every species you ever owned
@@ -121,14 +122,25 @@
     if (h.n >= Z.habCap(h)) return no('Habitat is full');
     if (free) { if (!(Z.S.inv[h.sp] > 0)) return no('None in storage'); Z.S.inv[h.sp]--; }
     else { if (p.hybrid) return no('Only from the Nursery'); const e = pay(p.cost); if (e) return no(e); h.paid = (h.paid || 0) + p.cost; }
-    h.n++; if (!free) Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
+    h.n++; if (free) h.kids = (h.kids || []).concat(Z.now()); else Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
     Z.emit('added', { hab: h }); Z.checkGoals(); return ok();
+  };
+  // babies: a bred animal arrives small and grows up; until then it earns half (fits one or two 3h check-ins)
+  Z.growSec = sp => Math.min(10800, Math.max(600, Z.SP[sp].cyc * 2));
+  Z.babies = h => (h.kids || []).length;
+  Z.effN = h => h.n - .5 * Z.babies(h);
+  Z.growLeft = h => (h.kids || []).length ? Math.max(0, Math.min(...h.kids) + Z.growSec(h.sp) * 1000 - Z.now()) : 0;
+  Z.growUp = () => {
+    for (const h of Z.S.habs) if (h.kids && h.kids.length) {
+      const g = Z.growSec(h.sp) * 1000, before = h.kids.length; h.kids = h.kids.filter(b => Z.now() - b < g);
+      if (h.kids.length < before) { Z.S.stats.grown = (Z.S.stats.grown || 0) + before - h.kids.length; Z.emit('grown', { hab: h, sp: h.sp, n: before - h.kids.length }); }
+    }
   };
   Z.collect = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
-    const coins = Math.round(p.inc * h.n * Z.incomeMult(s) * Z.starMult(h) * Z.repeatMult(s, h.sp)), xp = p.xp * h.n;
+    const coins = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h) * Z.repeatMult(s, h.sp)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
@@ -243,7 +255,7 @@
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
     const r = n.job.r; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
-    if (room) { room.n++; Z.emit('baby', { sp: r, placed: true }); }
+    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); Z.emit('baby', { sp: r, placed: true }); }
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; Z.emit('baby', { sp: r, placed: false }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
   };
@@ -346,6 +358,7 @@
       for (const h of S.habs) {
         if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) { const v = Z.upgradeCost({ ...h, stars: k }); S.coins += v; h.paid = Math.max(0, h.paid - v); } h.stars = Z.maxStars(h); } /* refund stars above the tier cap, and take them off what a sale refunds */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
+        h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
       S.coins += refund;
@@ -363,5 +376,5 @@
     for (const b of s.builds) if (b.job && b.job.start > now) b.job.start = now;
     if (s.lastTrash > now) s.lastTrash = now;
   };
-  Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); };
+  Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); Z.growUp(); };
 })(window.Z);

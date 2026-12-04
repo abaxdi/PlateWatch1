@@ -226,7 +226,8 @@
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         const gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my;
-        const q = P(gx, gy), ax = q.x, ay = q.y - hop, sizeA = T * .62 * ANI * sz;
+        const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
+        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh, sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;

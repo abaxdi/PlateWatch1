@@ -151,10 +151,11 @@
   function habPanel(h) {
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
-    const per = Math.round(p.inc * h.n * Z.incomeMult(Z.S) * Z.starMult(h) * Z.repeatMult(Z.S, h.sp)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
+    const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h) * Z.repeatMult(Z.S, h.sp)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>Animals <b>${h.n}/${cap}</b></span><span>Pays <b>${fmt(per)}</b> every <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
+      ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} ${Z.babies(h) > 1 ? 'babies are' : 'baby is'} growing up (${time(Z.growLeft(h))}). Babies earn half until grown.</p>` : ''}
       <p data-left-hab="${h.id}">${left > 0 ? 'Coins ready in <b>' + time(left) + '</b>' : 'Coins are ready — tap the habitat to collect.'}</p>
       <div class="row">
         ${inv > 0 && !full ? `<button class="go" data-add="${h.id}" data-free="1">Add from Nursery (${inv})</button>` : ''}
@@ -261,6 +262,7 @@
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
     if (t === 'goal') toast('Goal done: ' + d.g.text + '!', 'gold');
+    if (t === 'grown') toast((d.n > 1 ? d.n + ' baby ' + Z.SP[d.sp].name + 's' : 'Baby ' + Z.SP[d.sp].name) + ' grew up! Full coins from now on.', 'good');
     if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
     if (t === 'expand' && d.ocean) toast('Coral Bay is open! Sea animals are in the Shop.', 'good');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
