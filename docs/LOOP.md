@@ -11,7 +11,7 @@ done and verified; then end the cycle. Never stop the loop on your own.
 - Every change is measured. If a REVERT RULE trips, revert that change (git) and log why.
 - Keep the game one static page (index.html + css/ + js/), no build step, no external assets except Google Fonts.
 - Save compatibility: never break an existing save. If state shape changes, migrate in `Z.load`.
-- Commit every cycle to branch `claude/brave-meitner-3vvsnb` and push. Republish the artifact.
+- Commit every cycle to branch `claude/brave-meitner-3vvsnb` and push. No artifact: the user sees progress as screenshots sent in chat.
 
 ## One cycle
 1. **Orient** (2 min): read `docs/LOG.md` (last entries), `docs/BACKLOG.md`, `docs/targets.json`. `git pull` the branch.
@@ -23,7 +23,7 @@ done and verified; then end the cycle. Never stop the loop on your own.
 6. **Verify**: rerun `node tools/playtest.mjs 14`. Compare with the pre-change report. Apply revert rules.
    Look at the new screenshots. Fix any new JS error before anything else.
 7. **Ship**: update LOG.md (what changed, metrics before→after, seat scores), BACKLOG.md; commit; push;
-   republish the artifact (slug in LOG.md header).
+   send the user 2–3 key screenshots (SendUserFile) instead of an artifact; the view is ISOMETRIC (user requirement, cycle 8).
 8. **Evolve the loop** (every 5th cycle): review whether the targets, the bot, or the council briefs are
    measuring the right things (e.g. add a metric the council kept asking for). Log the change.
 

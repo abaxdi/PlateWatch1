@@ -6,6 +6,10 @@
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
   let cv, c, W = 0, H = 0, dpr = 1;
 
+  // isometric projection: game logic stays on the square grid (world px = grid * T); the screen shows it as 2:1 diamonds
+  const K1 = .75, K2 = .375, ANI = 1.25; // iso tile = 96 x 48 px; animals drawn 25% larger than on the old flat map
+  const P = R.iso = (wx, wy) => ({ x: (wx - wy) * K1, y: (wx + wy) * K2 });
+  const unP = (ix, iy) => ({ x: (ix / K1 + iy / K2) / 2, y: (iy / K2 - ix / K1) / 2 });
   R.init = canvas => {
     cv = canvas; c = cv.getContext('2d');
     const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
@@ -14,19 +18,23 @@
     if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
     input(); requestAnimationFrame(loop);
   };
-  R.centerOn = (wx, wy) => { R.cam.x = wx - W / 2 / R.cam.z; R.cam.y = wy - H / 2 / R.cam.z; R.clampCam(); };
+  R.centerOn = (wx, wy) => { const p = P(wx, wy); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; R.clampCam(); };
   R.clampCam = () => {
-    const z = R.cam.z, mw = C.mapW * T, mh = C.mapH * T, m = 2 * T;
-    R.cam.x = Math.min(Math.max(R.cam.x, -m), mw + m - W / z);
-    R.cam.y = Math.min(Math.max(R.cam.y, -m), mh + m - H / z);
+    const z = R.cam.z, m = 2 * T, l = P(0, C.mapH * T).x - m, r = P(C.mapW * T, 0).x + m, b = P(C.mapW * T, C.mapH * T).y + m;
+    R.cam.x = Math.min(Math.max(R.cam.x, l), Math.max(l, r - W / z));
+    R.cam.y = Math.min(Math.max(R.cam.y, -m * 2), Math.max(-m * 2, b - H / z));
   };
-  R.toWorld = (sx, sy) => ({ x: sx / R.cam.z + R.cam.x, y: sy / R.cam.z + R.cam.y });
-  R.toScreen = (wx, wy) => ({ x: (wx - R.cam.x) * R.cam.z, y: (wy - R.cam.y) * R.cam.z });
+  const toIso = (sx, sy) => ({ x: sx / R.cam.z + R.cam.x, y: sy / R.cam.z + R.cam.y });
+  R.toWorld = (sx, sy) => { const i = toIso(sx, sy); return unP(i.x, i.y); };
+  R.toScreen = (wx, wy) => { const p = P(wx, wy); return { x: (p.x - R.cam.x) * R.cam.z, y: (p.y - R.cam.y) * R.cam.z }; };
+  // where a pen's coin bubble sits (iso px): above the pen's back corner
+  R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); return { x: q.x, y: q.y - K2 * (p.w + p.h) * T / 2 - 8 }; };
 
-  R.float = (wx, wy, text, color, icon, delay) => R.fx.push({ wx, wy, text, color, icon, t0: performance.now() + (delay || 0) });
+  const floatIso = (x, y, text, color, icon, delay) => R.fx.push({ wx: x, wy: y, text, color, icon, t0: performance.now() + (delay || 0) });
+  R.float = (wx, wy, text, color, icon, delay) => { const p = P(wx, wy); floatIso(p.x, p.y - 30, text, color, icon, delay); };
   // collect feedback: animals hop, the coin bubble pops into sparks
-  R.collected = (o, coins, xp) => { const bx = (o.x + o.w / 2) * T, by = o.y * T + 4; R.bump[o.o.id] = performance.now(); R.pops.push({ x: bx, y: by, t0: performance.now() });
-    R.float(bx, by + 6, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) R.float(bx, by + 34, '+' + xp + ' XP', '#7fe3ff', null, 220); };
+  R.collected = (o, coins, xp) => { const b = R.bubble(o.o); R.bump[o.o.id] = performance.now(); R.pops.push({ x: b.x, y: b.y, t0: performance.now() });
+    floatIso(b.x, b.y + 6, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) floatIso(b.x, b.y + 34, '+' + xp + ' XP', '#7fe3ff', null, 220); };
 
   /* ---------- visitors ---------- */
   const SHIRTS = ['#e74c3c', '#3498db', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22', '#ff6fa7'];
@@ -71,115 +79,144 @@
     try { Z.tick(); tickVisitors(dt); draw(now / 1000); } catch (e) { console.error(e); }
     requestAnimationFrame(loop);
   }
+  // upright fence along one pen edge: posts every tile, two rails (pts are iso px along the edge)
+  function fenceEdge(a, b, n, ocean) {
+    const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
+    c.lineCap = 'round';
+    for (const [hh, lw, cc] of [[.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top]]) {
+      c.strokeStyle = cc; c.lineWidth = lw; c.beginPath(); c.moveTo(a.x, a.y - fh * hh); c.lineTo(b.x, b.y - fh * hh); c.stroke();
+    }
+    for (let i = 0; i <= n; i++) {
+      const k = i / n, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
+      c.fillStyle = col; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, fh + 2, 3); c.fill();
+      c.fillStyle = top; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, T * .06, 2); c.fill();
+      if (ocean) { c.fillStyle = i % 2 ? '#ff6b5a' : '#ffffff'; c.beginPath(); c.arc(x, y - fh, T * .07, 0, 7); c.fill(); }
+    }
+  }
+  // the 4 inset corners of a pen in iso px: top (x0,y0), right (x1,y0), bottom (x1,y1), left (x0,y1)
+  function penCorners(x, y, w, h) {
+    const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
+    return { top: P(x0, y0), right: P(x1, y0), bottom: P(x1, y1), left: P(x0, y1) };
+  }
+  function bubbleAt(x, y, t, icon) {
+    const by = y + Math.sin(t * 4 + x) * 4;
+    c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.roundRect(x - 22, by - 22, 44, 40, 14); c.fill();
+    c.beginPath(); c.moveTo(x - 6, by + 17); c.lineTo(x, by + 26); c.lineTo(x + 6, by + 17); c.fill();
+    if (icon === 'heart') Z.art.heart(c, x, by - 2, 12); else Z.art.coin(c, x, by - 2, 13);
+  }
   function draw(t) {
     Z.art.sprBudget = 4;
+    const z = R.cam.z, e = -R.cam.x * z * dpr, f = -R.cam.y * z * dpr;
+    const ground = () => c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, e, f);
+    const upright = () => c.setTransform(dpr * z, 0, 0, dpr * z, e, f);
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.fillStyle = '#2f9ad0'; c.fillRect(0, 0, W, H);
-    const z = R.cam.z; c.setTransform(dpr * z, 0, 0, dpr * z, -R.cam.x * z * dpr, -R.cam.y * z * dpr);
-    const x0 = Math.max(0, Math.floor(R.cam.x / T) - 1), y0 = Math.max(0, Math.floor(R.cam.y / T) - 1);
-    const x1 = Math.min(C.mapW, Math.ceil((R.cam.x + W / z) / T) + 1), y1 = Math.min(C.mapH, Math.ceil((R.cam.y + H / z) / T) + 1);
-    // ground
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-      const wtr = Z.isWater(x), un = Z.unlocked(x, y);
-      if (wtr) c.fillStyle = (x + y) % 2 ? '#4fb8e0' : '#55bfe6';
-      else c.fillStyle = (x + y) % 2 ? '#8ccd5f' : '#93d266';
-      c.fillRect(x * T, y * T, T + .5, T + .5);
-      if (!wtr && z >= .5 && ((x * 7 + y * 13) % 5 === 0)) { c.fillStyle = '#7fc155'; c.fillRect(x * T + 18, y * T + 22, 4, 8); c.fillRect(x * T + 24, y * T + 26, 4, 6); }
-      if (!un) { c.fillStyle = wtr ? 'rgba(10,40,70,.45)' : 'rgba(30,50,20,.45)'; c.fillRect(x * T, y * T, T + .5, T + .5); }
+    const sea = c.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#2a8fc4'); sea.addColorStop(1, '#1f78ad');
+    c.fillStyle = sea; c.fillRect(0, 0, W, H);
+    // visible grid range: un-project the 4 screen corners
+    const cs = [[0, 0], [W, 0], [0, H], [W, H]].map(([a, b]) => R.toWorld(a, b));
+    const x0 = Math.max(0, Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1), x1 = Math.min(C.mapW, Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1);
+    const y0 = Math.max(0, Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1), y1 = Math.min(C.mapH, Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1);
+    // island sides (front faces under the land and the sea edge)
+    upright();
+    const D = T * .45, side = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.closePath(); c.fill(); };
+    side(P(0, C.mapH * T), P(C.oceanX * T, C.mapH * T), '#9c6b3f');
+    side(P(C.oceanX * T, C.mapH * T), P(C.mapW * T, C.mapH * T), '#2b7fb0'); side(P(C.mapW * T, C.mapH * T), P(C.mapW * T, 0), '#2676a6');
+    // ground (drawn on the grid, shown as diamonds)
+    ground();
+    for (const pass of [0, 1, 2, 3]) {
+      c.fillStyle = ['#8ccd5f', '#95d468', '#4fb8e0', '#57c0e8'][pass]; c.beginPath();
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const wtr = Z.isWater(x); if ((pass >> 1) !== (wtr ? 1 : 0) || ((x + y) & 1) !== (pass & 1)) continue; c.rect(x * T, y * T, T + .6, T + .6); }
+      c.fill();
     }
-    // waves: one path for all visible water (one stroke instead of one per tile)
-    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.beginPath();
+    if (z >= .5) { c.fillStyle = '#7fc155'; c.beginPath(); for (let y = y0; y < y1; y++) for (let x = x0; x < Math.min(x1, C.oceanX); x++) if ((x * 7 + y * 13) % 5 === 0) { c.rect(x * T + 18, y * T + 22, 5, 9); c.rect(x * T + 26, y * T + 30, 5, 7); } c.fill(); }
+    c.beginPath();
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (!Z.unlocked(x, y)) c.rect(x * T, y * T, T + .6, T + .6);
+    c.fillStyle = 'rgba(25,45,30,.42)'; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.beginPath();
     for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
-      const cx = x * T + 32 + Math.sin(t + x + y) * 4, cy = y * T + 32; c.moveTo(cx + 9 * Math.cos(3.6), cy + 9 * Math.sin(3.6)); c.arc(cx, cy, 9, 3.6, 5.8); }
+      const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
     c.stroke();
-    // shoreline
-    c.fillStyle = '#f0d9a0'; c.fillRect(C.oceanX * T - 8, y0 * T, 12, (y1 - y0) * T);
-    // locked chunk borders and signs
-    const n = C.chunk;
+    c.fillStyle = '#f0d9a0'; c.fillRect(C.oceanX * T - 10, 0, 16, C.mapH * T);
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(C.oceanX * T + 6, 0, 4, C.mapH * T);
+    const n = C.chunk, signs = [];
     for (let cy = 0; cy < C.mapH / n; cy++) for (let cx = 0; cx < C.mapW / n; cx++) {
       const key = cx + ',' + cy; if (Z.S.chunks.includes(key) || !Z.chunkBuyable(key)) continue;
-      const info = Z.chunkInfo(cx, cy), sx = (cx + .5) * n * T, sy = (cy + .5) * n * T;
-      c.setLineDash([10, 8]); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 3; c.strokeRect(cx * n * T + 4, cy * n * T + 4, n * T - 8, n * T - 8); c.setLineDash([]);
-      const can = info.lvl <= Z.S.lvl;
-      c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 46);
-      c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 44, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
-      c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(info.ocean ? 'Coral Bay' : 'For sale', sx, sy - 29);
-      c.fillText(can ? fmt(info.cost) + ' coins' : 'Level ' + info.lvl, sx, sy - 10);
+      c.setLineDash([12, 9]); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.strokeRect(cx * n * T + 6, cy * n * T + 6, n * T - 12, n * T - 12); c.setLineDash([]);
+      signs.push([cx, cy]);
     }
-    // objects sorted by bottom edge
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
     for (const o of habs) Z.art.habitatCached(c, Z.SP[o.o.sp], o.x * T, o.y * T, o.w, o.h, T, t, o.o.id, R.cam.z * dpr);
+    for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
+    const PL = R.placing; let okp = false;
+    if (PL && PL.x != null) {
+      okp = PL.kind === 'move' ? Z.canPlace(PL.x, PL.y, PL.w, PL.h, PL.zone, PL.obj) : Z.canPlace(PL.x, PL.y, PL.w, PL.h, PL.zone); PL.ok = okp;
+      if (PL.sp) { c.globalAlpha = .75; Z.art.habitat(c, Z.SP[PL.sp], PL.x * T, PL.y * T, PL.w, PL.h, T, t, 1); c.globalAlpha = 1; }
+      c.fillStyle = okp ? 'rgba(60,220,110,.3)' : 'rgba(240,60,60,.34)'; c.fillRect(PL.x * T, PL.y * T, PL.w * T, PL.h * T);
+      c.strokeStyle = okp ? '#2ecc71' : '#e74c3c'; c.lineWidth = 4; c.strokeRect(PL.x * T + 2, PL.y * T + 2, PL.w * T - 4, PL.h * T - 4);
+    }
+    // ---- upright things, back to front ----
+    upright();
+    for (const [cx, cy] of signs) {
+      const info = Z.chunkInfo(cx, cy), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = q.x, sy = q.y, can = info.lvl <= Z.S.lvl;
+      c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
+      c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(info.ocean ? 'Coral Bay' : 'For sale', sx, sy - 35); c.fillText(can ? fmt(info.cost) + ' coins' : 'Level ' + info.lvl, sx, sy - 16);
+    }
     const items = [];
     for (const o of habs) {
-      const sp = Z.SP[o.o.sp];
+      const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
+      items.push({ y: pc.top.y, f: () => { fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
+      items.push({ y: pc.bottom.y + 1, f: () => {
+        fenceEdge(pc.left, pc.bottom, o.w, oc); fenceEdge(pc.bottom, pc.right, o.h, oc);
+        const st = o.o.stars || 0; if (!st) return;
+        const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
+        c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
+        c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★'.repeat(st), bx, by + 1);
+      } });
       for (let i = 0; i < o.o.n; i++) {
-        const seed = o.o.id * 31 + i * 17, sw = sp.zone === 'ocean' ? .5 : 1;
-        // keep the sprite inside its fence: shrink oversized animals, limit wander by half-width, give pen-mates lanes
-        const half = T * .62 * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0);
-        // pen-mates get a slot on a small grid (odd rows shifted), wander a little around it, shrink only if the cell is too small
-        const n = o.o.n, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), col = i % cols, row = Math.floor(i / cols);
-        const iw = o.w * T - T * .5, ih = o.h * T - T * 1.0, cw = iw / cols, ch = ih / rows;
-        const sz = Math.min(1, (o.w * T * .42) / half, cols > 1 ? cw * 1.1 / (2 * half) : 1, rows > 1 ? ch * 1.6 / (2 * half) : 1), hw = half * sz; // a sprite may overlap its neighbour a little, never the fence
-        const off = rows > 1 && row % 2 ? cw * .25 : 0;
-        const sx0 = o.x * T + T * .25 + cw * (col + .5) + off, sy0 = o.y * T + T * .75 + ch * (row + .5) + T * .25;
-        const mx = cols > 1 ? cw * .3 : Math.max(0, o.w * T / 2 - hw - T * .2), my = ch * .2;
+        const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
+        const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
+        const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
+        const iw = o.w * T - T * .7, ih = o.h * T - T * .7, cw = iw / cols, ch = ih / rows;
+        const sz = Math.min(1, isoW * .25 / half, isoW / (cols + 1) * .62 / half); // fits its slot across the diamond, never over the fence
+        const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
+        const mx = cols > 1 ? cw * .3 : Math.max(0, o.w * T / 2 - T * .6), my = cols > 1 ? ch * .3 : Math.max(0, o.h * T / 2 - T * .6);
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
-        const ax = Math.min(o.x * T + o.w * T - hw - T * .1, Math.max(o.x * T + hw + T * .1, sx0 + Math.sin(ph) * mx * Math.cos(seed))), ay = sy0 + Math.sin(ph * .7 + seed) * my - hop;
-        const vx = Math.cos(ph) * Math.cos(seed), moving = Math.abs(vx) > .35 && sp.zone !== 'ocean' && ((ph % 7) < 5);
-        // cached sprite unless close up, hopping or selected (vector animals are the main frame cost); cached ones get a gentle bob
+        const gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my;
+        const q = P(gx, gy), ax = q.x, ay = q.y - hop, sizeA = T * .62 * ANI * sz;
+        const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
+        const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
-        items.push({ y: ay + hop, f: () => live ? Z.art.animal(c, sp.art, ax, ay, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, T * .62 * sz, vx >= 0 ? 1 : -1, R.cam.z * dpr, moving ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, sp.art, ax, ay - bob, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1)) });
+        items.push({ y: q.y, f: () => live ? Z.art.animal(c, sp.art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, sp.art, ax, ay - bob, sizeA, t + seed, dir)) });
       }
-      items.push({ y: (o.y + o.h) * T - 1, f: () => {
-        Z.art.fence(c, o.x * T, o.y * T, o.w, o.h, T, sp.zone === 'ocean');
-        const st = o.o.stars || 0; if (!st) return;
-        const bx = (o.x + o.w / 2) * T, by = (o.y + o.h) * T - T * .12, w = st * 13 + 12;
-        c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
-        c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('★'.repeat(st), bx, by + 1);
-      } });
     }
-    for (const o of objs.filter(o => o.k === 'decor')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.decorCached(c, o.o.t, o.x * T, o.y * T, T, t, R.cam.z * dpr) });
-    for (const o of objs.filter(o => o.k === 'build')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.building(c, o.o.t, o.x * T, o.y * T, T, t, !!o.o.job) });
-    for (const tr of Z.S.trash) items.push({ y: tr.y * T + T * .7, f: () => Z.art.trash(c, tr.k, tr.x * T, tr.y * T, T, t) });
-    for (const v of R.visitors) items.push({ y: v.y, f: () => Z.art.visitor(c, v, v.x, v.y, T, t) });
+    const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
+    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
+    for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.building(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, !!o.o.job) }); }
+    for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
+    for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitor(c, v, q.x, q.y, T * 1.1, t) }); }
+    if (PL && PL.x != null) { const q = P((PL.x + PL.w / 2) * T, (PL.y + PL.h / 2) * T); items.push({ y: 1e9, f: () => {
+      c.globalAlpha = .8;
+      if (PL.sp) { const pc = penCorners(PL.x, PL.y, PL.w, PL.h), oc = PL.zone === 'ocean'; fenceEdge(pc.left, pc.top, PL.h, oc); fenceEdge(pc.top, pc.right, PL.w, oc); Z.art.animal(c, Z.SP[PL.sp].art, q.x, q.y + 8, T * .62 * ANI, t, 1, false); fenceEdge(pc.left, pc.bottom, PL.w, oc); fenceEdge(pc.bottom, pc.right, PL.h, oc); }
+      else if (PL.decor) { const d = Z.DC[PL.decor], TT = T * DS; Z.art.decor(c, PL.decor, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t); }
+      else if (PL.build) { const TT = T * DS; Z.art.building(c, PL.build, q.x - TT, q.y - TT * 1.6, TT, t); }
+      c.globalAlpha = 1; } }); }
     items.sort((a, b) => a.y - b.y).forEach(i => i.f());
-    // fence front overlay (draw bottom fence line again over animals that stand on it)
+    // bubbles and timers on top
     for (const o of habs) {
-      const sp = Z.SP[o.o.sp];
-      if (Z.habReady(o.o)) {
-        const bx = (o.x + o.w / 2) * T, by = o.y * T + 4 + Math.sin(t * 4 + o.o.id) * 4;
-        c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.roundRect(bx - 22, by - 22, 44, 40, 14); c.fill();
-        c.beginPath(); c.moveTo(bx - 6, by + 17); c.lineTo(bx, by + 26); c.lineTo(bx + 6, by + 17); c.fill();
-        Z.art.coin(c, bx, by - 2, 13);
-      } else if (R.selected === o.o) {
-        const p = 1 - Z.habLeft(o.o) / (sp.cyc * 1000), bx = (o.x + o.w / 2) * T, by = o.y * T + 2;
-        c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.roundRect(bx - 30, by - 6, 60, 12, 6); c.fill();
-        c.fillStyle = '#ffd23f'; c.beginPath(); c.roundRect(bx - 28, by - 4, 56 * p, 8, 4); c.fill();
+      const sp = Z.SP[o.o.sp], b = R.bubble(o.o);
+      if (Z.habReady(o.o)) bubbleAt(b.x, b.y, t, 'coin');
+      else if (R.selected === o.o) {
+        const p = 1 - Z.habLeft(o.o) / (sp.cyc * 1000);
+        c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.roundRect(b.x - 30, b.y - 6, 60, 12, 6); c.fill();
+        c.fillStyle = '#ffd23f'; c.beginPath(); c.roundRect(b.x - 28, b.y - 4, 56 * p, 8, 4); c.fill();
       }
     }
-    for (const o of objs.filter(o => o.k === 'build' && o.o.job && Z.breedLeft(o.o) === 0)) {
-      const bx = (o.x + 1) * T, by = o.y * T + Math.sin(t * 4) * 4;
-      c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.roundRect(bx - 22, by - 22, 44, 40, 14); c.fill();
-      Z.art.heart(c, bx, by - 2, 12);
-    }
-    // placement ghost
-    const P = R.placing;
-    if (P && P.x != null) {
-      const okp = P.kind === 'move' ? Z.canPlace(P.x, P.y, P.w, P.h, P.zone, P.obj) : Z.canPlace(P.x, P.y, P.w, P.h, P.zone);
-      P.ok = okp;
-      c.globalAlpha = .75;
-      if (P.sp) { Z.art.habitat(c, Z.SP[P.sp], P.x * T, P.y * T, P.w, P.h, T, t, 1); Z.art.fence(c, P.x * T, P.y * T, P.w, P.h, T, P.zone === 'ocean'); Z.art.animal(c, Z.SP[P.sp].art, (P.x + P.w / 2) * T, (P.y + P.h / 2 + .35) * T, T * .62, t, 1, false); }
-      else if (P.decor) Z.art.decor(c, P.decor, P.x * T, P.y * T, T, t);
-      else if (P.build) Z.art.building(c, P.build, P.x * T, P.y * T, T, t);
-      c.globalAlpha = 1;
-      c.fillStyle = okp ? 'rgba(60,220,110,.28)' : 'rgba(240,60,60,.32)'; c.fillRect(P.x * T, P.y * T, P.w * T, P.h * T);
-      c.strokeStyle = okp ? '#2ecc71' : '#e74c3c'; c.lineWidth = 3; c.strokeRect(P.x * T + 1.5, P.y * T + 1.5, P.w * T - 3, P.h * T - 3);
-    }
-    // floating text
+    for (const o of objs.filter(o => o.k === 'build' && o.o.job && Z.breedLeft(o.o) === 0)) { const q = at(o); bubbleAt(q.x, q.y - T * 2.2, t, 'heart'); }
+    // floating text and sparks (iso px)
     const now = performance.now();
     R.pops = R.pops.filter(p => now - p.t0 < 300);
     for (const p of R.pops) { const k = (now - p.t0) / 300; c.globalAlpha = 1 - k;
@@ -238,7 +275,7 @@
     });
   }
   function zoomAt(sx, sy, z) {
-    z = Math.min(1.8, Math.max(.4, z)); const w = R.toWorld(sx, sy);
+    z = Math.min(1.8, Math.max(.35, z)); const w = toIso(sx, sy);
     R.cam.z = z; R.cam.x = w.x - sx / z; R.cam.y = w.y - sy / z; R.clampCam();
   }
   function hoverPlace(sx, sy) {
@@ -248,8 +285,8 @@
   function tap(sx, sy) {
     const w = R.toWorld(sx, sy), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
-    // coin bubbles poke above their pen into the tile above: hit-test them first
-    const bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const p = Z.SP[h.sp], bx = (h.x + p.w / 2) * T; return Math.abs(w.x - bx) <= 26 && w.y >= h.y * T - 26 && w.y <= h.y * T + 30; });
+    // coin bubbles float above their pen: hit-test them first (iso px)
+    const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
     const tr = Z.S.trash.find(q => q.x === gx && q.y === gy);
     if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; }
