@@ -295,10 +295,10 @@
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
-        const iw = o.w * T - T * .7, ih = o.h * T - T * .7, cw = iw / cols, ch = ih / rows;
-        const sz = Math.min(1, isoW * .21 / half, isoW / (cols + 1) * .62 / half); // fits its slot across the diamond, never over the fence
+        const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
+        const sz = Math.min(1, isoW * .21 / half, isoW / (cols + 1) * (oc ? .62 : .52) / half); // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
-        const mx = cols > 1 ? cw * .3 : Math.max(0, o.w * T / 2 - T * .6), my = cols > 1 ? ch * .3 : Math.max(0, o.h * T / 2 - T * .6);
+        const mx = cols > 1 ? cw * .22 : Math.max(0, o.w * T / 2 - T * .7), my = cols > 1 ? ch * .22 : Math.max(0, o.h * T / 2 - T * .7);
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         const gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my;
@@ -310,7 +310,7 @@
         const art = i >= o.o.n - (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { draw();
+        items.push({ y: q.y, f: () => { draw(); if (!live) return; // cached sea sprites already carry the underwater tint and foam ring
           const wl = ay - sizeA * .22; // water line on the body: the lower body is tinted as if under water
           c.fillStyle = 'rgba(45,150,210,.5)'; c.beginPath(); c.ellipse(ax, wl + sizeA * .18, sizeA * .78, sizeA * .26, 0, 0, Math.PI * 2); c.fill();
           if (R.cam.z >= .6) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ax, wl, sizeA * (.55 + .05 * Math.sin(t * 2 + seed)), sizeA * .12, 0, 0, Math.PI * 2); c.stroke(); } } });

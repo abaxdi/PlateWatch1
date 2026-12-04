@@ -17,13 +17,13 @@ Simulated 14 days. Final level 22, 239474 coins, 38 goals done.
 | sessions_without_progress_after_day3_pct | 28 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 279695 | –2000000 | PASS |
-| fps | 33 | 30– | PASS |
+| fps | 35 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | zero_buy_sessions_d10_14_pct | 10 | –40 | PASS |
 | late_buys_avg_d10_14 | 3.93 | 1– | PASS |
 | album_pct | 100 | 90– | PASS |
-| fps_z1 | 22 | 30– | FAIL |
+| fps_z1 | 28 | 30– | FAIL |
 
 Report-only: stuck_no_buy_strict 7 · zero_spend_d10_14_pct 0 · jobs_done 22 · later_sessions_busy_pct 18 · album 21 · rares 9 · fixed_goals_out_h null
 
