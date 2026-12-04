@@ -125,15 +125,15 @@
     const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
     let e = TKC.get(k);
     if (!e) {
-      if (bakeBudget <= 0) { e = ANY.get('t' + o.o.id); if (!e) { isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); return; } }
-      else { bakeBudget--;
+      if ((bakeBudget <= 0 || Z.art.over())) { e = ANY.get('t' + o.o.id); if (!e) { isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); return; } }
+      else { bakeBudget--; Z.art.baked++; const b0 = performance.now();
         const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
         const g = cvs.getContext('2d'), pc = penCorners(0, 0, o.w, o.h);
         g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, ox * sc, (oy - TANK_H) * sc); Z.art.habitat(g, sp, 0, 0, o.w, o.h, T, 0, o.o.id); // the floor, raised
         g.setTransform(sc, 0, 0, sc, ox * sc, oy * sc);
         const prev = c; c = g;
         try { fenceEdge(pc.left, pc.top, o.h, true); fenceEdge(pc.top, pc.right, o.w, true); fenceEdge(pc.left, pc.bottom, o.w, 'front'); fenceEdge(pc.bottom, pc.right, o.h, 'front'); } finally { c = prev; }
-        if (TKC.size > 150) TKC.delete(TKC.keys().next().value); TKC.set(k, e = cvs); anySet('t' + o.o.id, cvs);
+        if (TKC.size > 150) TKC.delete(TKC.keys().next().value); TKC.set(k, e = cvs); anySet('t' + o.o.id, cvs); Z.art.bakeMs += performance.now() - b0;
       }
     }
     const q = P(o.x * T, o.y * T); c.drawImage(e, q.x - ox, q.y - oy, bw, bh);
@@ -155,13 +155,13 @@
   function isoHab(sp, x, y, w, h, seed) {
     const sc = Z.art.step(R.cam.z * dpr), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
     let cv = HIC.get(k);
-    if (!cv && bakeBudget <= 0) { cv = ANY.get('h' + seed);
+    if (!cv && (bakeBudget <= 0 || Z.art.over())) { cv = ANY.get('h' + seed);
       if (!cv) { const a = P(x * T, y * T), b = P((x + w) * T, y * T), d = P((x + w) * T, (y + h) * T), e = P(x * T, (y + h) * T); // flat placeholder for one frame
         c.fillStyle = (Z.art.GROUND && Z.art.GROUND[sp.ground] || ['#9ccf6a'])[0]; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
-    if (!cv) { bakeBudget--;
+    if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
       cv = document.createElement('canvas'); cv.width = Math.ceil((w + h) * T * K1 * sc); cv.height = Math.ceil((w + h) * T * K2 * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, seed);
-      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv); anySet('h' + seed, cv);
+      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv); anySet('h' + seed, cv); Z.art.bakeMs += performance.now() - b0;
     }
     const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y - (sp.zone === 'ocean' ? TANK_H : 0), (w + h) * T * K1, (w + h) * T * K2);
   }
@@ -174,10 +174,10 @@
     let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
     const bk = cx + ',' + cy + '|' + un + '|' + pv, k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
-    if (!cv && bakeBudget <= 0) { cv = ANY.get('c' + cx + ',' + cy);
+    if (!cv && (bakeBudget <= 0 || Z.art.over())) { cv = ANY.get('c' + cx + ',' + cy);
       if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
         c.fillStyle = sea ? '#52bce4' : '#8fd062'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
-    if (!cv) { bakeBudget--;
+    if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
       cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2 + TM) * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, (M + TM) * sc);
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
@@ -208,12 +208,12 @@
         }
       }
       for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
-      CGC.set(k, cv); cv.bk = bk; cv.sc = sc; anySet('c' + cx + ',' + cy, cv);
+      CGC.set(k, cv); cv.bk = bk; cv.sc = sc; anySet('c' + cx + ',' + cy, cv); Z.art.bakeMs += performance.now() - b0;
     }
     const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / cv.sc, cv.height / cv.sc);
   }
   function draw(t) {
-    Z.art.sprBudget = 4; bakeBudget = 2;
+    Z.art.sprBudget = 4; bakeBudget = 2; Z.art.baked = 0; Z.art.bakeMs = 0;
     const z = R.cam.z, e = -R.cam.x * z * dpr, f = -R.cam.y * z * dpr;
     const ground = () => c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, e, f);
     const upright = () => c.setTransform(dpr * z, 0, 0, dpr * z, e, f);

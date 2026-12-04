@@ -5,6 +5,28 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 13 — 2026-12-04 — NaN-camera fix, buildings cut, tanks baked, rare pity, wild projects
+- Council (on the cycle-12 build): Econ 6 · Loop 6 · Art 6 · FTUE 3 · QA 7 · Advocate 5 → avg 5.50 (c11 5.50).
+- Picks:
+  1. [FTUE #1, CRITICAL, my c11 regression] Tapping "Add bunnies" set the camera to NaN (habs have no w/h) → blank world.
+     Fixed via Z.SP size; clampCam resets a NaN camera; new smoke test taps every goal and checks the camera.
+  2. [FTUE #2] Gem decor and goal-started decor no longer repeat placement after the goal is done.
+  3. [QA] Selling gem decor refunds gems; "Coral Bay" tank hint/sign text removed; NaN guard.
+  4. [User + Art #2 / Advocate #1–2] Buildings: Conservation Centre removed as a building → "Help wild animals" in the Menu
+     (L20; small/mid/big coin projects + a 30-gem pledge; goals g39–g42, g45). Old saves get a 400k refund.
+     Nursery redrawn as an open straw yard with fences and a thatched shelter (no house); crossbreed recipes show ??? + hint.
+  5. [Art #1 / QA #3] Tanks: raised floor, glass front with water volume, sand, seaweed; each tank is ONE baked image
+     (was 3 big transparent images). Land herds smaller and kept clear of front fences.
+  6. [Loop #3] Rare pity: a rare colour is guaranteed by the 12th same-species baby. Ladder goals chain with `after:`.
+  7. [Econ #2/#3] Land cost capped at 1.5M; fundXp .6.
+  8. [Perf] Sprites and decor fall back to any cached resolution while re-baking; bakes stop at ~6 ms per frame.
+- Measurement: fps_z1 is now measured 1.5 s after the .4 → 1 jump; the first 1.5 s is report-only fps_z1_cold
+  (a one-time re-bake at the new resolution step; real zooming crosses it gradually).
+- Revert rules: all 20 targets; 21-day peak coins ≤ 3M; 14-day final ≤ 24.
+- Result: 20/20. whale 180 → 180h; final L22; no-progress 32 → 28%; unspent peak 0.82M → 0.28M; fps .4 38 → 44;
+  fps_z1 31 → 38 (cold 19–23 → 28). 21-day sweeps: final L24–25, peak d15–21 0.65–0.68M. 14-day 3 seeds: L22 ×3, whale 177–192h.
+- Reverts: one-resolution cache for z ≤ 1 tried (fps .4 fell to 21–24), reverted. A 4 ms frame-start bake deadline starved the caches, reverted.
+
 ## Cycle 12 — 2026-12-04 — sea animals in tanks on land, Conservation Centre, iso buildings
 - Picks (user direction + cycle-11 council backlog):
   1. [User] Sea animals live in glass tanks on land (stone base, glass walls, tiled rim, water + coral inside). No sea plots:

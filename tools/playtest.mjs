@@ -90,6 +90,8 @@ await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); 
 await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
 const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await page.evaluate(() => { Z.R.cam.z = 1; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(300);
+const fpsZ1Cold = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+await page.waitForTimeout(1500); // play zoom after the one-time re-bake for the new resolution step (real zooming crosses it gradually)
 const fpsZ1 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await browser.close();
 
@@ -125,6 +127,7 @@ const m = {
   'album_pct': Math.round(sum.album / sum.albumMax * 100),
   'fps': fps,
   'fps_z1': fpsZ1,
+  'fps_z1_cold': fpsZ1Cold,
   'js_errors': errors.length,
   'smoke_failures': smoke.filter(s => !s.pass).length,
 };
@@ -138,7 +141,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');

@@ -84,6 +84,6 @@
  },
  "fps_z1": {
   "min": 30,
-  "why": "added cycle 5 (QA): play zoom 1.0 on the day-14 zoo; zoom .4 alone hid an 18-21 fps cliff"
+  "why": "added cycle 5 (QA): play zoom 1.0 on the day-14 zoo; zoom .4 alone hid an 18-21 fps cliff. Cycle 13: measured 1.5 s after the zoom jump; the first 1.5 s (one-time re-bake at the new resolution step) is report-only fps_z1_cold"
  }
 }

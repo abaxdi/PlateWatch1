@@ -2,6 +2,12 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 13) Facility-style art beyond the nursery yard (keeper shed / feeding station props per pen) — Art #2
+- [med/M] (cycle 13) Petting corner + a 2nd-pen price step — Advocate #3
+- [med/S] (cycle 13) Progress-bar line "Next: X at Lv N"; add 21-day metrics to targets.json — Loop #2
+- [med/M] (cycle 13) Wild projects change scenery in stages (planted saplings → grove) — Advocate
+- [low/S] (cycle 13) Goal cards cover the For-sale signs on small screens — FTUE #3
+- [med/M] (cycle 13) fps_z1_cold 28: pre-bake the next resolution step in idle frames — playtest
 - [high/M] (cycle 11) Week 3 has no sink: peak coins d15 2.27M → d18 7.0M (21-day probe); add a 21-day sweep check (peak_coins_d15_21 ≤ 3M) + Conservation Fund (L20+, tiered donations → XP + plaque, goals 3/10/25) — Econ #2
 - [med/S] (cycle 11) Late no-progress 44–72% on days 11–13 (35% overall hides it); count a finished job or star as progress — Econ #2
 - [high/M] (cycle 11) Advocate c11: collect job → choice jobs; trashMaxLate 0; retire starter pens; rare pity counter; ??? recipes; water decor
@@ -15,7 +21,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (cycle 9) "Next: Blue Whale at Lv 20" teaser line with XP bar under the goals — Loop #1 follow-up
 - [med/S] (cycle 9) Whale as a coin chase (gate 19, cost ×1.5) — Loop #2
 - [low/S] (cycle 9) After the 2-tree goal, decor placement keeps a 3rd ghost up — FTUE minor
-- [high/M] (cycle 8) fps_z1 24–29 right after a .4 → 1 jump (steady 34): pre-bake the walk poses of visible species in idle frames; animals are ~25% of frame cost — playtest
 - [med/S] (cycle 8) Bot counts a finished zoo job as progress (keep old metric report-only) — Econ #3
 - [med/S] (cycle 8) Hover outline for mouse placement, drawn separately from the ghost — QA #1 follow-up
 - ~~[low/S] (cycle 8) Toasts stack when babies grow at once~~ DONE cycle 8 (one merged toast)

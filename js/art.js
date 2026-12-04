@@ -74,15 +74,17 @@
   };
   A.step = step;
   // fr: 0 = standing, 1/2 = the two extreme walk poses (sin(10t) = ±1), so walkers step at play zoom
-  const CROPS = new Map();
+  const CROPS = new Map(), SANY = new Map(); // SANY: latest sprite per animal+size+facing+pose at any resolution
+  A.bakeMs = 0; A.baked = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
   A.animalCached = (c, art, x, y, size, dir, px, fr = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
     const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc, k = base + '|' + fr;
     let e = SPR.get(k);
-    if (!e && A.sprBudget <= 0) { e = SPR.get(base + '|0'); if (!e) { A.animal(c, art, x, y, size, 3, dir, false); return; } }
+    const ak = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|';
+    if (!e && (A.sprBudget <= 0 || A.over())) { e = SPR.get(base + '|0') || SANY.get(ak + fr) || SANY.get(ak + 0); if (!e) { A.animal(c, art, x, y, size, 3, dir, false); return; } } // out of bakes: reuse this sprite at any resolution (zooming no longer draws herds live)
     if (!e) {
-      A.sprBudget--;
+      A.sprBudget--; A.baked++; const b0 = performance.now();
       const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc);
       A.baking = true; A.bakeShadow = null;
@@ -113,7 +115,7 @@
       }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e);
+      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
     }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
@@ -475,9 +477,10 @@
     if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);
     const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
     let e = DGC.get(k);
-    if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
+    if (!e && (A.sprBudget <= 0 || A.over())) e = DGC.get(idv + '|' + T + '|any');
+    if (!e) { A.sprBudget--; A.baked++; const b0 = performance.now(), cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0, v);
-      const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); }
+      const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); DGC.set(idv + '|' + T + '|any', e); A.bakeMs += performance.now() - b0; }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
   // the drawn pixel box of a decor (relative to the x,y passed to decor/decorCached), measured once: taps hit what you see
