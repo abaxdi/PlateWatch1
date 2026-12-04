@@ -19,11 +19,11 @@ Simulated 14 days. Final level 22, 1108068 coins, 34 goals done.
 | late_unspent_coins | 1108068 | –2000000 | PASS |
 | fps | 57 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
-| smoke_failures | 1 | –0 | FAIL |
+| smoke_failures | 0 | –0 | PASS |
 | zero_buy_sessions_d10_14_pct | 10 | –40 | PASS |
 | late_buys_avg_d10_14 | 3.1 | 1– | PASS |
 | album_pct | 100 | 90– | PASS |
-| fps_z1 | 52 | 30– | PASS |
+| fps_z1 | 51 | 30– | PASS |
 
 Report-only: stuck_no_buy_strict 6 · zero_spend_d10_14_pct 0 · jobs_done 86 · later_sessions_busy_pct 19 · album 21
 
@@ -43,7 +43,7 @@ hab:bunny: 0.00h · hab:duck: 0.05h · chunk:1,0: 0.21h · chunk:0,0: 0.30h · n
 - PASS mobile: no horizontal overflow
 - PASS save: unknown content dropped and refunded, no errors
 - PASS save: unreadable save is never overwritten
-- FAIL save: malformed fields load cleanly and the world draws
+- PASS save: malformed fields load cleanly and the world draws
 
 ## Errors
 none
