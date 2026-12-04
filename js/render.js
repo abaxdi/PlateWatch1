@@ -106,14 +106,17 @@
     if (icon === 'heart') Z.art.heart(c, x, by - 2, 12); else Z.art.coin(c, x, by - 2, 13);
   }
   // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
-  const HIC = new Map();
+  const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
   function isoHab(sp, x, y, w, h, seed) {
-    const sc = Z.art.step(R.cam.z * dpr), k = sp.id + '|' + w + '|' + h + '|' + seed + '|' + sc;
+    const sc = Z.art.step(R.cam.z * dpr), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
     let cv = HIC.get(k);
-    if (!cv) {
+    if (!cv && bakeBudget <= 0) { cv = ANY.get('h' + bk);
+      if (!cv) { const a = P(x * T, y * T), b = P((x + w) * T, y * T), d = P((x + w) * T, (y + h) * T), e = P(x * T, (y + h) * T); // flat placeholder for one frame
+        c.fillStyle = (Z.art.GROUND && Z.art.GROUND[sp.ground] || ['#9ccf6a'])[0]; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
+    if (!cv) { bakeBudget--;
       cv = document.createElement('canvas'); cv.width = Math.ceil((w + h) * T * K1 * sc); cv.height = Math.ceil((w + h) * T * K2 * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, seed);
-      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv);
+      if (HIC.size > 300) HIC.delete(HIC.keys().next().value); HIC.set(k, cv); ANY.set('h' + bk, cv);
     }
     const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y, (w + h) * T * K1, (w + h) * T * K2);
   }
@@ -124,9 +127,12 @@
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const TM = !un && !sea ? Math.round(T * 1.7) : 0; // locked land gets wild trees, which stand up above the chunk
     let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
-    const k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
+    const bk = cx + ',' + cy + '|' + un + '|' + pv, k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
-    if (!cv) {
+    if (!cv && bakeBudget <= 0) { cv = ANY.get('c' + bk);
+      if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
+        c.fillStyle = sea ? '#52bce4' : '#8fd062'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
+    if (!cv) { bakeBudget--;
       cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2 + TM) * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, (M + TM) * sc);
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
@@ -157,12 +163,12 @@
         }
       }
       for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
-      CGC.set(k, cv);
+      CGC.set(k, cv); ANY.set('c' + bk, cv); cv.sc = sc;
     }
-    const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / sc, cv.height / sc);
+    const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / cv.sc, cv.height / cv.sc);
   }
   function draw(t) {
-    Z.art.sprBudget = 4;
+    Z.art.sprBudget = 4; bakeBudget = 2;
     const z = R.cam.z, e = -R.cam.x * z * dpr, f = -R.cam.y * z * dpr;
     const ground = () => c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, e, f);
     const upright = () => c.setTransform(dpr * z, 0, 0, dpr * z, e, f);
@@ -256,7 +262,7 @@
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
-        items.push({ y: q.y, f: () => live ? Z.art.animal(c, sp.art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, sp.art, ax, ay - bob, sizeA, t + seed, dir)) });
+        items.push({ y: q.y, f: () => live ? Z.art.animal(c, sp.art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, sp.art, ax, ay - bob, sizeA, t + seed, dir)) });
       }
     }
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
