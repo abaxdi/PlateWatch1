@@ -141,9 +141,9 @@
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
-  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; return !Z.ECON.starTiers ? Z.MAX_STARS : L <= 3 ? 2 : L <= 9 ? 4 : 5; };
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 && Z.ECON.starTiers === 1 ? 4 : top; }; // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
-  Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Math.floor(c / 3); return c + ((h.stars || 0) >= 2 ? b : 0) + ((h.stars || 0) >= 4 ? b : 0); };
+  Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); return c + ((h.stars || 0) >= 2 ? b : 0) + ((h.stars || 0) >= 4 ? b : 0); };
   Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(2, (h.stars || 0) + 1));
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');

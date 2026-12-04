@@ -5,6 +5,33 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 5 — 2026-12-04 — EVOLVE cycle: week-2 targets, deterministic bot, fps at play zoom, late-game sinks
+- Evolve (loop review, every 5th cycle):
+  - New targets: zero_buy_sessions_d10_14_pct ≤ 40 (was 73–83% with every other target green), late_buys_avg_d10_14 ≥ 1,
+    album_pct ≥ 90, fps_z1 ≥ 30 (QA: zoom .4 alone hid an 18–21 fps cliff). late_unspent_coins is now the PEAK over days 10–14.
+  - The bot was not deterministic: render's visitors consumed the seeded Math.random, so frame timing changed results
+    (whale 192h vs 183h on identical code). Render now has its own RNG; two identical runs now match exactly.
+  - Council rule: seats check BACKLOG first and only re-raise with new evidence or a smaller fix.
+  - Mid-cycle I briefly counted star upgrades as purchases in zero_buy; Econ seat objected (it hides the hoard) and I reverted it.
+    Star-inclusive number is report-only zero_spend_d10_14_pct.
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 6 · Advocate 5 = avg 5.67 (cycle 4: 5.67). Flat.
+- Picks:
+  1. [QA #1–3, FTUE #1–3] Sprite caches cropped to visible pixels + 1.0 resolution step; land habitat ground and static decor cached.
+     Z.load uses own-property checks ('toString' decor made coins NaN), integer positions, album filter, pen size clamp, stars clamp.
+     The sheet's X always closes (the 400ms ghost-click guard had made the mobile panel smoke test pass on the SHOP); the test now
+     asserts the habitat panel. Toasts move to the top while a sheet/placebar is open. "Finish now" only for timers > 10 min.
+     Appeal pill is a button with an explainer. Album goals open the Album.
+  2. [Econ #1–2, Advocate #2, Loop #2] Week 2: starter animals (bunny/duck/penguin) max ★2; ★6 at L19 and ★7 at L21 for others;
+     +1 pen place at ★2/★4 for cap-2 species (whale pods of 4); repeatable zoo jobs when the goal list runs low (collect 3×habitats,
+     add a star, clean 4 litter, 2 babies; reward 10% of one collect-all + 1 gem). Sweeps (jobReward 0/.1/.3 × star caps) picked these:
+     the full tier cap (mid animals ★4) raised the week-2 peak to 3.3M; starters-only + new sinks gave 1.06M.
+  3. Pen slots: big animals shrink to fit their cell (whale lagoons with 3–4 whales overflowed the fence).
+- Result: 16/16 (old set) still pass; new set 19/20.
+  zero_buy d10–14 73% → 50% (FAIL, target 40); late peak coins 1.80M → 1.06M; fps .4 38 → 56; fps z1 ~21 → 52;
+  stuck_no_space 3 → 0; album 90%; whale 183 → 180h; final L22; day-1 pacing unchanged; 10/10 smoke; 0 errors.
+  Report-only: zero_spend d10–14 0%, 33 zoo jobs done in 14 days.
+- Revert rules: all hold. No reverts.
+
 ## Cycle 4 — 2026-12-04 — fps, Animal Album, collect feel, pen layout
 - Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 6 · Advocate 5 = avg 5.67 (cycle 3: 5.33). Up.
 - Picks:

@@ -109,7 +109,7 @@
     // objects sorted by bottom edge
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
-    for (const o of habs) Z.art.habitat(c, Z.SP[o.o.sp], o.x * T, o.y * T, o.w, o.h, T, t, o.o.id);
+    for (const o of habs) Z.art.habitatCached(c, Z.SP[o.o.sp], o.x * T, o.y * T, o.w, o.h, T, t, o.o.id, R.cam.z * dpr);
     const items = [];
     for (const o of habs) {
       const sp = Z.SP[o.o.sp];
@@ -120,7 +120,7 @@
         // pen-mates get a slot on a small grid (odd rows shifted), wander a little around it, shrink only if the cell is too small
         const n = o.o.n, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * .5, ih = o.h * T - T * 1.0, cw = iw / cols, ch = ih / rows;
-        const sz = Math.min(1, (o.w * T * .42) / half, cols > 1 ? cw * .95 / half : 1), hw = half * sz;
+        const sz = Math.min(1, (o.w * T * .42) / half, cols > 1 ? cw * 1.1 / (2 * half) : 1, rows > 1 ? ch * 1.6 / (2 * half) : 1), hw = half * sz; // a sprite may overlap its neighbour a little, never the fence
         const off = rows > 1 && row % 2 ? cw * .25 : 0;
         const sx0 = o.x * T + T * .25 + cw * (col + .5) + off, sy0 = o.y * T + T * .75 + ch * (row + .5) + T * .25;
         const mx = cols > 1 ? cw * .3 : Math.max(0, o.w * T / 2 - hw - T * .2), my = ch * .2;
@@ -141,7 +141,7 @@
         c.fillText('★'.repeat(st), bx, by + 1);
       } });
     }
-    for (const o of objs.filter(o => o.k === 'decor')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.decor(c, o.o.t, o.x * T, o.y * T, T, t) });
+    for (const o of objs.filter(o => o.k === 'decor')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.decorCached(c, o.o.t, o.x * T, o.y * T, T, t, R.cam.z * dpr) });
     for (const o of objs.filter(o => o.k === 'build')) items.push({ y: (o.y + o.h) * T - 2, f: () => Z.art.building(c, o.o.t, o.x * T, o.y * T, T, t, !!o.o.job) });
     for (const tr of Z.S.trash) items.push({ y: tr.y * T + T * .7, f: () => Z.art.trash(c, tr.k, tr.x * T, tr.y * T, T, t) });
     for (const v of R.visitors) items.push({ y: v.y, f: () => Z.art.visitor(c, v, v.x, v.y, T, t) });

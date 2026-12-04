@@ -41,14 +41,22 @@
 
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
+  const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
   A.animalCached = (c, art, x, y, size, dir, px) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
-    const sc = px <= .6 ? .6 : px <= 1.2 ? 1.2 : 2; // resolution step matched to screen pixels per world unit (zoom × dpr)
-    const sz = Math.max(4, Math.round(size)), u = sz * art.s, k = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc;
+    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, k = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc;
     let e = SPR.get(k);
-    if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
+    if (!e) {
+      const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, 0, dir, false);
-      e = { cv, ox: u * 3.5, oy: u * 5.5, w: u * 7, h: u * 6 }; if (SPR.size > 160) SPR.clear(); SPR.set(k, e); }
+      // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
+      const d = g.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+      for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+      if (x1 < 0) { x0 = y0 = 0; x1 = y1 = 0; }
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
+      out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
+      e = { cv: out, ox: u * 3.5 - x0 / sc, oy: u * 5.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 160) SPR.clear(); SPR.set(k, e);
+    }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 
@@ -339,6 +347,16 @@
     }
     c.restore();
   };
+  // land ground never changes: draw it once per habitat (and resolution step), then blit. Ocean ripples animate, so they stay live.
+  const HGC = new Map();
+  A.habitatCached = (c, sp, x, y, w, h, T, t, seed, px) => {
+    if (sp.zone === 'ocean') return A.habitat(c, sp, x, y, w, h, T, t, seed);
+    const sc = step(px), k = sp.id + '|' + w + '|' + h + '|' + seed + '|' + T + '|' + sc;
+    let cv = HGC.get(k);
+    if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil(w * T * sc); cv.height = Math.ceil(h * T * sc);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.habitat(g, sp, 0, 0, w, h, T, 0, seed); if (HGC.size > 150) HGC.clear(); HGC.set(k, cv); }
+    c.drawImage(cv, x, y, w * T, h * T);
+  };
   A.fence = (c, x, y, w, h, T, ocean) => {
     const pad = T * .12, col = ocean ? '#e8e2d6' : '#9b6a3c', top = ocean ? '#ffffff' : '#c08a52';
     c.lineWidth = T * .06; c.strokeStyle = col;
@@ -351,6 +369,15 @@
   };
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
+  const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue']);
+  A.decorCached = (c, id, x, y, T, t, px) => {
+    if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);
+    const d = Z.DC[id], sc = step(px), k = id + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
+    let cv = DGC.get(k);
+    if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.decor(g, id, mx, my, T, 0); DGC.set(k, cv); }
+    c.drawImage(cv, x - mx, y - my, d.w * T + mx * 2, d.h * T + my + T * .3);
+  };
   A.decor = (c, id, x, y, T, t) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;
     if (id === 'tree') { ellNo(c, cx, by, T * .32, T * .1, 'rgba(0,0,0,.18)'); rr(c, cx - T * .07, by - T * .45, T * .14, T * .45, 3, '#8b5a2b'); ell(c, cx, by - T * .62, T * .34, T * .3, '#4e9a3a'); ellNo(c, cx - T * .1, by - T * .72, T * .14, T * .1, '#6dbb4f'); }
