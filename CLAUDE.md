@@ -1,0 +1,24 @@
+# Wildtide Zoo
+
+An original 2D zoo-building browser game (inspired by the genre of mobile zoo builders; never copy any
+existing game's names, characters, art or UI). Plain HTML/CSS/JS, no build step, all art drawn in code.
+
+This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing here relates to it.
+
+## Layout
+- `index.html`, `css/game.css`
+- `js/data.js` — all content and balance numbers (species, decor, goals, ECON curves)
+- `js/engine.js` — state and rules, no DOM (the bot drives this API)
+- `js/art.js` — every sprite drawn with canvas paths
+- `js/render.js` — world rendering, camera, input
+- `js/ui.js` — HUD, shop, panels, placement, boot
+- `tools/` — playtest harness, bot, economy sweep
+- `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)
+- `docs/COUNCIL.md` — the six-seat review council
+- `docs/targets.json`, `docs/LOG.md`, `docs/BACKLOG.md`
+
+## Run
+Open `index.html` in a browser. `?bot=1` disables saving. Playtest: `node tools/playtest.mjs 14`.
+
+## Branch
+Work on `claude/brave-meitner-3vvsnb`.

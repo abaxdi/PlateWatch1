@@ -1,0 +1,41 @@
+# Self-improvement loop — the self-prompt
+
+This file is the instruction set for every improvement cycle. A scheduled task wakes the session and says
+"run one cycle of docs/LOOP.md". Follow it exactly. Within a cycle, keep working until the cycle's picks are
+done and verified; then end the cycle. Never stop the loop on your own.
+
+## Hard rules
+- Original game only: generic zoo concepts are fine; never copy Tap Zoo / Paradise Cove names, characters, art, UI.
+- No real-money purchases, ads or dark patterns. Gems are earned only.
+- Never skip or weaken a test/target to get green. Targets change only with a written reason in LOG.md.
+- Every change is measured. If a REVERT RULE trips, revert that change (git) and log why.
+- Keep the game one static page (index.html + css/ + js/), no build step, no external assets except Google Fonts.
+- Save compatibility: never break an existing save. If state shape changes, migrate in `Z.load`.
+- Commit every cycle to branch `claude/brave-meitner-3vvsnb` and push. Republish the artifact.
+
+## One cycle
+1. **Orient** (2 min): read `docs/LOG.md` (last entries), `docs/BACKLOG.md`, `docs/targets.json`. `git pull` the branch.
+2. **Measure**: `node tools/playtest.mjs 14` → `reports/latest.md` + screenshots. Look at every screenshot yourself.
+3. **Council**: spawn the six seats from `docs/COUNCIL.md` as independent agents, in parallel, each with the
+   evidence pack paths and its seat brief only. Do not give them your opinion.
+4. **Chair**: merge, rank, pick 1–3 changes with revert rules (see COUNCIL.md). Write the plan into LOG.md first.
+5. **Build**: implement the picks. Use `node tools/sweep.mjs` for any economy tuning instead of guessing.
+6. **Verify**: rerun `node tools/playtest.mjs 14`. Compare with the pre-change report. Apply revert rules.
+   Look at the new screenshots. Fix any new JS error before anything else.
+7. **Ship**: update LOG.md (what changed, metrics before→after, seat scores), BACKLOG.md; commit; push;
+   republish the artifact (slug in LOG.md header).
+8. **Evolve the loop** (every 5th cycle): review whether the targets, the bot, or the council briefs are
+   measuring the right things (e.g. add a metric the council kept asking for). Log the change.
+
+## Priorities when choosing work
+1. Broken things (errors, failing smoke tests, save bugs).
+2. Failing targets.
+3. Lowest council seat score.
+4. Backlog items with high impact / low effort.
+5. New content (animals, decor, zones, events) — only when 1–4 are clean.
+
+## Measurement tools
+- `tools/playtest.mjs [days]` — smoke tests (desktop + mobile), bot plays N simulated days, screenshots, metrics vs targets.
+- `tools/bot.js` — the simulated player. If the council says the bot doesn't play like a human, improve the bot.
+- `tools/sweep.mjs '<json grid of Z.ECON overrides>' [days]` — fast economy sweeps without screenshots.
+- `docs/targets.json` — pacing/quality targets with reasons.

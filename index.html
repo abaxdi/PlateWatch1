@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wildtide Zoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="world" aria-label="Your zoo"></canvas>
+
+<header id="hud">
+  <button class="pill lvl" id="lvlBtn" aria-label="Level">
+    <span class="badge" id="lvl">1</span>
+    <span class="xpbar"><i id="xpfill"></i></span>
+  </button>
+  <div class="pill" id="coinPill"><canvas class="ic" data-ic="coin"></canvas><b id="coins">0</b></div>
+  <div class="pill" id="gemPill"><canvas class="ic" data-ic="gem"></canvas><b id="gems">0</b></div>
+  <div class="pill appeal" title="Appeal boosts all animal income"><canvas class="ic" data-ic="heart"></canvas><b id="appeal">0</b></div>
+</header>
+
+<aside id="goals" aria-label="Goals"></aside>
+
+<nav id="bar">
+  <button id="shopBtn" class="big">Shop</button>
+  <button id="menuBtn" class="small" aria-label="Menu">Menu</button>
+</nav>
+
+<div id="placebar" hidden>
+  <span id="placeName"></span>
+  <button id="placeCancel" class="ghost">Cancel</button>
+  <button id="placeOk" class="go">Place</button>
+</div>
+
+<div id="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <section class="panel" role="dialog" aria-modal="true">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </section>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

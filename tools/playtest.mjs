@@ -1,0 +1,101 @@
+// Usage: node tools/playtest.mjs [days=14]
+// Loads the game headless, runs a UI smoke test, then a bot plays N simulated days with a fast clock.
+// Writes reports/latest.json, reports/latest.md and screenshots in reports/shots/.
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const days = +(process.argv[2] || 14);
+const out = path.join(root, 'reports'), shots = path.join(out, 'shots');
+fs.mkdirSync(shots, { recursive: true });
+const url = 'file://' + path.join(root, 'index.html') + '?bot=1';
+const errors = [];
+const browser = await chromium.launch();
+const watch = p => { p.on('pageerror', e => errors.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|net::/.test(m.text())) errors.push('console: ' + m.text()); }); };
+
+// ---------- 1. UI smoke test (desktop) ----------
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+const page = await ctx.newPage(); watch(page);
+await page.goto(url); await page.waitForTimeout(700);
+await page.screenshot({ path: path.join(shots, '01-start.png') });
+const smoke = [];
+const check = (name, v) => smoke.push({ name, pass: !!v });
+await page.click('#shopBtn'); await page.waitForTimeout(250);
+check('shop opens', await page.isVisible('#sheet'));
+await page.screenshot({ path: path.join(shots, '02-shop.png') });
+await page.click('[data-buy-sp="bunny"]'); await page.waitForTimeout(250);
+check('placement bar shows', await page.isVisible('#placebar'));
+await page.click('#placeOk'); await page.waitForTimeout(250);
+check('bunny habitat built via UI', await page.evaluate(() => Z.S.habs.length === 1 && Z.S.habs[0].sp === 'bunny'));
+await page.evaluate(() => { Z.timeOffset += 31000; });
+const hab = await page.evaluate(() => { const h = Z.S.habs[0], p = Z.R.toScreen((h.x + 1) * 64, (h.y + 1) * 64); return p; });
+await page.mouse.click(hab.x, hab.y); await page.waitForTimeout(250);
+check('tap habitat collects coins', await page.evaluate(() => Z.S.stats.collects === 1));
+await page.mouse.click(hab.x, hab.y); await page.waitForTimeout(300);
+check('tap habitat (not ready) opens panel', await page.isVisible('#sheet'));
+await page.screenshot({ path: path.join(shots, '03-habitat-panel.png') });
+await page.click('.x'); await page.waitForTimeout(150);
+
+// ---------- 2. mobile layout ----------
+const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+const mp = await mctx.newPage(); watch(mp);
+await mp.goto(url); await mp.waitForTimeout(600);
+await mp.screenshot({ path: path.join(shots, '04-mobile.png') });
+await mp.click('#shopBtn'); await mp.waitForTimeout(250);
+await mp.screenshot({ path: path.join(shots, '05-mobile-shop.png') });
+check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+// ---------- 3. bot plays N days ----------
+await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });
+await page.evaluate(d => { BOT.reset(); BOT.sched = BOT.schedule(d); }, days);
+const t0 = Date.now();
+const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.screenshot({ path: path.join(shots, name) }); };
+const run = async upTo => page.evaluate(u => BOT.play(BOT.sched.filter(s => s.at < u && s.at >= (BOT.done || 0)), 5) && (BOT.done = u, BOT.summary()), upTo);
+let sum = await run(86400); await snap('06-day1.png', 10, 10, 1);
+sum = await run(3 * 86400); await snap('07-day3.png', 12, 10, .7);
+sum = await run(days * 86400); await snap('08-final-land.png', 10, 10, .6); await snap('09-final-ocean.png', 24, 10, .7);
+await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); await page.waitForTimeout(300);
+await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
+const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+await browser.close();
+
+// ---------- 4. metrics vs targets ----------
+const T = JSON.parse(fs.readFileSync(path.join(root, 'docs/targets.json'), 'utf8'));
+const lv = sum.levels, f = sum.firsts;
+const firstKey = pre => Object.entries(f).filter(([k]) => k.startsWith(pre)).map(([, v]) => v).sort((a, b) => a - b)[0];
+const oceanAt = Object.entries(f).filter(([k]) => /^chunk:[45],/.test(k)).map(([, v]) => v).sort((a, b) => a - b)[0];
+const m = {
+  'level2_min': lv[2] != null ? lv[2] / 60 : null,
+  'level5_min': lv[5] != null ? lv[5] / 60 : null,
+  'level10_h': lv[10] != null ? lv[10] / 3600 : null,
+  'ocean_open_h': oceanAt != null ? oceanAt / 3600 : null,
+  'whale_h': f['hab:whale'] != null ? f['hab:whale'] / 3600 : null,
+  'nursery_h': f.nursery != null ? f.nursery / 3600 : null,
+  'first_hybrid_h': firstKey('breed:zebra+donkey') != null ? firstKey('breed:zebra+donkey') / 3600 : null,
+  'final_level': sum.lvl,
+  'first_session_max_idle_s': sum.sessions[0]?.maxIdle,
+  'species_owned': Object.keys(f).filter(k => k.startsWith('hab:')).length,
+  'later_sessions_buys_avg': +(sum.sessions.slice(1).reduce((a, s) => a + s.buys, 0) / Math.max(1, sum.sessions.length - 1)).toFixed(2),
+  'later_sessions_busy_pct': Math.round(sum.sessions.slice(1).reduce((a, s) => a + s.busyPct, 0) / Math.max(1, sum.sessions.length - 1)),
+  'sessions_with_no_level_gain_after_day3_pct': Math.round(sum.sessions.filter(s => s.at > 3 * 86400 && s.lvlGain === 0).length / Math.max(1, sum.sessions.filter(s => s.at > 3 * 86400).length) * 100),
+  'stuck_no_space': sum.stuckNoSpace,
+  'late_unspent_coins': sum.coins,
+  'fps': fps,
+  'js_errors': errors.length,
+  'smoke_failures': smoke.filter(s => !s.pass).length,
+};
+const rows = Object.entries(T).map(([k, t]) => {
+  const v = m[k]; let pass = null;
+  if (v != null) pass = (t.min == null || v >= t.min) && (t.max == null || v <= t.max);
+  return { k, v: v == null ? null : +(+v).toFixed(2), t, pass };
+});
+const report = { when: new Date().toISOString(), days, simMs: Date.now() - t0, metrics: m, targets: rows, smoke, errors: errors.slice(0, 20), summary: sum };
+fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1));
+const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
+  '| Metric | Value | Target | |', '|---|---|---|---|',
+  ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
+  '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
+  '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');
+fs.writeFileSync(path.join(out, 'latest.md'), md);
+console.log(md);
