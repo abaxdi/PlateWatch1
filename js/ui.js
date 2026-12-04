@@ -106,7 +106,9 @@
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
-    if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Thank you! Project funded: +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); const b = Z.S.builds.find(q => q.t === 'fund'); return b && fundPanel(b); }
+    if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Thank you! Project funded: +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); return wildPanel(); }
+    if (d.menu) return menu();
+    if (d.wild) return wildPanel();
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
@@ -148,7 +150,7 @@
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
-    for (let y = P.y; y < P.y + P.h; y++) for (let x = P.x; x < P.x + P.w; x++) { if (x < 0 || y < 0 || x >= Z.CFG.mapW || y >= Z.CFG.mapH || !Z.unlocked(x, y)) return "Can't build here: not your land yet"; if (Z.isWater(x) !== (P.zone === 'ocean')) return P.zone === 'ocean' ? 'Sea animals need Coral Bay water' : 'This needs dry land'; }
+    for (let y = P.y; y < P.y + P.h; y++) for (let x = P.x; x < P.x + P.w; x++) { if (x < 0 || y < 0 || x >= Z.CFG.mapW || y >= Z.CFG.mapH || !Z.unlocked(x, y)) return "Can't build here: not your land yet"; if (Z.isWater(x)) return 'This needs dry land'; }
     return "Can't build here: something is in the way";
   };
   setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
@@ -199,12 +201,13 @@
     }
     open(`<h2>Nursery</h2>${body}<div class="row"><button class="ghost" data-move="build:${n.id}">Move</button></div>`, () => nursery(n));
   }
-  function fundPanel(b) {
+  function wildPanel() {
     const s = Z.S, xpOf = c => Math.ceil(c * Z.ECON.xpPerCoinSpent * (Z.ECON.fundXp || 1));
-    open(`<h2>Conservation Centre</h2><p>Your zoo helps wild animals. Each project costs about one or more rounds of zoo income and gives XP.</p>
+    if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
+    open(`<h2>Wild projects</h2><p>Your zoo helps wild animals. Each project costs part of your zoo's income and gives XP.</p>
       <div class="stat"><span>Projects <b>${s.stats.fund || 0}</b></span><span>Donated <b>${fmt(s.stats.fundCoins || 0)}</b></span></div>
       ${Z.FUND.map(p => { const c = Z.fundCost(p.id); return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(xpOf(c))} XP</small></span><button class="act" data-fund="${p.id}" ${c > s.coins ? 'disabled' : ''}>${coinIc}${fmt(c)}</button></div>`; }).join('')}
-      <div class="row"><button class="ghost" data-move="build:${b.id}">Move</button></div>`, () => fundPanel(b));
+      <div class="row"><button class="ghost" data-menu="1">Back</button></div>`, wildPanel);
   }
   function decorPanel(o) {
     const d = Z.DC[o.t];
@@ -213,14 +216,14 @@
   }
   function chunkPanel(key) {
     const [cx, cy] = key.split(',').map(Number), info = Z.chunkInfo(cx, cy), can = Z.chunkBuyable(key);
-    open(`<h2>${info.ocean ? 'Coral Bay plot' : 'New land'}</h2>
-      <p>${info.ocean ? 'Sea plots hold lagoons for seals, dolphins, orcas and whales.' : 'More room for habitats and decor.'}</p>
+    open(`<h2>New land</h2>
+      <p>More room for habitats, tanks and decor.</p>
       ${!can ? '<p><b>Expand next to your zoo first.</b></p>' : info.lvl > Z.S.lvl ? `<p><b>Reach level ${info.lvl} to buy this.</b></p>` : ''}
       <div class="row"><button class="act" data-chunk="${key}" ${!can || info.lvl > Z.S.lvl || info.cost > Z.S.coins ? 'disabled' : ''}>Buy for ${fmt(info.cost)} coins</button></div>`);
   }
   function menu() {
     const s = Z.S;
-    open(`<h2>Wildtide Zoo</h2><p>Animals earn coins on a timer — tap a habitat when the coin bubble shows. Spend coins on new animals, land and decor. Decor raises appeal, which boosts every animal's income. Build the Nursery at level 4 to breed babies and rare crossbreeds. Open Coral Bay at level 10 for sea animals.</p>
+    open(`<h2>Wildtide Zoo</h2><p>Animals earn coins on a timer — tap a habitat when the coin bubble shows. Spend coins on new animals, land and decor. Decor raises appeal, which boosts every animal's income. Build the Nursery at level 4 to breed babies and rare crossbreeds. Sea animals (from level 10) live in tanks you build on land.</p>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
       <h3>Animal Album · ${s.album.length}/${Z.SPECIES.length}</h3>
       <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? 'Crossbreed' : 'Level ' + p.lvl}</span>`).join('')}</div>
@@ -228,6 +231,7 @@
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas>???</span>`).join('')}</div>
       <p class="hint">Breed two of the same animal in the Nursery: about 1 baby in 12 has a rare colour and earns +50%.</p>
+      ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Help wild animals</button></div>` : ''}
       <p>Your zoo saves in this browser.</p>
       <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
@@ -269,7 +273,7 @@
   /* ---------- events ---------- */
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
-    if (t === 'ui:build') { if (d.t === 'fund') fundPanel(d); else { bsel = []; nursery(d); } }
+    if (t === 'ui:build') { bsel = []; nursery(d); }
     if (t === 'ui:decor') decorPanel(d);
     if (t === 'ui:chunk') chunkPanel(d);
     if (t === 'levelup') {
@@ -295,7 +299,7 @@
 
   // Shop opens on the tab the current goal needs (a species' zone, decor, buildings), otherwise the last tab used
   const goalTab = () => { for (const g of Z.activeGoals()) { const t = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
-      if (sp && !/\bstar/.test(t)) return sp.zone; if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery|conservation/.test(t)) return 'build'; } };
+      if (sp && !/\bstar/.test(t)) return sp.zone; if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery/.test(t)) return 'build'; } };
   $('#shopBtn').onclick = () => shop(goalTab());
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
@@ -313,7 +317,7 @@
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
-    else if (/conservation/.test(txt)) { const b = Z.S.builds.find(q => q.t === 'fund'); if (b) { const o = Z.objects().find(x => x.k === 'build' && x.o === b); R.centerOn((b.x + 1) * T, (b.y + 1) * T); fundPanel(b); } else { shop('build'); const c = $('#sheetBody [data-buy-build="fund"]'); if (c) c.closest('.card').classList.add('pulse'); } }
+    else if (/wild project/.test(txt)) wildPanel();
     else if (/nursery/.test(txt)) shop('build');
     else if (/expand|plots of land/.test(txt)) {
       const sea = false, n = Z.CFG.chunk, own = Z.S.chunks.map(k => k.split(',').map(Number)), mx = own.reduce((a, c) => a + c[0], 0) / own.length, my = own.reduce((a, c) => a + c[1], 0) / own.length;

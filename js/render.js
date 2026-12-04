@@ -251,7 +251,7 @@
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(info.ocean ? 'Coral Bay' : 'For sale', sx, sy - 35); c.fillText(can ? fmt(info.cost) + ' coins' : 'Level ' + info.lvl, sx, sy - 16);
+      c.fillText('For sale', sx, sy - 35); c.fillText(can ? fmt(info.cost) + ' coins' : 'Level ' + info.lvl, sx, sy - 16);
     }
     const items = [];
     for (const o of habs) {

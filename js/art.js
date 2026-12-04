@@ -550,17 +550,6 @@
       for (const [fx, col] of [[-.95, '#ff6b8b'], [-.75, '#ffd23f'], [.85, '#b084f5']]) ellNo(c, cx + hw * fx, by - hh * (1 - Math.abs(fx)) + T * .04, T * .06, T * .05, col);
       if (busy) { const b = Math.sin(t * 4) * T * .05; ell(c, cx + hw * .9, by - T * 1.35 + b, T * .14, T * .14, '#ffffff'); }
     }
-    if (id === 'fund') {
-      box(cx, by, hw, hh, T * .55, '#e9e2cf', '#4caf6a', T * .42);
-      poly(c, [cx + hw * .28, by - hh * .28, cx + hw * .6, by - hh * .6, cx + hw * .6, by - hh * .6 - T * .38, cx + hw * .28, by - hh * .28 - T * .38], '#8a5a34');
-      for (const f of [.45, .75]) poly(c, [cx - hw * f - hw * .12, by - hh * (f + .12) - T * .17, cx - hw * f + hw * .12, by - hh * (f - .12) - T * .17, cx - hw * f + hw * .12, by - hh * (f - .12) - T * .38, cx - hw * f - hw * .12, by - hh * (f + .12) - T * .38], '#bfe6ff');
-      // globe with a leaf on the roof
-      const gy = by - T * 1.2 + Math.sin(t * 1.5) * T * .02; ell(c, cx, gy, T * .22, T * .22, '#4aa3f0');
-      ellNo(c, cx - T * .07, gy - T * .04, T * .09, T * .06, '#5cc46a'); ellNo(c, cx + T * .08, gy + T * .07, T * .07, T * .05, '#5cc46a');
-      ell(c, cx + T * .2, gy - T * .2, T * .1, T * .05, '#3f9a45', -.7);
-      // little sapling by the door
-      rr(c, cx + hw * 1.0 - T * .02, by - hh * .1 - T * .3, T * .04, T * .3, 1, '#8a5a34'); ell(c, cx + hw * 1.0, by - hh * .1 - T * .38, T * .16, T * .14, '#4e9a3a');
-    }
   };
   A.trash = (c, k, x, y, T, t) => {
     L = Math.max(1, T * .025); const cx = x + T / 2, cy = y + T * .62, b = Math.sin(t * 3 + k) * T * .02;

@@ -334,7 +334,7 @@
   Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
   Z.donate = id => {
     const s = Z.S, p = Z.FUND.find(q => q.id === id); if (!p) return no('Unknown project');
-    if (!s.builds.some(b => b.t === 'fund')) return no('Build the Conservation Centre first');
+    if (s.lvl < Z.FUND_LVL) return no('Wild projects open at level ' + Z.FUND_LVL);
     const c = Z.fundCost(id), e = pay(c); if (e) return no(e);
     const xp = Math.ceil(c * Z.ECON.xpPerCoinSpent * (Z.ECON.fundXp || 1));
     s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
@@ -384,7 +384,7 @@
       // drop content this version no longer has (refund what was paid) and anything malformed
       S.habs = arr(S.habs, h => { if (has(Z.SP, h.sp) && int(h.x) && int(h.y)) return true; if (!has(Z.SP, h.sp) && num(+h.paid)) refund += +h.paid; return false; });
       S.decor = arr(S.decor, d => has(Z.DC, d.t) && int(d.x) && int(d.y));
-      S.builds = arr(S.builds, b => has(Z.BD, b.t) && int(b.x) && int(b.y));
+      S.builds = arr(S.builds, b => { if (b && b.t === 'fund') { refund += 400000; return false; } return has(Z.BD, b.t) && int(b.x) && int(b.y); }); // the Conservation Centre building (cycle 12) became Wild projects in the Menu
       S.trash = arr(S.trash, t => num(t.x) && num(t.y));
       for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !has(Z.SP, b.job.r))) b.job = null;
       if (!S.inv || typeof S.inv !== 'object' || Array.isArray(S.inv)) S.inv = {};
