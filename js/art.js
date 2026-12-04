@@ -39,6 +39,15 @@
     const f = A['d_' + art.t]; if (f) f(c, art, u, t, moving); c.restore();
   };
 
+  // live spout over a cached whale sprite (same geometry as the vector draw)
+  A.spout = (c, art, x, y, size, t, dir) => {
+    const bw = art.t === 'whale'; if (!bw && !art.whale) return;
+    const ph = (t % 6) / 6; if (ph >= .35) return;
+    const u = size * art.s, h = Math.sin(ph / .35 * Math.PI) * u * .9, n = bw ? 7 : 6;
+    c.save(); c.translate(x, y); c.scale(dir || 1, 1); c.fillStyle = 'rgba(220,240,255,.85)';
+    for (let i = 0; i < n; i++) { c.beginPath(); c.arc(u * (bw ? .75 : .4) + Math.sin(i * 1.7) * u * .15, -u * (bw ? .8 : .7) - h * (i / n), u * ((bw ? .07 : .08) + i * .015), 0, 7); c.fill(); }
+    c.restore();
+  };
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
   const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
@@ -48,7 +57,7 @@
     let e = SPR.get(k);
     if (!e) {
       const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 7 * sc); cv.height = Math.ceil(u * 6 * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, 0, dir, false);
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.animal(g, art, u * 3.5, u * 5.5, sz, 3, dir, false); // t=3: spout phase is off, the spout is drawn live by A.spout
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
       const d = g.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
       for (let yy = 0; yy < cv.height; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }

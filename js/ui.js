@@ -164,7 +164,7 @@
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
       </div>
-      <p class="hint">${maxed ? 'Top rank reached.' : 'Each star: +25% coins' + (((h.stars || 0) === 1 || (h.stars || 0) === 3) && Math.floor(p.cap / 3) ? ' and room for more animals' : '') + '.'}${Z.repeatMult(Z.S, h.sp) < 1 ? ' You have several ' + esc(p.name) + ' habitats, so each earns ' + Math.round(Z.repeatMult(Z.S, h.sp) * 100) + '%. A varied zoo earns more.' : ''}</p>`, () => habPanel(h));
+      <p class="hint">${maxed ? 'Top rank reached.' : 'Each star: +25% coins' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) > Z.habCap(h) ? '. Next star: +' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) - Z.habCap(h)) + ' animal place' : '') + '.'}${Z.repeatMult(Z.S, h.sp) < 1 ? ' You have several ' + esc(p.name) + ' habitats, so each earns ' + Math.round(Z.repeatMult(Z.S, h.sp) * 100) + '%. A varied zoo earns more.' : ''}</p>`, () => habPanel(h));
   }
   /* ---------- nursery ---------- */
   let bsel = [];
@@ -280,8 +280,8 @@
     const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
     if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|decor|appeal/.test(txt)) shop('decor');
+    else if (/breed|crossbreed|bab(y|ies)/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/nursery/.test(txt)) shop('build');
-    else if (/breed|crossbreed|baby/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/expand|coral bay/.test(txt)) toast('Tap a "For sale" sign at the edge of your zoo', 'good');
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
     else if (/litter/.test(txt)) toast('Tap litter lying on the grass to clean it', 'good');

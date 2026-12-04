@@ -130,7 +130,7 @@
         const vx = Math.cos(ph) * Math.cos(seed), moving = Math.abs(vx) > .35 && sp.zone !== 'ocean' && ((ph % 7) < 5);
         // cached sprite unless close up, hopping or selected (vector animals are the main frame cost); cached ones get a gentle bob
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
-        items.push({ y: ay + hop, f: () => live ? Z.art.animal(c, sp.art, ax, ay, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1, moving) : Z.art.animalCached(c, sp.art, ax, ay - bob, T * .62 * sz, vx >= 0 ? 1 : -1, R.cam.z * dpr) });
+        items.push({ y: ay + hop, f: () => live ? Z.art.animal(c, sp.art, ax, ay, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, T * .62 * sz, vx >= 0 ? 1 : -1, R.cam.z * dpr), Z.art.spout(c, sp.art, ax, ay - bob, T * .62 * sz, t + seed, vx >= 0 ? 1 : -1)) });
       }
       items.push({ y: (o.y + o.h) * T - 1, f: () => {
         Z.art.fence(c, o.x * T, o.y * T, o.w, o.h, T, sp.zone === 'ocean');

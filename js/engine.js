@@ -143,7 +143,7 @@
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
   Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 && Z.ECON.starTiers === 1 ? 4 : top; }; // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
-  Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); return c + ((h.stars || 0) >= 2 ? b : 0) + ((h.stars || 0) >= 4 ? b : 0); };
+  Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
   Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(2, (h.stars || 0) + 1));
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
@@ -241,7 +241,7 @@
   Z.claimBaby = bid => {
     const n = Z.S.builds.find(q => q.id === bid); if (!n || !n.job) return no('Nothing here');
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
-    const r = n.job.r; n.job = null; Z.S.stats.bred++;
+    const r = n.job.r; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (room) { room.n++; Z.emit('baby', { sp: r, placed: true }); }
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; Z.emit('baby', { sp: r, placed: false }); }
