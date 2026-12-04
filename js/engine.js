@@ -14,7 +14,7 @@
     const t = Z.now();
     return {
       v: 1, coins: C.startCoins, gems: C.startGems, xp: 0, lvl: 1,
-      chunks: C.startChunks.slice(), habs: [], decor: [], builds: [], trash: [],
+      chunks: C.startChunks.slice(), land: null, habs: [], decor: [], builds: [], trash: [],
       inv: {}, goals: [], album: [], jobs: [], nextId: 1, lastTrash: t, created: t,
       stats: { collects: 0, trash: 0, bred: 0, coinsEarned: 0, stars: 0 },
       tut: 0,
@@ -212,20 +212,22 @@
   };
 
   /* ---------- expansion ---------- */
-  Z.chunkBuyable = key => {
-    const s = Z.S; if (typeof key !== 'string' || !/^\d,\d$/.test(key) || s.chunks.includes(key)) return false;
-    const [cx, cy] = key.split(',').map(Number);
-    if (cx < 0 || cy < 0 || cx >= C.mapW / C.chunk || cy >= C.mapH / C.chunk) return false;
-    return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => s.chunks.includes((cx + a) + ',' + (cy + b)));
+  const adj = (s, k) => { const [cx, cy] = k.split(',').map(Number); return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => s.chunks.includes((cx + a) + ',' + (cy + b))); };
+  Z.nextChunk = () => { const s = Z.S; return Z.LAND_ORDER.find(k => !s.chunks.includes(k) && adj(s, k)) || null; }; // the island's next plot
+  Z.landLeft = () => Z.S.land ? Math.max(0, Z.S.land.end - Z.now()) : 0;
+  Z.chunkBuyable = key => !Z.S.land && key === Z.nextChunk();
+  Z.buyChunk = key => { // start building the next plot (key optional: it is always the next one)
+    const s = Z.S; if (s.land) return no('Your builders are busy: one plot at a time');
+    const k = Z.nextChunk(); if (!k || (key && key !== k)) return no('No more land to add');
+    const info = Z.chunkInfo(), e = pay(info.cost); if (e) return no(e);
+    s.land = { key: k, end: Z.now() + info.time * 1000, dur: info.time * 1000 }; Z.addXp(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent));
+    Z.emit('landstart', { key: k, time: info.time }); Z.landTick(); return ok({ key: k });
   };
-  Z.buyChunk = key => {
-    if (!Z.chunkBuyable(key)) return no('Not next to your zoo');
-    const [cx, cy] = key.split(',').map(Number), info = Z.chunkInfo(cx, cy);
-    if (info.lvl > Z.S.lvl) return no('Reach level ' + info.lvl);
-    const e = pay(info.cost); if (e) return no(e);
-    Z.S.chunks.push(key); Z.addXp(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent));
-    Z.emit('expand', { key, ocean: info.ocean }); Z.checkGoals(); return ok();
-  };
+  Z.landTick = () => { const s = Z.S; if (!s.land || Z.now() < s.land.end) return;
+    const k = s.land.key; s.land = null; if (!s.chunks.includes(k)) s.chunks.push(k);
+    Z.emit('expand', { key: k, ocean: false }); Z.checkGoals(); };
+  Z.rushLand = () => { const s = Z.S; if (!s.land) return no('Nothing is being built'); const g = Z.rushCost(Z.landLeft());
+    if (s.gems < g) return no('Need ' + g + ' gems'); s.gems -= g; s.land.end = Z.now(); Z.landTick(); return ok(); };
 
   /* ---------- breeding ---------- */
   Z.ownedSpecies = () => [...new Set(Z.S.habs.map(h => h.sp))];
@@ -400,6 +402,7 @@
       S.rares = Array.isArray(S.rares) ? [...new Set(S.rares.filter(k => has(Z.RARE, k)))] : [];
       S.chunks = Array.isArray(S.chunks) ? [...new Set(S.chunks.filter(k => typeof k === 'string' && /^\d,\d$/.test(k)))] : fresh.chunks;
       if (!S.chunks.length) S.chunks = fresh.chunks;
+      S.land = S.land && typeof S.land.key === 'string' && /^\d,\d$/.test(S.land.key) && num(S.land.end) && num(S.land.dur) && !S.chunks.includes(S.land.key) ? { key: S.land.key, end: S.land.end, dur: S.land.dur } : null;
       if (!Array.isArray(S.goals)) S.goals = [];
       S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
@@ -428,5 +431,5 @@
     for (const b of s.builds) if (b.job && b.job.start > now) b.job.start = now;
     if (s.lastTrash > now) s.lastTrash = now;
   };
-  Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); Z.growUp(); };
+  Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); Z.growUp(); Z.landTick(); };
 })(window.Z);

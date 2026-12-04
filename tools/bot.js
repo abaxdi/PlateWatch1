@@ -112,18 +112,13 @@
       for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }
     // proactively expand if land is cramped
-    if (!Z.findSpot(3, 3, 'land')) expand('land');
+    if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5) expand('land'); // cramped, or cheap enough: keep the builders busy
     return did;
   }
-  function expand(zone) {
-    const s = Z.S, keys = [];
-    for (let cy = 0; cy < Z.CFG.mapH / Z.CFG.chunk; cy++) for (let cx = 0; cx < Z.CFG.mapW / Z.CFG.chunk; cx++) {
-      const k = cx + ',' + cy, inf = Z.chunkInfo(cx, cy);
-      if (Z.chunkBuyable(k) && inf.lvl <= s.lvl && (inf.ocean === (zone === 'ocean'))) keys.push([k, inf.cost]);
-    }
-    keys.sort((a, b) => a[1] - b[1]);
-    if (keys[0] && keys[0][1] <= s.coins) { Z.buyChunk(keys[0][0]); mark('chunk:' + keys[0][0]); return true; }
-    return false;
+  function expand(zone) { // one plot builds at a time; the bot keeps its builders busy whenever it can pay
+    const s = Z.S; if (s.land) return false; const k = Z.nextChunk(); if (!k) return false;
+    const inf = Z.chunkInfo(); if (inf.cost > s.coins) return false;
+    if (Z.buyChunk(k).ok) { mark('chunk:' + k); return true; } return false;
   }
   function mark(k) { if (!(k in B.log.firsts)) B.log.firsts[k] = Math.round(simT()); }
   if (!B.hooked) { B.hooked = 1; Z.on((t, d) => { if (!B.log) return; if (t === 'goal' && d.g && !d.g.job) mark('goal:' + d.g.id); if (t === 'baby' && d.rare) mark('rare:' + d.sp); }); }
@@ -136,7 +131,7 @@
       if (simT() < ses.at) advance(ses.at - simT());
       const startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
       for (let t = 0; t < ses.len; t += step) {
-        Z.spawnTrash();
+        Z.spawnTrash(); Z.landTick();
         const d = act(ses); steps++; if (d) { busy++; maxIdle = Math.max(maxIdle, t - lastAct); lastAct = t; }
         advance(step);
       }

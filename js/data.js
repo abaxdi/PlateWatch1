@@ -2,9 +2,9 @@
 window.Z = window.Z || {};
 (function (Z) {
   Z.CFG = {
-    tile: 64, mapW: 30, mapH: 25, chunk: 5,
+    tile: 64, mapW: 40, mapH: 35, chunk: 5, // 8×7 plots: the island grows outward one plot at a time
     startCoins: 300, startGems: 10,
-    oceanX: 30,                      // no water tiles: sea animals live in tanks on land (the sea is only scenery past the map)
+    oceanX: 40,                      // no water tiles: sea animals live in tanks on land (the sea is only scenery past the map)
     startChunks: ['1,1', '2,1', '1,2', '2,2'],
     habPriceMult: 1.5,               // new habitat = species cost * this (includes first animal)
     sellRefund: 0.25,
@@ -18,7 +18,7 @@ window.Z = window.Z || {};
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 150, xpGrowth: 1.65,
-    landBase: 300, landGrowth: 1.5, landCap: 1500000, fundXp: .6, starBaseTop: 1.75, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
+    landBase: 300, landGrowth: 1.5, landCap: 1500000, fundXp: .6, starBaseTop: 1.75, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 43200, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
     jobW: { litter: .1, collect: .5, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
@@ -119,11 +119,13 @@ window.Z = window.Z || {};
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 
   // chunk unlock: price and level gate grow with how much land (or sea) you already own.
-  Z.chunkInfo = (cx, cy) => {
-    const E = Z.ECON, ocean = cx * Z.CFG.chunk >= Z.CFG.oceanX, own = Z.S ? Z.S.chunks : Z.CFG.startChunks;
-    const n = own.filter(k => (+k.split(',')[0] * Z.CFG.chunk >= Z.CFG.oceanX) === ocean).length - (ocean ? 0 : Z.CFG.startChunks.length);
-    if (ocean) return { ocean, lvl: 10 + n, cost: Math.round(E.oceanBase * Math.pow(E.oceanGrowth, n)) };
-    return { ocean, lvl: Math.min(12, 2 + Math.floor(n * 1.5)), cost: Math.round(Math.min(E.landCap || Infinity, E.landBase * Math.pow(E.landGrowth, n))) };
+  // the island grows outward in a fixed order (nearest plot to the start first); one plot builds at a time, on a timer
+  Z.LAND_ORDER = (() => { const C = Z.CFG, n = C.chunk, out = [];
+    for (let cy = 0; cy < C.mapH / n; cy++) for (let cx = 0; cx < C.mapW / n; cx++) { const k = cx + ',' + cy; if (!C.startChunks.includes(k)) out.push([k, (cx + .5 - 2) ** 2 + (cy + .5 - 2) ** 2, Math.atan2(cy + .5 - 2, cx + .5 - 2)]); }
+    return out.sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); })();
+  Z.chunkInfo = () => { // price and build time of the next plot
+    const E = Z.ECON, own = Z.S ? Z.S.chunks : Z.CFG.startChunks, n = own.length - Z.CFG.startChunks.length;
+    return { ocean: false, lvl: 1, n, cost: Math.round(Math.min(E.landCap || Infinity, E.landBase * Math.pow(E.landGrowth, n))), time: Math.round(Math.min(E.landTimeCap, E.landTime0 * Math.pow(E.landTimeGrowth, n))) };
   };
 
   // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)

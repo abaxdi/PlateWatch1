@@ -250,8 +250,8 @@
     c.fillStyle = '#e3c88a'; c.fillRect(C.oceanX * T + T * .05, 0, T * .1, C.mapH * T);
     c.fillStyle = 'rgba(255,255,255,' + (.5 + .15 * Math.sin(t * 1.5)) + ')'; c.fillRect(C.oceanX * T + T * .15 + Math.sin(t * 1.5) * 2, 0, 5, C.mapH * T);
     const n = C.chunk, signs = [];
-    for (let cy = 0; cy < C.mapH / n; cy++) for (let cx = 0; cx < C.mapW / n; cx++) {
-      const key = cx + ',' + cy; if (Z.S.chunks.includes(key) || !Z.chunkBuyable(key)) continue;
+    for (const key of [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built)
+      const [cx, cy] = key.split(',').map(Number);
       c.setLineDash([12, 9]); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.strokeRect(cx * n * T + 6, cy * n * T + 6, n * T - 12, n * T - 12); c.setLineDash([]);
       signs.push([cx, cy]);
     }
@@ -269,12 +269,13 @@
     // ---- upright things, back to front ----
     upright();
     for (const [cx, cy] of Z.S.habs.length ? signs : []) { // no expansion signs before the first habitat
-      const info = Z.chunkInfo(cx, cy), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = q.x, sy = q.y, can = info.lvl <= Z.S.lvl;
-      if (!can) { c.fillStyle = 'rgba(60,40,20,.55)'; c.beginPath(); c.roundRect(sx - 30, sy - 26, 60, 26, 13); c.fill(); c.fillStyle = '#fff'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🔒 Lv ' + info.lvl, sx, sy - 12); continue; }
+      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = q.x, sy = q.y, can = true, bld = !!Z.S.land;
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('For sale', sx, sy - 35); c.fillText(can ? fmt(info.cost) + ' coins' : 'Level ' + info.lvl, sx, sy - 16);
+      c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); c.fillText(bld ? time(Z.landLeft()) : fmt(info.cost) + ' coins', sx, sy - 16);
+      if (bld) { const f = 1 - Z.landLeft() / Z.S.land.dur; c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
+        for (const [dx, dy] of [[-1.6, .9], [1.7, .6]]) { const bx = sx + dx * T, by = sy + dy * T; c.fillStyle = '#f2b632'; c.beginPath(); c.moveTo(bx, by - 30); c.lineTo(bx + 13, by); c.lineTo(bx - 13, by); c.closePath(); c.fill(); c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5a3a1a'; c.fillRect(bx - 1.5, by - 22, 3, 11); c.fillRect(bx - 1.5, by - 8, 3, 3); } } // builders' warning cones
     }
     const items = [];
     for (const o of habs) {
@@ -364,6 +365,7 @@
   }
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n.toLocaleString('en-US');
   Z.fmt = fmt;
+  const time = ms => { const s = Math.ceil(ms / 1000); if (s < 60) return s + 's'; const m = Math.floor(s / 60); if (m < 60) return m + 'm'; const h = Math.floor(m / 60); return h + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); };
 
   /* ---------- input: drag to pan, pinch / wheel to zoom, tap to act ---------- */
   function input() {

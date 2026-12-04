@@ -117,7 +117,8 @@
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }
     if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to sell'; return; } const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + (r.gems ? r.gems + ' gems' + (r.coins ? ' + ' : '') : '') + (r.coins || !r.gems ? fmt(r.coins) + ' coins' : ''), 'gold'); else toast(r.err, 'bad'); return close(); }
-    if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) toast('New land unlocked!', 'good'); else toast(r.err, 'bad'); return; }
+    if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) toast('Builders started: new land in ' + dur(Z.chunkInfo().time > 0 ? Math.ceil(Z.landLeft() / 1000) : 0), 'good'); else toast(r.err, 'bad'); return; }
+    if (d.rushLand) { const r = Z.rushLand(); if (!r.ok) toast(r.err, 'bad'); else close(); return; }
     if (d.pick) { breedPick(d.pick); return; }
     if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else { toast('Breeding started!', 'good'); bsel = []; } return sheetRefresh && sheetRefresh(); }
     if (d.rushBreed) { const r = Z.rushBreed(+d.rushBreed); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
@@ -214,12 +215,16 @@
     open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>+${d.appeal} appeal</p></div></div>
       <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button><button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button></div>`);
   }
-  function chunkPanel(key) {
-    const [cx, cy] = key.split(',').map(Number), info = Z.chunkInfo(cx, cy), can = Z.chunkBuyable(key);
-    open(`<h2>New land</h2>
-      <p>More room for habitats, tanks and decor.</p>
-      ${!can ? '<p><b>Expand next to your zoo first.</b></p>' : info.lvl > Z.S.lvl ? `<p><b>Reach level ${info.lvl} to buy this.</b></p>` : ''}
-      <div class="row"><button class="act" data-chunk="${key}" ${!can || info.lvl > Z.S.lvl || info.cost > Z.S.coins ? 'disabled' : ''}>Buy for ${fmt(info.cost)} coins</button></div>`);
+  function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
+    const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
+    if (s.land) return open(`<h2>Builders at work</h2><p>Your new land is being built. It is ready in <b data-left-land="1">${time(left)}</b>.</p>
+      <div class="meter"><i data-meter-land="1" style="width:${(1 - left / s.land.dur) * 100}%"></i></div>
+      <p class="hint">One plot is built at a time. Keep your builders busy: the next plot can start as soon as this one is done.</p>
+      <div class="row"><button class="act" data-rush-land="1">Finish now · ${Z.rushCost(left)} gems</button></div>`, chunkPanel);
+    if (!nk) return open('<h2>Your island is complete</h2><p>Every plot of land is yours.</p>');
+    open(`<h2>Expand your island</h2><p>Add the next plot of land: 25 new tiles for habitats, tanks and decor.</p>
+      <p>Costs <b>${fmt(info.cost)} coins</b> · builders take <b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
+      <div class="row"><button class="act" data-chunk="${nk}" ${info.cost > s.coins ? 'disabled' : ''}>${info.cost > s.coins ? 'Need ' + fmt(info.cost - s.coins) + ' more' : 'Expand · ' + fmt(info.cost)}</button></div>`, chunkPanel);
   }
   function menu() {
     const s = Z.S;
@@ -255,6 +260,8 @@
   function liveTick() {
     if ($('#sheet').hidden) return;
     let rebuild = false;
+    $('#sheetBody').querySelectorAll('[data-left-land]').forEach(el => { const left = Z.landLeft(), m = $('#sheetBody [data-meter-land]');
+      if (!Z.S.land) { rebuild = true; return; } el.textContent = time(left); if (m) m.style.width = (1 - left / Z.S.land.dur) * 100 + '%'; });
     $('#sheetBody').querySelectorAll('[data-left-hab]').forEach(el => {
       const h = Z.S.habs.find(q => q.id === +el.dataset.leftHab); if (!h) return;
       const left = Z.habLeft(h), m = $('#sheetBody [data-meter-hab="' + h.id + '"]');
@@ -275,7 +282,8 @@
     if (t === 'ui:hab') habPanel(d);
     if (t === 'ui:build') { bsel = []; nursery(d); }
     if (t === 'ui:decor') decorPanel(d);
-    if (t === 'ui:chunk') chunkPanel(d);
+    if (t === 'ui:chunk') chunkPanel();
+    if (t === 'expand') toast('New land is ready! 25 more tiles to build on', 'good', 'land');
     if (t === 'levelup') {
       pendingLvl = pendingLvl ? { lvl: d.lvl, gems: pendingLvl.gems + d.gems, unlocks: pendingLvl.unlocks.concat(d.unlocks) } : { lvl: d.lvl, gems: d.gems, unlocks: d.unlocks.slice() };
       setTimeout(flushLevel, 0);
@@ -319,12 +327,8 @@
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/wild project/.test(txt)) wildPanel();
     else if (/nursery/.test(txt)) shop('build');
-    else if (/expand|plots of land/.test(txt)) {
-      const sea = false, n = Z.CFG.chunk, own = Z.S.chunks.map(k => k.split(',').map(Number)), mx = own.reduce((a, c) => a + c[0], 0) / own.length, my = own.reduce((a, c) => a + c[1], 0) / own.length;
-      let best = null, bd = 1e9;
-      for (let cy = 0; cy < Z.CFG.mapH / n; cy++) for (let cx = 0; cx < Z.CFG.mapW / n; cx++) { const k = cx + ',' + cy; if (Z.S.chunks.includes(k) || !Z.chunkBuyable(k)) continue; const inf = Z.chunkInfo(cx, cy); if (!!inf.ocean !== sea || inf.lvl > Z.S.lvl) continue; const d = (cx - mx) ** 2 + (cy - my) ** 2; if (d < bd) { bd = d; best = [cx, cy]; } }
-      if (best) R.centerOn((best[0] + .5) * n * T, (best[1] + .5) * n * T);
-      toast(best ? 'Tap the "For sale" sign to buy this land' : 'Tap a "For sale" sign at the edge of your zoo', 'good'); }
+    else if (/expand|plots of land/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
+      if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
     else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter on the grass to clean it', 'good'); }
     else if (/level|different animals|every animal/.test(txt)) { shop('land'); // pulse the cheapest thing you can buy: buying gives XP
