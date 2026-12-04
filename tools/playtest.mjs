@@ -66,7 +66,7 @@ check('save: unreadable save is never overwritten', await sp.evaluate(() => { co
 const e1 = errors.length;
 await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs = [null, { id: 3, sp: 'bunny', x: 9, y: 9, n: 'x', stars: 0, paid: 60 }, { id: 6, sp: 'kangaroo', x: 3, y: 3, n: 50, stars: 0, paid: 60, last: Date.now() }]; s.decor = [null, { id: 4, t: 'toString', x: 12, y: 12 }]; s.album = ['bunny', 'constructor', 'koala']; s.trash = null; s.inv = null; localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
 await sp.reload(); await sp.waitForTimeout(600);
-check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 2 && Z.S.habs.every(h => Number.isInteger(h.n) && h.n >= 1 && h.n <= Z.habCap(h) && Number.isFinite(h.last)) && Z.S.decor.length === 0 && Z.S.album.length === 1 && Number.isFinite(Z.appeal(Z.S)) && Number.isFinite(Z.S.coins); }) && errors.length === e1);
+check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 2 && Z.S.habs.every(h => Number.isInteger(h.n) && h.n >= 1 && h.n <= Z.habCap(h) && Number.isFinite(h.last)) && Z.S.decor.length === 0 && Z.S.album.join() === 'bunny,kangaroo' && Number.isFinite(Z.appeal(Z.S)) && Number.isFinite(Z.S.coins); }) && errors.length === e1);
 await sp.evaluate(() => localStorage.clear()); await sctx.close();
 
 // ---------- 3. bot plays N days ----------

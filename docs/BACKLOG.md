@@ -2,7 +2,20 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (cycle 5) zero_buy d10–14 still 50%: the map is full by ~day 11 and big pens are capped. Ideas: a third zone (L18+),
+- [high/S] (cycle 6) Zoo jobs pay the same for any task: litter job pays ~350k vs Album goal 100k; drop litter job, cap job coins vs
+  cheapest open goal; trash 90s → 600s — Advocate #1. Jobs give no XP: 20% of xpNeed per job, count jobs as progress — Loop #1
+- [high/S] (cycle 6) Sell-and-clone still optimal: final ocean has 2 of 6 species; hard cap 3 habitats per species — Advocate #2
+- [high/M] (cycle 6) Animals are frozen stickers below zoom 1.2 (play zoom is 1.0): cache 4 walk frames, raise SPR cap — Art #1b
+- [med/M] (cycle 6) Zoom across a cache step rebuilds ~90 canvases in one frame (500ms hitch); build ≤4/frame, LRU evict, dpr change
+  listener — QA #2
+- [med/S] (cycle 6) Seed 4242 week-2 peak 2.21M with capLate (target 2M on seed 12345 passes at 1.11M) — Econ sweep
+- [med/S] (cycle 6) Star button shown at the same weight as "Add Bunny" in the first minute (60 min payback vs 5) — Advocate #3
+- [med/S] (cycle 6) Phones: only one goal shows; show the 2nd when the 1st is a waiting goal; welcome toast lingers — FTUE #2
+- [med/S] (cycle 6) Locked shop cards at .55 opacity (~2.3:1 text contrast); dim only image + button — FTUE #3
+- [med/S] (cycle 6) Orca/whale collectsPerDay assumes 6/day; 3h check-ins give 3 → orca earns ~50% of design ROI — Loop #2
+- ~~[high/M] (cycle 5) zero_buy d10–14 50%~~ DONE cycle 6 (capLate: 10%)
+
+- ~~[high/M] (cycle 5) zero_buy d10–14 still 50%~~ (see cycle 6): the map is full by ~day 11 and big pens are capped. Ideas: a third zone (L18+),
   more cap places at ★5/★6, split stars into 3 polish steps (Loop #1), cheaper decor sinks with appeal — sweep each
 - [high/S] (cycle 5) First session wall: L5 at 18 min then L6 at 4h, L7 at 7h — smooth L5–L8 (goal XP or curve), keep L10 ≤ 36h — Advocate #1
 - [high/S] (cycle 5) Coin-fly to the HUD pill + pill bump/tick-up; stacked floats 26px apart — Art #1

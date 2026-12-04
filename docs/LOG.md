@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 6 — 2026-12-04 — week-2 buys fixed, save regression fixed, phone shop header
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 5 · Advocate 5 = avg 5.50 (cycle 5: 5.67).
+- Picks:
+  0. [QA #1, #3] Regression from cycle 5: an inline `//` comment in Z.load commented out the n / capacity / `last` checks
+     (n:50 kangaroo paid 17×; missing `last` = pen never pays). Fixed; smoke test now feeds n:'x', n:50 and no `last`.
+     Star job counts stats.stars (only goes up) instead of total stars (selling a starred pen made it need 3+ stars).
+  1. [Econ #1–3] capLate: +1 pen place again at ★6 and ★7 (behind ECON.capLate). Sweep, capLate 0→1, 3 seeds:
+     zero_buy 50→10 / 53→10 / 50→23 %; peak d10–14 1.63→1.11M / 1.64→2.21M / 1.69→1.98M; whale and final level unchanged.
+     sweep.mjs zerobuy was measuring zero_spend (!buys && !ups); now matches the target and prints both; takes a seed argument.
+     Habitat panel says "Next star: +N animal place" from habCap (cap-2 species never saw the old hint).
+  2. [FTUE #1] Phone shop: tabs and × are sticky; after scrolling 1200px both stay visible and the × is tappable.
+  3. [Loop #3, Art #1a] Bred babies enter the Album even when stored; "Welcome 2 Nursery babies" opens the Nursery, not Build;
+     whale sprite cache was baked with a spout at t=0 (every whale wore a puff) — cache drawn at t=3, spout drawn live.
+- Result: 20/20 targets. zero_buy d10–14 50% → 10%; late buys 1.67 → 3.1/session; album 19/21 → 21/21; peak 1.06M → 1.11M;
+  fps .4 57, z1 52. jobs_done 33 → 86 (report-only).
+- Revert rules: capLate off if zero_buy > 40 or peak > 2M on seed 12345; sticky header off if the shop smoke tests fail.
+
 ## Cycle 5 — 2026-12-04 — EVOLVE cycle: week-2 targets, deterministic bot, fps at play zoom, late-game sinks
 - Evolve (loop review, every 5th cycle):
   - New targets: zero_buy_sessions_d10_14_pct ≤ 40 (was 73–83% with every other target green), late_buys_avg_d10_14 ≥ 1,
