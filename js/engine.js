@@ -68,7 +68,7 @@
     const g = Z.occGrid();
     for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) {
       if (!Z.unlocked(i, j)) return false;
-      if ((zone === 'ocean') !== Z.isWater(i)) return false;
+      if (Z.isWater(i)) return false; // every habitat (tanks too) sits on land
       const o = g[j * C.mapW + i];
       if (o && o !== ignore) return false;
     }
@@ -76,7 +76,7 @@
   };
 
   Z.findSpot = (w, h, zone) => {
-    const cx = zone === 'ocean' ? 22 : 10, cy = 10; let best = null, bd = 1e9;
+    const cx = 10, cy = 10; let best = null, bd = 1e9;
     for (let y = 0; y <= C.mapH - h; y++) for (let x = 0; x <= C.mapW - w; x++) {
       const d = Math.abs(x + w / 2 - cx) + Math.abs(y + h / 2 - cy);
       if (d < bd && Z.canPlace(x, y, w, h, zone)) { bd = d; best = { x, y }; }

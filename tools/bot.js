@@ -62,7 +62,7 @@
         if (o.cost > s.coins) { if (o === opts[0] && o.cost <= s.coins * 1.6) break; continue; } // close to the best? save for it
         if (o.k === 'add') { if (Z.addAnimal(o.h.id).ok) { did++; done = true; session.buys = (session.buys || 0) + 1; } break; }
         let spot = Z.findSpot(o.p.w, o.p.h, o.p.zone);
-        if (!spot && expand(o.p.zone)) spot = Z.findSpot(o.p.w, o.p.h, o.p.zone);
+        if (!spot && expand('land')) spot = Z.findSpot(o.p.w, o.p.h, o.p.zone);
         if (!spot) { // replace the weakest habitat per tile in that zone
           const worst = s.habs.filter(h => Z.SP[h.sp].zone === o.p.zone && !Z.SP[h.sp].hybrid)
             .map(h => ({ h, tr: Z.SP[h.sp].inc * Z.collectsPerDay(Z.SP[h.sp].cyc) * Z.SP[h.sp].cap / (Z.SP[h.sp].w * Z.SP[h.sp].h) }))
@@ -72,7 +72,7 @@
           for (let y = 0; y <= Z.CFG.mapH - o.p.h; y++) for (let x = 0; x <= Z.CFG.mapW - o.p.w; x++) {
             let okw = true; const occ = new Set();
             for (let i = x; i < x + o.p.w && okw; i++) for (let j = y; j < y + o.p.h; j++) {
-              if (!Z.unlocked(i, j) || (o.p.zone === 'ocean') !== Z.isWater(i)) { okw = false; break; }
+              if (!Z.unlocked(i, j) || Z.isWater(i)) { okw = false; break; }
               const r = Z.objectAt(i, j); if (!r) continue;
               const rp = Z.SP[r.o.sp], repeated = Z.pensOf(s, r.o.sp) > 1, newSp = !Z.count(s, o.p.id);
               if (r.k !== 'hab' || rp.hybrid || !(rp.lvl < o.p.lvl - 2 || (repeated && newSp && rp.lvl < o.p.lvl))) { okw = false; break; }
@@ -114,7 +114,6 @@
     }
     // proactively expand if land is cramped
     if (!Z.findSpot(3, 3, 'land')) expand('land');
-    if (s.lvl >= 10 && !Z.findSpot(4, 3, 'ocean')) expand('ocean');
     return did;
   }
   function expand(zone) {

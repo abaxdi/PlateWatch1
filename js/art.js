@@ -393,10 +393,11 @@
     rr(c, x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25, g[0], false);
     c.save(); c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.clip();
     let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-    if (sp.zone === 'ocean') { // a built lagoon: sand rim, shallow-to-deep gradient, coral and weed, caustics (all baked)
+    if (sp.zone === 'ocean') { // a tank on land: tiled stone rim, shallow-to-deep water, coral and weed, caustics (all baked)
       const deep = sp.ground === 'deep', rim = T * .2;
-      c.fillStyle = '#ecd29a'; c.fillRect(x, y, W, H);
-      c.strokeStyle = '#c9a66b'; c.lineWidth = 3; c.beginPath(); c.roundRect(x + pad + rim, y + pad + rim, W - (pad + rim) * 2, H - (pad + rim) * 2, T * .2); c.stroke();
+      c.fillStyle = '#e4eaee'; c.fillRect(x, y, W, H);
+      c.strokeStyle = '#c3ced6'; c.lineWidth = 2; for (let k = x; k < x + W; k += T * .5) { c.beginPath(); c.moveTo(k, y); c.lineTo(k, y + H); c.stroke(); } for (let k = y; k < y + H; k += T * .5) { c.beginPath(); c.moveTo(x, k); c.lineTo(x + W, k); c.stroke(); }
+      c.strokeStyle = '#9fb0bc'; c.lineWidth = 3; c.beginPath(); c.roundRect(x + pad + rim, y + pad + rim, W - (pad + rim) * 2, H - (pad + rim) * 2, T * .2); c.stroke();
       c.beginPath(); c.roundRect(x + pad + rim, y + pad + rim, W - (pad + rim) * 2, H - (pad + rim) * 2, T * .2); c.clip();
       const lg = c.createRadialGradient(x + W / 2, y + H / 2, 0, x + W / 2, y + H / 2, Math.max(W, H) * .55);
       lg.addColorStop(0, deep ? '#2a7fb5' : '#3aa6d6'); lg.addColorStop(1, '#7fdcf0'); c.fillStyle = lg; c.fillRect(x, y, W, H);

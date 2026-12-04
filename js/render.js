@@ -84,6 +84,16 @@
   }
   // upright fence along one pen edge: posts every tile, two rails (pts are iso px along the edge)
   function fenceEdge(a, b, n, ocean) {
+    if (ocean) { // tank: a low stone wall topped with a glass panel
+      const wh = T * .16, gh = T * .3;
+      c.fillStyle = '#b9c6cf'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - wh); c.lineTo(a.x, a.y - wh); c.closePath(); c.fill();
+      c.strokeStyle = '#8fa0ac'; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = 'rgba(190,235,255,.28)'; c.beginPath(); c.moveTo(a.x, a.y - wh); c.lineTo(b.x, b.y - wh); c.lineTo(b.x, b.y - wh - gh); c.lineTo(a.x, a.y - wh - gh); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = T * .035; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y - wh - gh); c.lineTo(b.x, b.y - wh - gh); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .025; c.beginPath(); c.moveTo(a.x + (b.x - a.x) * .15, a.y + (b.y - a.y) * .15 - wh - gh * .25); c.lineTo(a.x + (b.x - a.x) * .3, a.y + (b.y - a.y) * .3 - wh - gh * .8); c.stroke();
+      for (let i = 0; i <= n; i += Math.max(1, n)) { const k = i / n, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#9fb0bc'; c.beginPath(); c.roundRect(x - T * .04, y - wh - gh, T * .08, wh + gh, 2); c.fill(); }
+      return;
+    }
     const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
     c.lineCap = 'round';
     for (const [hh, lw, cc] of [[.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top]]) {

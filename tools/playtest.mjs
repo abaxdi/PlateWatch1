@@ -89,7 +89,7 @@ await browser.close();
 const T = JSON.parse(fs.readFileSync(path.join(root, 'docs/targets.json'), 'utf8'));
 const lv = sum.levels, f = sum.firsts;
 const firstKey = pre => Object.entries(f).filter(([k]) => k.startsWith(pre)).map(([, v]) => v).sort((a, b) => a - b)[0];
-const oceanAt = Object.entries(f).filter(([k]) => /^chunk:[45],/.test(k)).map(([, v]) => v).sort((a, b) => a - b)[0];
+const oceanAt = f['hab:seal']; // first sea-animal tank
 const m = {
   'level2_min': lv[2] != null ? lv[2] / 60 : null,
   'level5_min': lv[5] != null ? lv[5] / 60 : null,

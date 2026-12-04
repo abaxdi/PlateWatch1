@@ -4,7 +4,7 @@ window.Z = window.Z || {};
   Z.CFG = {
     tile: 64, mapW: 30, mapH: 25, chunk: 5,
     startCoins: 300, startGems: 10,
-    oceanX: 20,                      // tiles with x >= oceanX are water
+    oceanX: 30,                      // no water tiles: sea animals live in tanks on land (the sea is only scenery past the map)
     startChunks: ['1,1', '2,1', '1,2', '2,2'],
     habPriceMult: 1.5,               // new habitat = species cost * this (includes first animal)
     sellRefund: 0.25,
@@ -51,7 +51,7 @@ window.Z = window.Z || {};
       art: { t: 'quad', b: '#9aa3ab', l: '#c3cad0', a: '#6b747c', ears: 'fan', trunk: 1, chunky: 1, s: 1.35 } },
     { id: 'polarbear', name: 'Polar Bear', zone: 'land', lvl: 13, cost: 24000, w: 4, h: 4, cap: 3, cyc: 10800, inc: 1000, xp: 22, ground: 'snow',
       art: { t: 'quad', b: '#efe6cf', l: '#fbf6e8', a: '#2b2b2b', ears: 'round', chunky: 1, bear: 1, s: 1.2 } },
-    // ---------- ocean (Coral Bay) ----------
+    // ---------- sea animals (tanks on land; zone 'ocean' = Aquarium shop tab + tank art) ----------
     { id: 'seal', name: 'Seal', zone: 'ocean', lvl: 10, cost: 6000, w: 3, h: 3, cap: 3, cyc: 3600, inc: 380, xp: 12, ground: 'water',
       art: { t: 'seal', b: '#7d8a96', l: '#b6c2cc', a: '#3b4650', s: 0.9 } },
     { id: 'turtle', name: 'Sea Turtle', zone: 'ocean', lvl: 12, cost: 11000, w: 3, h: 3, cap: 3, cyc: 5400, inc: 560, xp: 16, ground: 'water',
@@ -159,10 +159,10 @@ window.Z = window.Z || {};
     { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', text: 'Build a Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
-    { id: 'g16', text: 'Open Coral Bay (ocean)', chk: s => s.chunks.some(k => +k.split(',')[0] >= 4), r: { coins: 3000, gems: 3 } },
-    { id: 'g17', text: 'Build a Seal lagoon', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
+    { id: 'g16', text: 'Own 8 plots of land', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
+    { id: 'g17', text: 'Build a Seal tank', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
     { id: 'g18', text: 'Build an Elephant habitat', chk: s => Z.count(s, 'elephant') >= 1, r: { coins: 4000, gems: 2 } },
-    { id: 'g19', text: 'Build a Dolphin lagoon', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
+    { id: 'g19', text: 'Build a Dolphin tank', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
     { id: 'g20', text: 'Crossbreed a Liger', chk: s => Z.count(s, 'liger') + (s.inv.liger || 0) >= 1, r: { coins: 8000, gems: 4 } },
     { id: 'g21', lvl: 18, text: 'Build an Orca tank', chk: s => Z.count(s, 'orca') >= 1, r: { coins: 15000, gems: 4 } },
     { id: 'g23', text: 'Give a habitat its first star', chk: s => Z.totalStars(s) >= 1, r: { coins: 2000, gems: 2 } },
@@ -181,7 +181,7 @@ window.Z = window.Z || {};
     { id: 'g36', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
     { id: 'g39', lvl: 20, text: 'Build the Conservation Centre', chk: s => s.builds.some(b => b.t === 'fund'), r: { coins: 50000, gems: 3 } },
     { id: 'g40', lvl: 20, text: 'Fund 3 conservation projects', chk: s => (s.stats.fund || 0) >= 3, prog: s => [s.stats.fund || 0, 3], r: { coins: 100000, gems: 5 } },
-    { id: 'g32', lvl: 20, text: 'Make a 3-star Blue Whale lagoon', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), r: { coins: 500000, gems: 20 } },
+    { id: 'g32', lvl: 20, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, text: 'Fund 10 conservation projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g42', lvl: 20, text: 'Fund 25 conservation projects', chk: s => (s.stats.fund || 0) >= 25, prog: s => [s.stats.fund || 0, 25], r: { coins: 500000, gems: 20 } },
   ];

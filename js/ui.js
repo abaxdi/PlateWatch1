@@ -68,7 +68,7 @@
   function shop(tab) {
     if (tab && tab !== shopTab) markSeen();
     shopTab = tab || shopTab; const s = Z.S;
-    const narrow = innerWidth < 600, tabs = [['land', 'Animals'], ['ocean', narrow ? 'Ocean' : 'Coral Bay'], ['decor', 'Decor'], ['build', narrow ? 'Build' : 'Buildings']];
+    const narrow = innerWidth < 600, tabs = [['land', 'Animals'], ['ocean', narrow ? 'Sea' : 'Aquarium'], ['decor', 'Decor'], ['build', narrow ? 'Build' : 'Buildings']];
     let cards = '';
     const inv = Object.entries(s.inv).filter(([, n]) => n > 0);
     if (inv.length && (shopTab === 'land' || shopTab === 'ocean')) {
@@ -94,10 +94,9 @@
       const lock = d.lvl > s.lvl, have = s.builds.filter(b => b.t === d.id).length >= d.max, poor = d.cost > s.coins;
       return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">${esc(d.desc || '')}</div><div class="price">${coinIc}${fmt(d.cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Locked' : have ? 'Built' : poor ? 'Need more' : 'Buy'}</button></div>`;
     }).join('');
-    const oceanOpen = s.chunks.some(k => +k.split(',')[0] >= 4);
     open(`<h2>Shop</h2>${Z.appeal(s) ? `<p>Appeal ${Z.appeal(s)} of ${Z.appealNeed(s)} gives +${Math.round((Z.incomeMult(s) - 1) * 100)}% coins from every animal.</p>` : '<p>Decor adds appeal, and appeal boosts every animal\'s coins.</p>'}
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === shopTab}" data-tab="${k}">${n}</button>`).join('')}</div>
-      ${shopTab === 'ocean' && !oceanOpen ? '<p><b>Coral Bay is closed.</b> Buy the sea plots on the right side of your zoo (from level 10) to build lagoons.</p>' : ''}
+      ${shopTab === 'ocean' ? '<p>Sea animals live in tanks: build them on any free land.</p>' : ''}
       <div class="grid">${cards}</div>`, () => shop());
     shopOpen = true;
   }
@@ -290,7 +289,6 @@
     }
     if (t === 'baby' && d.rare) toast('✨ Rare! A ' + Z.RARE[d.sp].name + (d.swapped ? ' moved in (a common one went to storage)' : d.placed ? ' joined its family' : ' is waiting in the Shop') + ' (+50% coins)', 'good', 'baby');
     else if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
-    if (t === 'expand' && d.ocean) toast('Coral Bay is open! Sea animals are in the Shop.', 'good');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
     if (!t.startsWith('ui:')) Z.save();
   });
@@ -317,8 +315,8 @@
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/conservation/.test(txt)) { const b = Z.S.builds.find(q => q.t === 'fund'); if (b) { const o = Z.objects().find(x => x.k === 'build' && x.o === b); R.centerOn((b.x + 1) * T, (b.y + 1) * T); fundPanel(b); } else { shop('build'); const c = $('#sheetBody [data-buy-build="fund"]'); if (c) c.closest('.card').classList.add('pulse'); } }
     else if (/nursery/.test(txt)) shop('build');
-    else if (/expand|coral bay/.test(txt)) {
-      const sea = /coral bay/.test(txt), n = Z.CFG.chunk, own = Z.S.chunks.map(k => k.split(',').map(Number)), mx = own.reduce((a, c) => a + c[0], 0) / own.length, my = own.reduce((a, c) => a + c[1], 0) / own.length;
+    else if (/expand|plots of land/.test(txt)) {
+      const sea = false, n = Z.CFG.chunk, own = Z.S.chunks.map(k => k.split(',').map(Number)), mx = own.reduce((a, c) => a + c[0], 0) / own.length, my = own.reduce((a, c) => a + c[1], 0) / own.length;
       let best = null, bd = 1e9;
       for (let cy = 0; cy < Z.CFG.mapH / n; cy++) for (let cx = 0; cx < Z.CFG.mapW / n; cx++) { const k = cx + ',' + cy; if (Z.S.chunks.includes(k) || !Z.chunkBuyable(k)) continue; const inf = Z.chunkInfo(cx, cy); if (!!inf.ocean !== sea || inf.lvl > Z.S.lvl) continue; const d = (cx - mx) ** 2 + (cy - my) ** 2; if (d < bd) { bd = d; best = [cx, cy]; } }
       if (best) R.centerOn((best[0] + .5) * n * T, (best[1] + .5) * n * T);

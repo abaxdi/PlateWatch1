@@ -12,12 +12,12 @@
  "level10_h": {
   "min": 6,
   "max": 36,
-  "why": "Coral Bay opens day 1 evening to day 2"
+  "why": "sea animals (seal tank, L10) unlock day 1 evening to day 2"
  },
  "ocean_open_h": {
   "min": 6,
   "max": 40,
-  "why": "Coral Bay is the day-1/2 reward"
+  "why": "first sea-animal tank (seal) is the day-1/2 reward"
  },
  "whale_h": {
   "min": 150,
