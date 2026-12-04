@@ -92,7 +92,7 @@
     }).join('');
     if (shopTab === 'build') cards = Z.BUILDINGS.map(d => {
       const lock = d.lvl > s.lvl, have = s.builds.filter(b => b.t === d.id).length >= d.max, poor = d.cost > s.coins;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">Breed babies and crossbreeds</div><div class="price">${coinIc}${fmt(d.cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Locked' : have ? 'Built' : poor ? 'Need more' : 'Buy'}</button></div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">${esc(d.desc || '')}</div><div class="price">${coinIc}${fmt(d.cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Locked' : have ? 'Built' : poor ? 'Need more' : 'Buy'}</button></div>`;
     }).join('');
     const oceanOpen = s.chunks.some(k => +k.split(',')[0] >= 4);
     open(`<h2>Shop</h2>${Z.appeal(s) ? `<p>Appeal ${Z.appeal(s)} of ${Z.appealNeed(s)} gives +${Math.round((Z.incomeMult(s) - 1) * 100)}% coins from every animal.</p>` : '<p>Decor adds appeal, and appeal boosts every animal\'s coins.</p>'}
@@ -107,6 +107,7 @@
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
+    if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Thank you! Project funded: +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); const b = Z.S.builds.find(q => q.t === 'fund'); return b && fundPanel(b); }
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
@@ -199,6 +200,13 @@
     }
     open(`<h2>Nursery</h2>${body}<div class="row"><button class="ghost" data-move="build:${n.id}">Move</button></div>`, () => nursery(n));
   }
+  function fundPanel(b) {
+    const s = Z.S, xpOf = c => Math.ceil(c * Z.ECON.xpPerCoinSpent * (Z.ECON.fundXp || 1));
+    open(`<h2>Conservation Centre</h2><p>Your zoo helps wild animals. Each project costs part of a day's zoo income and gives XP.</p>
+      <div class="stat"><span>Projects <b>${s.stats.fund || 0}</b></span><span>Donated <b>${fmt(s.stats.fundCoins || 0)}</b></span></div>
+      ${Z.FUND.map(p => { const c = Z.fundCost(p.id); return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(xpOf(c))} XP</small></span><button class="act" data-fund="${p.id}" ${c > s.coins ? 'disabled' : ''}>${coinIc}${fmt(c)}</button></div>`; }).join('')}
+      <div class="row"><button class="ghost" data-move="build:${b.id}">Move</button></div>`, () => fundPanel(b));
+  }
   function decorPanel(o) {
     const d = Z.DC[o.t];
     open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>+${d.appeal} appeal</p></div></div>
@@ -262,7 +270,7 @@
   /* ---------- events ---------- */
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
-    if (t === 'ui:build') { bsel = []; nursery(d); }
+    if (t === 'ui:build') { if (d.t === 'fund') fundPanel(d); else { bsel = []; nursery(d); } }
     if (t === 'ui:decor') decorPanel(d);
     if (t === 'ui:chunk') chunkPanel(d);
     if (t === 'levelup') {
@@ -289,7 +297,7 @@
 
   // Shop opens on the tab the current goal needs (a species' zone, decor, buildings), otherwise the last tab used
   const goalTab = () => { for (const g of Z.activeGoals()) { const t = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
-      if (sp && !/\bstar/.test(t)) return sp.zone; if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery/.test(t)) return 'build'; } };
+      if (sp && !/\bstar/.test(t)) return sp.zone; if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery|conservation/.test(t)) return 'build'; } };
   $('#shopBtn').onclick = () => shop(goalTab());
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
@@ -307,6 +315,7 @@
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
+    else if (/conservation/.test(txt)) { const b = Z.S.builds.find(q => q.t === 'fund'); if (b) { const o = Z.objects().find(x => x.k === 'build' && x.o === b); R.centerOn((b.x + 1) * T, (b.y + 1) * T); fundPanel(b); } else { shop('build'); const c = $('#sheetBody [data-buy-build="fund"]'); if (c) c.closest('.card').classList.add('pulse'); } }
     else if (/nursery/.test(txt)) shop('build');
     else if (/expand|coral bay/.test(txt)) {
       const sea = /coral bay/.test(txt), n = Z.CFG.chunk, own = Z.S.chunks.map(k => k.split(',').map(Number)), mx = own.reduce((a, c) => a + c[0], 0) / own.length, my = own.reduce((a, c) => a + c[1], 0) / own.length;

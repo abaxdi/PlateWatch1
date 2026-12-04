@@ -131,3 +131,5 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
 button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(25,167,160,.35); }
 @keyframes btnPulse { 50% { transform: scale(1.06); } }
 .card .hint { display: block; margin-top: 4px; font-size: 12px; opacity: .75; }
+.fundrow { justify-content: space-between; flex-wrap: nowrap; margin-top: 8px; }
+.fundrow button { display: inline-flex; align-items: center; gap: 6px; min-width: 110px; justify-content: center; }

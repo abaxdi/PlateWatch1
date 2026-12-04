@@ -330,6 +330,16 @@
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
+  Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
+  Z.fundCost = id => { const p = Z.FUND.find(q => q.id === id); return Math.max(10000, Math.round(Z.dailyIncome(Z.S) * p.k / 1000) * 1000); };
+  Z.donate = id => {
+    const s = Z.S, p = Z.FUND.find(q => q.id === id); if (!p) return no('Unknown project');
+    if (!s.builds.some(b => b.t === 'fund')) return no('Build the Conservation Centre first');
+    const c = Z.fundCost(id), e = pay(c); if (e) return no(e);
+    const xp = Math.ceil(c * Z.ECON.xpPerCoinSpent * (Z.ECON.fundXp || 1));
+    s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
+    Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp });
+  };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl)).slice(0, 3); // goals you can't start yet don't block slots: zoo jobs fill them
@@ -397,6 +407,7 @@
       }
       S.coins += refund;
       S.stats = Object.assign(fresh.stats, s.stats && typeof s.stats === 'object' ? s.stats : {});
+      S.stats.fund = Math.max(0, Math.floor(+S.stats.fund || 0)); S.stats.fundCoins = Math.max(0, +S.stats.fundCoins || 0);
       Z.clampClocks();
       try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded
       return true;

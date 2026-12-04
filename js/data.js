@@ -106,7 +106,14 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1 },
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, desc: 'Breed babies and crossbreeds' },
+    { id: 'fund', name: 'Conservation Centre', lvl: 20, cost: 400000, w: 2, h: 2, xp: 4000, max: 1, desc: 'Fund wild animal projects for XP' },
+  ];
+  // Conservation Centre projects: cost scales with a day of zoo income, pays XP only (an uncapped late coin sink)
+  Z.FUND = [
+    { id: 'small', name: 'Plant a mangrove grove', k: .5 },
+    { id: 'mid', name: 'Fund a sea turtle beach', k: 1 },
+    { id: 'big', name: 'Protect a rainforest valley', k: 2 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 
@@ -172,6 +179,10 @@ window.Z = window.Z || {};
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g34', lvl: 18, text: 'Make a 3-star Orca tank', chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), r: { coins: 150000, gems: 5 } },
     { id: 'g36', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
+    { id: 'g39', lvl: 20, text: 'Build the Conservation Centre', chk: s => s.builds.some(b => b.t === 'fund'), r: { coins: 50000, gems: 3 } },
+    { id: 'g40', lvl: 20, text: 'Fund 3 conservation projects', chk: s => (s.stats.fund || 0) >= 3, prog: s => [s.stats.fund || 0, 3], r: { coins: 100000, gems: 5 } },
     { id: 'g32', lvl: 20, text: 'Make a 3-star Blue Whale lagoon', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), r: { coins: 500000, gems: 20 } },
+    { id: 'g41', lvl: 20, text: 'Fund 10 conservation projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
+    { id: 'g42', lvl: 20, text: 'Fund 25 conservation projects', chk: s => (s.stats.fund || 0) >= 25, prog: s => [s.stats.fund || 0, 25], r: { coins: 500000, gems: 20 } },
   ];
 })(window.Z);

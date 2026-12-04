@@ -105,6 +105,13 @@
     // decor with spare change (keeps ~10% of wallet)
     const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1).sort((a, b) => b.appeal / (b.w * b.h) - a.appeal / (a.w * a.h) || b.appeal / b.cost - a.appeal / a.cost)[0];
     if (dec && Z.appeal(s) < Z.appealNeed(s)) { const sp = Z.findSpot(dec.w, dec.h, 'land'); if (sp && Z.buyDecor(dec.id, sp.x, sp.y).ok) did++; }
+    // Conservation Centre: the late coin sink (still saves for the next animal not owned yet)
+    if (s.lvl >= Z.BD.fund.lvl) {
+      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = want ? Z.habCost(want.id) : 0;
+      let fb = s.builds.some(b => b.t === 'fund');
+      if (!fb && s.coins - reserve >= Z.BD.fund.cost) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('fund', sp.x, sp.y).ok) { did++; mark('fund'); fb = true; } }
+      if (fb) for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .5); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
+    }
     // proactively expand if land is cramped
     if (!Z.findSpot(3, 3, 'land')) expand('land');
     if (s.lvl >= 10 && !Z.findSpot(4, 3, 'ocean')) expand('ocean');

@@ -526,14 +526,39 @@
   };
   A.building = (c, id, x, y, T, t, busy) => {
     L = Math.max(1, T * .03);
+    // iso box: base diamond centred on (cx, by) (by = front corner), half-width hw, half-height hh, wall height H
+    const box = (cx, by, hw, hh, H, wall, roof, rh) => {
+      const lx = cx - hw, rx = cx + hw, my = by - hh, ty = by - 2 * hh;
+      ellNo(c, cx, my + T * .05, hw * 1.15, hh * 1.25, 'rgba(0,0,0,.18)');
+      poly(c, [lx, my, cx, by, cx, by - H, lx, my - H], wall);
+      poly(c, [cx, by, rx, my, rx, my - H, cx, by - H], A.shade(wall, -.14));
+      const o = 1.12, ap = my - H - rh; // hip roof with overhang
+      poly(c, [cx - hw * o, my - H + hh * .05, cx, by - H + hh * (o - 1) * 2, cx, ap + hh * .2, cx - hw * .2, ap], roof);
+      poly(c, [cx, by - H + hh * (o - 1) * 2, cx + hw * o, my - H + hh * .05, cx + hw * .2, ap, cx, ap + hh * .2], A.shade(roof, -.16));
+      poly(c, [cx - hw * .2, ap, cx + hw * .2, ap, cx, ap + hh * .2], A.shade(roof, .15));
+      return { lx, rx, my, ty, H };
+    };
+    const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
     if (id === 'nursery') {
-      const W = 2 * T; ellNo(c, x + T, y + W * .9, W * .45, T * .15, 'rgba(0,0,0,.18)');
-      rr(c, x + T * .2, y + T * .75, W - T * .4, T * 1.05, 6, '#fff3e0');
-      poly(c, [x + T * .05, y + T * .85, x + T, y + T * .15, x + W - T * .05, y + T * .85], '#f48fb1');
-      rr(c, x + T * .8, y + T * 1.2, T * .4, T * .6, 4, '#c58c52');
-      ell(c, x + T, y + T * .55, T * .17, T * .17, '#fff');
-      c.fillStyle = '#e91e63'; c.font = 'bold ' + Math.round(T * .22) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♥', x + T, y + T * .56);
-      if (busy) { const b = Math.sin(t * 4) * T * .05; ellNo(c, x + T * 1.6, y + T * .3 + b, T * .14, T * .14, 'rgba(255,255,255,.9)'); }
+      box(cx, by, hw, hh, T * .62, '#fff3e0', '#f48fb1', T * .5);
+      // door on the right wall, window on the left wall
+      poly(c, [cx + hw * .3, by - hh * .3, cx + hw * .62, by - hh * .62, cx + hw * .62, by - hh * .62 - T * .4, cx + hw * .3, by - hh * .3 - T * .4], '#c58c52');
+      poly(c, [cx - hw * .7, by - hh * .7 - T * .2, cx - hw * .3, by - hh * .3 - T * .2, cx - hw * .3, by - hh * .3 - T * .45, cx - hw * .7, by - hh * .7 - T * .45], '#bfe6ff');
+      ell(c, cx, by - T * 1.2, T * .2, T * .2, '#fff');
+      c.fillStyle = '#e91e63'; c.font = 'bold ' + Math.round(T * .26) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♥', cx, by - T * 1.19);
+      for (const [fx, col] of [[-.95, '#ff6b8b'], [-.75, '#ffd23f'], [.85, '#b084f5']]) ellNo(c, cx + hw * fx, by - hh * (1 - Math.abs(fx)) + T * .04, T * .06, T * .05, col);
+      if (busy) { const b = Math.sin(t * 4) * T * .05; ell(c, cx + hw * .9, by - T * 1.35 + b, T * .14, T * .14, '#ffffff'); }
+    }
+    if (id === 'fund') {
+      box(cx, by, hw, hh, T * .55, '#e9e2cf', '#4caf6a', T * .42);
+      poly(c, [cx + hw * .28, by - hh * .28, cx + hw * .6, by - hh * .6, cx + hw * .6, by - hh * .6 - T * .38, cx + hw * .28, by - hh * .28 - T * .38], '#8a5a34');
+      for (const f of [.45, .75]) poly(c, [cx - hw * f - hw * .12, by - hh * (f + .12) - T * .17, cx - hw * f + hw * .12, by - hh * (f - .12) - T * .17, cx - hw * f + hw * .12, by - hh * (f - .12) - T * .38, cx - hw * f - hw * .12, by - hh * (f + .12) - T * .38], '#bfe6ff');
+      // globe with a leaf on the roof
+      const gy = by - T * 1.2 + Math.sin(t * 1.5) * T * .02; ell(c, cx, gy, T * .22, T * .22, '#4aa3f0');
+      ellNo(c, cx - T * .07, gy - T * .04, T * .09, T * .06, '#5cc46a'); ellNo(c, cx + T * .08, gy + T * .07, T * .07, T * .05, '#5cc46a');
+      ell(c, cx + T * .2, gy - T * .2, T * .1, T * .05, '#3f9a45', -.7);
+      // little sapling by the door
+      rr(c, cx + hw * 1.0 - T * .02, by - hh * .1 - T * .3, T * .04, T * .3, 1, '#8a5a34'); ell(c, cx + hw * 1.0, by - hh * .1 - T * .38, T * .16, T * .14, '#4e9a3a');
     }
   };
   A.trash = (c, k, x, y, T, t) => {
