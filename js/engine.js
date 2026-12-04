@@ -183,7 +183,8 @@
     let v = kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1))
       : kind === 'decor' ? Z.DC[o.t].cost : Z.BD[o.t].cost;
     v = Math.round(v * C.sellRefund); s.coins += v; list.splice(i, 1);
-    Z.emit('sold', { kind, coins: v }); return ok({ coins: v });
+    const g = kind === 'decor' ? Math.floor((Z.DC[o.t].gems || 0) * C.sellRefund) : 0; s.gems += g; // gem decor refunds gems
+    Z.emit('sold', { kind, coins: v, gems: g }); return ok({ coins: v, gems: g });
   };
   Z.move = (kind, id, x, y) => {
     const s = Z.S, list = kind === 'hab' ? s.habs : kind === 'decor' ? s.decor : s.builds;

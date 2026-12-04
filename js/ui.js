@@ -116,7 +116,7 @@
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); else toast('New animal added!', 'good'); return sheetRefresh && sheetRefresh(); }
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }
-    if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to sell'; return; } const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + fmt(r.coins) + ' coins', 'gold'); else toast(r.err, 'bad'); return close(); }
+    if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to sell'; return; } const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + (r.gems ? r.gems + ' gems' + (r.coins ? ' + ' : '') : '') + (r.coins || !r.gems ? fmt(r.coins) + ' coins' : ''), 'gold'); else toast(r.err, 'bad'); return close(); }
     if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) toast('New land unlocked!', 'good'); else toast(r.err, 'bad'); return; }
     if (d.pick) { breedPick(d.pick); return; }
     if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else { toast('Breeding started!', 'good'); bsel = []; } return sheetRefresh && sheetRefresh(); }
@@ -146,7 +146,7 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
@@ -212,7 +212,7 @@
   function decorPanel(o) {
     const d = Z.DC[o.t];
     open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>+${d.appeal} appeal</p></div></div>
-      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button><button class="ghost" data-sell="decor:${o.id}">Sell</button></div>`);
+      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button><button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button></div>`);
   }
   function chunkPanel(key) {
     const [cx, cy] = key.split(',').map(Number), info = Z.chunkInfo(cx, cy), can = Z.chunkBuyable(key);
