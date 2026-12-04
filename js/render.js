@@ -118,8 +118,10 @@
   }
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
   const CGC = new Map();
-  function chunkGround(cx, cy) {
-    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), k = cx + ',' + cy + '|' + un + '|' + sc, M = 3;
+  function chunkGround(cx, cy, paved) {
+    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3;
+    let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
+    const k = cx + ',' + cy + '|' + un + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
     if (!cv) {
       cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2) * sc);
@@ -129,6 +131,10 @@
         g.fillStyle = wtr ? ((gx + gy) & 1 ? '#57c0e8' : '#4fb8e0') : ((gx + gy) & 1 ? '#95d468' : '#8ccd5f');
         g.fillRect(x * T - (x ? 0 : 3), y * T - (y ? 0 : 3), T + (x === n - 1 ? 3 : .6) + (x ? 0 : 3), T + (y === n - 1 ? 3 : .6) + (y ? 0 : 3));
         if (!wtr && (gx * 7 + gy * 13) % 5 === 0) { g.fillStyle = '#7fc155'; g.fillRect(x * T + 18, y * T + 22, 5, 9); g.fillRect(x * T + 26, y * T + 30, 5, 7); }
+      }
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') {
+        const X = x * T, Y = y * T; g.fillStyle = '#e6d8b8'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); g.fillStyle = '#efe4c9';
+        for (const [a, b] of [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]]) g.fillRect(X + a, Y + b, T / 2 - 5, T / 2 - 5);
       }
       if (!un) { g.fillStyle = 'rgba(25,45,30,.42)'; g.fillRect(-3, -3, n * T + 6, n * T + 6); }
       for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
@@ -155,21 +161,14 @@
     side(P(C.oceanX * T, C.mapH * T), P(C.mapW * T, C.mapH * T), '#2b7fb0'); side(P(C.mapW * T, C.mapH * T), P(C.mapW * T, 0), '#2676a6');
     // ground (drawn on the grid, shown as diamonds)
     ground();
-    upright();
-    for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy);
-    ground();
-    // walkways: free land (or a flower bed / bench / lamp) next to a pen or building is paved
+    // walkways: free land (or a flower bed / bench / lamp) next to a pen or building is paved; baked into the chunk ground cache
     const occ = new Int8Array(C.mapW * C.mapH); // 1 = pen/building, 2 = paving-friendly decor, 3 = other decor
     for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
-    const pave = []; for (let y = y0; y < y1; y++) for (let x = x0; x < Math.min(x1, C.oceanX); x++) {
-      const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || !Z.unlocked(x, y)) continue;
-      let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) { near = true; break; } }
-      if (near) pave.push(x, y);
-    }
-    if (pave.length) {
-      c.fillStyle = '#e6d8b8'; c.beginPath(); for (let i = 0; i < pave.length; i += 2) c.rect(pave[i] * T - .3, pave[i + 1] * T - .3, T + .6, T + .6); c.fill();
-      c.fillStyle = '#efe4c9'; c.beginPath(); for (let i = 0; i < pave.length; i += 2) { const x = pave[i] * T, y = pave[i + 1] * T; c.rect(x + 3, y + 3, T / 2 - 5, T / 2 - 5); c.rect(x + T / 2 + 2, y + 3, T / 2 - 5, T / 2 - 5); c.rect(x + 3, y + T / 2 + 2, T / 2 - 5, T / 2 - 5); c.rect(x + T / 2 + 2, y + T / 2 + 2, T / 2 - 5, T / 2 - 5); } c.fill();
-    }
+    const paved = (x, y) => { const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || x >= C.oceanX || !Z.unlocked(x, y)) return false;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
+    upright();
+    for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved);
+    ground();
     c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.beginPath();
     for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
       const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
