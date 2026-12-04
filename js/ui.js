@@ -50,6 +50,7 @@
   /* ---------- sheet ---------- */
   let sheetRefresh = null;
   let openedAt = 0;
+  let grownQ = null, grownT = 0;
   function open(html, refresh) {
     openedAt = performance.now();
     $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; paintIcons($('#sheetBody')); sheetRefresh = refresh || null;
@@ -266,7 +267,11 @@
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
     if (t === 'goal') toast('Goal done: ' + d.g.text + '!', 'gold');
-    if (t === 'grown') toast((d.n > 1 ? d.n + ' baby ' + Z.SP[d.sp].name + 's' : 'Baby ' + Z.SP[d.sp].name) + ' grew up! Full coins from now on.', 'good');
+    if (t === 'grown') { // several pens growing up in the same tick share one toast
+      (grownQ = grownQ || []).push(d); clearTimeout(grownT);
+      grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
+        toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up! Full coins from now on.' : n + ' babies grew up! Full coins from now on.', 'good'); }, 50);
+    }
     if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
     if (t === 'expand' && d.ocean) toast('Coral Bay is open! Sea animals are in the Shop.', 'good');
     if (t === 'reset') { $('#goals').dataset.k = ''; }

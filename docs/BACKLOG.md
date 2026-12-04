@@ -2,6 +2,9 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (cycle 8) Hover outline for mouse placement, drawn separately from the ghost — QA #1 follow-up
+- [med/M] (cycle 8) Ocean pen floors: bake the lagoon floor and draw one batched ripple path — Art
+- ~~[low/S] (cycle 8) Toasts stack when babies grow at once~~ DONE cycle 8 (one merged toast)
 - [high/S] (cycle 7) Last 2 days flat (75% no-progress after L22): job XP ≈ 2–3% of xpNeed (15% gave L31–33); count any star as
   progress in bot — Loop #1
 - [med/S] (cycle 7) starLate/capLate reach every species ≥L4 (kangaroo ★7 stars cheapest); gate on species lvl ≥ 11 — QA #2

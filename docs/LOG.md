@@ -1,9 +1,25 @@
 # Loop log
 
-Artifact: Wildtide Zoo — slug `a7955879-2bb0-406a-8d09-3d72ce9cd743` — https://claude.ai/artifact/MhFKEqqLwsEtiwGsfioyyt
+Artifact (retired cycle 7, progress is sent as screenshots): Wildtide Zoo — slug `a7955879-2bb0-406a-8d09-3d72ce9cd743` — https://claude.ai/artifact/MhFKEqqLwsEtiwGsfioyyt
 Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
+
+## Cycle 8 — 2026-12-04 — isometric art pass, baby animals, QA tap fixes
+- Council: Econ (pending) · Loop 5 · Art 5 · FTUE 6 · QA 6 · Advocate 5.
+- Picks:
+  1. [Loop/Advocate] Baby animals: new animals (free, crossbred, claimed) start as babies at half income and grow up in
+     2×cycle (10 min – 3 h) with a toast. Saved in h.kids and pruned on load.
+  2. [Art] Baked silhouette outlines, contact shadows and ocean waterline foam on every cached sprite; textured grass with
+     tufts and flowers; wild trees and rocks on locked land; island edge lip and foam; wider beach; pen floors get a lit patch,
+     ground texture (pebbles, dry grass, snow drifts, savanna waterhole), a dark rim under the fence and a 2nd cached prop.
+  3. [FTUE] Expansion signs are hidden until the first pen; level-locked plots show a small "🔒 Lv N" pill; the place bar
+     says why a spot is blocked; the ghost is easier to grab; placing recentres only when the spot is off screen; Collect all
+     from 3 pens on phones.
+  4. [QA #1–4] On desktop the ghost followed the mouse with no button held, so Place went grey on the way to the button
+     (removed). Taps now hit upright trees, lamps and buildings by their drawn box (frontmost first) instead of the floor
+     tile behind. The nursery's heart bubble is tappable. A zoomed-out map is centred instead of pinned to the top-left.
+- Perf: paving and ground baked into the chunk cache (fps_z1 28 → 35).
 
 ## Cycle 7 — 2026-12-04 — effort-weighted jobs, walking sprites, tap + save fixes
 - Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 7 · Advocate 5 = avg 5.83 (cycle 6: 5.50).
