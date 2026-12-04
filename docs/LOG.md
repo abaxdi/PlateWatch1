@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 16 — 2026-12-04 — litter on screen, level-3 dead end, 3 QA bugs, swimming tanks, rare counter
+- Council (on the cycle-15 build): Econ 7 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 → avg 6.33 (c14 6.00).
+- Picks:
+  1. [FTUE #1 + QA note] Random litter keeps 1 tile clear of everything (was 18% behind tank rims / under coin bubbles);
+     while the litter goal is open only 1 random piece, and the HUD adds one on screen if none is in view (was at x=3).
+  2. [FTUE #2] "Reach level 3" shows XP progress; tapping it pulses the cheapest affordable animal + "Building and buying gives XP";
+     animal cards show "+N XP".
+  3. [QA #1/#2/#3] Rare-swap toast says "went to a partner zoo, +N coins" when the common one is released (said "storage");
+     ready habitat panel rebuilds once, not every second (killed the goal pulse); old saves keep their stars
+     (refunding stars over the new caps gave +8.0M at load) and old collect jobs cap at 60.
+  4. [Art #1] Sea animals swim one loop around their tank, facing the way they swim; one at a time dips under the surface.
+  5. [Advocate #1a] Nursery shows "Rare colour: 1 in 12 chance, guaranteed within N babies".
+- Revert rules: all 20 targets; g5 done early (90 s); old save loads with the same coins.
+- Result: 20/20. whale 171 → 168h; final L23; no-progress 28%; unspent 0.55 → 0.66M; fps .4 49 → 51; fps_z1 41 → 38; fps_z15 31 → 37.
+  Repros: pulse kept after 1.6 s (was lost); stale day-14 save 255,032 → 255,032 coins (was 8.26M), 244 stars kept.
+- Reverts: litter "none while the goal is open" → the bot never got litter (no HUD); changed to 1 piece.
+
 ## Cycle 15 — 2026-12-04 — build cycle from the c14 council backlog (decor, stars, litter, jobs)
 - Council: none this cycle (c14 council is under an hour old); picks are its top unbuilt items.
 - Picks:

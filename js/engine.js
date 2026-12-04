@@ -274,8 +274,8 @@
     if (rare && !room) { // pens full: the rare moves in and one common adult goes to storage
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
       if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n);
-        if (Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
-        Z.emit('baby', { sp: r, placed: true, rare, swapped: true }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
+        let rel = 0; if (Z.noRoom(r)) { rel = Z.releaseValue(r); Z.S.coins += rel; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
+        Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
     }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
     else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); }
@@ -299,11 +299,13 @@
     let n = Math.floor((now - s.lastTrash) / every);
     if (n <= 0) return;
     s.lastTrash += n * every;
+    if (tut && s.trash.length) return; // while the litter goal teaches: one piece at most (the HUD adds one on screen if it is out of view)
+    if (tut) n = 1;
     n = Math.min(n, max - s.trash.length);
     for (let k = 0; k < n; k++) {
       for (let tries = 0; tries < 40; tries++) {
         const x = Math.floor(Z.rand() * C.oceanX), y = Math.floor(Z.rand() * C.mapH);
-        if (Z.unlocked(x, y) && !Z.objectAt(x, y) && !s.trash.some(t => t.x === x && t.y === y)) {
+        if (Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)))) { // open grass: not behind a tank rim or under a coin bubble
           s.trash.push({ id: s.nextId++, x, y, k: Math.floor(Z.rand() * 3) }); break;
         }
       }
@@ -399,11 +401,11 @@
       S.chunks = Array.isArray(S.chunks) ? [...new Set(S.chunks.filter(k => typeof k === 'string' && /^\d,\d$/.test(k)))] : fresh.chunks;
       if (!S.chunks.length) S.chunks = fresh.chunks;
       if (!Array.isArray(S.goals)) S.goals = [];
-      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems));
+      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       for (const h of S.habs) {
-        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) { const v = Z.upgradeCost({ ...h, stars: k }); S.coins += v; h.paid = Math.max(0, h.paid - v); } h.stars = Z.maxStars(h); } /* refund stars above the tier cap, and take them off what a sale refunds */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
+        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 2) h.stars = Z.MAX_STARS + 2; /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
         h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;

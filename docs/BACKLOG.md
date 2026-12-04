@@ -2,6 +2,17 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 16) Week 3: land and stars run out (21d zerobuy 44%, 30/30 chunks from 216h); add a 6-chunk wild-edge row (mapH 25→30, L21+, 2M×1.4^n) + 21-day targets — Econ #1
+- [med/S] (cycle 16) Wild projects dominate XP after L20 (76% of week-3 XP); fundXp = fundCost × 0.3 — Econ #2
+- [med/S] (cycle 16) Orca earns less per tile than giraffe (3 collects/day); orca cyc 14400 → 10800 — Econ #3
+- [high/S] (cycle 16) Late goal chain: g46 Fund 20, g47 whale tank ★5, g48 40 stars; jobXp .03 at L20+; target no_progress_worst_day ≤ 50 — Loop #1
+- [med/S] (cycle 16) Late levels L22–24 unlock nothing; LATE_UNLOCKS (coral reef project, whale fountain, ★8) + "Next:" teaser — Loop #2
+- [med/S] (cycle 16) Breed time cap 2h50m; pity 8 for lvl ≥ 13 (and 4 for orca/whale per Advocate); g44 → 15 rares — Loop #3 / Advocate #1
+- [med/S] (cycle 16) Replace the collect job with choice jobs (place 3 decor; 2nd pen of a species) — Advocate #2
+- [high/M] (cycle 16) 2 late crossbreeds (polar bear+panda, a sea pair); album 23 — Advocate #3 (c9 item, 6 cycles queued)
+- [med/S] (cycle 16) One toast at a time, top centre; goal-done = flash on the goal card — Art #2
+- [med/S] (cycle 16) Flower bed as a raised planter with 3 colour schemes; mirror every other rainbow — Art #3
+- [med/S] (cycle 16) Shop hybrid cards leak recipes ("Crossbreed Lion + Tiger"); show "Nursery secret · hint"; "Bunnys" plural — FTUE #3
 - DONE c15: [high/S] (cycle 14) Appeal need = 6×habs, so decor stops paying; no decor bought d3–14; base it on land owned, pill shows "+24% coins" — Advocate #1
 - DONE c15: [high/S] (cycle 14) Late stars go to cheap obsolete pens; whale ★3 1.92M unreachable; ★6/★7 only lvl ≥ 11, cost base 1.75 for lvl ≥ 16 — Econ #1
 - [med/S] (cycle 14) Income/tile dips at elephant and shark; caps elephant 3→4, shark 2→3, orca 2→3 — Econ #2
@@ -10,10 +21,10 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (cycle 14) 2nd Nursery at L15; cap breed time at 2h50m — Loop #3
 - [med/S] (cycle 14) Retire starter pens from L10 (100% refund) — Advocate #3
 - [med/S] (cycle 14) Size order: giraffe 1.25, polar bear 1.05, panda .78, kangaroo .78 — Art #2
-- [med/S] (cycle 14) Sea animals dive (alpha .45, lower) in turns; mixed facing — Art #3
+- DONE c16: Sea animals dive in turns; swim loops, mixed facing
 - DONE c15: [med/S] (cycle 14) Litter spawns under the first pen's coin bubble; keep it 1 tile clear of objects — FTUE #1
 - [med/S] (cycle 14) 390px: put a doable goal first, not "Collect coins" — FTUE #2
-- [med/S] (cycle 14) Mobile dpr 2 z1 = 20 fps; add fps_mobile_z1 report — QA #1
+- DONE c16 (QA measured): Mobile dpr 2 z1 37 fps steady
 - DONE c14: sea animals sized to their tanks (no overhang)
 - [high/M] (cycle 13) Facility-style art beyond the nursery yard (keeper shed / feeding station props per pen) — Art #2
 - [med/M] (cycle 13) Petting corner + a 2nd-pen price step — Advocate #3

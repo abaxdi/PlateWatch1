@@ -302,16 +302,21 @@
         const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : Math.max(0, o.w * T / 2 - T * .7), my = cols > 1 ? ch * wf : Math.max(0, o.h * T / 2 - T * .7);
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
-        const gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my;
+        let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;
+        if (oc) { // sea animals swim one loop around their tank, spaced evenly, each facing the way it swims
+          const th = t * .12 + i / nn * Math.PI * 2, jr = 1 + ((seed % 7) - 3) * .02, rx = (o.w * T / 2 - T * .55) * jr, ry = (o.h * T / 2 - T * .55) * jr;
+          gx = (o.x + o.w / 2) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2) * T + Math.sin(th) * ry; svx = -rx * Math.sin(th) - ry * Math.cos(th);
+        }
+        const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
-        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
+        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
-        const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
+        const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = (oc ? svx : vx) >= 0 ? 1 : -1;
         const live = hop > 0 || R.selected === o.o /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = i >= o.o.n - (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { draw(); if (!live) return; // cached sea sprites already carry the underwater tint and foam ring
+        items.push({ y: q.y, f: () => { if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); if (!live) return; // cached sea sprites already carry the underwater tint and foam ring
           const wl = ay - sizeA * .22; // water line on the body: the lower body is tinted as if under water
           c.fillStyle = 'rgba(45,150,210,.5)'; c.beginPath(); c.ellipse(ax, wl + sizeA * .18, sizeA * .78, sizeA * .26, 0, 0, Math.PI * 2); c.fill();
           if (R.cam.z >= .6) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ax, wl, sizeA * (.55 + .05 * Math.sin(t * 2 + seed)), sizeA * .12, 0, 0, Math.PI * 2); c.stroke(); } } });
