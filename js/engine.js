@@ -30,7 +30,10 @@
   Z.appealNeed = s => Math.max(30, 6 * s.habs.length);
   Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100;
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
-  Z.repeatMult = (s, sp) => Math.max(0.6, 1 - 0.1 * (s.habs.filter(h => h.sp === sp).length - 1));
+  Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
+  Z.MAX_PENS = 3; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
+  Z.pensOf = (s, sp) => s.habs.filter(h => h.sp === sp).length;
+  Z.repeatMult = () => 1;
   Z.habCost = sp => Math.round(Z.SP[sp].cost * C.habPriceMult);
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
   Z.penFee = sp => Math.round(Z.SP[sp].cost * (C.habPriceMult - 1));
@@ -103,12 +106,13 @@
     if (!p) return no('Unknown animal');
     if (!free && (p.hybrid || p.lvl > s.lvl)) return no('Locked');
     if (free && !(s.inv[sp] > 0)) return no('None to place');
+    if (Z.pensOf(s, sp) >= Z.MAX_PENS) return no('Max ' + Z.MAX_PENS + ' ' + p.name + ' habitats: try a new animal!');
     if (!Z.canPlace(x, y, p.w, p.h, p.zone)) return no("Can't build there");
     const cost = free ? Z.penFee(sp) : Z.habCost(sp);
     { const e = pay(cost); if (e) return no(e); }
     if (free) s.inv[sp]--;
     const h = { id: s.nextId++, sp, x, y, n: 1, stars: 0, paid: cost, last: Z.now() };
-    if (free) h.kids = [Z.now()];
+    if (free) { h.kids = [Z.now()]; if ((s.invRare || {})[sp] > 0) { h.rare = 1; s.invRare[sp]--; } }
     if (!s.habs.length && !s.stats.collects) h.last = Z.now() - (p.cyc - 5) * 1000; // first habitat pays in 5s
     s.habs.push(h); clearTrashUnder(x, y, p.w, p.h);
     if (!s.album.includes(sp)) s.album.push(sp); // the Animal Album keeps every species you ever owned
@@ -120,15 +124,15 @@
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     const p = Z.SP[h.sp];
     if (h.n >= Z.habCap(h)) return no('Habitat is full');
-    if (free) { if (!(Z.S.inv[h.sp] > 0)) return no('None in storage'); Z.S.inv[h.sp]--; }
+    let rare = false; if (free) { if (!(Z.S.inv[h.sp] > 0)) return no('None in storage'); Z.S.inv[h.sp]--; if ((Z.S.invRare || {})[h.sp] > 0) { Z.S.invRare[h.sp]--; rare = true; } }
     else { if (p.hybrid) return no('Only from the Nursery'); const e = pay(p.cost); if (e) return no(e); h.paid = (h.paid || 0) + p.cost; }
-    h.n++; if (free) h.kids = (h.kids || []).concat(Z.now()); else Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
+    h.n++; if (rare) h.rare = (h.rare || 0) + 1; if (free) h.kids = (h.kids || []).concat(Z.now()); else Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
     Z.emit('added', { hab: h }); Z.checkGoals(); return ok();
   };
   // babies: a bred animal arrives small and grows up; until then it earns half (fits one or two 3h check-ins)
   Z.growSec = sp => Math.min(10800, Math.max(600, Z.SP[sp].cyc * 2));
   Z.babies = h => (h.kids || []).length;
-  Z.effN = h => h.n - .5 * Z.babies(h);
+  Z.effN = h => h.n - .5 * Z.babies(h) + .5 * Math.min(h.rare || 0, h.n); // babies earn half, rare colours +50%
   Z.growLeft = h => (h.kids || []).length ? Math.max(0, Math.min(...h.kids) + Z.growSec(h.sp) * 1000 - Z.now()) : 0;
   Z.growUp = () => {
     for (const h of Z.S.habs) if (h.kids && h.kids.length) {
@@ -140,7 +144,7 @@
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
-    const coins = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h) * Z.repeatMult(s, h.sp)), xp = p.xp * h.n;
+    const coins = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
@@ -253,10 +257,12 @@
   Z.claimBaby = bid => {
     const n = Z.S.builds.find(q => q.id === bid); if (!n || !n.job) return no('Nothing here');
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
-    const r = n.job.r; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
+    const r = n.job.r, same = n.job.a === n.job.b; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
+    const rare = same && Z.RARE[r] && Z.rand() < Z.rareChance; // a same-species pair can make a rare colour
+    if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
-    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); Z.emit('baby', { sp: r, placed: true }); }
-    else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; Z.emit('baby', { sp: r, placed: false }); }
+    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
+    else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
   };
   Z.rushHab = hid => {
@@ -278,9 +284,9 @@
     n = Math.min(n, C.trashMax - s.trash.length);
     for (let k = 0; k < n; k++) {
       for (let tries = 0; tries < 40; tries++) {
-        const x = Math.floor(Math.random() * C.oceanX), y = Math.floor(Math.random() * C.mapH);
+        const x = Math.floor(Z.rand() * C.oceanX), y = Math.floor(Z.rand() * C.mapH);
         if (Z.unlocked(x, y) && !Z.objectAt(x, y) && !s.trash.some(t => t.x === x && t.y === y)) {
-          s.trash.push({ id: s.nextId++, x, y, k: Math.floor(Math.random() * 3) }); break;
+          s.trash.push({ id: s.nextId++, x, y, k: Math.floor(Z.rand() * 3) }); break;
         }
       }
     }
@@ -358,6 +364,9 @@
       for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !has(Z.SP, b.job.r))) b.job = null;
       if (!S.inv || typeof S.inv !== 'object' || Array.isArray(S.inv)) S.inv = {};
       for (const k of Object.keys(S.inv)) if (!has(Z.SP, k) || !num(S.inv[k])) delete S.inv[k];
+      if (!S.invRare || typeof S.invRare !== 'object' || Array.isArray(S.invRare)) S.invRare = {};
+      for (const k of Object.keys(S.invRare)) if (!has(Z.RARE, k) || !num(S.invRare[k])) delete S.invRare[k]; else S.invRare[k] = Math.max(0, Math.min(S.inv[k] || 0, Math.floor(S.invRare[k])));
+      S.rares = Array.isArray(S.rares) ? [...new Set(S.rares.filter(k => has(Z.RARE, k)))] : [];
       S.chunks = Array.isArray(S.chunks) ? [...new Set(S.chunks.filter(k => typeof k === 'string' && /^\d,\d$/.test(k)))] : fresh.chunks;
       if (!S.chunks.length) S.chunks = fresh.chunks;
       if (!Array.isArray(S.goals)) S.goals = [];
@@ -368,6 +377,7 @@
         if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.maxStars(h)) { for (let k = Z.maxStars(h); k < h.stars; k++) { const v = Z.upgradeCost({ ...h, stars: k }); S.coins += v; h.paid = Math.max(0, h.paid - v); } h.stars = Z.maxStars(h); } /* refund stars above the tier cap, and take them off what a sale refunds */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
+        h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
       S.coins += refund;

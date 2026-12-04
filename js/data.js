@@ -116,6 +116,21 @@ window.Z = window.Z || {};
     return { ocean, lvl: Math.min(12, 2 + Math.floor(n * 1.5)), cost: Math.round(E.landBase * Math.pow(E.landGrowth, n)) };
   };
 
+  // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)
+  Z.RARE = {
+    bunny: { name: 'Golden Bunny', b: '#f0c45a', l: '#fff1c4' }, duck: { name: 'Mandarin Duck', b: '#e88a4a', l: '#fde2c8', a: '#d94a2b' },
+    donkey: { name: 'Cream Donkey', b: '#e9dcc3', l: '#fbf5ea', a: '#a08a6a' }, penguin: { name: 'Royal Penguin', b: '#2b3a5c', a: '#ffcc33' },
+    kangaroo: { name: 'Red Kangaroo', b: '#b44a32', l: '#e8b39b' }, zebra: { name: 'Golden Zebra', b: '#f5dc8c', l: '#fff3cf', stripes: '#7a4a1e', a: '#7a4a1e' },
+    panda: { name: 'Snow Panda', b: '#ffffff', a: '#8a5a3a' }, tiger: { name: 'White Tiger', b: '#f3f0e8', l: '#ffffff', stripes: '#3a3a44', a: '#3a3a44' },
+    lion: { name: 'White Lion', b: '#efe2c6', l: '#fbf4e4', a: '#e4cf9e' }, giraffe: { name: 'Pale Giraffe', b: '#f7e9c6', l: '#fff8e6', spots: '#c79a62' },
+    elephant: { name: 'Rose Elephant', b: '#c9a8ad', l: '#e8d2d5', a: '#9d7f84' }, polarbear: { name: 'Golden Bear', b: '#e8c98a', l: '#f8e8c4' },
+    seal: { name: 'Spotted Seal', b: '#c9c3b4', l: '#efe9dc', a: '#7a705e' }, turtle: { name: 'Golden Turtle', b: '#d8b24a', l: '#f0da8e', a: '#8a6a1e' },
+    dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Lemon Shark', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
+    orca: { name: 'Snow Orca', b: '#e8eef3', l: '#ffffff', a: '#9fb2c2' }, whale: { name: 'Pale Whale', b: '#a9cbe6', l: '#e6f1fa', a: '#7aa6cc' },
+  };
+  Z.rareChance = 1 / 12;
+  const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, Z.RARE[sp], { name: undefined })); // one object per species (sprite cache keys on identity)
+
   // goals: shown three at a time, in order
   Z.GOALS = [
     { id: 'g1', text: 'Build a Bunny habitat', chk: s => Z.count(s, 'bunny') >= 1, r: { coins: 50, xp: 12 } },

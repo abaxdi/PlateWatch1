@@ -265,7 +265,8 @@
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = vx >= 0 ? 1 : -1;
         const live = R.cam.z >= 1.2 || hop > 0 || R.selected === o.o, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
-        items.push({ y: q.y, f: () => live ? Z.art.animal(c, sp.art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, sp.art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, sp.art, ax, ay - bob, sizeA, t + seed, dir)) });
+        const art = i < (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours first
+        items.push({ y: q.y, f: () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir)) });
       }
     }
     const VARD = new Set(['tree', 'flowers', 'bush']);

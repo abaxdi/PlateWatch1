@@ -76,12 +76,12 @@
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
       cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).map(p => {
-        const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
+        const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
           <div class="meta">${fmt(p.inc)} coins every ${dur(p.cyc)}<br>${p.w}×${p.h} · up to ${p.cap}</div>
           <div class="price">${coinIc}${fmt(cost)}</div>
-          <button class="act" data-buy-sp="${p.id}" ${lock || poor ? 'disabled' : ''}>${lock ? 'Locked' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
+          <button class="act" data-buy-sp="${p.id}" ${lock || poor || maxed ? 'disabled' : ''}>${lock ? 'Locked' : maxed ? Z.MAX_PENS + '/' + Z.MAX_PENS + ' built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
       }).join('');
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length) cards += hy.map(p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">Crossbreed ${esc(Z.SP[h.a].name)} + ${esc(Z.SP[h.b].name)}</div></div>`; }).join('');
@@ -157,10 +157,11 @@
   function habPanel(h) {
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
-    const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h) * Z.repeatMult(Z.S, h.sp)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
+    const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>Animals <b>${h.n}/${cap}</b></span><span>Pays <b>${fmt(per)}</b> every <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
+      ${h.rare ? `<p class="hint">✨ ${h.rare} rare ${esc(Z.RARE[h.sp].name)}${h.rare > 1 ? 's' : ''}: +50% coins each.</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} ${Z.babies(h) > 1 ? 'babies are' : 'baby is'} growing up (${time(Z.growLeft(h))}). Babies earn half until grown.</p>` : ''}
       <p data-left-hab="${h.id}">${left > 0 ? 'Coins ready in <b>' + time(left) + '</b>' : 'Coins are ready — tap the habitat to collect.'}</p>
       <div class="row">
@@ -171,7 +172,7 @@
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
       </div>
-      <p class="hint">${maxed ? 'Top rank reached.' : 'Each star: +25% coins' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) > Z.habCap(h) ? '. Next star: +' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) - Z.habCap(h)) + ' animal place' : '') + '.'}${Z.repeatMult(Z.S, h.sp) < 1 ? ' You have several ' + esc(p.name) + ' habitats, so each earns ' + Math.round(Z.repeatMult(Z.S, h.sp) * 100) + '%. A varied zoo earns more.' : ''}</p>`, () => habPanel(h));
+      <p class="hint">${maxed ? 'Top rank reached.' : 'Each star: +25% coins' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) > Z.habCap(h) ? '. Next star: +' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) - Z.habCap(h)) + ' animal place' : '') + '.'}</p>`, () => habPanel(h));
   }
   /* ---------- nursery ---------- */
   let bsel = [];
@@ -216,6 +217,9 @@
       <h3>Animal Album · ${s.album.length}/${Z.SPECIES.length}</h3>
       <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? 'Crossbreed' : 'Level ' + p.lvl}</span>`).join('')}</div>
       <p class="hint">Animals stay in your Album even after you sell their habitat.</p>
+      <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
+      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas>???</span>`).join('')}</div>
+      <p class="hint">Breed two of the same animal in the Nursery: about 1 baby in 12 has a rare colour and earns +50%.</p>
       <p>Your zoo saves in this browser.</p>
       <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
@@ -274,7 +278,8 @@
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
         toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up! Full coins from now on.' : n + ' babies grew up! Full coins from now on.', 'good'); }, 50);
     }
-    if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
+    if (t === 'baby' && d.rare) toast('✨ Rare! A ' + Z.RARE[d.sp].name + (d.placed ? ' joined its family' : ' is waiting in the Shop') + ' (+50% coins)', 'good', 'baby');
+    else if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
     if (t === 'expand' && d.ocean) toast('Coral Bay is open! Sea animals are in the Shop.', 'good');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
     if (!t.startsWith('ui:')) Z.save();

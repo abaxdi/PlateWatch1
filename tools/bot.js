@@ -8,7 +8,7 @@
   const simT = () => (Z.now() - Z.S.created) / 1000; // seconds since game start
 
   // deterministic randomness so runs are comparable between cycles
-  B.seed = n => { let x = n >>> 0 || 1; Math.random = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
+  B.seed = n => { let x = n >>> 0 || 1; Z.rand = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
   B.reset = () => { B.seed(12345); const base = Date.now(); Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; };
 
   function act(session) {
@@ -43,7 +43,7 @@
         const rate = p.inc * Z.collectsPerDay(p.cyc), room = s.habs.find(h => h.sp === p.id && h.n < Z.habCap(h));
         let mult = 1;
         if (!Z.count(s, p.id)) mult *= 3;
-        if (!room) mult *= Z.repeatMult({ habs: s.habs.concat([{ sp: p.id }]) }, p.id);                                  // players chase new animals
+        if (!room && Z.pensOf(s, p.id) >= Z.MAX_PENS) continue;                                                   // species cap
         if (goalTxt.includes(p.name.toLowerCase())) mult *= 4;            // and goals
         if (room) opts.push({ k: 'add', p, cost: p.cost, val: rate / p.cost * mult, h: room });
         else opts.push({ k: 'hab', p, cost: Z.habCost(p.id), val: rate / Z.habCost(p.id) * mult, tileRate: rate * p.cap / (p.w * p.h) });
@@ -70,7 +70,7 @@
             for (let i = x; i < x + o.p.w && okw; i++) for (let j = y; j < y + o.p.h; j++) {
               if (!Z.unlocked(i, j) || (o.p.zone === 'ocean') !== Z.isWater(i)) { okw = false; break; }
               const r = Z.objectAt(i, j); if (!r) continue;
-              const rp = Z.SP[r.o.sp], repeated = Z.repeatMult(s, r.o.sp) < 1, newSp = !Z.count(s, o.p.id);
+              const rp = Z.SP[r.o.sp], repeated = Z.pensOf(s, r.o.sp) > 1, newSp = !Z.count(s, o.p.id);
               if (r.k !== 'hab' || rp.hybrid || !(rp.lvl < o.p.lvl - 2 || (repeated && newSp && rp.lvl < o.p.lvl))) { okw = false; break; }
               occ.add(r.o);
             }
