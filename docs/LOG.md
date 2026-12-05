@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 53 — 2026-12-05 — sea animals keep their form under water
+- Style #1 (part): below the waterline a tank animal now keeps a faint ink outline (inked sprite at .5) under the tinted body
+  (.55), and the water tint is lighter (.62 → .45), so the lower body reads as a shaded animal under glass, not a pale ghost.
+- Watch item from c52 (rares 23 → 18, nest 3 at 300h vs 228h, jobs 95 → 67): unchanged this run. Most likely cause: the
+  removed "Use Collect all" job paid out about every 3rd check-in, and those coins bought nest 3 earlier; the rare-hunt job
+  is offered less often. Kept (Advocate #1's trade); revisit with the Nursery picker item.
+- Result: 18/18, no errors; metrics as c52 (fps .4 59, fps_z1 39). Slop 22/68/44.
+
 ## Cycle 52 — 2026-12-05 — council + fixes: ★8/★9 survive reload, jobs survive reload, rare-hunt job, smaller goal steps
 - Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c49 6.13).
 - Built:

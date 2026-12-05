@@ -9,7 +9,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c52 Art #2) One combined pill anchored to the animal, sorted with it
 - [med/S] (c52 Advocate #2) Nursery picker: missing rares first, pity meter "sure in N"
 - [med/S] (c52 Advocate #3) Rainbow max 1; "Lucky nest · 20 gems" once per species missing its rare
-- [high/M] (c52 Style #1) Sea animals: shaded bodies, ink below the waterline at low alpha, less ghostly
+- PART c53 (ink under water done; body shading left) Sea animals: shaded bodies, ink below the waterline at low alpha, less ghostly
 - [med/M] (c52 Style #2) One outline system: decor/props get the same baked silhouette as animals; inked flowers and palm
 - [med/S] (c52 Slop #3) "·" format in the crossbreed panel; Sell · price everywhere; dead branches out
 - [med/S] (c52 FTUE #2) Phone toasts above the open sheet, never over the goal cards
