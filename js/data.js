@@ -92,7 +92,7 @@ window.Z = window.Z || {};
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 } },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 14400, inc: 1800, xp: 32, ground: 'deep',
       art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
-    { id: 'whale', name: 'Blue whale', zone: 'ocean', lvl: 20, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 21600, inc: 3000, xp: 45, ground: 'deep',
+    { id: 'whale', name: 'Blue whale', zone: 'ocean', lvl: 21, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 21600, inc: 3000, xp: 45, ground: 'deep',
       art: { t: 'whale', b: '#4f78a8', l: '#c3d6ea', a: '#3d6491', s: 1.7 } },
     // ---------- hybrids (breeding only) ----------
     { id: 'zonkey', name: 'Zonkey', zone: 'land', lvl: 5, cost: 1600, w: 3, h: 3, cap: 1, herd: 3, cyc: 1800, inc: 220, xp: 8, ground: 'savanna', hybrid: 1,

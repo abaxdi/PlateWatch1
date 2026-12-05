@@ -2,6 +2,10 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (cycle 25) Owner question open: 1 animal per habitat (now) or up to 4 (buy 2, breed 2)
+- [med/S] (cycle 25) Sheep needs wool (looks like the goat); camel hump; rhino nose horn — art
+- [med/S] (cycle 25) no-progress 55% (limit 60): more goals for the 33-species album, species-count goals — loop
+- [med/S] (cycle 25) Shop words 85 → 142 with 33 cards: category tabs or compact cards — slop
 - [med/S] (cycle 24) Rares 7 → 5 and jobs 111 → 75 after the late chain: bot breed priority near pity; verify on 3 seeds — playtest
 - [high/S] (cycle 22) ★8 at L23 for lvl ≥ 14 species (+1 place) as a week-3 buy; 21-day targets zerobuy_d15_21 ≤ 35, peak ≤ 2M — Econ #1
 - [med/S] (cycle 22) Land curve knee: growth 1.25 for n ≥ 16 (with ★8 only) — Econ #3

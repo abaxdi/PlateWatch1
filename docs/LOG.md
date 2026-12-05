@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 25 — 2026-12-05 — owner redesign: one habitat per species, one big animal per habitat, 14 new species, gorilla
+- Owner direction: no repeated animals (one habitat per species, like the genre's classic), one animal per habitat drawn to
+  fill it, giraffe 4×4, add a gorilla. Council skipped this tick (owner work first); runs next cycle.
+- Built: MAX_PENS 1; habCap 1; a habitat is priced and paid like the old full pen of its species (herd), scaled up for higher
+  animals (penScale 1 + .1/level, max 3); starter animals (L1–3) stay cheap with full-pen income so the first session flows;
+  solo breeding (a partner zoo sends the mate): common babies go to the partner zoo for coins, rare babies swap in;
+  old saves: extra animals refunded at full price. 14 new species (goat, sheep, fox, deer, monkey, wolf, chimpanzee, cheetah,
+  camel, rhino, hippo, brown bear, orangutan, sea otter) + gorilla (new ape art) → 33 buyable + 3 crossbreeds. Shop sorted by
+  level. Land: cap 400k, growth 1.35, build ≤ 6h. L4 needs half XP; xpBase 110; whale at L21.
+- Targets: zero_buy/late_buys/later_buys moved to report-only (one-per-species makes animal buys rare and big); new
+  zero_spend_d10_14_pct ≤ 40 counts any coin spent (stats.spent: animals, stars, land, decor, projects).
+- Result: 18/18. L5 18.6 → 17.2 min; L10 27 → 13h; seal 30 → 24h; whale 171 → 150h; final L23 → 24; no-progress 22 → 55%;
+  species owned 19 → 33; rares 10; zero_spend 0%; fps .4 34 → 50; fps_z1 39 → 41. Slop: shop 85 → 142 words (more cards), panel 43.
+- Many sweeps on the way (pen scale, ramp, XP base, land cap/growth/timer); first tries failed L5 (2–4 days) until starter
+  animals got cheap prices with full income.
+
 ## Cycle 24 — 2026-12-05 — short cycle: fairer late rewards, late goal chain
 - Picks (c22 backlog): [Advocate #2] a quick zoo job pays at most half the smallest open long goal; rare colour guaranteed
   within 6 tries for animals of level 13+ (12 before); "Find 10 rare colours" → 8 (500k). [Loop #2] late chain: "Grow your
