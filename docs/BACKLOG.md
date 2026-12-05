@@ -2,6 +2,14 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c64 Econ #3 / c52) Playtest adds a 21-day pass: no_progress_d15_21, final_level_d21, peak_coins_d15_21
+- [med/S] (c64 Art #2) Hippo (small ears, big muzzle, nostrils) and rhino (big horn, long snout) silhouettes
+- [med/S] (c64 Art #3 / c61) ×N badge on the animal, not the pen corner
+- [high/S] (c64 Advocate #1) A first rare early: first same-kind breed of a cheap species has pity 3
+- [med/S] (c64 Advocate #3) Appeal per decor type diminishing (no 50 flower beds)
+- [med/S] (c64 FTUE #1/#2) Phone: expand goal keeps pens in view; affordable goal on top
+- [med/S] (c64 Style #2) Shallow band lies flat (iso offset), soft outer edge
+- [med/S] (c64 Slop #1) Goal cards: no number twice ("Own 36 plots 34/36"); whale counter labelled as saving
 - [low/S] (c63) Foam/shallow band drawn on grass where an owned plot's edge meets the plot under construction (edges list includes S.land)
 - [med/S] (c61 Loop #2) Pens with cyc ≥ 6h store up to 2 cycles (bubble ×2)
 - [med/S] (c61 Econ #2) Coin projects pay .30 XP/coin from L24

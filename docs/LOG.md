@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 64 — 2026-12-05 — council + fixes: animals stay in their tanks, star and rare goal chains, Nursery not a coin faucet
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c61 6.13).
+- Built:
+  - Art #1: tank animals swim a tighter loop (×.7) and are clipped to the tank (room above for fins), so nothing hangs over the
+    glass or the next pen.
+  - QA #1: wild scenery has its own "Remove" (no "Tap again to sell", no "Sold for 0" toast); the 12-piece cap counts pieces
+    ever placed, so a removed one stays removed. QA #2: Album chips for a species not built or without a pair open its
+    habitat or shop card. QA #3: odds read "sure in 6" for big species from the start (was "1 in 12" then "sure in 5").
+  - Loop #1: star-count chain 60/80/110 after "Reach 40"; "Give a habitat 7 stars" (was 2). Loop #2: the first Mangroves
+    project costs 20k (below its 50k goal reward). Loop #3: "Find 30 rare colours" before "every".
+  - Econ #1: from L28 early animals get a 3rd star (lvl ≤ 3) and mid animals ★6/★7 at L28/L30 (listed as level extras).
+    Econ #2: from L12 a released baby pays .6× the breed fee (was 1.3×: late breeding returned +63%).
+  - Slop #2: at full appeal the heart says "Appeal full · +50% coins". Slop #3: Menu "Wild projects" header without the
+    repeated count. FTUE #3: on phones the shop sheet has a minimum height, so tabs stay put.
+- Result: 18/18, no errors. No-progress 25 → 17%; rares 25 → 29; jobs 52 → 71; g39 198 → 183h; whale 168 → 159h; L25;
+  unspent 1.24M; zero-buy d10–14 87 → 90%; toasts 3.8 → 4.3; fps .4 59, fps_z1 38. Slop 22/68/44.
+
 ## Cycle 63 — 2026-12-05 — coast: shallow water and a lapping foam band
 - Style #3 (c61): along every sea edge a pale shallow-water band (T×.7) sits under two continuous wavy foam lines (a bright
   one at the cliff foot, a thinner one further out, moving at different speeds) instead of the white bead row. Zoomed out

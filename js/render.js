@@ -410,7 +410,7 @@
         let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;
         if (oc) { // sea animals swim one loop around their tank, spaced evenly, each facing the way it swims
           const inner = nn >= 3 && i % 2 === 1, lane = inner ? Math.floor(nn / 2) : Math.ceil(nn / 3 > 0 && nn >= 3 ? nn / 2 : nn), li = nn >= 3 ? Math.floor(i / 2) : i, dirS = inner ? -1 : 1; // 3+ animals: two lanes, the inner one swims the other way
-          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), rx = (o.w * T / 2 - T * .55) * jr, ry = (o.h * T / 2 - T * .55) * jr;
+          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), rx = (o.w * T / 2 - T * .55) * jr * .7, ry = (o.h * T / 2 - T * .55) * jr * .7; /* c64 Art #1: tighter swim loop */
           gx = (o.x + o.w / 2) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2) * T + Math.sin(th) * ry; svx = dirS * (-rx * Math.sin(th) - ry * Math.cos(th));
         }
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
@@ -423,7 +423,7 @@
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); } });
+        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * 1.2); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * 1.2); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * 1.2); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); c.restore(); } });
       }
     }
 

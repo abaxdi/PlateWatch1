@@ -35,7 +35,7 @@
   Z.pensOf = (s, sp) => s.habs.filter(h => h.sp === sp).length;
   // no pen with room and no new pen allowed: a Nursery baby (or a stored one) can only be released, for a small refund
   Z.noRoom = sp => Z.pensOf(Z.S, sp) >= Z.MAX_PENS && !Z.S.habs.some(h => h.sp === sp && h.n < Z.habCap(h));
-  Z.releaseValue = sp => Math.round(Z.breedCost(sp) * 1.3); // the partner zoo pays more than the fee: a common baby is a small win (c26 FTUE)
+  Z.releaseValue = sp => Math.round(Z.breedCost(sp) * (Z.S && Z.S.lvl >= 12 ? .6 : 1.3)); /* c64 Econ #2: from L12 a released baby refunds part of the fee (it was a coin faucet late) */ // the partner zoo pays more than the fee: a common baby is a small win (c26 FTUE)
   Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
@@ -166,7 +166,7 @@
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
-  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) : 0); /* c51: ★8 at L25, ★9 at L27 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) : top; }; // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) : 0); /* c51: ★8 at L25, ★9 at L27 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 + (Z.S && Z.S.lvl >= 28 ? 1 : 0) : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) + (Z.S ? (Z.S.lvl >= 28) + (Z.S.lvl >= 30) : 0) : top; }; /* c64 Econ #1: early animals get stars again at L28/L30 */ // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
   Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
@@ -354,7 +354,7 @@
   ]; Z.JOBS = JOBS;
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
-  Z.fundCost = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p || p.gems) return 0; return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
+  Z.fundCost = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p || p.gems) return 0; if (id === 'small' && !(Z.S.stats.fund || 0)) return 20000; /* c64 Loop #2: the first project is cheap, done the level it opens */ return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
   Z.fundXp = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p) return 0; return p.gems ? Math.ceil(Z.xpNeed(Z.S.lvl) * p.xpPct * (Z.ECON.fundXp || 1)) : Math.ceil(Z.fundCost(id) * (Z.ECON.fundXpPerCoin || .25)); }; // coin projects: XP follows what you pay (c18: share-of-level XP made projects 9× better than land by day 21) // a fixed share of the current level
   Z.donate = id => {
     const s = Z.S, p = Z.FUND.find(q => q && q.id === id); if (!p) return no('Unknown project');
@@ -362,7 +362,7 @@
     const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
     const xp = Z.fundXp(id);
     s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
-    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], nw = s.decor.filter(d => Z.DC[d.t] && Z.DC[d.t].wild).length, sp = t && nw < 12 && Z.findSpot(1, 1, 'land', [{ x: 0, y: 0 }, { x: C.mapW, y: 0 }, { x: 0, y: C.mapH }, { x: C.mapW, y: C.mapH }][nw % 4]); /* c61 QA #1: at most 12, placed toward the island's corners, away from pen space; removable */ if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); clearTrashUnder(sp.x, sp.y, 1, 1); } } /* c60 Loop #1: each project leaves scenery on the island */
+    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], nw = s.stats.wildPlaced || 0, /* c64 QA #1: counts pieces ever placed, so a removed one stays removed */ sp = t && nw < 12 && Z.findSpot(1, 1, 'land', [{ x: 0, y: 0 }, { x: C.mapW, y: 0 }, { x: 0, y: C.mapH }, { x: C.mapW, y: C.mapH }][nw % 4]); /* c61 QA #1: at most 12, placed toward the island's corners, away from pen space; removable */ if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); s.stats.wildPlaced = nw + 1; clearTrashUnder(sp.x, sp.y, 1, 1); } } /* c60 Loop #1: each project leaves scenery on the island */
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp });
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);

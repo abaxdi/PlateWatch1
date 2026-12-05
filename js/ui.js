@@ -65,6 +65,7 @@
   let grownQ = null, grownT = 0;
   function open(html, refresh) {
     openedAt = performance.now();
+    $('.panel').classList.toggle('shop', html.startsWith('<h2>Shop</h2>')); /* c64 FTUE #3 */
     $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; paintIcons($('#sheetBody')); sheetRefresh = refresh || null;
   }
   function markSeen() { if (shopOpen) Z.SPECIES.forEach(p => { if (p.lvl <= Z.S.lvl) seen.add(p.id); }); shopOpen = false; }
@@ -122,7 +123,7 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
-    if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (!n) return toast('Nests busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
+    if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (Z.count(Z.S, d.hunt) < 2) { const own = Z.S.habs.find(h => h.sp === d.hunt); if (own) { R.selected = own; return habPanel(own); } const p = Z.SP[d.hunt]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + d.hunt + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; } /* c64 QA #2: build or fill first */ if (!n) return toast('Nests busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
     if (d.sound) { Z.sfx.set(!Z.sfx.on); return menu(); }
     if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
     if (d.wild) return wildPanel();
@@ -133,6 +134,7 @@
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }
+    if (d.remove) { Z.sell('decor', +d.remove); return close(); } /* c64 QA #1: wild scenery is removed, not sold */
     if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to sell'; return; } const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + (r.gems ? r.gems + ' gems' + (r.coins ? ' + ' : '') : '') + (r.coins || !r.gems ? fmt(r.coins) + ' coins' : ''), 'gold'); else toast(r.err, 'bad'); return close(); }
     if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) { const [cx, cy] = r.key.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } if (r.ok) toast('Plot ready in ' + dur(Z.chunkInfo().time > 0 ? Math.ceil(Z.landLeft() / 1000) : 0), 'good'); else toast(r.err, 'bad'); return; }
     if (d.rushLand) { const r = Z.rushLand(); if (!r.ok) toast(r.err, 'bad'); else close(); return; }
@@ -230,7 +232,7 @@
   function decorPanel(o) {
     const d = Z.DC[o.t];
     open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>${d.wild ? 'From a wild project' : '+' + d.appeal + ' appeal'}</p></div></div>
-      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-sell="decor:${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
+      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-remove="${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
@@ -250,7 +252,7 @@
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} <small>${Z.count(s, k) >= 2 ? rareOdds(k) : Z.count(s, k) ? "need a pair" : "not built"}</small></button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
       <p class="hint">✨ Rare colour · +50% coins</p>
-      ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
+      ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
 
@@ -292,7 +294,7 @@
 
   /* ---------- events ---------- */
   /* ---------- sound (c58 Art #1): tiny WebAudio blips, no files; off in bot runs; Menu toggle ---------- */
-  const rareOdds = sp => { const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < n ? 'sure in ' + k : '1 in 12'; }; // c61 Slop #1: one wording everywhere
+  const rareOdds = sp => { const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < 12 ? 'sure in ' + k : '1 in 12' /* c64 QA #3: big species say 'sure in 6' from the start */; }; // c61 Slop #1: one wording everywhere
   Z.sfx = (() => { let ac = null, on = !/bot=1/.test(location.search) && localStorage.getItem('wt-sound') !== '0', last = 0, burst = 0;
     const ctx = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } return ac; };
     addEventListener('pointerdown', () => { if (on) { const a = ctx(); if (a && a.state === 'suspended') a.resume(); } }, { passive: true });
@@ -367,7 +369,7 @@
     else if (/collect/.test(txt)) { const rd = Z.S.habs.find(Z.habReady); if (rd) toast('Tap a coin bubble to collect', 'good'); else { const nx = Z.S.habs.slice().sort((a, b) => Z.habLeft(a) - Z.habLeft(b))[0]; if (nx) { R.selected = nx; toast('Coins in ' + time(Z.habLeft(nx)), 'good'); } } } /* c49 FTUE #2: no bubble to tap? say when */
   });
   $('#menuBtn').onclick = menu;
-  $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast('Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); shop('decor'); };
+  $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast(Z.appeal(s) >= need ? 'Appeal full · +50% coins' : 'Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); /* c64 Slop #2 */ shop('decor'); };
   $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ': ' + fmt(Z.S.xp) + ' / ' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP');
 
   /* ---------- boot ---------- */
