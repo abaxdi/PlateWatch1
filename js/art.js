@@ -581,7 +581,7 @@
     L = Math.max(1, T * .03);
     // the Nursery is an open animal-care yard, not a house: straw patch, low wooden fence, a thatched shelter on posts, a baby-bottle sign
     const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
-    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animalCached(c, sp.art, bx, byy, T * .34, 1, A.curPx || 1, 0, 1); /* dry: no waterline in the straw (c45 QA #3) */ /* c43: was drawn live every frame per nest */
+    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animalCached(c, sp.art, bx, byy, T * .34 * Math.min(1, .75 / (sp.art.s || 1)), 1, A.curPx || 1, 0, 1); /* c58: big species (whale) stay inside the nest */ /* dry: no waterline in the straw (c45 QA #3) */ /* c43: was drawn live every frame per nest */
       const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); return; }
     if (id === 'nursery') {
       const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh]; // (u,v) in [0,1]^2 across the footprint; (1,1) = front corner

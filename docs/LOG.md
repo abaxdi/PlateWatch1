@@ -19,6 +19,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
   - Art #2: ✨ on a badge only for the selected pen (most pens are rare late). Art #3: the shark's waterline at 80% (art.wl),
     so snout, eye and back show, not just a fin.
   - Loop #2: in-between steps: Own 34 plots, Fund 8, Find 15 and 21 rare colours.
+- Also: big species in a nest (whale baby) are scaled to fit the nest yard (it covered the Nursery).
 - Not done (queued): sound + level-up confetti (Art #1), wild projects leave scenery (Loop #1), ★6+ +.5 and late XP rewards
   (Econ), appeal tied to stars, outline system, pen floor height, Nursery picker.
 - Result: 18/18, no errors. No-progress 28 → 29%; zero-buy d10–14 93 → 87%; rares 27 → 26; jobs 67 → 71; unspent 1.41 →
