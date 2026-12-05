@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (cycle 18) Tanks: split front glass into its own draw item over the animals, semi-transparent, clip bodies to the rim — Art Style #2
+- DONE c19: tank front rail over the animals (clip/transparency still open) — Art Style #2
 - [med/S] (cycle 18) Outlines/materials on fences, tank rails and paving (OUT stroke, highlights, grout) — Art Style #3
 - [med/S] (cycle 18) First build: one "Built! +1 XP" float; stacked floats push up — Art #3
 - [high/S] (cycle 18) Late jobs: no same kind twice; job rewards ≤ 50% of open fixed goals; no collect job from L18 — Advocate #1
@@ -10,7 +10,7 @@ Format: [impact/effort] item — source/evidence
 - [high/S] (cycle 18) "Help the builders" (−10% build time, free, 3× per plot) so in-between check-ins have a task — Loop #1
 - [med/S] (cycle 18) Island goals 20/30/42/56 plots + "Builders free" HUD chip + "Island N/56" — Loop #3
 - [med/S] (cycle 18) Land price = max(curve, 0.5 × zoo income) so it keeps mattering — Econ #3
-- [high/S] (cycle 18) "Reach level 3": pulse "Add" on a pen with room instead of a new 1-animal pen; g9 before g7 — FTUE #2
+- DONE c19: level-3 route + g9 first — FTUE #2
 - [med/S] (cycle 18) Shop card meta shorter, hide "Locked" button under the level badge, k-format from 1,000 — Slop #2 rest
 - [high/L] (cycle 17, owner research) One habitat per species holding up to 4: buy 2, breed the 3rd/4th (breeding becomes essential)
 - [high/M] (cycle 17, owner research) More nursery nests + separate crossbreeding slots

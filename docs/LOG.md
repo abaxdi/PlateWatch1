@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 19 — 2026-12-05 — short cycle (owner: shorter loop): tank glass over animals, level-3 route
+- Loop change (owner): the hourly task now builds the top 1–2 backlog items per tick; the 8-seat council runs every 3rd tick
+  (the scheduler's minimum interval is 1 hour, so the loop can't fire more often).
+- Picks (c18 backlog): [Art Style #2] the tank's front glass rail is drawn after its animals, so they sit inside the glass;
+  [FTUE #2] "Reach level" goal taps open a pen with room and pulse "Add" (no new 1-animal pens); "Expand your zoo" now comes
+  before "Reach level 3" and is done when the builders start.
+- Result: 20/20. whale 174 → 177h; L5 18.6 min; fps .4 35 → 36; fps_z1 38 → 34; fps_z15 32 → 26 (report-only; first try as a
+  baked image cost 7 fps, drawn live now). Slop: start 24, shop 87, panel 52, toast length 29 → 28, toasts/session 3.2 → 2.9.
+- Reverts: baked rail image → live strokes.
+
 ## Cycle 18 — 2026-12-05 — 8-seat council (new: Art Style, Slop), land fixes, moving sea, less text
 - Council (8 seats, on the cycle-17 build): Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13
   (c16 6.33 on 6 seats). New owner-requested seats 7 Art Style Director and 8 Slop & Clutter; playtest slop meters added.

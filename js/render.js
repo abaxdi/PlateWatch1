@@ -91,8 +91,8 @@
   const TANK_H = T * .4; // tanks stand this tall: their water surface is raised by it
   function fenceEdge(a, b, n, ocean) {
     if (ocean) { // tank: raised water box. Front faces: stone plinth + glass showing the water body; a low glass rail on the rim
-      const th = TANK_H, ph = th * .38, front = ocean === 'front', gh = T * .16;
-      if (front) {
+      const th = TANK_H, ph = th * .38, front = ocean === 'front' || ocean === 'rail', gh = T * .16;
+      if (ocean === 'front') {
         c.fillStyle = '#93a2ad'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - ph); c.lineTo(a.x, a.y - ph); c.closePath(); c.fill();
         c.strokeStyle = '#7a8994'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a.x, a.y - ph * .5); c.lineTo(b.x, b.y - ph * .5); c.stroke();
         const wg = c.createLinearGradient(0, Math.min(a.y, b.y) - th, 0, Math.max(a.y, b.y) - ph); wg.addColorStop(0, 'rgba(70,180,230,.82)'); wg.addColorStop(1, 'rgba(25,95,160,.9)');
@@ -101,6 +101,7 @@
         for (let k = .2; k < 1; k += .3) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - ph - T * .05; c.strokeStyle = '#3f9a6a'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5, y - T * .1, x - 2, y - T * .2); c.stroke(); }
         c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .05; c.beginPath(); c.moveTo(a.x + (b.x - a.x) * .12, a.y + (b.y - a.y) * .12 - ph - T * .02); c.lineTo(a.x + (b.x - a.x) * .2, a.y + (b.y - a.y) * .2 - th + T * .03); c.stroke();
         c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y - th); c.lineTo(b.x, b.y - th); c.stroke();
+        return; // the front rim rail is its own image, drawn over the animals (tankRail)
       }
       const y0 = th; // rim rail at the water line
       c.fillStyle = 'rgba(200,240,255,.22)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill();
@@ -142,6 +143,10 @@
       }
     }
     const q = P(o.x * T, o.y * T); c.drawImage(e, q.x - ox, q.y - oy, bw, bh);
+  }
+  // front glass rail of a tank, drawn after its animals so they sit inside the glass, not on top of it (c18 Art Style #2)
+  function tankRail(sp, o) { // a few strokes: cheaper live than a big mostly-transparent image
+    const pc = penCorners(o.x, o.y, o.w, o.h); fenceEdge(pc.left, pc.bottom, o.w, 'rail'); fenceEdge(pc.bottom, pc.right, o.h, 'rail');
   }
   function penCorners(x, y, w, h) {
     const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
@@ -307,6 +312,7 @@
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
       if (!oc) items.push({ y: pc.top.y, f: () => { fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
+      else items.push({ y: pc.bottom.y + 1, f: () => tankRail(sp, o) });
       const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
         if (!oc) { fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf); }
