@@ -147,11 +147,16 @@
       if (h.kids.length < before) { Z.S.stats.grown = (Z.S.stats.grown || 0) + before - h.kids.length; Z.emit('grown', { hab: h, sp: h.sp, n: before - h.kids.length }); }
     }
   };
+  // c72 Loop #2: a daily Spotlight species from L18: its first collect of the day pays ×3, and a same-kind baby that day counts double toward its rare. No streaks, nothing lost by skipping.
+  Z.day = () => Math.floor(Z.now() / 86400e3);
+  Z.spotlight = (s = Z.S) => { if (s.lvl < 18) return null; const own = [...new Set(s.habs.map(h => h.sp))].filter(k => !Z.SP[k].hybrid).sort(); if (!own.length) return null; const d = Z.day(); return own[((d * 2654435761) >>> 0) % own.length]; };
+  Z.spotOpen = (s = Z.S) => !!Z.spotlight(s) && s.stats.spotDay !== Z.day();
   Z.collect = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
-    const coins = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
+    const spot = h.sp === Z.spotlight(s) && s.stats.spotDay !== Z.day(); if (spot) s.stats.spotDay = Z.day();
+    const coins = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h) * (spot ? 3 : 1)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
@@ -280,7 +285,7 @@
     const r = n.job.r, same = n.job.a === n.job.b; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const pity = Z.S.pity || (Z.S.pity = {}), roll = same && Z.RARE[r] && Z.rand() < Z.rareChance;
     if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3) || (!(Z.S.rares || []).includes(r) && Z.now() - Math.min(Z.now(), Z.S.stats.lastRareAt || Z.now()) > 24 * 3600e3))); /* c70 QA #2: only for a missing rare; a clock set back can't stall it */ /* c67 Loop #1: 24h without a rare guarantees the next */ /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
-    if (rare) Z.S.stats.lastRareAt = Z.now(); if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + 1;
+    if (rare) Z.S.stats.lastRareAt = Z.now(); if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + (r === Z.spotlight() ? 2 : 1);
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (rare && !room && Z.S.habs.some(h => h.sp === r) && Z.S.habs.filter(h => h.sp === r).every(h => (h.rare || 0) >= h.n)) { // already rare: this one goes to a partner zoo for its full price

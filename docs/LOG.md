@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 72 — 2026-12-05 — a daily Spotlight animal
+- Loop #2 (c52/c70): from L18, each calendar day picks one owned species (hash of the day). Its first collect that day pays
+  ×3, and a same-kind baby of it that day counts double toward its rare pity. A gold HUD chip under the heart reads
+  "★ Donkey ×3" until it is collected; tapping it centres on that habitat. No streaks, nothing lost by skipping a day.
+- Result: 18/18, no errors, 11/11 smoke. No-progress 8 → 14%; rares 26 → 20 (the ×3 coins change the bot's spending path;
+  watch); unspent 1.49 → 1.24M; whale 159h; L25; fps .4 59, fps_z1 53. Slop 22/56/44.
+
 ## Cycle 71 — 2026-12-05 — tank water, fountain, timer pill
 - Style #3: tank water is light in the middle and deep toward the walls (was pale at the walls, an ice-rink look), and the
   tank rim is warm paving stone instead of cold grey.

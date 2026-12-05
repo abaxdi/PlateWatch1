@@ -27,6 +27,7 @@
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
+    { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; if (sp && b.dataset.sp !== sp) { b.dataset.sp = sp; b.textContent = '★ ' + Z.SP[sp].name + ' ×3'; } } // c72: today's Spotlight
     { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : Z.appeal(s) >= Z.appealNeed(s) ? '+' + pc + '% max' : '+' + pc + '%'; } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
@@ -369,6 +370,7 @@
     else if (/collect/.test(txt)) { const rd = Z.S.habs.find(Z.habReady); if (rd) toast('Tap a coin bubble to collect', 'good'); else { const nx = Z.S.habs.slice().sort((a, b) => Z.habLeft(a) - Z.habLeft(b))[0]; if (nx) { R.selected = nx; toast('Coins in ' + time(Z.habLeft(nx)), 'good'); } } } /* c49 FTUE #2: no bubble to tap? say when */
   });
   $('#menuBtn').onclick = menu;
+  $('#spotBtn').onclick = () => { const sp = Z.spotlight(), h = sp && Z.S.habs.find(q => q.sp === sp); if (!h) return; const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); };
   $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast(Z.appeal(s) >= need ? 'Appeal full · +50% coins' : 'Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); /* c64 Slop #2 */ shop('decor'); };
   $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ': ' + fmt(Z.S.xp) + ' / ' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP');
 

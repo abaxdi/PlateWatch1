@@ -2,10 +2,11 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [watch] (c72) rares 26 → 20 with the Spotlight: check next run
 - [high/M] (c70 Econ #1 / c34) Stars in instalments ("Chip in"); hide plot buys once land is plentiful and every species owned
 - [high/S] (c70 Econ #2 / c64) 21-day pass in playtest; no_progress_d18_21 target ≤ 50 (now 67% at d18–21)
 - [med/S] (c70 Econ #3) From L24 small-species pity 12 → 16 so the hunt spans week 3
-- [high/S] (c70 Loop #2 / c52) Daily Spotlight species (first collect ×3, double pity), no streaks
+- DONE c72 Daily Spotlight species (first collect ×3, double pity), no streaks
 - [med/S] (c70 Art #1) Tank ×N badge beside the tank's animal area, not the cliff corner
 - DONE c71 Selected-pen timer bar: light pill with fill, readable at 0%
 - DONE c71 Fountain: raised stone basin with wall, inked spray
@@ -64,7 +65,7 @@ Format: [impact/effort] item — source/evidence
 - [high/S] (c52 Econ #1 b) Report-only 21-day metrics: no_progress_d15_21_pct, peak_coins_d15_21
 - [med/S] (c52 Econ #3) Late land price max(curve, .05 × daily income) once every species is owned
 - [med/M] (c52 Loop #2) Late goal trophies: halve late coin rewards, add a unique gold decor per big goal
-- [med/S] (c52 Loop #3) Daily "Spotlight" species: first collect ×3, double pity that day; HUD chip; no streaks
+- DONE c72 Daily "Spotlight" species: first collect ×3, double pity that day; HUD chip; no streaks
 - DONE c66 One combined pill anchored to the animal, sorted with it
 - PART c62 (Album targets) Nursery picker: missing rares first, pity meter "sure in N"
 - [med/S] (c52 Advocate #3) Rainbow max 1; "Lucky nest · 20 gems" once per species missing its rare
