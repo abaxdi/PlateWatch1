@@ -2,15 +2,28 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (c100 Econ #1 / c91 Econ #3 / Loop #2) Late landmarks L26–L29 (one-off decor, priced ~1.5 rounds, +5% appeal cap) so week 3 has something to buy
+- [med/S] (c100 Econ #3) xpCollectLate .06 and xpSpentLate .14 from L24 (levels follow choices)
+- [med/S] (c100 Loop #1) Gold arc on the ★ pill for starPaid; report-only no_visible_progress
+- [med/S] (c100 Loop #2) After the star job lands, name the next cheapest star at once
+- [med/S] (c100 Loop #3) LVL_EXTRA L30–L36 (Nursery 5, ★10 top, ★8 mid, ★4 early)
+- [med/S] (c100 Art #2) Late badge wallpaper: hide ×4 on full families, show only ★ (or on hover/select)
+- [med/S] (c100 FTUE #1) Phone shop: tab row moves between tabs (panel top changes); fix the panel height
+- [med/S] (c100 FTUE #2 / c97) Expand sign hidden until the Donkey or room is short
+- [med/S] (c100 FTUE #3) Litter marker: a small bouncing arrow; one piece only while it teaches
+- [med/S] (c100 Advocate #3) Late breeding reward: something to collect, not only coins
+- [med/S] (c100 Style #1) Grass blobs spill over the coast: clip to the island and across chunk seams
+- [med/S] (c100 Style #2) Sea animals: lower in the water, fins inside the glass
+- [med/S] (c100 Style #3) Cliff gradient restarts every chunk: one continuous gradient
+- [med/S] (c100 Slop #2 / c79) Late Shop: open on a tab with something to buy; drop the "built" card
+- [med/S] (c100 Slop #3 / c88) Star goals in one sentence shape
 - [high/S] (c97 Econ #1 / c94) From ★4 on lvl ≥ 16 species, star price ≤ .6 × a collect round
 - [med/S] (c97 Econ #2 / Loop #3 / c88) Late goal coins = max(listed, .3–.5 × a collect round)
 - [med/S] (c97 Econ #3 / c94) sweep.mjs: seed list, medians, noprog15-21 column
 - [med/S] (c97 Loop #2) busy_pct counts decisions, not collects; decisions_per_session_d10_14
-- [med/S] (c97 FTUE #2) Phone: the sticky × overlaps the Build tab after scrolling
 - [med/S] (c97 FTUE #3) Early Expand goal only after the Penguin or when room is short
 - [med/S] (c97 Advocate #1) Late goal list: fewer star-total steps, something to collect
 - [med/S] (c97 Advocate #3) Nursery "Finish now" with gems on a rare roll: consider removing or a flat price
-- [med/S] (c97 Slop #1) Late Nursery picker: only owned pairs with something to win first; collapse the rest
 - [watch] (c96) fps at z.4 a bit lower after the sea depth image (A/B 36–44 vs 48–49)
 - [watch] (c94) rares 29→22 after Pizzly/Geep: the bot's hybrid breeding takes nest time; consider a crossbreed nest or shorter hybrid times
 - [med/S] (c94 Econ #2) From ★5, upgradeCost ≤ .6 × a collect round (late stars as a steady sink)

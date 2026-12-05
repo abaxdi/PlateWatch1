@@ -182,7 +182,7 @@
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
-    const c = Math.max(0, Z.upgradeCost(h) - (h.starPaid || 0)), e = pay(c); if (e) return no(e); /* c99 Loop #1: coins already put in count */
+    const full = Z.upgradeCost(h), over = Math.max(0, (h.starPaid || 0) - full), c = Math.max(0, full - (h.starPaid || 0)), e = pay(c); if (e) return no(e); /* c99 Loop #1: coins already put in count */ if (over) { Z.S.coins += over; h.paid = Math.max(0, (h.paid || 0) - over); } /* c100 QA #1: a later discount refunds what was put in above the price */
     if (Z.spotStar() && Z.spotlight() === h.sp) Z.S.stats.spotStarDay = Z.day();
     h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; h.starPaid = 0; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
     Z.addXp(Math.ceil(c * Z.ECON.xpPerCoinSpent));
@@ -463,7 +463,7 @@
         S.habs = S.habs.filter(h => { if (best[h.sp] === h) { h.rare = Math.max(h.rare, rareMax[h.sp] ? 1 : 0); return true; } S.coins += Math.floor((num(h.paid) && h.paid > 0 ? h.paid : 0) * C.sellRefund); return false; }); // duplicates are sold for you, at the normal sell price
       }
       for (const h of S.habs) {
-        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 4) h.stars = Z.MAX_STARS + 4; /* c52 QA #1: ★9 is the ceiling since c51 */ /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
+        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 4) h.stars = Z.MAX_STARS + 4; if (!num(h.starPaid) || h.starPaid < 0) h.starPaid = 0; /* c100 QA #3 */ /* c52 QA #1: ★9 is the ceiling since c51 */ /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
         h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;

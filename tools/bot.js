@@ -144,7 +144,7 @@
       }
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
-      const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (ses.chips || 0) > 0 /* c99: a star chip-in fills the bar */ || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
+      const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
       B.log.sessions.push({ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();

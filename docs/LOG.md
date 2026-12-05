@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 100 — 2026-12-05 — council 6.25; put-in fixes and an honest progress metric; width cap for big animals
+- Council c100 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c97: 6.13). FTUE reached 7.
+- Econ #2 / Loop #1: a put-in no longer counts as session progress (c99 had counted it). With the honest definition, no-progress after day 3 is back to 8% (3% with put-ins). Putting coins in still works as a sink: the days 15–21 sweep peak is 1.71M.
+- QA #1 / Advocate #2: if a Spotlight discount drops the price below what was already put in, the extra is refunded when the star lands.
+- QA #2: a collapsed partner-zoo burst shows its total ("+72 · 3 babies to a partner zoo").
+- QA #3: Sell warns when coins were put in, and load clamps starPaid.
+- Art #1: land animals and tanks have a width cap (sprite half-width ≤ .41 of the pen's screen width, floor .7) on top of the c80 height cap. The polar bear and elephant now stay inside their fences.
+- Slop #1: the star button shows the coin icon and what is already in ("Need 🪙2.4M more · 1.5M in"). "Put in" appears only for at least 5% of what's left. The toast reads "Next ★: N coins left".
+- Done before the council: shop tabs clear the sticky × (c97 FTUE #2). The late Nursery picker lists only pairs with something to win, plus "All animals" (c97 Slop #1).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 58, fps_z1 42, fps_z15 33. Jobs 67, rares 24, late_unspent 1.47M, slop 7/41/29→25, toast_avg_chars 27.
+
 ## Cycle 99 — 2026-12-05 — "Put in" toward the next star; the sand bank gets thickness
 - Loop #1 (c97/c91/c88): from L19 a habitat panel whose next star costs more than the wallet shows "Put in 🪙N" (90% of coins). The coins go to h.starPaid (counted in h.paid for sell refunds, and XP is given on each put-in). The star button then shows what is left, and the star lands when it is paid off. The named star job's bar counts starPaid + coins. The bot puts in toward the named star when it can't pay in full, and a put-in counts as session progress.
 - Style #3 (c97): the next-plot sand bank has a low wet-sand edge offset down (thickness), and the animated marching-ants border is now a solid soft foam line that gently breathes.
