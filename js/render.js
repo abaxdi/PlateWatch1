@@ -355,7 +355,12 @@
     const n = C.chunk, signs = [];
     for (const key of [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built)
       const [cx, cy] = key.split(',').map(Number);
-      if (!Z.S.land) { const x0 = cx * n * T + 10, y0 = cy * n * T + 10, wq = n * T - 20; /* c88 Art #1 / Style #3: shallow turquoise water over a sand bank, not a frosted panel */ c.fillStyle = 'rgba(110,214,214,.42)'; c.beginPath(); c.roundRect(x0, y0, wq, wq, T * .45); c.fill(); c.fillStyle = 'rgba(232,214,150,.55)'; c.beginPath(); c.roundRect(x0 + T * .7, y0 + T * .7, wq - T * 1.4, wq - T * 1.4, T * .4); c.fill(); c.fillStyle = 'rgba(244,230,180,.45)'; c.beginPath(); c.roundRect(x0 + T * 1.3, y0 + T * 1.3, wq - T * 2.6, wq - T * 2.6, T * .35); c.fill(); }
+      if (!Z.S.land) { /* c93 Style #3: an irregular sand bank with a shallow rim and a foam line, not stacked rounded squares */
+        const X0 = cx * n * T, Y0 = cy * n * T, W0 = n * T, ccx = X0 + W0 / 2, ccy = Y0 + W0 / 2, sd = cx * 31 + cy * 17;
+        const blob = (rad, wob, k0) => { c.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2, sq = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))) ** .55, r = rad * sq * (1 + wob * (Math.sin(a * 3 + sd) * .5 + Math.sin(a * 5 + sd * 1.7 + k0) * .35)); const px = ccx + Math.cos(a) * r, py = ccy + Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); };
+        blob(W0 * .47, .06, 0); c.fillStyle = 'rgba(96,206,214,.45)'; c.fill();
+        blob(W0 * .36, .1, 1); c.fillStyle = 'rgba(232,210,146,.95)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 3; c.setLineDash([14, 8]); c.lineDashOffset = -t * 6; c.stroke(); c.setLineDash([]);
+        blob(W0 * .22, .14, 2); c.fillStyle = 'rgba(240,224,170,.85)'; c.fill(); }
       signs.push([cx, cy]);
     }
     const PL = R.placing; let okp = false;

@@ -11,8 +11,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c91 FTUE #1) Goal routes on phones return the camera to the zoo
 - [med/S] (c91 FTUE #3) Playtest: a non-bot first-screen shot (welcome toast)
 - [med/S] (c91 Advocate #2) Rares fell 36→29: give crossbreeds their own nest slot or a shorter time
-- [med/S] (c91 Style #3) Next plot: irregular sand bank with foam, not concentric squares
-- [med/S] (c91 Slop #3) Decor cards drop "+N appeal" once appeal is capped
 - [high/M] (c88 Econ #1 / c76 / c70) Stars in instalments ("Chip in" on the named star); 21-day peak 17.4M and 43% no-progress on days 14–21
 - [med/S] (c88 Econ #2 / Loop #3 / c79 / c73) Late goals pay max(listed, .5 × a collect round); add 230/250 stars and Fund 40
 - [med/S] (c88 Econ #3) sweep.mjs prints noprog15-21 and zerospend15-21; xpCap 9e6 is safe (sweep: L25 unchanged)

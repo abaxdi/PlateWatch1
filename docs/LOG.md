@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 93 — 2026-12-05 — the next plot is a sand bank with foam
+- Style #3 (c91, third raise): the next plot is an irregular sand bank. A wobbly rounded-square blob (seeded per plot) sits in a shallow turquoise rim, with a warm sand core and a moving white foam line around the sand. No concentric frosted squares.
+- Slop #3: decor cards drop "+N appeal" once appeal is maxed (the HUD already reads "+50% max").
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 37→46, fps_z15 42. Jobs 65, rares 29, slop 7/41/29 (the shop meter is sampled before the cap). The sand opacity was raised (.78→.95) after the playtest; it is a draw-only change, checked with a screenshot.
+- Seat scores: no council this cycle (next c94; last average 6.25).
+
 ## Cycle 92 — 2026-12-05 — iso bench; sea animals stay inside the back glass
 - Style #2 (c91): the bench is drawn in iso: a seat slab with a top and front face, a backrest plank along the back edge, and four legs, all on the grid axis. It was a flat front-view board.
 - Art #1: the swim loop sits .22 tiles toward the front glass and is a little tighter (.62, was .7), so at the back of the loop the seal, dolphin and shark stay below the back rail.
