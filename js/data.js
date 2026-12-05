@@ -189,7 +189,7 @@ window.Z = window.Z || {};
     dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Lemon Shark', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
     orca: { name: 'Snow Orca', b: '#e8eef3', l: '#ffffff', a: '#9fb2c2' }, whale: { name: 'Pale Whale', b: '#a9cbe6', l: '#e6f1fa', a: '#7aa6cc' },
   };
-  Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && (Z.SP[sp].lvl >= 13 || (Z.S && Z.S.album.length >= Z.SPECIES.length)) ? 6 : Z.PITY; // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
+  Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && (Z.SP[sp].lvl >= 13 || (Z.S && Z.S.album.length >= Z.SPECIES.length)) ? 8 : Z.PITY; /* c65: 6 → 8, the hunt keeps going into week 3 */ // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
   const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, Z.RARE[sp], { name: undefined })); // one object per species (sprite cache keys on identity)
 
   // goals: shown three at a time, in order

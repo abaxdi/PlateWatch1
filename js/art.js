@@ -202,7 +202,7 @@
     const hr = u * (a.chunky ? .4 : .34);
     // ears behind head
     const ear = (ex, ey) => {
-      if (a.ears === 'round') { const er = a.bear ? .22 : .32; ell(c, ex, ey, hr * er, hr * er, a.panda ? '#1f1f1f' : a.b); ellNo(c, ex, ey, hr * er * .53, hr * er * .53, a.panda ? '#1f1f1f' : a.l); }
+      if (a.ears === 'round') { const er = a.bear ? .22 : a.muzzle || a.horn === 'nose' ? .16 : .32; /* c65 Art #2: hippo and rhino have small ears */ ell(c, ex, ey, hr * er, hr * er, a.panda ? '#1f1f1f' : a.b); ellNo(c, ex, ey, hr * er * .53, hr * er * .53, a.panda ? '#1f1f1f' : a.l); }
       if (a.ears === 'tall') { poly(c, [ex - hr * .2, ey + hr * .2, ex, ey - hr * .6, ex + hr * .2, ey + hr * .2], a.b); }
       if (a.ears === 'donkey') { ell(c, ex - hr * .05, ey - hr * .45, hr * .22, hr * .72, a.b, -.35); ellNo(c, ex - hr * .05, ey - hr * .42, hr * .1, hr * .5, a.l, -.35); }
       if (a.ears === 'pointy') { poly(c, [ex - hr * .22, ey + hr * .15, ex + hr * .05, ey - hr * .45, ex + hr * .22, ey + hr * .15], a.b); }
@@ -211,8 +211,8 @@
     ear(hx - hr * .45, hy - hr * .75); if (a.ears !== 'fan') ear(hx + hr * .25, hy - hr * .85);
     if (a.horns && a.horn !== 'nose') { rr(c, hx - hr * .25, hy - hr * 1.25, hr * .14, hr * .5, 2, a.a); rr(c, hx + hr * .1, hy - hr * 1.25, hr * .14, hr * .5, 2, a.a); }
     ell(c, hx, hy, hr * (a.mane === 'short' || a.mane === 'stripe' ? 1.05 : 1), hr, a.wool ? a.a : a.b);
-    if (a.horn === 'nose') { poly(c, [hx + hr * .55, hy - hr * .1, hx + hr * .95, hy - hr * .1, hx + hr * .9, hy - hr * .95], '#ece3cf'); poly(c, [hx + hr * .2, hy - hr * .45, hx + hr * .5, hy - hr * .45, hx + hr * .38, hy - hr * .85], '#ece3cf'); } // rhino: horns on the nose
-    if (a.muzzle) { ell(c, hx + hr * .55, hy + hr * .25, hr * .8, hr * .55, a.l); ellNo(c, hx + hr * .7, hy - hr * .05, hr * .08, hr * .06, '#3a2a30'); ellNo(c, hx + hr * 1.0, hy - hr * .02, hr * .08, hr * .06, '#3a2a30'); } // hippo: wide muzzle with nostrils on top
+    if (a.horn === 'nose') { ell(c, hx + hr * .75, hy + hr * .2, hr * .7, hr * .42, a.b); poly(c, [hx + hr * .9, hy - hr * .05, hx + hr * 1.35, hy - hr * .02, hx + hr * 1.3, hy - hr * 1.35], '#ece3cf'); poly(c, [hx + hr * .45, hy - hr * .3, hx + hr * .78, hy - hr * .3, hx + hr * .62, hy - hr * .85], '#ece3cf'); } /* c65: long snout and a big front horn */ // rhino: horns on the nose
+    if (a.muzzle) { ell(c, hx + hr * .7, hy + hr * .3, hr * 1.05, hr * .72, a.l); ellNo(c, hx + hr * .85, hy - hr * .12, hr * .12, hr * .08, '#3a2a30'); ellNo(c, hx + hr * 1.3, hy - hr * .08, hr * .12, hr * .08, '#3a2a30'); c.strokeStyle = A.shade(a.l, -.3); c.lineWidth = L; c.beginPath(); c.arc(hx + hr * .9, hy + hr * .45, hr * .45, .3, 1.4); c.stroke(); } /* c65: big hippo muzzle, nostrils on top, a smile line */ // hippo: wide muzzle with nostrils on top
     if (a.stripes && !a.mane) { c.strokeStyle = a.stripes; c.lineWidth = u * .05; for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + k * hr * .3, hy - hr * .95); c.lineTo(hx + k * hr * .3 + hr * .1, hy - hr * .55); c.stroke(); } }
     if (a.ears === 'fan') ear(hx - hr * .3, hy - hr * .1);
     if (a.panda) { ellNo(c, hx + hr * .45, hy - hr * .1, hr * .26, hr * .2, '#1f1f1f', -.5); }

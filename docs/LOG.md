@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 65 — 2026-12-05 — hippo and rhino look like themselves; the first rare comes early
+- Art #2 (c64): hippo and rhino get small ears; the hippo a big pink muzzle with nostrils on top and a smile line; the rhino a
+  long snout and a big front horn (they read as a bear and a cat before).
+- Advocate #1 (c64): until the first rare is found, the 3rd same-kind baby of any species is rare (counted across species;
+  per-species pity alone left the first rare at 87h). First rare now at 2h (a fox), first rare goal at 63h.
+- With that, all 36 rares were found by 324h, which would leave week 3 without its hunt; the guarantee for big animals and
+  after the album went 6 → 8 tries. Result: 24 rares by day 14 (c64 29), the hunt continues into week 3.
+- Result: 18/18, no errors. No-progress 17 → 25%; whale 159 → 156h; L25; unspent 1.24 → 1.20M; jobs 71 → 64; fps .4 59,
+  fps_z1 35. Slop 22/68/44.
+
 ## Cycle 64 — 2026-12-05 — council + fixes: animals stay in their tanks, star and rare goal chains, Nursery not a coin faucet
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c61 6.13).
 - Built:
