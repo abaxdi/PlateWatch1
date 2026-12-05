@@ -103,8 +103,8 @@
       const r = Math.max(1.5, u * .05) * sc, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d');
       for (let k8 = 0; k8 < 8; k8++) og.drawImage(cv, Math.cos(k8 * Math.PI / 4) * r, Math.sin(k8 * Math.PI / 4) * r);
       og.globalCompositeOperation = 'source-in'; og.fillStyle = '#2b1b12'; og.fillRect(0, 0, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.drawImage(cv, 0, 0);
-      if (sea) { const wl = wlY, ink = document.createElement('canvas'); ink.width = ol.width; ink.height = ol.height; ink.getContext('2d').drawImage(ol, 0, 0); og.save(); og.beginPath(); og.rect(0, wl, ol.width, ol.height); og.clip(); og.clearRect(0, wl, ol.width, ol.height); og.globalAlpha = .5; og.drawImage(ink, 0, 0); og.globalAlpha = .55; og.drawImage(cv, 0, 0); og.restore(); /* c53 Style #1: faint ink and form under water, not a pale ghost */ /* no ink under water: the body shows through as a soft shape */
-        og.strokeStyle = 'rgba(255,255,255,.85)'; og.lineCap = 'round'; og.lineWidth = Math.max(1.5, u * .06 * sc); for (const [rx, a0, a1] of [[.8, .15, 2.99], [1, .55, 1.25], [1, 1.9, 2.6]]) { og.beginPath(); og.ellipse(fx, wl, u * rx * sc, u * .16 * rx * sc, 0, a0, a1); og.stroke(); } } /* ripple arcs at the waterline, no dark blob */
+      if (sea) { const wl = wlY, ink = document.createElement('canvas'); ink.width = ol.width; ink.height = ol.height; ink.getContext('2d').drawImage(ol, 0, 0); og.save(); og.beginPath(); og.rect(0, wl, ol.width, ol.height); og.clip(); og.clearRect(0, wl, ol.width, ol.height); og.drawImage(ink, 0, 0); og.globalCompositeOperation = 'source-atop'; og.fillStyle = 'rgba(28,110,170,.5)'; og.fillRect(0, wl, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.restore(); /* c87 Style #2 / Art #3: a solid body under water, tinted by the water, ink kept */ /* c53 Style #1: faint ink and form under water, not a pale ghost */ /* no ink under water: the body shows through as a soft shape */
+        og.strokeStyle = 'rgba(255,255,255,.6)'; og.lineCap = 'round'; og.lineWidth = Math.max(1.2, u * .04 * sc); for (const [rx, a0, a1] of [[1, .6, 1.15], [1, 1.95, 2.5]]) /* c87: two short ripples, not a white streak */ { og.beginPath(); og.ellipse(fx, wl, u * rx * sc, u * .16 * rx * sc, 0, a0, a1); og.stroke(); } } /* ripple arcs at the waterline, no dark blob */
       og.globalCompositeOperation = 'destination-over';
       if (!sea && A.bakeShadow) { og.fillStyle = 'rgba(40,30,20,.28)'; og.beginPath(); og.ellipse(fx, fy, A.bakeShadow[0] * sc, A.bakeShadow[1] * .8 * sc, 0, 0, 7); og.fill(); }
       og.globalCompositeOperation = 'source-over';
@@ -291,7 +291,7 @@
 
   A.d_seal = (c, a, u, t) => {
     const r = Math.sin(t * 1.6) * .05;
-    ellNo(c, 0, 0, u * .75, u * .16, 'rgba(255,255,255,.35)');
+    /* c87 Style #2: no pale wake ellipse */
     c.save(); c.rotate(r);
     // rear flippers splayed in a V
     poly(c, [-u * .7, -u * .22, -u * 1.05, -u * .5, -u * .95, -u * .2], a.a);
@@ -318,7 +318,7 @@
 
   A.d_turtle = (c, a, u, t) => {
     const p = Math.sin(t * 2.5) * .35;
-    ellNo(c, 0, 0, u * .8, u * .16, 'rgba(255,255,255,.3)');
+    /* c87 Style #2: no pale wake ellipse */
     ell(c, -u * .2, -u * .2, u * .32, u * .1, a.l, -.6 - p);
     ell(c, u * .35, -u * .22, u * .35, u * .12, a.l, .6 + p);
     ell(c, 0, -u * .35, u * .6, u * .32, a.a);
@@ -331,7 +331,7 @@
 
   A.d_cetacean = (c, a, u, t) => {
     const sw = Math.sin(t * 2) * .08, k = a.whale ? 1.25 : 1;
-    ellNo(c, 0, u * .05, u * 1.2 * k, u * .2, 'rgba(255,255,255,.3)');
+    /* c87 Style #2: no pale wake ellipse */
     c.save(); c.translate(0, -u * .35); c.rotate(sw * .4);
     c.save(); c.translate(-u * .95 * k, 0); c.rotate(sw * 2);
     poly(c, [0, -u * .05, -u * .35, -u * .35, -u * .25, 0, -u * .35, u * .3, 0, u * .05], a.b); c.restore();
@@ -364,7 +364,7 @@
 
   A.d_shark = (c, a, u, t) => {
     const sw = Math.sin(t * 2.6) * .1;
-    ellNo(c, 0, u * .05, u * 1.1, u * .18, 'rgba(255,255,255,.3)');
+    /* c87 Style #2: no pale wake ellipse */
     c.save(); c.translate(0, -u * .3); c.rotate(sw * .3);
     c.save(); c.translate(-u * .9, 0); c.rotate(sw * 2);
     poly(c, [0, -u * .02, -u * .32, -u * .6, -u * .2, -u * .02, -u * .26, u * .22, 0, u * .06], a.b); c.restore(); // big top lobe
@@ -387,7 +387,7 @@
   /* -------- blue whale: its own shape — fat blunt head, tiny fin, wide flat flukes -------- */
   A.d_whale = (c, a, u, t) => {
     const sw = Math.sin(t * 1.2) * .05;
-    ellNo(c, 0, u * .05, u * 1.35, u * .2, 'rgba(255,255,255,.3)');
+    /* c87 Style #2: no pale wake ellipse */
     c.save(); c.translate(0, -u * .35); c.rotate(sw * .3);
     c.save(); c.translate(-u * 1.15, -u * .02); c.rotate(sw * 1.5);
     c.beginPath(); c.moveTo(u * .05, 0); c.quadraticCurveTo(-u * .25, -u * .05, -u * .45, -u * .2); c.quadraticCurveTo(-u * .3, 0, -u * .45, u * .2); c.quadraticCurveTo(-u * .25, u * .05, u * .05, 0);

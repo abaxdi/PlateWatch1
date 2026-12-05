@@ -8,7 +8,6 @@ Format: [impact/effort] item — source/evidence
 - [high/S] (c85 Loop #1) Two late crossbreeds as data (Pizzly L24, Geep L26) with goals, family goals, a level gate in canBreed
 - [med/S] (c85 Loop #3) Report-only milestone_sessions_d10_14_pct; one rare reveal per claim tap
 - [med/S] (c85 Art #1) Coin bubble covers the ×N badge on short animals: offset the bubble or the badge
-- [med/M] (c85 Art #3 / Style #2 / c79) Sea animals: solid body under water, no pale wake ellipse, fins inside the glass
 - [med/S] (c85 FTUE #1) Phone: the top goal card should be doable now
 - [med/S] (c85 FTUE #2) A goal route to an unaffordable card dims the other Buy buttons
 - [med/S] (c85 FTUE #3) Phone: the Expand sign is half off-screen; clamp it or hide it under the goal cards
@@ -38,7 +37,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c79 FTUE #3) Income line "+🪙6 / 30s" on shop cards and habitat panel
 - [med/S] (c79 Advocate #2) Cut filler star goals g48e2/g48f2; late rewards scale
 - [med/S] (c79 Advocate #3) "Welcome N babies" job only when a habitat has room
-- [med/M] (c79 Style #1) Sea animals: inked body under water, no ghost double, fins in the water
 - [med/M] (c79 Style #3) Open sea: depth variation, flatter iso wave marks instead of identical ticks
 - [med/S] (c79 Slop #3) Shop: drop the "N built / in your Album" card; Nursery card name stays stable
 - DONE c77 (rares 28, jobs 79) watch: rares 32 → 24 and jobs 80 → 61: check next run (Spotlight star mode, Album filter changed nothing in the engine)

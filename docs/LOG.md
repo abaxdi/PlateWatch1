@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 87 — 2026-12-05 — sea animals swim in the water, not as ghosts
+- Art #3 / Style #2 (c85, re-raised since c53/c73/c79): below the waterline a sea animal is the full inked sprite tinted by the water (source-atop rgba(28,110,170,.5)). Before, it was a half-opacity ghost with faint ink. The pale white "wake" ellipse under every seal, turtle, dolphin, shark and whale is removed. The waterline ripples are two short soft arcs instead of a long white streak.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 41→48, fps_z15 42. Jobs 62, rares 29, slop 7/41/29 (unchanged).
+- Seat scores: no council this cycle (next c88; last average 6.13).
+
 ## Cycle 86 — 2026-12-05 — six greys told apart; next plot as a sand shoal
 - Art #2 (c85): the six mid-grey species get distinct hues. Donkey warm brown-grey, elephant light blue-grey, wolf dark cool grey, rhino khaki stone, hippo mauve, seal slate blue. Rare colours are unchanged.
 - Style #3: the next buyable plot is a soft translucent sand shoal (rounded, two tones, pale rim) instead of a white dashed wireframe over the sea. It is hidden while builders work, since the plot is already sand then.
