@@ -149,14 +149,15 @@
   };
   // c72 Loop #2: a daily Spotlight species from L18: its first collect of the day pays ×3, and a same-kind baby that day counts double toward its rare. No streaks, nothing lost by skipping.
   Z.day = () => Math.floor(Z.now() / 86400e3);
-  Z.spotlight = (s = Z.S) => { if (s.lvl < 18) return null; const d = Z.day(); if (s.stats.spotPick && s.stats.spotPick.d === d && s.habs.some(h => h.sp === s.stats.spotPick.sp)) return s.stats.spotPick.sp; const own = [...new Set(s.habs.map(h => h.sp))].filter(k => !Z.SP[k].hybrid).sort(), hunt = own.filter(k => Z.RARE[k] && !(s.rares || []).includes(k) && Z.count(s, k) >= 2), pool = hunt.length ? hunt : own; if (!pool.length) return null; const sp = pool[((d * 2654435761) >>> 0) % pool.length]; s.stats.spotPick = { d, sp }; return sp; }; /* c73: fixed for the day (QA #1); prefers a pair still missing its rare (Loop #1) */
+  Z.spotlight = (s = Z.S) => { if (s.lvl < 18) return null; const d = Z.day(); if (s.stats.spotPick && s.stats.spotPick.d === d && s.habs.some(h => h.sp === s.stats.spotPick.sp)) return s.stats.spotPick.sp; const own = [...new Set(s.habs.map(h => h.sp))].filter(k => !Z.SP[k].hybrid).sort(), hunt = own.filter(k => Z.RARE[k] && !(s.rares || []).includes(k) && Z.count(s, k) >= 2), stars = own.filter(k => s.habs.some(h => h.sp === k && (h.stars || 0) < Z.maxStars(h))), pool = hunt.length ? hunt : stars.length ? stars : own; if (!pool.length) return null; const sp = pool[((d * 2654435761) >>> 0) % pool.length]; s.stats.spotPick = { d, sp, star: !hunt.length && !!stars.length }; return sp; }; /* c76 Loop #1: with no rare left to hunt, the Spotlight is a star at −20% */ /* c73: fixed for the day (QA #1); prefers a pair still missing its rare (Loop #1) */
   Z.spotBonus = h => { const s = Z.S, p = Z.SP[h.sp], one = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)); return Math.max(one * 3, Math.round(zooIncome(s) * .25 / 100) * 100); }; // c73 Loop #2: worth a tap for any species
-  Z.spotOpen = (s = Z.S) => !!Z.spotlight(s) && s.stats.spotDay !== Z.day();
+  Z.spotStar = (s = Z.S) => !!Z.spotlight(s) && !!(s.stats.spotPick && s.stats.spotPick.star);
+  Z.spotOpen = (s = Z.S) => !!Z.spotlight(s) && (Z.spotStar(s) ? s.stats.spotStarDay !== Z.day() : s.stats.spotDay !== Z.day());
   Z.collect = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
-    const spot = h.sp === Z.spotlight(s) && s.stats.spotDay !== Z.day(); if (spot) s.stats.spotDay = Z.day();
+    const spot = h.sp === Z.spotlight(s) && !Z.spotStar(s) && s.stats.spotDay !== Z.day(); if (spot) s.stats.spotDay = Z.day();
     const coins = spot ? Z.spotBonus(h) : Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
@@ -177,11 +178,12 @@
   Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
   Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
   Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
-  Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * (Z.SP[h.sp].lvl >= 21 ? .85 : 1) /* c50 Econ #3: late species' stars pay back like mid ones */ * (k => Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, Math.min(k, 5 + (Z.ECON.starOff ?? 1))) * Math.pow(1.4, Math.max(0, k - 5 - (Z.ECON.starOff ?? 1))))((h.stars || 0) + (Z.ECON.starOff ?? 1))); /* c61 Econ #1: above ★5 each star costs ×1.4, so ★8/★9 are reachable */ // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
+  Z.upgradeCost = h => Math.round((Z.S && Z.S.stats.spotPick && Z.S.stats.spotPick.star && Z.S.stats.spotPick.d === Z.day() && Z.S.stats.spotPick.sp === h.sp && Z.S.stats.spotStarDay !== Z.day() ? .8 : 1) * Z.habCost(h.sp) * (Z.SP[h.sp].lvl >= 21 ? .85 : 1) /* c50 Econ #3: late species' stars pay back like mid ones */ * (k => Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, Math.min(k, 5 + (Z.ECON.starOff ?? 1))) * Math.pow(1.4, Math.max(0, k - 5 - (Z.ECON.starOff ?? 1))))((h.stars || 0) + (Z.ECON.starOff ?? 1))); /* c61 Econ #1: above ★5 each star costs ×1.4, so ★8/★9 are reachable */ // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
     const c = Z.upgradeCost(h), e = pay(c); if (e) return no(e);
+    if (Z.spotStar() && Z.spotlight() === h.sp) Z.S.stats.spotStarDay = Z.day();
     h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
     Z.addXp(Math.ceil(c * Z.ECON.xpPerCoinSpent));
     Z.emit('upgraded', { hab: h }); Z.checkGoals(); return ok({ stars: h.stars });
@@ -229,7 +231,7 @@
 
   /* ---------- expansion ---------- */
   const adj = (s, k) => { const [cx, cy] = k.split(',').map(Number); return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => s.chunks.includes((cx + a) + ',' + (cy + b))); };
-  Z.landDone = (s = Z.S) => s.lvl >= 24 && Z.SPECIES.every(p => p.hybrid || p.lvl > s.lvl || Z.count(s, p.id)) && !!Z.findSpot(4, 4, 'land'); // c74 Econ #1: every species owned and room to spare: no more plots to buy
+  Z.landDone = (s = Z.S) => { if (s.stats.landDone) return true; const d = s.lvl >= 24 && Z.SPECIES.every(p => p.hybrid || p.lvl > s.lvl || Z.count(s, p.id)) && !!Z.findSpot(4, 4, 'land'); if (d) s.stats.landDone = 1; return d; }; /* c76 QA #1: once done it stays done (decor filling the last 4×4 brought the plots back) */ // c74 Econ #1: every species owned and room to spare: no more plots to buy
   Z.nextChunk = () => { const s = Z.S; if (Z.landDone(s) && !s.land) return null; return Z.LAND_ORDER.find(k => !s.chunks.includes(k) && adj(s, k)) || null; }; // the island's next plot
   Z.landLeft = () => Z.S.land ? Math.max(0, Z.S.land.end - Z.now()) : 0;
   Z.chunkBuyable = key => !Z.S.land && key === Z.nextChunk();

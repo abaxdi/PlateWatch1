@@ -93,7 +93,7 @@
   R.frames = 0;
   function loop(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now; R.frames++;
-    { const a = R.fpsAcc || (R.fpsAcc = { t: now, f: 0 }); a.f++; if (now - a.t > 3000) { const fps = a.f * 1000 / (now - a.t); a.t = now; a.f = 0; const rs = R.rs || 1; if (R.rsTry && fps < R.rsTry + 4) { R.rs = 1; R.rsLock = 1; R.rsTry = 0; R.refit && R.refit(); } /* c73 QA #3: clear the try, or it refits every 3 s */ else if (!R.rsLock && fps < 36 && rs > .75) { R.rsTry = fps; R.rs = rs - .125; R.refit && R.refit(); } else if (fps > 48 && rs < 1) { R.rs = rs + .125; R.refit && R.refit(); } if (R.rsTry && fps >= R.rsTry + 4) R.rsTry = 0; /* c70 QA #3: undo a step that didn't help (30 Hz caps), climb back from 48 fps */ } } /* c68: adaptive resolution: a slow device draws the world a little softer instead of stuttering */
+    { const a = R.fpsAcc || (R.fpsAcc = { t: now, f: 0 }); a.f++; if (now - a.t > 3000) { const fps = a.f * 1000 / (now - a.t); a.t = now; a.f = 0; const rs = R.rs || 1; if (R.rsTry && fps < R.rsTry + 4) { R.rs = Math.min(1, rs + .125); R.rsLock = 1; R.rsTry = 0; R.refit && R.refit(); } /* c76 QA #3: undo only the step that didn't help, then stay */ /* c73 QA #3: clear the try, or it refits every 3 s */ else if (!R.rsLock && fps < 36 && rs > .75) { R.rsTry = fps; R.rs = rs - .125; R.refit && R.refit(); } else if (!R.rsLock && fps > 48 && rs < 1) { R.rs = rs + .125; R.refit && R.refit(); } if (R.rsTry && fps >= R.rsTry + 4) R.rsTry = 0; /* c70 QA #3: undo a step that didn't help (30 Hz caps), climb back from 48 fps */ } } /* c68: adaptive resolution: a slow device draws the world a little softer instead of stuttering */
     try { Z.tick(); tickVisitors(dt); draw(now / 1000); } catch (e) { console.error(e); }
     requestAnimationFrame(loop);
   }
@@ -425,7 +425,7 @@
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * 1.2); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * 1.2); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * 1.2); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); c.restore(); } });
+        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * .45); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); c.restore(); } });
       }
     }
 

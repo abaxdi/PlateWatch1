@@ -580,7 +580,7 @@
       A.isoBox(c, fx, fy, T * .62, T * .3, '#b49be0', '#8a6db8', '#6f559c');
       Z.art.animal(c, Object.assign({}, Z.SP.elephant.art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }), fx, fy - T * .6, T * .42, 0, 1, false);
       const sp = .5 + .5 * Math.sin(t * 3); ellNo(c, fx + T * .3, fy - T * .95, T * .05 * sp, T * .05 * sp, '#fffbe0'); ellNo(c, fx - T * .25, fy - T * .8, T * .04 * (1 - sp), T * .04 * (1 - sp), '#fffbe0'); }
-    if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; A.isoBox(c, fx, fy, T * .55, T * .55, '#e4ded2', '#c2bbad', '#a59e91'); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#c9c2b4', l: '#d6d0c4', a: '#b3ab9c', mane: 'lion' }), fx, fy - T * .9, T * .5, 0, 1, false); } /* c70 Art #2 / Style #1: a small stone lion on a tall lit plinth, not a loose grey lion */
+    if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; A.isoBox(c, fx, fy, T * .5, T * .3, '#e4ded2', '#c2bbad', '#a59e91'); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#d3ccbe', l: '#e2dcd0', a: '#9a9284', mane: 'lion' }), fx, fy - T * .62, /* c76 Style #1: lower plinth, mane in a darker stone */ T * .5, 0, 1, false); } /* c70 Art #2 / Style #1: a small stone lion on a tall lit plinth, not a loose grey lion */
   };
   A.building = (c, id, x, y, T, t, busy) => {
     L = Math.max(1, T * .03);

@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 76 — 2026-12-05 — council + fixes: sticky land-done, honest star extras, coin icons on goals, star Spotlight
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c73 6.00).
+- Bugs (QA): Z.landDone is sticky once true (decor filling the last 4×4 brought plots and plot goals back); level-up extras
+  say ★6/★7 for mid animals (they said ★7/★8, one more than maxStars gives); adaptive resolution undoes only the step that
+  didn't help and then stays put (it jumped to 1 and could cycle).
+- Loop #1: once no pair is missing a rare, the Spotlight picks a habitat that can still take a star and makes that star 20%
+  cheaper today ("★ Seal · star −20%"; tapping opens the habitat).
+- Art #1: tank clip headroom T×1.2 → .45, so fins stay off the pen behind. Style #1: the statue plinth is lower and the
+  stone mane darker (it read as a cog on a cube).
+- Slop #2: goal rewards use the coin/gem icons ("+🪙50 · +12 XP"), sized to the text. Slop #3: rare odds read "✨ sure in N"
+  in the habitat panel and Nursery. Slop #1: from 12 rares found, the Album lists only the missing ones.
+- FTUE #2: locked shop cards keep full-contrast text (only the art is greyed).
+- Tried and reverted: the bot saving for the next star from L24 (Econ #1) put late_unspent at 2.65M (limit 2M).
+- Result: 18/18, no errors. Slop start 22 → 7, shop 56 → 41, panel 44 → 29. No-progress 0 → 9%; rares 32 → 24 (watch);
+  jobs 80 → 61; whale 156h; unspent 1.39M; fps .4 60, fps_z1 48.
+
 ## Cycle 75 — 2026-12-05 — Nursery picker shows what matters; Sell warns; iso plinths
 - Advocate #3: the Nursery picker lists species with a pair still missing its rare first, marked ✨.
 - Advocate #1: tapping Sell on a habitat with stars or a rare asks "Sell? Stars and rares are lost" before the second tap.

@@ -27,7 +27,7 @@
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
-    { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; if (sp && b.dataset.sp !== sp) { b.dataset.sp = sp; b.textContent = '★ ' + Z.SP[sp].name + ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp))); } } // c72: today's Spotlight
+    { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; if (sp && b.dataset.sp !== sp) { b.dataset.sp = sp; b.textContent = '★ ' + Z.SP[sp].name + (Z.spotStar() ? ' · star −20%' : ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp)))); } } // c72: today's Spotlight
     { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : Z.appeal(s) >= Z.appealNeed(s) ? '+' + pc + '% max' : '+' + pc + '%'; } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
@@ -35,7 +35,7 @@
     const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => n > 1 && c < n ? ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>` : '')(g.prog(Z.S)) : ''}<small>${[g.r.coins ? '+' + fmt(g.r.coins) + ' coins' : '', g.r.gems ? '+' + g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => n > 1 && c < n ? ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>` : '')(g.prog(Z.S)) : ''}<small>${[g.r.coins ? '+' + coinIc + fmt(g.r.coins) : '', g.r.gems ? '+' + gemIc + g.r.gems : '' /* c76 Slop #2: icons like the HUD */, g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : ''); paintIcons && paintIcons($('#goals'));
     }
   }
 
@@ -187,7 +187,7 @@
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
       ${h.rare ? `<p class="hint">✨ +50% coins</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
-      ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? 'rare: ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
+      ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${fmt(Z.animalCost(h.sp))}</button>` : ''}
         ${maxed ? '' : `<button class="act" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${fmt(uc)}</button>`}
@@ -216,7 +216,7 @@
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
       body = `<p>Same kind: rare chance · two kinds: crossbreed</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
-        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${rareOdds(res)}</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
+        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">✨ ${rareOdds(res)}</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
         <div class="chips">${own.slice().sort((a, b) => (+!!(Z.RARE[b] && !(Z.S.rares || []).includes(b) && Z.count(Z.S, b) >= 2) - +!!(Z.RARE[a] && !(Z.S.rares || []).includes(a) && Z.count(Z.S, a) >= 2))).map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)}${Z.RARE[id] && !(Z.S.rares || []).includes(id) && Z.count(Z.S, id) >= 2 ? ' ✨' : ''}</button>`).join('') /* c75 Advocate #3: pairs still missing a rare come first, marked ✨ */ || '<p>Build some habitats first.</p>'}</div>
         <h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '<b>' + esc(Z.SP[h.r].name) + '</b> <small>· ' + esc(h.hint) + '</small>').join('<br>')}</p>
         <div class="row"><button class="go" data-breed="${n.id}" ${bsel.length === 2 && !err ? '' : 'disabled'}>Start breeding</button></div>`;
@@ -251,7 +251,7 @@
       ${s.album.length >= Z.SPECIES.length ? `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length} ✓</h3>` : `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
       <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>`}
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
-      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} ${Z.count(s, k) >= 2 && rareOdds(k) !== "1 in 12" ? `<small>${rareOdds(k)}</small>` : ""}</button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
+      <div class="chips album">${Object.keys(Z.RARE).filter(k => (s.rares || []).length < 12 || !(s.rares || []).includes(k)).map(k => (s.rares || []).includes(k) ? /* c76 Slop #1: late, only the missing rares are listed */ `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} ${Z.count(s, k) >= 2 && rareOdds(k) !== "1 in 12" ? `<small>${rareOdds(k)}</small>` : ""}</button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
       <p class="hint">✨ Rare colour · +50% coins</p>
       ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
@@ -370,7 +370,7 @@
     else if (/collect/.test(txt)) { const rd = Z.S.habs.find(Z.habReady); if (rd) toast('Tap a coin bubble to collect', 'good'); else { const nx = Z.S.habs.slice().sort((a, b) => Z.habLeft(a) - Z.habLeft(b))[0]; if (nx) { R.selected = nx; toast('Coins in ' + time(Z.habLeft(nx)), 'good'); } } } /* c49 FTUE #2: no bubble to tap? say when */
   });
   $('#menuBtn').onclick = menu;
-  $('#spotBtn').onclick = () => { const sp = Z.spotlight(), h = sp && Z.S.habs.find(q => q.sp === sp); if (!h) return; const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); };
+  $('#spotBtn').onclick = () => { const sp = Z.spotlight(), h = sp && Z.S.habs.find(q => q.sp === sp); if (!h) return; const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); if (Z.spotStar()) habPanel(h); };
   $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast(Z.appeal(s) >= need ? 'Appeal full · +50% coins' : 'Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); /* c64 Slop #2 */ shop('decor'); };
   $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ': ' + fmt(Z.S.xp) + ' / ' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP');
 
