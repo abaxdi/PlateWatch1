@@ -178,7 +178,7 @@ window.Z = window.Z || {};
     dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Lemon Shark', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
     orca: { name: 'Snow Orca', b: '#e8eef3', l: '#ffffff', a: '#9fb2c2' }, whale: { name: 'Pale Whale', b: '#a9cbe6', l: '#e6f1fa', a: '#7aa6cc' },
   };
-  Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && Z.SP[sp].lvl >= 13 ? 6 : Z.PITY; // big animals breed slowly: their rare comes within 6 tries
+  Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && (Z.SP[sp].lvl >= 13 || (Z.S && Z.S.album.length >= Z.SPECIES.length)) ? 6 : Z.PITY; // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
   const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, Z.RARE[sp], { name: undefined })); // one object per species (sprite cache keys on identity)
 
   // goals: shown three at a time, in order
@@ -223,7 +223,10 @@ window.Z = window.Z || {};
     { id: 'g34', lvl: 18, text: 'Make a 3-star Orca tank', chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), r: { coins: 150000, gems: 5 } },
     { id: 'g36', after: 'g35', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
     { id: 'g43', after: 'g36', text: 'Find 8 rare colours', chk: s => (s.rares || []).length >= 8, prog: s => [(s.rares || []).length, 8], r: { coins: 500000, gems: 12 } },
-    { id: 'g44', after: 'g43', text: 'Find every rare colour', chk: s => (s.rares || []).length >= Object.keys(Z.RARE).length, prog: s => [(s.rares || []).length, Object.keys(Z.RARE).length], r: { coins: 600000, gems: 30 } },
+    { id: 'g51', after: 'g43', text: 'Find 12 rare colours', chk: s => (s.rares || []).length >= 12, prog: s => [(s.rares || []).length, 12], r: { coins: 200000, gems: 8 } },
+    { id: 'g52', after: 'g51', text: 'Find 18 rare colours', chk: s => (s.rares || []).length >= 18, prog: s => [(s.rares || []).length, 18], r: { coins: 300000, gems: 10 } },
+    { id: 'g53', after: 'g52', text: 'Find 25 rare colours', chk: s => (s.rares || []).length >= 25, prog: s => [(s.rares || []).length, 25], r: { coins: 400000, gems: 12 } },
+    { id: 'g44', after: 'g53', text: 'Find every rare colour', chk: s => (s.rares || []).length >= Object.keys(Z.RARE).length, prog: s => [(s.rares || []).length, Object.keys(Z.RARE).length], r: { coins: 600000, gems: 30 } },
     { id: 'g39', lvl: 20, text: 'Fund your first wild project', chk: s => (s.stats.fund || 0) >= 1, r: { coins: 50000, gems: 3 } },
     { id: 'g40', lvl: 20, after: 'g39', text: 'Fund 3 wild projects', chk: s => (s.stats.fund || 0) >= 3, prog: s => [s.stats.fund || 0, 3], r: { coins: 100000, gems: 5 } },
     { id: 'g46', lvl: 18, after: 'g16', text: 'Grow your island to 40 plots', chk: s => s.chunks.length >= 40, prog: s => [s.chunks.length, 40], r: { coins: 400000, gems: 10 } },

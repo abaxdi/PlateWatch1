@@ -8,7 +8,8 @@
   const HEX = /^#[0-9a-f]{6}$/i;
   const vol = (c, fill, x0, y0, x1, y1, rad) => {
     if (!A.volume || typeof fill !== 'string' || !HEX.test(fill)) return fill;
-    let g;
+    let g; const n = parseInt(fill.slice(1), 16), luma = (.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) / 255;
+    if (luma < .3) { g = rad ? c.createRadialGradient(x0, y0, 0, x0, y0, rad) : c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, A.shade(fill, .45)); g.addColorStop(rad ? .55 : .5, fill); g.addColorStop(1, A.shade(fill, -.08)); return g; } // dark coats keep their form (gorilla, chimp, panda)
     if (rad) { g = c.createRadialGradient(x0, y0, 0, x0, y0, rad); g.addColorStop(0, A.shade(fill, .3)); g.addColorStop(.55, fill); g.addColorStop(1, A.shade(fill, -.28)); }
     else { g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, A.shade(fill, .22)); g.addColorStop(.5, fill); g.addColorStop(1, A.shade(fill, -.25)); }
     return g;
@@ -46,7 +47,7 @@
 
   /* -------- animals. (x,y) = feet. size = pixel unit. t = seconds. dir = 1 right / -1 left. moving = walking -------- */
   A.animal = (c, art, x, y, size, t, dir, moving) => {
-    const u = size * art.s; L = Math.max(1, u * .06);
+    const u = size * art.s; L = Math.max(1, Math.min(u * .06, 2.6)); // one ink weight: big single animals no longer get heavy outlines (c29 Art Style)
     c.save(); c.translate(x, y); c.scale(dir || 1, 1);
     const f = A['d_' + art.t]; if (f) f(c, art, u, t, moving); c.restore();
   };

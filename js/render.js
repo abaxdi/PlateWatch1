@@ -380,7 +380,7 @@
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
-        const sz = nn === 1 ? Math.min(2.6, isoW * (oc ? .28 : .26) / half) * (sp.art.real || 1) : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half); // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
+        const sz = nn === 1 ? Math.min(1.9, isoW * (oc ? .28 : .24) / half) * Math.max(.7, sp.art.real || 1) : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half); // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
         const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : T * .25, my = cols > 1 ? ch * wf : T * .25; // a single big animal shifts a little, it does not roam
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;

@@ -50,7 +50,7 @@
     if (!toast.busy) toastNext(); else if (shown && now - shown.at > 700) { clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 500); } // something waits: cut the visible one short
   }
   function toastNext() {
-    clearTimeout(toast.tm); const q = toast.q, now = performance.now(); while (q.length > 1 && now - q[0].at > 2500) q.shift();
+    clearTimeout(toast.tm); const q = toast.q, now = performance.now(); while (q.length && now - q[0].at > (q.length > 1 ? 2500 : 5000)) q.shift(); /* stale toasts are dropped, even the last: no old goal toasts later (c29) */
     const t = q.shift(); const box = $('#toasts'); box.textContent = ''; if (!t) { toast.busy = false; toast.cur = null; return; } toast.busy = true; t.at = now; toast.cur = t;
     const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
     toast.tm = setTimeout(toastNext, q.length ? 1500 : 2600);
@@ -173,7 +173,7 @@
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>Pays <b>${fmt(per)}</b> / <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : Z.RARE[h.sp] ? `<p class="hint">Rare colour: sure within ${Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)} Nursery babies</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : Z.RARE[h.sp] && Z.S.builds.some(b => b.t === 'nursery') ? `<p class="hint">Rare colour: sure within ${Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)} Nursery babies</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <p data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? '<b>' + time(left) + '</b>' : 'Ready!'}</p>
       <div class="row">
