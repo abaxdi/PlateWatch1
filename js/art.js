@@ -46,10 +46,14 @@
   };
 
   /* -------- animals. (x,y) = feet. size = pixel unit. t = seconds. dir = 1 right / -1 left. moving = walking -------- */
+  // c79 Style #2: near-black fur and patches are lifted to a charcoal so the brown ink still outlines legs and faces
+  const INKS = new WeakMap(), lum = h => { if (typeof h !== 'string' || h[0] !== '#' || h.length !== 7) return 1; const n = parseInt(h.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; };
+  const lift = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, k = Math.max(0, .26 - (.299 * r + .587 * g + .114 * b) / 255) * 255; return '#' + [r, g, b].map(v => Math.min(255, Math.round(v + k)).toString(16).padStart(2, '0')).join(''); };
+  const inkSafe = art => { let o = INKS.get(art); if (o) return o; o = art; const ks = ['b', 'a', 'face'].filter(k => lum(art[k]) < .26); if (ks.length) { o = Object.assign({}, art); for (const k of ks) o[k] = lift(art[k]); } INKS.set(art, o); return o; };
   A.animal = (c, art, x, y, size, t, dir, moving) => {
     const u = size * art.s; L = Math.max(1, Math.min(u * .06, 2.6)); // one ink weight: big single animals no longer get heavy outlines (c29 Art Style)
     c.save(); c.translate(x, y); c.scale(dir || 1, 1);
-    const f = A['d_' + art.t]; if (f) f(c, art, u, t, moving); c.restore();
+    const f = A['d_' + art.t]; if (f) f(c, inkSafe(art), u, t, moving); c.restore();
   };
 
   // live spout over a cached whale sprite (same geometry as the vector draw)

@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 81 — 2026-12-05 — black fur reads; less panel and menu text
+- Style #2 (c79): fur, patches or faces darker than luminance .26 are lifted to a charcoal at draw time (inkSafe, cached per art). The brown ink now outlines legs and faces on the gorilla, panda patches, orca and penguin.
+- Slop #2: "3rd & 4th from the Nursery" shows only until the first baby is bred.
+- Slop #1: the Menu's rare list leaves out species the player doesn't own yet (no spoilers, fewer grey chips).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 51→59. Rares 28, jobs 79, slop 7/41/29 (the panel meter is sampled after babies exist).
+- Seat scores: no council this cycle (next c82; last average 6.13).
+
 ## Cycle 80 — 2026-12-05 — tall animals stay inside their pen
 - Art #2 (c79): each land animal's sprite height is measured once (A.topU, from the existing crop box). If its head would pass the pen's back corner (with a T*.55 allowance), it is shrunk, down to 72% at most (R.hcap). Fixes the giraffe off-screen and the kangaroo and polar bear over the fence behind. Size uses the rest position, so there are no rebakes while the animal wanders.
 - Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 46→51. Rares 28, jobs 79, slop 7/41/29 (unchanged).
