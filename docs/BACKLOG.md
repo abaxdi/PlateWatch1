@@ -8,7 +8,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (cycle 34) Rare chain 8/11/14/18/22/33 with rising pay; closest-to-rare hint — Loop #2
 - [med/M] (cycle 34) Wild project tracks with themed scenery on bare plots; cut g46 — Loop #3 / Advocate #1
 - [med/S] (cycle 34) 2nd nest after the album is complete (same-species only) — Advocate #3
-- [high/S] (cycle 34) Chibi outlined visitors — Art Style #1
+- DONE c35: chibi visitors
 - [med/S] (cycle 34) Flat placeholder chunks in screenshots: seamless tint, higher bake budget when idle, playtest waits for R.fell — Art #3 / Art Style #2
 - [med/S] (cycle 29) Star prices halved (habCost × base^s) and fundXpPerCoin .10 — Econ #2
 - [med/M] (cycle 29) Late crossbreed polar bear + brown bear at L23 — Econ #3

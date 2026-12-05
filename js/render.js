@@ -216,7 +216,7 @@
     let cv = CGC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('c' + cx + ',' + cy);
       if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
-        c.fillStyle = sea ? '#52bce4' : '#8fd062'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
+        c.fillStyle = sea ? '#52bce4' : '#86c95a'; c.strokeStyle = c.fillStyle; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.closePath(); c.fill(); c.stroke(); return; } } // placeholder: grass tint with a 1px overlap, no seams
     if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
       cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2 + TM) * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, (M + TM) * sc);
@@ -422,7 +422,7 @@
     for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
-    for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitor(c, v, q.x, q.y, T * 1.1, t) }); }
+    for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitor(c, v, q.x, q.y, T * 1.15, t) }); }
     if (PL && PL.x != null) { const q = P((PL.x + PL.w / 2) * T, (PL.y + PL.h / 2) * T); items.push({ y: 1e9, f: () => {
       c.globalAlpha = .8;
       if (PL.sp) { const pc = penCorners(PL.x, PL.y, PL.w, PL.h), oc = PL.zone === 'ocean'; fenceEdge(pc.left, pc.top, PL.h, oc); fenceEdge(pc.top, pc.right, PL.w, oc); Z.art.animal(c, Z.SP[PL.sp].art, q.x, q.y + 8, T * .62 * ANI, t, 1, false); fenceEdge(pc.left, pc.bottom, PL.w, oc); fenceEdge(pc.bottom, pc.right, PL.h, oc); }

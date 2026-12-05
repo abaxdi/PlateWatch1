@@ -85,7 +85,7 @@ await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });
 await page.evaluate(() => { Z.toastLog = []; });
 await page.evaluate(d => { BOT.reset(); BOT.sched = BOT.schedule(d); }, days);
 const t0 = Date.now();
-const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.screenshot({ path: path.join(shots, name) }); };
+const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.waitForFunction(() => Z.R.fell === false, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(150); await page.screenshot({ path: path.join(shots, name) }); }; // wait until no placeholder chunks are drawn
 const run = async upTo => page.evaluate(u => BOT.play(BOT.sched.filter(s => s.at < u && s.at >= (BOT.done || 0)), 5) && (BOT.done = u, BOT.summary()), upTo);
 let sum = await run(86400); await snap('06-day1.png', 10, 10, 1);
 sum = await run(3 * 86400); await snap('07-day3.png', 12, 10, .7);

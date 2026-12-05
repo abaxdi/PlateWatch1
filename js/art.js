@@ -613,14 +613,16 @@
     if (k === 2) { ell(c, cx, cy + b, T * .16, T * .12, '#7f8c8d'); poly(c, [cx - T * .04, cy - T * .12 + b, cx + T * .04, cy - T * .12 + b, cx, cy - T * .02 + b], '#7f8c8d'); }
     c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(cx + T * .2, cy - T * .2 + b, T * .04, 0, 7); c.fill();
   };
-  A.visitor = (c, v, x, y, T, t) => {
-    L = Math.max(1, T * .02); const s = T * .28, st = Math.sin(t * 9 + v.seed) * s * .2;
-    ellNo(c, x, y, s * .5, s * .15, 'rgba(0,0,0,.18)');
-    rr(c, x - s * .25 + st * .3, y - s * .7, s * .18, s * .7, 2, v.pants); rr(c, x + s * .07 - st * .3, y - s * .7, s * .18, s * .7, 2, v.pants);
-    rr(c, x - s * .35, y - s * 1.45, s * .7, s * .85, s * .25, v.shirt);
-    ell(c, x, y - s * 1.75, s * .32, s * .32, v.skin);
-    ellNo(c, x, y - s * 1.95, s * .33, s * .17, v.hair);
-    if (v.balloon) { c.strokeStyle = '#555'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + s * .35, y - s * 1.2); c.lineTo(x + s * .5, y - s * 2.6); c.stroke(); ell(c, x + s * .5, y - s * 2.9, s * .3, s * .36, v.balloon); }
+  A.visitor = (c, v, x, y, T, t) => { // chibi guest: big outlined head, short body, arm stubs, same ink as decor (c35 Art Style)
+    L = Math.min(2.2, Math.max(1.2, T * .03)); const s = T * .3, st = Math.sin(t * 9 + v.seed) * s * .18;
+    ellNo(c, x, y, s * .55, s * .16, 'rgba(0,0,0,.18)');
+    rr(c, x - s * .24 + st * .3, y - s * .45, s * .2, s * .45, s * .08, v.pants); rr(c, x + s * .04 - st * .3, y - s * .45, s * .2, s * .45, s * .08, v.pants);
+    rr(c, x - s * .48 - st * .2, y - s * 1.12, s * .16, s * .42, s * .08, v.shirt); rr(c, x + s * .32 + st * .2, y - s * 1.12, s * .16, s * .42, s * .08, v.shirt); // arm stubs
+    rr(c, x - s * .34, y - s * 1.2, s * .68, s * .8, s * .26, v.shirt);
+    ell(c, x, y - s * 1.62, s * .46, s * .44, v.skin);
+    c.save(); c.beginPath(); c.ellipse(x, y - s * 1.62, s * .46, s * .44, 0, 0, 7); c.clip(); ellNo(c, x, y - s * 1.98, s * .56, s * .42, v.hair); c.restore(); // hair cap
+    ellNo(c, x - s * .15, y - s * 1.56, s * .05, s * .06, '#2a1a12'); ellNo(c, x + s * .15, y - s * 1.56, s * .05, s * .06, '#2a1a12'); // eyes
+    if (v.balloon) { c.strokeStyle = '#555'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + s * .42, y - s * 1.0); c.lineTo(x + s * .55, y - s * 2.5); c.stroke(); ell(c, x + s * .55, y - s * 2.8, s * .3, s * .36, v.balloon); }
   };
   A.coin = (c, x, y, r) => {
     L = Math.max(1, r * .12);

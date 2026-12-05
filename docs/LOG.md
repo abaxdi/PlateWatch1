@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 35 — 2026-12-05 — short: chibi visitors, seamless placeholder ground
+- Picks (c34 Art Style #1/#2, Art #3): visitors are chibi guests (big outlined head with hair cap and eyes, short body, arm
+  stubs, decor-weight ink, drawn 5% larger); placeholder ground chunks use the grass tint with a 1px overlap (no seams);
+  playtest screenshots wait until no placeholder chunk is drawn.
+- Result: 18/18, 0 errors (see playtest).
+
 ## Cycle 34 — 2026-12-05 — council (workflow, 8 seats) + fixes
 - Council: Econ 6 · Loop 5 · Art 6 · FTUE 7 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c29 6.00).
 - Picks:
