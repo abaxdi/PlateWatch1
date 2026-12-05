@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 23 — 2026-12-05 — short cycle: coins fly to the HUD, two swim lanes
+- Picks (c22 backlog): [Art #2] collecting sends up to 4 coins per pen (12 per burst) flying from the bubble to the coin
+  pill, which bumps as they land; [Art #1] 3+ sea animals swim in two lanes (inner lane at half radius, opposite way).
+- Result: 20/20. fps .4 37 → 36; fps_z1 35 → 40; fps_z15 35 → 38. Slop unchanged (22/85/45 words; 3.5 toasts, 30 chars).
+- Reverts: none.
+
 ## Cycle 22 — 2026-12-05 — council (8 seats) + fixes: draw order, toasts, slop cuts, goals, sea/tank style
 - Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c18 6.13).
 - Picks:

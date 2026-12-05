@@ -9,8 +9,8 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (cycle 22) "Next: baby 1h20 · plot 5h" line + welcome-back toast — Loop #3
 - [high/S] (cycle 22) Job reward ≤ 50% of the cheapest open fixed goal; PITY 6 from L13; "Find 10 rares" → 8 — Advocate #2
 - [med/S] (cycle 22) Funded projects place a free themed decor piece — Advocate #3
-- [high/S] (cycle 22) Two-lane swim for 3+ big sea animals; size by tank depth — Art #1
-- [high/S] (cycle 22) Coin sprites fly to the coin pill on collect, pill bumps — Art #2
+- DONE c23: two swim lanes (size by depth still open) — Art #1
+- DONE c23: coins fly to the pill — Art #2
 - [med/S] (cycle 22) Visitors chibi (bigger head), outlined rainbow and lighthouse — Art Style #3
 - [low/S] (cycle 22) Expand sign clipped at screen edge on phones — FTUE #2
 - DONE c21: static ground layer cache (fps_z1 30 → 41)

@@ -42,7 +42,16 @@
   R.float = (wx, wy, text, color, icon, delay, big) => { const p = P(wx, wy); floatIso(p.x, p.y - 30, text, color, icon, delay, big); };
   // collect feedback: animals hop, the coin bubble pops into sparks
   R.collected = (o, coins, xp) => { const b = R.bubble(o.o); R.bump[o.o.id] = performance.now(); R.pops.push({ x: b.x, y: b.y, t0: performance.now() });
-    floatIso(b.x, b.y + 6, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) floatIso(b.x, b.y + 34, '+' + xp + ' XP', '#7fe3ff', null, 220); };
+    floatIso(b.x, b.y + 6, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) floatIso(b.x, b.y + 34, '+' + xp + ' XP', '#7fe3ff', null, 220);
+    R.flyCoins((b.x - R.cam.x) * R.cam.z, (b.y - R.cam.y) * R.cam.z, coins > 0 ? 4 : 0); };
+  // collect payoff: a few coins fly from the bubble to the coin pill, which bumps when they land (c22 Art #2). Capped per burst.
+  R.flyCoins = (sx, sy, n) => { const pill = document.getElementById('coinPill'); if (!pill || !n) return; const now = performance.now();
+    if (now - (R.flyT || 0) > 400) { R.flyT = now; R.flyN = 0; } const k = Math.min(n, 12 - R.flyN); if (k <= 0) return; R.flyN += k;
+    const r = pill.getBoundingClientRect(), tx = r.left + 18, ty = r.top + r.height / 2, cv = document.getElementById('world').getBoundingClientRect();
+    for (let i = 0; i < k; i++) { const el = document.createElement('div'); el.className = 'flycoin'; const x0 = cv.left + sx + (Math.random() - .5) * 24, y0 = cv.top + sy + (Math.random() - .5) * 16;
+      el.style.left = x0 + 'px'; el.style.top = y0 + 'px'; document.body.appendChild(el);
+      const a = el.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${(tx - x0) * .45}px,${(ty - y0) * .45 - 60}px) scale(1.15)`, offset: .45 }, { transform: `translate(${tx - x0}px,${ty - y0}px) scale(.7)` }], { duration: 520, delay: i * 45, easing: 'ease-in', fill: 'forwards' });
+      a.onfinish = () => { el.remove(); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }; } };
 
   /* ---------- visitors ---------- */
   const SHIRTS = ['#e74c3c', '#3498db', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22', '#ff6fa7'];
@@ -378,8 +387,9 @@
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;
         if (oc) { // sea animals swim one loop around their tank, spaced evenly, each facing the way it swims
-          const th = t * .12 + i / nn * Math.PI * 2, jr = 1 + ((seed % 7) - 3) * .02, rx = (o.w * T / 2 - T * .55) * jr, ry = (o.h * T / 2 - T * .55) * jr;
-          gx = (o.x + o.w / 2) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2) * T + Math.sin(th) * ry; svx = -rx * Math.sin(th) - ry * Math.cos(th);
+          const inner = nn >= 3 && i % 2 === 1, lane = inner ? Math.floor(nn / 2) : Math.ceil(nn / 3 > 0 && nn >= 3 ? nn / 2 : nn), li = nn >= 3 ? Math.floor(i / 2) : i, dirS = inner ? -1 : 1; // 3+ animals: two lanes, the inner one swims the other way
+          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), rx = (o.w * T / 2 - T * .55) * jr, ry = (o.h * T / 2 - T * .55) * jr;
+          gx = (o.x + o.w / 2) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2) * T + Math.sin(th) * ry; svx = dirS * (-rx * Math.sin(th) - ry * Math.cos(th));
         }
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
