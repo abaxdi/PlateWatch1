@@ -554,7 +554,7 @@
     const ot = tko && !hitObj ? tko : Z.objectAt(gx, gy), o = ot && ot.k === 'hab' && hitObj && P((ot.x + ot.w / 2) * T, (ot.y + ot.h / 2) * T).y > up.q.y ? ot : hitObj || ot;
     if (o && o.k === 'hab') {
       if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
-      R.selected = o.o; Z.emit('ui:hab', o.o); return;
+      R.selected = o.o; R.bump[o.o.id] = performance.now(); /* c83 Art #2: the animal hops when its habitat is tapped */ Z.emit('ui:hab', o.o); return;
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }
     if (o && o.k === 'decor') { Z.emit('ui:decor', o.o); return; }

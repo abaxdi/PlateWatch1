@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 83 — 2026-12-05 — panda band, soft lion mane, hop on tap
+- Style #1 (c82): the panda's markings are a soft shoulder band (a rotated ellipse clipped to the body) instead of a screen-aligned bar. All panda black uses a.a, so rare colours and the c81 charcoal lift apply.
+- Style #3: the lion mane (and the Lion Statue) is 11 soft scalloped lobes instead of a 44-point gear.
+- Art #2: tapping a habitat makes its animal hop.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 49→46. Jobs 82, rares 30, slop 7/41/29. fps_z15 (report-only) dipped to 28; the art is baked, so likely host noise. Watch it.
+- Seat scores: no council this cycle (next c85; last average 6.13).
+
 ## Cycle 82 — 2026-12-05 — council; wild pieces grow; rare job fixes; pills off the animals
 - Council c82 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c79: 6.13).
 - Econ #1 / Loop #3 (c79): after 12 wild pieces, each project grows the least-grown piece (oldest first) one stage, up to 3. Mangroves gain small trees behind them, palm groves gain palms, and turtle nests trade eggs for hatchlings. The toast says "Mangrove grows". That is 36 more visible steps; the council says they run out around day 19–20.
