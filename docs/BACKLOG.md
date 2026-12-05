@@ -2,12 +2,25 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [watch] (c85) whale_h 150 at the lower bound; jobs_done 62 after the named star job
+- [high/M] (c88 Econ #1 / c76 / c70) Stars in instalments ("Chip in" on the named star); 21-day peak 17.4M and 43% no-progress on days 14–21
+- [med/S] (c88 Econ #2 / Loop #3 / c79 / c73) Late goals pay max(listed, .5 × a collect round); add 230/250 stars and Fund 40
+- [med/S] (c88 Econ #3) sweep.mjs prints noprog15-21 and zerospend15-21; xpCap 9e6 is safe (sweep: L25 unchanged)
+- [high/M] (c88 Loop #2 / c85) Pizzly and Geep late crossbreeds
+- [med/S] (c88 Art #2 / c70) Tank ×N badge drawn on the tank rim near the animal, sorted above the pen in front
+- [med/S] (c88 Art #3) Collect floats start above the selected-pen timer pill
+- [med/S] (c88 FTUE #2 / c85) A goal route to the shop dims the other Buy buttons
+- [med/S] (c88 FTUE #3 / c82) Expand goal on phones: keep the zoo in view
+- [med/S] (c88 Advocate #1) Rare hunt: keep the last parent pair picked after a claim; a missed roll refunds more
+- [med/S] (c88 Advocate #2 / c82) Plot goals L18–23 only when land is short
+- [med/S] (c88 Advocate #3 / c85) Appeal cap grows with level
+- [med/S] (c88 Style #2 / c67) One ink weight: cap the outline at ~2px for big species
+- [med/S] (c88 Slop #1) Nursery picker: Start breeding above the fold; drop the repeated name and rule line once a pair is picked
+- [med/S] (c88 Slop #2) Decor tab: only the next locked item; capped items last
+- [med/S] (c88 Slop #3) Star goals in one sentence shape
 - [high/S] (c85 Econ #1b) Stars give .14 XP per coin from L19 so a visible ★ beats a project
 - [med/S] (c85 Econ #2) Every 5th fund drops a gift decor piece (Lighthouse → Flower Arch → Golden Elephant) into inventory
 - [high/S] (c85 Loop #1) Two late crossbreeds as data (Pizzly L24, Geep L26) with goals, family goals, a level gate in canBreed
 - [med/S] (c85 Loop #3) Report-only milestone_sessions_d10_14_pct; one rare reveal per claim tap
-- [med/S] (c85 Art #1) Coin bubble covers the ×N badge on short animals: offset the bubble or the badge
 - [med/S] (c85 FTUE #1) Phone: the top goal card should be doable now
 - [med/S] (c85 FTUE #2) A goal route to an unaffordable card dims the other Buy buttons
 - [med/S] (c85 FTUE #3) Phone: the Expand sign is half off-screen; clamp it or hide it under the goal cards
@@ -17,7 +30,6 @@ Format: [impact/effort] item — source/evidence
 - [high/M] (c85 Style #1 / c45) Land quads in 3/4 iso view instead of flat side profile
 - [med/S] (c85 Slop #1) New-zoo Menu: hide the empty stat row, the rare header with nothing under it, and the hint line
 - [med/S] (c85 Slop #2) Rare pen: title by species; "+50%" shows the real share
-- [med/S] (c85 Slop #3) Disabled star and Add buttons say "Need N more"
 - [high/S] (c82 Econ #1) Bot saves for stars late; late_unspent minus the cheapest next star; no_progress_d15_21 report-only
 - [med/S] (c82 Econ #2) After all wild pieces are at stage 3: sea-edge coral/kelp pieces (12 more, 3 stages)
 - [med/S] (c82 Econ #3) xpCap 9e6 together with L30 ★8 for mid animals (sweep: 14-day unchanged)

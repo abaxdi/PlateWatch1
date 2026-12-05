@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 88 — 2026-12-05 — council; star job fixes and progress bar; shoal and tint fixed; all 36 rares
+- Council c88 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c85: 6.13).
+- QA #1: tapping a star job that names a crossbreed pen (Liger, Zonkey, Wholphin) opens it. Before, nothing happened.
+- QA #2: when the star job re-picks, the reward follows the new pen (pay() runs again).
+- QA #3: the star job remembers the pen id. A sold and rebuilt pen counts as a new pen and the job re-picks.
+- Loop #1: while saving, the star job card shows coins against the star cost (e.g. "1.2M/4.1M"). The bot buys the named star once it can pay the full price (it used to need 80%).
+- Style #1 / c87 regression: the underwater tint is lighter (.26, was .5), so sharks, dolphins and the whale keep their colour and form.
+- Art #1 / Style #3 / c86 regression: the next plot is shallow turquoise water over a two-tone sand bank (smaller corners, no pale rim). It no longer looks like a frosted-glass panel.
+- FTUE #1: "Build a Penguin habitat" is gated at L3 (when Penguin unlocks), so L2 shows the buyable Goat goal.
+- Done before the council: the coin bubble stays at least 40 px above the animal's feet, clear of the ×N badge (c85 Art #1). Disabled Add and star buttons say "Need N more" (c85 Slop #3).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 48→49, fps_z15 42→36. Rares 29→36 (all found), jobs 62→63, whale_h 150→153, no-progress after day 3 5%, late_unspent 1.39M. Slop 7/41/29.
+
 ## Cycle 87 — 2026-12-05 — sea animals swim in the water, not as ghosts
 - Art #3 / Style #2 (c85, re-raised since c53/c73/c79): below the waterline a sea animal is the full inked sprite tinted by the water (source-atop rgba(28,110,170,.5)). Before, it was a half-opacity ghost with faint ink. The pale white "wake" ellipse under every seal, turtle, dolphin, shark and whale is removed. The waterline ripples are two short soft arcs instead of a long white streak.
 - Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 41→48, fps_z15 42. Jobs 62, rares 29, slop 7/41/29 (unchanged).

@@ -355,7 +355,7 @@
     const n = C.chunk, signs = [];
     for (const key of [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built)
       const [cx, cy] = key.split(',').map(Number);
-      if (!Z.S.land) { const x0 = cx * n * T + 8, y0 = cy * n * T + 8, wq = n * T - 16, rr0 = T * .9; /* c86 Style #3: a soft sand shoal under the water, not a dashed wireframe */ c.fillStyle = 'rgba(244,222,160,.26)'; c.beginPath(); c.roundRect(x0, y0, wq, wq, rr0); c.fill(); c.fillStyle = 'rgba(250,234,186,.22)'; c.beginPath(); c.roundRect(x0 + T * .6, y0 + T * .6, wq - T * 1.2, wq - T * 1.2, rr0); c.fill(); c.strokeStyle = 'rgba(255,248,220,.5)'; c.lineWidth = 3; c.beginPath(); c.roundRect(x0, y0, wq, wq, rr0); c.stroke(); }
+      if (!Z.S.land) { const x0 = cx * n * T + 10, y0 = cy * n * T + 10, wq = n * T - 20; /* c88 Art #1 / Style #3: shallow turquoise water over a sand bank, not a frosted panel */ c.fillStyle = 'rgba(110,214,214,.42)'; c.beginPath(); c.roundRect(x0, y0, wq, wq, T * .45); c.fill(); c.fillStyle = 'rgba(232,214,150,.55)'; c.beginPath(); c.roundRect(x0 + T * .7, y0 + T * .7, wq - T * 1.4, wq - T * 1.4, T * .4); c.fill(); c.fillStyle = 'rgba(244,230,180,.45)'; c.beginPath(); c.roundRect(x0 + T * 1.3, y0 + T * 1.3, wq - T * 2.6, wq - T * 2.6, T * .35); c.fill(); }
       signs.push([cx, cy]);
     }
     const PL = R.placing; let okp = false;
