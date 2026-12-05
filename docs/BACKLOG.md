@@ -12,8 +12,8 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c45 Art #2) One combined "★5 ×4" pill, scaled, hidden below zoom .5
 - [med/S] (c45 Art #3) Floats stack: count live floats within 70×60 px
 - [med/S] (c45 Advocate #3) "Breed again" after a claim; picker sorted by missing rare with "✨ in N"
-- [med/S] (c45 Slop #2) Hybrid cards only after the Nursery; drop "Nursery secret ·"; Nursery list "Liger · two big cats"
-- [med/S] (c45 Slop #3) Shop meta "+6 · 30s · +N XP"; Title Case species names
+- DONE c48 Hybrid cards only after the Nursery; drop "Nursery secret ·"; Nursery list "Liger · two big cats"
+- DONE c48 Shop meta "+6 · 30s · +N XP"; Title Case species names
 - [med/S] (c45 FTUE #3) Coin bubble above the animal sprite, hit box moved too
 - [med/S] (c45 Style #3) Wild land: low-frequency noise groves and open meadow
 - DONE c46 (1 seed) late_unspent minus the next save-up target, max over 3 seeds; then retry priceMult

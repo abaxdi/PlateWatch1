@@ -92,14 +92,14 @@
         const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
-          <div class="meta">${fmt(p.inc)} / ${dur(p.cyc)} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
+          <div class="meta">+${fmt(p.inc)} · ${dur(p.cyc)} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
           <div class="price">${coinIc}${fmt(cost)}</div>
           ${lock ? '' : `<button class="act" data-buy-sp="${p.id}" ${poor || maxed ? 'disabled' : ''}>${maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
       }).join('');
       if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
       if (built) cards += `<div class="card more" data-menu="1"><b>${built} built</b><div class="meta">in your Album</div></div>`;
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
-      if (hy.length) cards += hy.map(p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? 'Crossbreed ' + esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : 'Nursery secret · ' + esc(h.hint)}</div></div>`; }).join('');
+      if (hy.length && s.builds.some(b => b.t === 'nursery')) cards += hy.map(/* c48 Slop #2: crossbreed teasers only once there is a Nursery */p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? 'Crossbreed ' + esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : esc(h.hint)}</div></div>`; }).join('');
     }
     if (shopTab === 'decor') cards = Z.DECOR.map(d => {
       const lock = d.lvl > s.lvl, poor = d.cost > s.coins || (d.gems || 0) > s.gems;
@@ -209,11 +209,11 @@
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
-      body = `<p>Same kind: coins + rare-colour chance. Two kinds: crossbreed.</p>
+      body = `<p>Same kind: rare chance · two kinds: crossbreed</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
         ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p>Makes a <b>${esc(Z.SP[res].name)}</b> in ${dur(Z.breedTime(res))} for ${fmt(Z.breedCost(res))} coins.</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'guaranteed on the next baby' : '1 in 12 chance, sure within ' + k + ' babies'}.</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
         <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>
-        <h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '??? + ??? → ??? <small>(hint: ' + esc(h.hint) + ')</small>').join('<br>')}</p>
+        <h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '<b>' + esc(Z.SP[h.r].name) + '</b> <small>· ' + esc(h.hint) + '</small>').join('<br>')}</p>
         <div class="row"><button class="go" data-breed="${n.id}" ${bsel.length === 2 && !err ? '' : 'disabled'}>Start breeding</button></div>`;
     }
     open(`<h2>Nursery</h2>${body}<div class="row"><button class="ghost" data-move="build:${n.id}">Move</button></div>`, () => nursery(n));

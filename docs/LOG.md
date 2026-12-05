@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 48 — 2026-12-05 — one way to say things (Slop #2, #3)
+- Crossbreed teasers appear in the shop only once a Nursery exists, and say just the hint ("two big cats"; "Nursery secret ·"
+  dropped, the badge already says Nursery). The Nursery list shows "Liger · two big cats" instead of "??? + ??? → ??? (hint:
+  …)", and its intro is "Same kind: rare chance · two kinds: crossbreed".
+- Shop cards use the panel's format: "+6 · 30s · +6 XP" (was "6 / 30s · +6 XP").
+- Title Case for every species and decor name (Polar Bear, Blue Whale, Snow Leopard, Sea Otter, Sea Turtle, Brown Bear,
+  Flower Bed, Oak Tree, Lamp Post, Round Bush, Palm Tree, Lion Statue, Flower Arch, Rainbow Arch, Golden Elephant), matching
+  the rare names.
+- Result: 18/18, no errors. slop_words_shop 88 → 68; start 22, panel 44. Other metrics as c47; fps .4 56, fps_z1 41.
+
 ## Cycle 47 — 2026-12-05 — glass tanks and a helpful expand panel
 - Style #2 (rest): tank back walls are outlined glass panes (alpha .34) with two glints and a stone coping at the water line
   in the paving stone; tank floors get sandy patches and two outlined rocks.
