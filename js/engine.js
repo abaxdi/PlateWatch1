@@ -149,14 +149,15 @@
   };
   // c72 Loop #2: a daily Spotlight species from L18: its first collect of the day pays ×3, and a same-kind baby that day counts double toward its rare. No streaks, nothing lost by skipping.
   Z.day = () => Math.floor(Z.now() / 86400e3);
-  Z.spotlight = (s = Z.S) => { if (s.lvl < 18) return null; const own = [...new Set(s.habs.map(h => h.sp))].filter(k => !Z.SP[k].hybrid).sort(); if (!own.length) return null; const d = Z.day(); return own[((d * 2654435761) >>> 0) % own.length]; };
+  Z.spotlight = (s = Z.S) => { if (s.lvl < 18) return null; const d = Z.day(); if (s.stats.spotPick && s.stats.spotPick.d === d && s.habs.some(h => h.sp === s.stats.spotPick.sp)) return s.stats.spotPick.sp; const own = [...new Set(s.habs.map(h => h.sp))].filter(k => !Z.SP[k].hybrid).sort(), hunt = own.filter(k => Z.RARE[k] && !(s.rares || []).includes(k) && Z.count(s, k) >= 2), pool = hunt.length ? hunt : own; if (!pool.length) return null; const sp = pool[((d * 2654435761) >>> 0) % pool.length]; s.stats.spotPick = { d, sp }; return sp; }; /* c73: fixed for the day (QA #1); prefers a pair still missing its rare (Loop #1) */
+  Z.spotBonus = h => { const s = Z.S, p = Z.SP[h.sp], one = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)); return Math.max(one * 3, Math.round(zooIncome(s) * .25 / 100) * 100); }; // c73 Loop #2: worth a tap for any species
   Z.spotOpen = (s = Z.S) => !!Z.spotlight(s) && s.stats.spotDay !== Z.day();
   Z.collect = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
     const spot = h.sp === Z.spotlight(s) && s.stats.spotDay !== Z.day(); if (spot) s.stats.spotDay = Z.day();
-    const coins = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h) * (spot ? 3 : 1)), xp = p.xp * h.n;
+    const coins = spot ? Z.spotBonus(h) : Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
@@ -171,7 +172,7 @@
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
-  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) : 0); /* c51: ★8 at L25, ★9 at L27 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 + (Z.S && Z.S.lvl >= 28 ? 1 : 0) : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) + (Z.S ? (Z.S.lvl >= 28) + (Z.S.lvl >= 30) : 0) : top; }; /* c64 Econ #1: early animals get stars again at L28/L30 */ // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) : 0); /* c51: ★8 at L25, ★9 at L27 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 + (Z.S && Z.S.lvl >= 28 ? 1 : 0) : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) + (Z.S ? (Z.S.lvl >= 26) + (Z.S.lvl >= 29) : 0) : top; }; /* c73 Econ #2: mid-tier stars at L26/L29 */ /* c64 Econ #1: early animals get stars again at L28/L30 */ // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
   Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat

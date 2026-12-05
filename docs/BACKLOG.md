@@ -2,7 +2,17 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [watch] (c72) rares 26 → 20 with the Spotlight: check next run
+- [high/S] (c73 Econ #1 / c70 / c58) No plot buys (sign, goals) once every species is owned and a 4×4 still fits
+- [med/S] (c73 Econ #3) 21-day pass + peak_coins_d15_21 target ≤ 2M
+- [med/S] (c73 Loop #3) Late goals pay one round of zoo income (not flat 100k)
+- [med/S] (c73 Art #2) "Built!" float readable over the scrim (screen-space or darker stroke)
+- [med/S] (c73 Art #3 / Style #1) Tank fins: scale sea animals .22 → .18 or clip tighter; opaque body under water
+- [med/S] (c73 Style #2) Statue and gold elephant plinths as iso boxes; baked statue sprite
+- [med/S] (c73 Style #3) Paving: varied stone sizes, warmer tone
+- [med/S] (c73 Advocate #1) Habitat Sell less prominent (inside a "…" or Move-only), warn about stars/rares lost
+- [med/S] (c73 Advocate #3) Nursery picker marks pairs still missing a rare
+- [watch] (c73) whale_h 150 at the lower bound this seed
+- DONE c73 (rares 30) watch: rares 26 → 20 with the Spotlight
 - [high/M] (c70 Econ #1 / c34) Stars in instalments ("Chip in"); hide plot buys once land is plentiful and every species owned
 - [high/S] (c70 Econ #2 / c64) 21-day pass in playtest; no_progress_d18_21 target ≤ 50 (now 67% at d18–21)
 - [med/S] (c70 Econ #3) From L24 small-species pity 12 → 16 so the hunt spans week 3

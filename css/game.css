@@ -147,3 +147,4 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 .album button.chip { font: inherit; cursor: pointer; } .album .chip small { color: #a8946f; font-weight: 600; margin-left: 2px; } /* c62 */
 @media (max-width: 600px) { .panel.shop { min-height: 62vh; } } /* c64 FTUE #3: shop tabs stay put */
 .spot { position: absolute; right: max(10px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 58px); color: #8a5a00; background: #fff4c2; border: 2px solid #e9b300; font-weight: 700; } /* c72 Spotlight chip, under the heart */
+#spotBtn[hidden] { display: none; } /* c73: .pill's display overrode hidden (empty chip on every screen) */

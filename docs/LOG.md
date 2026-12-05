@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 73 — 2026-12-05 — council + fixes: no empty HUD pill, no dev comment in the Album, steady Spotlight that counts
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 5 → avg 6.00 (c70 6.13).
+- Bugs I shipped and fixed:
+  - c72: `.pill { display:flex }` overrode `hidden`, so an empty gold pill sat under the heart on every screen (Art #1,
+    FTUE #1, Slop #2). `#spotBtn[hidden] { display:none }`.
+  - c70: a `/* … */` comment inside a template literal rendered as text on every missing-rare Album chip (Slop #1).
+  - c72: the Spotlight changed during the day whenever a species was bought (QA #1); it is now fixed per day in
+    stats.spotPick.
+  - c70: star-goal taps could open a pen whose cap is below the goal (QA #2); only pens that can reach N now.
+  - c70: after an adaptive-resolution undo the try flag stayed set and refit every 3 s (QA #3).
+- Loop #1/#2: the Spotlight prefers a species that has a pair and is still missing its rare, and pays max(×3 collect, 25% of
+  one round of zoo income); the chip shows the amount ("★ Seal · +1.2M").
+- Slop #3: the habitat hint drops "rare: 1 in 12" like the Album. FTUE #3: a tap anywhere on a shop card buys.
+- Econ #2: mid-tier ★7/★8 at L26/L29 (was L28/L30), listed as level extras.
+- Result: 18/18, no errors, 11/11 smoke. Rares 20 → 30; jobs 58 → 80; no-progress 14 → 0%; g32 (3-star whale) done at 300h;
+  whale 159 → 150h (at the bound; c67 seed 777 gave 168h); L25; unspent 1.24 → 1.43M; fps .4 59, fps_z1 40. Slop 22/56/44.
+
 ## Cycle 72 — 2026-12-05 — a daily Spotlight animal
 - Loop #2 (c52/c70): from L18, each calendar day picks one owned species (hash of the day). Its first collect that day pays
   ×3, and a same-kind baby of it that day counts double toward its rare pity. A gold HUD chip under the heart reads
