@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 50 — 2026-12-05 — big animals stay in their pens; late stars a bit cheaper
+- Art #1: land animal size caps tightened (pen term .24 → .21, max 1.9 → 1.6, species term 1.45 → 1.35 × real); the small-
+  species floor stays. Bears, rhinos and elephants now stand inside their fences; only the giraffe's neck rises above.
+- Econ #3: stars on lvl ≥ 21 species cost ×.85. At ×.72 (the council's number) final_level went to 26 (limit 25), though the
+  3-star whale goal was done at 300h; at ×.85 it is L25 at 297h and the whale goal is still not done by day 14.
+- Result: 18/18, no errors. Unspent 1.34 → 1.29M; rares 25 → 23; jobs 92 → 95; whale 156h; fps .4 59, fps_z1 37. Slop 22/68/44.
+
 ## Cycle 49 — 2026-12-05 — council + fixes: whale goal level, decor ghost, owned crossbreeds, quieter text and badges, Collect all job
 - Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c45 6.00).
 - Built (all S):
