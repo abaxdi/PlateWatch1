@@ -2,12 +2,12 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/S] (c55 perf) fps_z1 drifted 44 (c43) → 34–38; layer test: "no decor + props" +16 fps, single decor types ±3: profile props/decor per frame, cache more
+- DONE c56 (finding: headless raster, JS ~3 ms) fps_z1 drifted 44 (c43) → 34–38; layer test: "no decor + props" +16 fps, single decor types ±3: profile props/decor per frame, cache more
 - [med/S] (c55 Econ #2) ★6+ adds +.5 each (not +.25); star XP .15/coin from ★6
 - [med/S] (c55 Loop #3) From L18 fill the job slot with a Nursery job while a nest is free and work remains
-- [med/S] (c55 Art #1) Idle beats: every 4–7 s one on-screen animal hops, turns, ♥ float
+- DONE c56 Idle beats: every 4–7 s one on-screen animal hops, turns, ♥ float
 - [med/M] (c55 Art #2) Planters as iso boxes joining neighbours (hedge rows)
-- [med/S] (c55 Art #3 / c45 FTUE #3) Coin bubble above the sprite top (cache sprite top per hab)
+- DONE c56 Coin bubble above the sprite top (cache sprite top per hab)
 - [med/S] (c55 Advocate #3) Job XP shown as share of level, not "+360k XP"
 - [med/S] (c55 FTUE #1) Phone: show the first affordable goal on top
 - [med/S] (c55 Slop #2/#3) Rare-chance wording one way; wild projects one verb ("Fund"), toast not repeating the row
@@ -47,7 +47,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c45 Advocate #3) "Breed again" after a claim; picker sorted by missing rare with "✨ in N"
 - DONE c48 Hybrid cards only after the Nursery; drop "Nursery secret ·"; Nursery list "Liger · two big cats"
 - DONE c48 Shop meta "+6 · 30s · +N XP"; Title Case species names
-- [med/S] (c45 FTUE #3) Coin bubble above the animal sprite, hit box moved too
+- DONE c56 Coin bubble above the animal sprite, hit box moved too
 - [med/S] (c45 Style #3) Wild land: low-frequency noise groves and open meadow
 - DONE c46 (1 seed) late_unspent minus the next save-up target, max over 3 seeds; then retry priceMult
 - [low/S] (c45 QA extra) habPanel: Move in when a stored baby exists

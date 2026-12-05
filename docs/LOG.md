@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 56 — 2026-12-05 — perf finding; idle beats; coin bubble above the animal
+- Perf (c55 item): a CPU profile of steady frames at zoom 1 shows 81% "(program)" (main thread idle) and ~3 ms of JS per
+  frame (animal sprites 1.9 ms, all decor/props/guests < 1 ms). The ~37 fps limit here is headless software raster (no GPU),
+  not game code; the "no decor" layer test cut pixels, not JS. No code change; fps targets keep passing.
+- Art #1: an idle beat every 4–7 s: one land animal hops, turns round for 2 s and a ♥ floats up (render only, no engine).
+- Art #3 / FTUE #3: the coin bubble sits above the drawn animal's head (sprite top cached per habitat while drawing); tap
+  testing uses the same point, so the hit box moved too.
+- Result: 18/18, no errors, 11/11 smoke; metrics as c55 (rares 27, no-progress 28%, fps .4 58, fps_z1 37). Slop 22/68/44.
+
 ## Cycle 55 — 2026-12-05 — council + fixes: rare job pays at once, nests in rising order, family goals, visible pen glow
 - Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c52 6.00).
 - Built:

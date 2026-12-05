@@ -34,7 +34,7 @@
   R.toWorld = (sx, sy) => { const i = toIso(sx, sy); return unP(i.x, i.y); };
   R.toScreen = (wx, wy) => { const p = P(wx, wy); return { x: (p.x - R.cam.x) * R.cam.z, y: (p.y - R.cam.y) * R.cam.z }; };
   // where a pen's coin bubble sits (iso px): above the pen's back corner
-  R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); return { x: q.x, y: q.y - K2 * (p.w + p.h) * T / 2 - 8 }; };
+  R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); const y0 = q.y - K2 * (p.w + p.h) * T / 2 - 8, top = R.top && R.top[h.id]; return { x: q.x, y: top != null ? Math.min(y0, top - 16) : y0 }; };
 
   const floatIso = (x, y, text, color, icon, delay, big) => { const t0 = performance.now() + (delay || 0); // floats near each other stack 28px apart
     const n = R.fx.filter(f => Math.abs(f.t0 - t0) < 500 && Math.abs(f.wx - x) < 40 && Math.abs(f.wy0 - y) < 40).length;
@@ -305,6 +305,7 @@
     paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
+    { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs.filter(o => Z.SP[o.o.sp].zone !== 'ocean'), pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; R.flip[pk.o.id] = n2 + 2000; const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */
     // ---- static ground layer, cached as one screen image until the camera or the zoo changes (c21 perf: pixel fill dominated) ----
     { const sig = [R.cam.x, R.cam.y, z, W, H, dpr, Z.S.chunks.length, Z.S.land ? Z.S.land.key : '', Z.S.habs.length, Z.S.decor.length, Z.S.builds.length, Z.objects().reduce((a, o) => (a * 31 + o.x * 97 + o.y * 13 + o.w + (o.o.id || 0)) % 1e9, 7), Z.S.habs.reduce((a, h) => a + (h.stars || 0), 0)].join('|');
       const cvW = c.canvas.width, cvH = c.canvas.height;
@@ -410,8 +411,9 @@
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
         const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
+        if (!oc) (R.top || (R.top = {}))[o.o.id] = ay - sizeA * 1.45; /* c56: sprite top, so the coin bubble sits above the head */
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
-        const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = (oc ? svx : vx) >= 0 ? 1 : -1;
+        const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = ((oc ? svx : vx) >= 0 ? 1 : -1) * ((R.flip && R.flip[o.o.id] || 0) > performance.now() ? -1 : 1);
         const live = !oc && hop > 0 /* c55: a selected animal keeps its baked bold look */ /* c45 QA #1: tank animals always use the baked sprite (it carries the waterline) */ /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
