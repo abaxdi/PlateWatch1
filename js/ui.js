@@ -127,15 +127,15 @@
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(Z.bdCost(p)) }); return showPlace(); }
-    if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else toast(Z.SP[h.sp].name + ' ★' + r.stars + ' · +25% coins', 'gold'); return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
-    if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); else toast('Animal added', 'good'); return sheetRefresh && sheetRefresh(); }
+    if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T, '★' + r.stars, '#ffd23f', null, 0, true); } /* c52 Slop #1: the panel already shows it */ return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
+    if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }
     if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to sell'; return; } const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + (r.gems ? r.gems + ' gems' + (r.coins ? ' + ' : '') : '') + (r.coins || !r.gems ? fmt(r.coins) + ' coins' : ''), 'gold'); else toast(r.err, 'bad'); return close(); }
-    if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) { const [cx, cy] = r.key.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } if (r.ok) toast('Builders started: new land in ' + dur(Z.chunkInfo().time > 0 ? Math.ceil(Z.landLeft() / 1000) : 0), 'good'); else toast(r.err, 'bad'); return; }
+    if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) { const [cx, cy] = r.key.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } if (r.ok) toast('Plot ready in ' + dur(Z.chunkInfo().time > 0 ? Math.ceil(Z.landLeft() / 1000) : 0), 'good'); else toast(r.err, 'bad'); return; }
     if (d.rushLand) { const r = Z.rushLand(); if (!r.ok) toast(r.err, 'bad'); else close(); return; }
     if (d.pick) { breedPick(d.pick); return; }
-    if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else { toast('Breeding started', 'good'); bsel = []; } return sheetRefresh && sheetRefresh(); }
+    if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else bsel = []; return sheetRefresh && sheetRefresh(); }
     if (d.rushBreed) { const r = Z.rushBreed(+d.rushBreed); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.claim) { const r = Z.claimBaby(+d.claim); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.reset) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again: erase everything'; return; } Z.reset(); R.visitors = []; close(); toast('New zoo started', 'good'); return; }
@@ -162,7 +162,7 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x, y: P.y }); if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x + P.w / 2, y: P.y + P.h / 2 }); /* c52 QA #3: anchor at the centre */ if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
@@ -236,8 +236,8 @@
     if (s.land) return open(`<h2>Builders at work</h2><p>Ready in <b data-left-land="1">${time(left)}</b></p>
       <div class="meter"><i data-meter-land="1" style="width:${Math.max(0, Math.min(1, 1 - left / s.land.dur)) * 100}%"></i></div>
       ${s.gems >= Z.rushCost(left) ? `<div class="row"><button class="act" data-rush-land="1">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) === 1 ? '' : 's'}</button></div>` : ''}`, chunkPanel);
-    if (!nk) return open('<h2>Your island is complete</h2><p>Every plot of land is yours.</p>');
-    open(`<h2>Expand your island</h2><p>+25 tiles · <b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
+    if (!nk) return open('<h2>Your island is complete</h2><p>Every plot is yours.</p>');
+    open(`<h2>Expand your island</h2><p><b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
       <div class="row"><button class="act" data-chunk="${nk}" ${info.cost > s.coins ? 'disabled' : ''}>${info.cost > s.coins ? 'Need ' + fmt(info.cost - s.coins) + ' more' : 'Expand · ' + fmt(info.cost)}</button>${info.cost > s.coins ? (() => { const pay = h => Math.round(Z.SP[h.sp].inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), rd = s.habs.filter(Z.habReady); return rd.length ? `<button class="go" data-collect-all="1">Collect all · +${fmt(rd.reduce((t, h) => t + pay(h), 0))}</button>` : `<small class="hint">Your animals earn ~${fmt(s.habs.reduce((t, h) => t + pay(h) / Z.SP[h.sp].cyc * 60, 0))} a minute</small>`; })() : ''}</div>`, chunkPanel); /* c47 FTUE #1: say where the coins come from */
   }
   function menu() {
@@ -295,7 +295,7 @@
     if (t === 'ui:build') { bsel = []; nursery(d); }
     if (t === 'ui:decor') decorPanel(d);
     if (t === 'ui:chunk') { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); if (k) { const [cx, cy] = k.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } chunkPanel(); }
-    if (t === 'expand') toast('New land is ready', 'good', 'land');
+    if (t === 'expand') toast('New plot ready', 'good', 'land');
     if (t === 'levelup') {
       pendingLvl = pendingLvl ? { lvl: d.lvl, gems: pendingLvl.gems + d.gems, unlocks: pendingLvl.unlocks.concat(d.unlocks) } : { lvl: d.lvl, gems: d.gems, unlocks: d.unlocks.slice() };
       setTimeout(flushLevel, 0);
@@ -345,7 +345,7 @@
     else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
     else if (/level/.test(txt) && Z.S.habs.some(h => h.n < Z.habCap(h))) { // fill a pen with room first: same XP, no one-animal pens (c18 FTUE)
       const h = Z.S.habs.filter(h => h.n < Z.habCap(h)).sort((a, b) => Z.SP[a.sp].cost - Z.SP[b.sp].cost)[0], ps = Z.SP[h.sp]; // even when it can't be paid yet: its button says how much more
-      R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); toast('Buying gives XP', 'good'); }
+      R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-add]:not([disabled])') || $('#sheetBody [data-upgrade]:not([disabled])'); if (b) b.classList.add('pulse'); toast('Buying gives XP', 'good'); } /* c52 FTUE #1: pulse what can be bought */
     else if (/level|different animals|every animal/.test(txt)) { shop('land'); // pulse the cheapest thing you can buy: buying gives XP
       const b = [...$('#sheetBody').querySelectorAll('[data-buy-sp]:not([disabled])')].sort((a, c) => Z.habCost(a.dataset.buySp) - Z.habCost(c.dataset.buySp))[0];
       if (b) { b.closest('.card').classList.add('pulse'); b.scrollIntoView({ block: 'nearest' }); } if (!b && /level/.test(txt)) { const hs = Z.S.habs.filter(h => (h.stars || 0) < Z.maxStars(h) && Z.upgradeCost(h) <= Z.S.coins).sort((a, c) => Z.upgradeCost(a) - Z.upgradeCost(c))[0]; // nothing new to buy: a star gives XP too

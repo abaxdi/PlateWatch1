@@ -19,7 +19,7 @@ window.Z = window.Z || {};
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
     landBase: 300, landGrowth: 1.35, landCap: 1500000 /* c49 Econ #2 (sweep: peak10-14 1.87 → 1.46M, whale unchanged) */, fundXp: .6, starBaseTop: 1.75, xpCap: 1.2e7, xpLate: 1.25, priceMult: 1, babyXp: 1.5 /* c42: babies join habitats far more now (4 per habitat, extra nests) */, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
-    jobW: { litter: .1, collect: .5, collectall: .5, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
+    jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
   Z.LVL_EXTRA = { 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3'], 21: ['★7'], 25: ['★8'], 26: ['Nursery 4'], 27: ['★9'] }; // c51 Econ #1: late levels unlock something (shown on level-up)
@@ -145,7 +145,7 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 5000000], [26, 12000000]], desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (8M) */,
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 5000000], [26, 4000000]] /* c52 Econ #2: nest 4 bought on its unlock day */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (8M) */,
   ];
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;
@@ -211,7 +211,7 @@ window.Z = window.Z || {};
     { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', text: 'Build a Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
-    { id: 'g16', text: 'Own 8 plots of land', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
+    { id: 'g16', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
     { id: 'g17', text: 'Build a Seal tank', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
     { id: 'g18', text: 'Build an Elephant habitat', chk: s => Z.count(s, 'elephant') >= 1, r: { coins: 4000, gems: 2 } },
     { id: 'g19', text: 'Build a Dolphin tank', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
@@ -230,6 +230,9 @@ window.Z = window.Z || {};
     { id: 'g50', lvl: 12, after: 'g49', text: 'Collect 28 animals in your Album', chk: s => s.album.length >= 28, prog: s => [s.album.length, 28], r: { coins: 80000, gems: 8 } },
     { id: 'g30', lvl: 16, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
+    { id: 'g46a', lvl: 18, after: 'g16', text: 'Grow your island to 32 plots', chk: s => s.chunks.length >= 32, prog: s => [s.chunks.length, 32], r: { coins: 50000, gems: 4 } },
+    { id: 'g46b', lvl: 18, after: 'g46a', text: 'Grow your island to 36 plots', chk: s => s.chunks.length >= 36, prog: s => [s.chunks.length, 36], r: { coins: 60000, gems: 5 } },
+    { id: 'g31a', after: 'g31', text: 'Reach 32 habitat stars', chk: s => Z.totalStars(s) >= 32, prog: s => [Z.totalStars(s), 32], r: { coins: 60000, gems: 5 } },
     { id: 'g34', lvl: 18, text: 'Make a 3-star Orca tank', chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'orca') || {}).stars || 0), 3], r: { coins: 150000, gems: 5 } },
     { id: 'g36', after: 'g35', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
     { id: 'g43', after: 'g36', text: 'Find 8 rare colours', chk: s => (s.rares || []).length >= 8, prog: s => [(s.rares || []).length, 8], r: { coins: 300000, gems: 12 } },
@@ -239,10 +242,14 @@ window.Z = window.Z || {};
     { id: 'g44', after: 'g53', text: 'Find every rare colour', chk: s => (s.rares || []).length >= Object.keys(Z.RARE).length, prog: s => [(s.rares || []).length, Object.keys(Z.RARE).length], r: { coins: 600000, gems: 40 } }, /* c40 Loop #3: the rare chain never pays less for a harder step */
     { id: 'g39', lvl: 20, text: 'Fund your first wild project', chk: s => (s.stats.fund || 0) >= 1, r: { coins: 50000, gems: 3 } },
     { id: 'g40', lvl: 20, after: 'g39', text: 'Fund 3 wild projects', chk: s => (s.stats.fund || 0) >= 3, prog: s => [s.stats.fund || 0, 3], r: { coins: 100000, gems: 5 } },
-    { id: 'g46', lvl: 18, after: 'g16', text: 'Grow your island to 40 plots', chk: s => s.chunks.length >= 40, prog: s => [s.chunks.length, 40], r: { coins: 400000, gems: 10 } },
-    { id: 'g48', lvl: 18, text: 'Reach 40 habitat stars', chk: s => s.habs.reduce((a, h) => a + (h.stars || 0), 0) >= 40, prog: s => [s.habs.reduce((a, h) => a + (h.stars || 0), 0), 40], r: { coins: 300000, gems: 8 } },
+    { id: 'g40a', lvl: 20, after: 'g40', text: 'Fund 6 wild projects', chk: s => (s.stats.fund || 0) >= 6, prog: s => [s.stats.fund || 0, 6], r: { coins: 60000, gems: 4 } }, // c52 Loop #1: smaller steps
+    { id: 'g46', lvl: 18, after: 'g46b', text: 'Grow your island to 40 plots', chk: s => s.chunks.length >= 40, prog: s => [s.chunks.length, 40], r: { coins: 400000, gems: 10 } },
+    { id: 'g48', lvl: 18, after: 'g31a', text: 'Reach 40 habitat stars', chk: s => s.habs.reduce((a, h) => a + (h.stars || 0), 0) >= 40, prog: s => [s.habs.reduce((a, h) => a + (h.stars || 0), 0), 40], r: { coins: 300000, gems: 8 } },
     { id: 'g32', lvl: 21, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
-    { id: 'g41', lvl: 20, after: 'g40', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
+    { id: 'g41', lvl: 20, after: 'g40a', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },
+    { id: 'g54', lvl: 21, text: 'Give 5 habitats 7 stars', chk: s => s.habs.filter(h => (h.stars || 0) >= 7).length >= 5, prog: s => [s.habs.filter(h => (h.stars || 0) >= 7).length, 5], r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals
+    { id: 'g55', lvl: 25, after: 'g54', text: 'Give 5 habitats 8 stars', chk: s => s.habs.filter(h => (h.stars || 0) >= 8).length >= 5, prog: s => [s.habs.filter(h => (h.stars || 0) >= 8).length, 5], r: { coins: 300000, gems: 16 } },
+    { id: 'g56', lvl: 27, after: 'g55', text: 'Give 3 habitats 9 stars', chk: s => s.habs.filter(h => (h.stars || 0) >= 9).length >= 3, prog: s => [s.habs.filter(h => (h.stars || 0) >= 9).length, 3], r: { coins: 400000, gems: 24 } },
   ];
 })(window.Z);

@@ -5,6 +5,24 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 52 — 2026-12-05 — council + fixes: ★8/★9 survive reload, jobs survive reload, rare-hunt job, smaller goal steps
+- Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c49 6.13).
+- Built:
+  - QA #1 (high): load clamped stars to ★7, wiping paid ★8/★9 on every reload; now ★9 (MAX_STARS + 4).
+  - QA #2: the load whitelist of job kinds is built from Z.JOBS, so new kinds survive a reload.
+  - QA #3: the "Another" decor anchor is the placed item's centre (it drifted diagonally).
+  - Advocate #1: the "Use Collect all" job is replaced by "Breed 2 pairs still missing a rare" (stats.rareTries, counted in
+    startBreed; offered only when such a pair exists).
+  - Loop #1: smaller steps: Fund 1/3/6/10/20, plots 32/36/40, stars 25/32/40 (new steps pay small coins + gems).
+  - Econ #1 (a): late star-tier chain: 5 habitats at ★7 (L21), 5 at ★8 (L25), 3 at ★9 (L27).
+  - Econ #2: nest 4 costs 4M (was 12M, never bought). FTUE #1: "Reach level N" pulses the affordable Add (or star) button.
+  - Art #1: the trunk no longer shrinks the elephant (pen-size term ignores it). Art #3: the selected pen glows (pulsing gold
+    outline and soft fill behind the animal).
+  - Slop #1: "Animal added" / "Breeding started" toasts removed (the open panel shows it); a star buy floats "★N" on the pen.
+    Slop #2: one noun, "plot": "Own 8 plots", "Plot ready in 10m", "New plot ready", "Every plot is yours", no "+25 tiles".
+- Result: 18/18, no errors. No-progress 42 → 32%; toasts 3.8 → 3.3; unspent 1.29 → 1.40M; whale 156 → 159h; L25; rares
+  23 → 18 and jobs 95 → 67 (nest 3 at 300h vs 228h; watch); fps .4 58, fps_z1 39. Slop 22/68/44.
+
 ## Cycle 51 — 2026-12-05 — late levels unlock something; "Next" on level-up
 - Econ #1 (part): ★8 at L25 and ★9 at L27 for top-tier species, and a 4th nest at L26 (12M). Z.LVL_EXTRA lists these and the
   earlier extras (Nursery 2/3, ★6/★7), so the level-up modal shows them under "Unlocked". The modal adds one hint line:

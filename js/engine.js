@@ -263,7 +263,7 @@
     if (n.job) return no('Nursery is busy');
     const err = Z.canBreed(a, b); if (err) return no(err);
     const r = Z.breedResult(a, b), e = pay(Z.breedCost(r)); if (e) return no(e);
-    n.job = { a, b, r, start: Z.now(), dur: Z.breedTime(r) * 1000 };
+    n.job = { a, b, r, start: Z.now(), dur: Z.breedTime(r) * 1000 }; if (a === b && Z.RARE[a] && !(Z.S.rares || []).includes(a)) Z.S.stats.rareTries = (Z.S.stats.rareTries || 0) + 1;
     Z.emit('breed', { n }); return ok({ r });
   };
   Z.breedLeft = n => n.job ? Math.max(0, n.job.dur - (Z.now() - n.job.start)) : 0;
@@ -348,10 +348,10 @@
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
     { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL && s.goals.includes('g39') }, /* c49 Slop #1: not next to 'Fund your first wild project' */
-    { k: 'collectall', text: n => 'Use Collect all ' + n + ' times', stat: s => s.stats.collectAll || 0, n: () => 3, ok: s => s.lvl >= 18 }, /* c49 Loop #1: a job every check-in can tick */
+    { k: 'rarebreed', text: n => 'Breed ' + n + ' pairs still missing a rare', stat: s => s.stats.rareTries || 0, n: () => 2, ok: s => s.lvl >= 18 && s.builds.some(b => b.t === 'nursery') && Object.keys(Z.RARE).some(k => !(s.rares || []).includes(k) && Z.count(s, k) >= 2) }, /* c52 Advocate #1: replaces 'Use Collect all' (it paid for a tap players make anyway) */
     { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') && Z.appeal(s) < Z.appealNeed(s) }, // counts placements: selling decor can't undo it
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
-  ];
+  ]; Z.JOBS = JOBS;
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
   Z.dailyIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h) * Z.collectsPerDay(Z.SP[h.sp].cyc), 0) * Z.incomeMult(s);
   Z.fundCost = id => { const p = Z.FUND.find(q => q && q.id === id); if (!p || p.gems) return 0; return Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000); }; // k × one full round of collecting
@@ -424,7 +424,7 @@
       if (!S.chunks.length) S.chunks = fresh.chunks;
       S.land = S.land && typeof S.land.key === 'string' && /^\d,\d$/.test(S.land.key) && num(S.land.end) && num(S.land.dur) && S.land.dur > 0 && S.land.dur <= Z.ECON.landTimeCap * 1000 && !S.chunks.includes(S.land.key) ? { key: S.land.key, end: S.land.end, dur: S.land.dur } : null;
       if (!Array.isArray(S.goals)) S.goals = [];
-      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed', 'fund', 'decor'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
+      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && (j.k === 'litter' || Z.JOBS.some(d => d.k === j.k)) /* c52 QA #2: every job kind survives a reload */ && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       { // c26: one habitat per species. Older saves may hold several: keep the best (stars, then rare), sell the rest
@@ -432,7 +432,7 @@
         S.habs = S.habs.filter(h => { if (best[h.sp] === h) { h.rare = Math.max(h.rare, rareMax[h.sp] ? 1 : 0); return true; } S.coins += Math.floor((num(h.paid) && h.paid > 0 ? h.paid : 0) * C.sellRefund); return false; }); // duplicates are sold for you, at the normal sell price
       }
       for (const h of S.habs) {
-        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 2) h.stars = Z.MAX_STARS + 2; /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
+        if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 4) h.stars = Z.MAX_STARS + 4; /* c52 QA #1: ★9 is the ceiling since c51 */ /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
         h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;
