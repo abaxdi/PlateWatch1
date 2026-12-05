@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 43 — 2026-12-05 — fps: guests and nest babies baked instead of drawn live
+- Profiled at zoom 1 by switching layers off: base 38, guests ~5 fps, animals ~10. In steady state each busy nest drew its baby
+  live every frame (2 nests since c42), and every guest was drawn live.
+- Guests: A.visitorCached, 3 baked walk poses per guest and zoom step. Nest babies: drawn from the animal sprite cache.
+- Result: 18/18, no errors. fps .4 54 → 58; fps_z1 33 → 47; z1 cold 22 → 31; z1.5 25 → 35. Other metrics unchanged.
+
 ## Cycle 42 — 2026-12-05 — extra Nursery nests (Econ #1)
 - A 2nd nest unlocks at L14 for 1.5M and a 3rd at L20 for 8M (the same Nursery building, bought again; data `more`).
   Z.bdMax / Z.bdCost / Z.bdNext; the card shows "Nursery 2", its price, or "Level N" for the next one; selling refunds the price

@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/S] (c42) fps_z1 now 33 (floor 30), cold 22: cache scaled animal sprites / cut per-frame cost. Was: fps_z1 47 → 41 since animals at ×2–4 are drawn bigger: watch; cache scaled sprites if < 35
+- DONE c43 (fps_z1 33 → 47) fps_z1 now 33 (floor 30), cold 22: cache scaled animal sprites / cut per-frame cost. Was: fps_z1 47 → 41 since animals at ×2–4 are drawn bigger: watch; cache scaled sprites if < 35
 - DONE c40 (coins/gems; trophies not yet) Rare chain rewards never drop: g51 150k+14 gems, g52 150k+18 gems + rare trophy, g53 150k+24, g44 200k+40 + golden trophy
 - DONE c42 (L14 1.5M, L20 8M) extra nests
 - DONE c40 One A.water() for tank, pond, waterhole and snow pool

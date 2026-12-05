@@ -574,7 +574,7 @@
     L = Math.max(1, T * .03);
     // the Nursery is an open animal-care yard, not a house: straw patch, low wooden fence, a thatched shelter on posts, a baby-bottle sign
     const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
-    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animal(c, sp.art, bx, byy, T * .34, 0, 1, false);
+    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animalCached(c, sp.art, bx, byy, T * .34, 1, A.curPx || 1, 0); /* c43: was drawn live every frame per nest */
       const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); return; }
     if (id === 'nursery') {
       const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh]; // (u,v) in [0,1]^2 across the footprint; (1,1) = front corner
@@ -614,7 +614,7 @@
       const g = cv.getContext('2d'); g.scale(sc, sc); A.baking = true; try { A.building(g, id, mx, my, T, 0, null); } finally { A.baking = false; }
       const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; if (BGC.size > 40) BGC.clear(); BGC.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
-    if (busy && id === 'nursery') A.building(c, 'nursery:baby', x, y, T, t, busy);
+    A.curPx = px; if (busy && id === 'nursery') A.building(c, 'nursery:baby', x, y, T, t, busy);
   };
   A.trash = (c, k, x, y, T, t) => {
     L = Math.max(1, T * .025); const cx = x + T / 2, cy = y + T * .62, b = Math.sin(t * 3 + k) * T * .02;
@@ -624,8 +624,8 @@
     if (k === 2) { ell(c, cx, cy + b, T * .16, T * .12, '#7f8c8d'); poly(c, [cx - T * .04, cy - T * .12 + b, cx + T * .04, cy - T * .12 + b, cx, cy - T * .02 + b], '#7f8c8d'); }
     c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(cx + T * .2, cy - T * .2 + b, T * .04, 0, 7); c.fill();
   };
-  A.visitor = (c, v, x, y, T, t) => { // chibi guest: big outlined head, short body, arm stubs, same ink as decor (c35 Art Style)
-    L = Math.min(2.2, Math.max(1.2, T * .03)); const s = T * .3, st = Math.sin(t * 9 + v.seed) * s * .18;
+  A.visitor = (c, v, x, y, T, t, stq) => { // chibi guest: big outlined head, short body, arm stubs, same ink as decor (c35 Art Style)
+    L = Math.min(2.2, Math.max(1.2, T * .03)); const s = T * .3, st = (stq != null ? stq : Math.sin(t * 9 + v.seed)) * s * .18;
     ellNo(c, x, y, s * .55, s * .16, 'rgba(0,0,0,.18)');
     rr(c, x - s * .24 + st * .3, y - s * .45, s * .2, s * .45, s * .08, v.pants); rr(c, x + s * .04 - st * .3, y - s * .45, s * .2, s * .45, s * .08, v.pants);
     rr(c, x - s * .48 - st * .2, y - s * 1.12, s * .16, s * .42, s * .08, v.shirt); rr(c, x + s * .32 + st * .2, y - s * 1.12, s * .16, s * .42, s * .08, v.shirt); // arm stubs
@@ -634,6 +634,14 @@
     c.save(); c.beginPath(); c.ellipse(x, y - s * 1.62, s * .46, s * .44, 0, 0, 7); c.clip(); ellNo(c, x, y - s * 1.98, s * .56, s * .42, v.hair); c.restore(); // hair cap
     ellNo(c, x - s * .15, y - s * 1.56, s * .05, s * .06, '#2a1a12'); ellNo(c, x + s * .15, y - s * 1.56, s * .05, s * .06, '#2a1a12'); // eyes
     if (v.balloon) { c.strokeStyle = '#555'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + s * .42, y - s * 1.0); c.lineTo(x + s * .55, y - s * 2.5); c.stroke(); ell(c, x + s * .55, y - s * 2.8, s * .3, s * .36, v.balloon); }
+  };
+  // c43: guests were drawn live every frame (~5 fps at zoom 1); now 3 baked walk poses per guest and zoom step
+  A.visitorCached = (c, v, x, y, T, t, px) => {
+    const sc = step(px), ph = Math.round(Math.sin(t * 9 + v.seed)), k = (T | 0) + '|' + sc + '|' + ph; v._spr = v._spr || {};
+    let e = v._spr[k];
+    if (!e) { const s = T * .3, w = Math.ceil(s * 2.4 * sc), h = Math.ceil(s * 3.6 * sc), cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.scale(sc, sc);
+      A.visitor(g, v, s * 1.1, s * 3.4, T, 0, ph); e = v._spr[k] = { cv, ox: s * 1.1, oy: s * 3.4, w: w / sc, h: h / sc }; }
+    c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
   A.coin = (c, x, y, r) => {
     L = Math.max(1, r * .12);
