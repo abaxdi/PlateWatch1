@@ -10,9 +10,6 @@ Format: [impact/effort] item — source/evidence
 - DONE c77 (burst + hop) Build moment: squash-in + dust ring
 - [med/S] (c76 Advocate #1) Stars visible on the map (pen trim / flag per tier)
 - [med/S] (c76 Advocate #3) Appeal cap grows with level (150 at L12, 200 at L18) so decor keeps paying
-- [med/S] (c76 Style #2) Mangroves: wet patch under the roots, no fruit
-- [med/S] (c76 Style #3) Guests prefer paths
-- [med/S] (c76 FTUE #3) Level-up waits for the build float
 - DONE c74 No plot buys (sign, goals) once every species is owned and a 4×4 still fits
 - [med/S] (c73 Econ #3) 21-day pass + peak_coins_d15_21 target ≤ 2M
 - [med/S] (c73 Loop #3) Late goals pay one round of zoo income (not flat 100k)

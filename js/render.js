@@ -63,7 +63,7 @@
     while (R.visitors.length < want) {
       for (let k = 0; k < 30; k++) {
         const x = Math.floor(rnd() * C.oceanX), y = Math.floor(rnd() * C.mapH);
-        if (freeLand(x, y)) {
+        if (freeLand(x, y) && (k > 20 || !R.paved || R.paved(x, y))) { /* c78 Style #3: guests start on paths */
           const r = n => n[Math.floor(rnd() * n.length)];
           R.visitors.push({ x: (x + .5) * T, y: (y + .7) * T, tx: null, seed: rnd() * 9, shirt: r(SHIRTS), pants: r(['#34495e', '#2c3e50', '#7f8c8d', '#5d4037']), skin: r(SKINS), hair: r(HAIR), balloon: rnd() < .2 ? r(SHIRTS) : null, wait: 0, dir: 1 });
           break;
@@ -78,7 +78,7 @@
         const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T), opts = [];
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { if (freeLand(gx + a, gy + b)) opts.push([gx + a, gy + b]); });
         if (!opts.length || !freeLand(gx, gy)) { v.dead = true; continue; }
-        const o = opts[Math.floor(rnd() * opts.length)];
+        const pp = R.paved ? opts.filter(([a, b]) => R.paved(a, b)) : [], pool = pp.length && rnd() < .9 ? pp : opts, o = pool[Math.floor(rnd() * pool.length)]; /* c78: 90% of steps stay on paving */
         v.tx = (o[0] + .2 + rnd() * .6) * T; v.ty = (o[1] + .3 + rnd() * .6) * T;
         if (rnd() < .25) v.wait = 1 + rnd() * 3;
       }
@@ -305,6 +305,7 @@
     for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
     const paved = (x, y) => { const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || x >= C.oceanX || !Z.unlocked(x, y)) return false;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
+    R.paved = paved; // c78: guests walk the paths
     paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');

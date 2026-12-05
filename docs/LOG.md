@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 78 — 2026-12-05 — mangroves in water; guests walk the paths
+- Style #2 (c76): mangroves stand in a small pool of water with roots over it. They no longer grow fruit.
+- Style #3: guests spawn on paved tiles and pick a paved step 90% of the time.
+- FTUE #3: the level-up popup waits 900 ms so the build float shows first. It appears at once if placement is still open.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 47. Rares 28, jobs 79, slop 7/41/29 (unchanged).
+- Seat scores: no council this cycle (next c79; last average 6.13).
+
 ## Cycle 77 — 2026-12-05 — the rare job names a pair; a small build burst
 - Loop #2 (c76): the late "rarebreed" job names one pair, the missing rare closest to its guarantee, ties to the lowest
   species level ("Breed Bunny + Bunny"), n = 1; tapping it opens a nest with that pair preselected.

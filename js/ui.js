@@ -314,7 +314,7 @@
     if (t === 'expand') toast('New plot ready', 'good', 'land');
     if (t === 'levelup') {
       pendingLvl = pendingLvl ? { lvl: d.lvl, gems: pendingLvl.gems + d.gems, unlocks: pendingLvl.unlocks.concat(d.unlocks) } : { lvl: d.lvl, gems: d.gems, unlocks: d.unlocks.slice() };
-      setTimeout(flushLevel, 0);
+      setTimeout(flushLevel, R.placing ? 0 : 900); /* c78 FTUE #3: let the build float land before the level-up sheet */
     }
     if (!t.startsWith('ui:') && t !== 'levelup' && sheetRefresh && !$('#sheet').hidden && !pointerInSheet && !$('#sheetBody [data-armed="1"]')) {
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
