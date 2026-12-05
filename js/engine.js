@@ -39,7 +39,7 @@
   Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
-  Z.habCost = sp => Math.round(Z.SP[sp].cost * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // the price of a full pen, paid once
+  Z.habCost = sp => Math.round(Z.SP[sp].cost * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].starter ? 1 : Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // starter animals stay cheap (first session) // the price of a full pen, paid once
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
   Z.penFee = sp => Math.round(Z.SP[sp].cost * (C.habPriceMult - 1));
   Z.isWater = x => x >= C.oceanX;

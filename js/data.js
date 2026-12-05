@@ -18,7 +18,7 @@ window.Z = window.Z || {};
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
-    landBase: 300, landGrowth: 1.35, landCap: 400000, fundXp: .6, starBaseTop: 1.75, penScale: 3, penRamp: .2, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
+    landBase: 300, landGrowth: 1.35, landCap: 400000, fundXp: .6, starBaseTop: 1.75, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
     jobW: { litter: .1, collect: .5, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
@@ -27,13 +27,13 @@ window.Z = window.Z || {};
   // art: type, colours (b body, l belly/light, a accent), feature flags
   Z.SPECIES = [
     // ---------- land ----------
-    { id: 'bunny', name: 'Bunny', zone: 'land', lvl: 1, cost: 40, w: 2, h: 2, cap: 1, herd: 4, cyc: 30, inc: 3, xp: 1, ground: 'grass',
+    { id: 'bunny', name: 'Bunny', zone: 'land', lvl: 1, cost: 40, w: 2, h: 2, cap: 1, herd: 4, starter: 1, cyc: 30, inc: 3, xp: 1, ground: 'grass',
       art: { t: 'hopper', b: '#d9c3a5', l: '#f6ede1', a: '#f29bb0', ears: 'long', s: 0.55 } },
-    { id: 'duck', name: 'Duck', zone: 'land', lvl: 1, cost: 90, w: 2, h: 2, cap: 1, herd: 2, cyc: 60, inc: 7, xp: 1, ground: 'pond',
+    { id: 'duck', name: 'Duck', zone: 'land', lvl: 1, cost: 90, w: 2, h: 2, cap: 1, herd: 2, starter: 1, cyc: 60, inc: 7, xp: 1, ground: 'pond',
       art: { t: 'bird', b: '#f7e7b0', l: '#fff8dc', a: '#f39c12', s: 0.55, duck: 1 } },
-    { id: 'donkey', name: 'Donkey', zone: 'land', lvl: 2, cost: 200, w: 2, h: 2, cap: 1, herd: 3, cyc: 120, inc: 14, xp: 2, ground: 'dirt',
+    { id: 'donkey', name: 'Donkey', zone: 'land', lvl: 2, cost: 200, w: 2, h: 2, cap: 1, herd: 3, starter: 1, cyc: 120, inc: 14, xp: 2, ground: 'dirt',
       art: { t: 'quad', b: '#8d8a87', l: '#e6e1da', a: '#4b4542', ears: 'donkey', mane: 'brush', s: 0.75 } },
-    { id: 'penguin', name: 'Penguin', zone: 'land', lvl: 3, cost: 400, w: 2, h: 2, cap: 1, herd: 2, cyc: 300, inc: 32, xp: 3, ground: 'snow',
+    { id: 'penguin', name: 'Penguin', zone: 'land', lvl: 3, cost: 400, w: 2, h: 2, cap: 1, herd: 2, starter: 1, cyc: 300, inc: 32, xp: 3, ground: 'snow',
       art: { t: 'bird', b: '#22272e', l: '#f7f7f7', a: '#f5a623', s: 0.6, penguin: 1 } },
     { id: 'kangaroo', name: 'Kangaroo', zone: 'land', lvl: 4, cost: 750, w: 3, h: 3, cap: 1, herd: 3, cyc: 600, inc: 60, xp: 4, ground: 'sand',
       art: { t: 'hopper', b: '#c27a46', l: '#e9c39d', a: '#6b3d1f', ears: 'pointy', s: 0.9, roo: 1 } },
@@ -53,11 +53,11 @@ window.Z = window.Z || {};
       art: { t: 'quad', b: '#9aa3ab', l: '#c3cad0', a: '#6b747c', ears: 'fan', trunk: 1, chunky: 1, s: 1.35 } },
     { id: 'polarbear', name: 'Polar bear', zone: 'land', lvl: 13, cost: 24000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, inc: 1000, xp: 22, ground: 'snow',
       art: { t: 'quad', b: '#efe6cf', l: '#fbf6e8', a: '#2b2b2b', ears: 'round', chunky: 1, bear: 1, s: 1.2 } },
-    { id: 'goat', name: 'Goat', zone: 'land', lvl: 2, cost: 150, w: 2, h: 2, cap: 1, herd: 3, cyc: 90, inc: 10, xp: 2, ground: 'dirt',
+    { id: 'goat', name: 'Goat', zone: 'land', lvl: 2, cost: 150, w: 2, h: 2, cap: 1, herd: 3, starter: 1, cyc: 90, inc: 10, xp: 2, ground: 'dirt',
       art: { t: 'quad', b: '#f1ece2', l: '#ffffff', a: '#7a6a58', ears: 'pointy', horns: 1, s: 0.65 } },
-    { id: 'sheep', name: 'Sheep', zone: 'land', lvl: 3, cost: 300, w: 2, h: 2, cap: 1, herd: 3, cyc: 240, inc: 25, xp: 3, ground: 'grass',
+    { id: 'sheep', name: 'Sheep', zone: 'land', lvl: 3, cost: 300, w: 2, h: 2, cap: 1, herd: 3, starter: 1, cyc: 240, inc: 25, xp: 3, ground: 'grass',
       art: { t: 'quad', b: '#fbf8ef', l: '#ffffff', a: '#3a3330', ears: 'round', chunky: 1, s: 0.7 } },
-    { id: 'fox', name: 'Fox', zone: 'land', lvl: 3, cost: 500, w: 2, h: 2, cap: 1, herd: 3, cyc: 360, inc: 40, xp: 3, ground: 'grass',
+    { id: 'fox', name: 'Fox', zone: 'land', lvl: 3, cost: 500, w: 2, h: 2, cap: 1, herd: 3, starter: 1, cyc: 360, inc: 40, xp: 3, ground: 'grass',
       art: { t: 'quad', b: '#e2772e', l: '#fff4e6', a: '#3a2416', ears: 'pointy', tail: 'long', s: 0.65 } },
     { id: 'deer', name: 'Deer', zone: 'land', lvl: 4, cost: 900, w: 3, h: 3, cap: 1, herd: 3, cyc: 720, inc: 70, xp: 4, ground: 'grass',
       art: { t: 'quad', b: '#b8784a', l: '#f2dfc8', a: '#5a3a22', ears: 'pointy', horns: 1, spots: '#f3e2cc', s: 0.85 } },
