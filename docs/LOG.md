@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 33 — 2026-12-05 — short: outlined landmark decor
+- Pick (c29 Art Style #3): flower arch gets the dark outline under its green and a lit top; lighthouse bands are clipped
+  inside an outlined tower with a right-side shade, plus a gallery rail; rainbow gets one outline around its band stack and
+  a highlight. Same ink as the animals and fences.
+- Result: see playtest below; visuals checked on the day-14 zoo.
+
 ## Cycle 32 — 2026-12-05 — short: FTUE fixes from the c29 council
 - Picks: [FTUE #1] "Build a Zebra habitat" needs L5; new goals "Build a Goat habitat" (L2) and "Build a Sheep habitat" (L3)
   fill the L3 dead zone (minutes 9–13 had no doable goal); [FTUE #2] phone toasts sit over the dimmed goal cards while a sheet

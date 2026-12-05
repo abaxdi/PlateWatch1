@@ -534,17 +534,23 @@
     if (id === 'fountain') { const W = 2 * T, fx = x + T, fy = y + T * 1.3; ell(c, fx, fy, W * .42, W * .22, '#b8c2cc'); ellNo(c, fx, fy - T * .04, W * .36, W * .17, '#62c4ea'); rr(c, fx - T * .08, fy - T * .7, T * .16, T * .7, 3, '#cfd6dc'); for (let i = 0; i < 8; i++) { const ph = (t * 1.4 + i / 8) % 1; ellNo(c, fx + Math.cos(i * .8) * T * .4 * ph, fy - T * .75 + T * .9 * ph * ph - T * .3 * ph, T * .04, T * .04, 'rgba(200,240,255,.9)'); } }
     if (id === 'arch') { const fx = x + T, fy = y + T * 1.75, cols = ['#ff6b8b', '#ffd23f', '#ffffff', '#b084f5'];
       ellNo(c, fx, fy, T * .9, T * .14, 'rgba(0,0,0,.15)');
-      c.strokeStyle = '#4e9a3a'; c.lineWidth = T * .16; c.lineCap = 'round'; c.beginPath(); c.arc(fx, fy - T * .55, T * .7, Math.PI, 0); c.lineTo(fx + T * .7, fy); c.moveTo(fx - T * .7, fy - T * .55); c.lineTo(fx - T * .7, fy); c.stroke();
+      const archP = () => { c.beginPath(); c.arc(fx, fy - T * .55, T * .7, Math.PI, 0); c.lineTo(fx + T * .7, fy); c.moveTo(fx - T * .7, fy - T * .55); c.lineTo(fx - T * .7, fy); };
+      c.lineCap = 'round'; c.strokeStyle = OUT; c.lineWidth = T * .16 + 2 * L; archP(); c.stroke(); c.strokeStyle = '#4e9a3a'; c.lineWidth = T * .16; archP(); c.stroke(); c.strokeStyle = '#7cc25e'; c.lineWidth = T * .05; c.beginPath(); c.arc(fx - T * .02, fy - T * .57, T * .7, Math.PI * 1.1, Math.PI * 1.6); c.stroke(); // outline + lit top
       for (let i = 0; i < 14; i++) { const an = Math.PI + i / 13 * Math.PI; ellNo(c, fx + Math.cos(an) * T * .7, fy - T * .55 + Math.sin(an) * T * .7, T * .07, T * .07, cols[i % 4]); } }
     if (id === 'lighthouse') { const fx = x + T, fy = y + T * 1.8;
       ellNo(c, fx, fy, T * .7, T * .14, 'rgba(0,0,0,.18)');
       poly(c, [fx - T * .38, fy, fx - T * .22, fy - T * 1.45, fx + T * .22, fy - T * 1.45, fx + T * .38, fy], '#ffffff');
-      for (let k = 0; k < 3; k++) { const y1 = fy - T * (.25 + k * .45), w1 = T * (.35 - k * .05); poly(c, [fx - w1, y1, fx - w1 + T * .03, y1 - T * .2, fx + w1 - T * .03, y1 - T * .2, fx + w1, y1], '#e8574a', false); }
-      rr(c, fx - T * .2, fy - T * 1.75, T * .4, T * .3, 4, '#ffe58a'); poly(c, [fx - T * .28, fy - T * 1.75, fx, fy - T * 2.0, fx + T * .28, fy - T * 1.75], '#3c4650');
+      c.save(); c.beginPath(); c.moveTo(fx - T * .38, fy); c.lineTo(fx - T * .22, fy - T * 1.45); c.lineTo(fx + T * .22, fy - T * 1.45); c.lineTo(fx + T * .38, fy); c.closePath(); c.clip();
+      for (let k = 0; k < 3; k++) { const y1 = fy - T * (.25 + k * .45); rr(c, fx - T * .5, y1 - T * .2, T, T * .2, 0, '#e8574a', false); }
+      c.fillStyle = 'rgba(40,30,40,.16)'; c.fillRect(fx + T * .08, fy - T * 1.5, T * .4, T * 1.5); c.restore(); // bands inside the tower + right-side shade
+      c.beginPath(); c.moveTo(fx - T * .38, fy); c.lineTo(fx - T * .22, fy - T * 1.45); c.lineTo(fx + T * .22, fy - T * 1.45); c.lineTo(fx + T * .38, fy); c.closePath(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+      rr(c, fx - T * .3, fy - T * 1.5, T * .6, T * .07, 2, '#3c4650'); rr(c, fx - T * .2, fy - T * 1.75, T * .4, T * .3, 4, '#ffe58a'); poly(c, [fx - T * .28, fy - T * 1.75, fx, fy - T * 2.0, fx + T * .28, fy - T * 1.75], '#3c4650'); // gallery rail, lamp room, roof (outlined)
       ellNo(c, fx, fy - T * 1.6, T * (.5 + .1 * Math.sin(t * 2)), T * .25, 'rgba(255,230,120,.25)'); }
     if (id === 'rainbow') { const fx = x + T, fy = y + T * 1.75, cols = ['#ff5a5f', '#ff9f3d', '#ffd23f', '#5cc46a', '#4aa3f0', '#9b6cf0'];
       ellNo(c, fx, fy, T * .95, T * .14, 'rgba(0,0,0,.15)'); c.lineCap = 'butt';
-      cols.forEach((col, i) => { c.strokeStyle = col; c.lineWidth = T * .1; c.beginPath(); c.arc(fx, fy - T * .1, T * (.85 - i * .1), Math.PI, 0); c.stroke(); });
+      c.strokeStyle = OUT; c.lineWidth = T * .6 + 2 * L; c.beginPath(); c.arc(fx, fy - T * .1, T * .6, Math.PI, 0); c.stroke(); // one outline around the whole band stack
+      cols.forEach((col, i) => { c.strokeStyle = col; c.lineWidth = T * .1 + .5; c.beginPath(); c.arc(fx, fy - T * .1, T * (.85 - i * .1), Math.PI, 0); c.stroke(); });
+      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .03; c.beginPath(); c.arc(fx, fy - T * .1, T * .88, Math.PI * 1.08, Math.PI * 1.45); c.stroke(); // highlight
       for (const sx of [-1, 1]) { ell(c, fx + sx * T * .72, fy - T * .1, T * .24, T * .16, '#ffffff'); ell(c, fx + sx * T * .55, fy - T * .02, T * .2, T * .14, '#f3f6fb'); }
       for (let i = 0; i < 4; i++) { const ph = (t * .7 + i / 4) % 1; ellNo(c, fx + Math.cos(i * 1.9) * T * .5, fy - T * (.4 + .6 * ph), T * .035, T * .035, 'rgba(255,255,255,' + (1 - ph) + ')'); } }
     if (id === 'gstatue') { const fx = x + T, fy = y + T * 1.6; ellNo(c, fx, fy + T * .02, T * .75, T * .14, 'rgba(0,0,0,.18)');
