@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 89 — 2026-12-05 — one ink weight; tank badge on the rim; rewards above the timer
+- Style #2 (c88 / c67): the silhouette ink is capped at 1.6–2.4 px (it was up to ~4 px on the whale, elephant and giraffe), so big and small species share one ink weight.
+- Art #2 (c88 / c70): a tank's ×N/★ badge sits on the front glass rim (pc.bottom − TANK_H), clear of the land pen in front. It used to sit at the ground corner and get covered.
+- Art #3: the collect coin float starts 22 px above the bubble and the XP float 50 px above, clear of the selected pen's timer pill.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 49→44, fps_z15 36→54. Rares 36, jobs 63, slop 7/41/29 (unchanged).
+- Seat scores: no council this cycle (next c91; last average 6.13).
+
 ## Cycle 88 — 2026-12-05 — council; star job fixes and progress bar; shoal and tint fixed; all 36 rares
 - Council c88 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c85: 6.13).
 - QA #1: tapping a star job that names a crossbreed pen (Liger, Zonkey, Wholphin) opens it. Before, nothing happened.
