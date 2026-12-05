@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 57 — 2026-12-05 — builders' props instead of road signs; rare and project wording one way
+- Style #2: the plot under construction shows an inked wooden crate and a plank stack (lit top, outline) instead of two
+  yellow ⚠ triangles.
+- Slop #2/#3: Nursery pick "Liger · 1h 12m · ⓒ4.5k" (was a sentence); rare chance "1 in 12 · sure in N" / "next baby";
+  habitat hint "rare in ≤N"; menu "✨ Rare colour · +50% coins"; wild projects: title "Wild projects · N" (intro and
+  Projects/Donated stats dropped), menu button "Fund a project", no "Funded · +XP" toast (the row shows the XP).
+- Result: 18/18, no errors; metrics as c56 (rares 27, fps .4 60, fps_z1 41). Slop 22/68/44 (meters read the first-minute
+  screens).
+
 ## Cycle 56 — 2026-12-05 — perf finding; idle beats; coin bubble above the animal
 - Perf (c55 item): a CPU profile of steady frames at zoom 1 shows 81% "(program)" (main thread idle) and ~3 ms of JS per
   frame (animal sprites 1.9 ms, all decor/props/guests < 1 ms). The ~37 fps limit here is headless software raster (no GPU),

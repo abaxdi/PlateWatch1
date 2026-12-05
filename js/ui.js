@@ -120,7 +120,7 @@
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
-    if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Funded · +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); return wildPanel(); }
+    if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
     if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
     if (d.wild) return wildPanel();
@@ -183,7 +183,7 @@
       ${h.rare ? `<p class="hint">✨ +50% coins</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <div class="row">
-        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare within ' + Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
+        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare in ≤' + Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${fmt(Z.animalCost(h.sp))}</button>` : ''}
         ${maxed ? '' : `<button class="act" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${fmt(uc)}</button>`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
@@ -211,7 +211,7 @@
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
       body = `<p>Same kind: rare chance · two kinds: crossbreed</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
-        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p>Makes a <b>${esc(Z.SP[res].name)}</b> in ${dur(Z.breedTime(res))} for ${fmt(Z.breedCost(res))} coins.</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'guaranteed on the next baby' : '1 in 12 chance, sure within ' + k + ' babies'}.</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
+        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'next baby' : '1 in 12 · sure in ' + k}.</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
         <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>
         <h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '<b>' + esc(Z.SP[h.r].name) + '</b> <small>· ' + esc(h.hint) + '</small>').join('<br>')}</p>
         <div class="row"><button class="go" data-breed="${n.id}" ${bsel.length === 2 && !err ? '' : 'disabled'}>Start breeding</button></div>`;
@@ -221,8 +221,7 @@
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
-    open(`<h2>Wild projects</h2><p>Donate coins, earn XP.</p>
-      <div class="stat"><span>Projects <b>${s.stats.fund || 0}</b></span><span>Donated <b>${fmt(s.stats.fundCoins || 0)}</b></span></div>
+    open(`<h2>Wild projects · ${s.stats.fund || 0}</h2>
       ${Z.FUND.map(p => { const c = Z.fundCost(p.id), poor = p.gems ? p.gems > s.gems : c > s.coins; return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(Z.fundXp(p.id))} XP</small></span><button class="act" data-fund="${p.id}" ${poor ? 'disabled' : ''}>${p.gems ? gemIc + p.gems : coinIc + fmt(c)}</button></div>`; }).join('')}
       <div class="row"><button class="ghost" data-menu="1">Back</button></div>`, wildPanel);
   }
@@ -248,8 +247,8 @@
       <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas></span>`).join('')}</div>
-      <p class="hint">Rare = +50% coins</p>
-      ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Help wild animals</button></div>` : ''}
+      <p class="hint">✨ Rare colour · +50% coins</p>
+      ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
 

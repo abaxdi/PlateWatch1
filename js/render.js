@@ -366,7 +366,9 @@
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); c.fillText(bld ? time(Z.landLeft()) : fmt(info.cost) + ' coins', sx, sy - 16);
       if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
-        for (const [dx, dy] of [[-1.6, .9], [1.7, .6]]) { const bx = sx + dx * T, by = sy + dy * T; c.fillStyle = '#f2b632'; c.beginPath(); c.moveTo(bx, by - 30); c.lineTo(bx + 13, by); c.lineTo(bx - 13, by); c.closePath(); c.fill(); c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5a3a1a'; c.fillRect(bx - 1.5, by - 22, 3, 11); c.fillRect(bx - 1.5, by - 8, 3, 3); } } // builders' warning cones
+        for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = sx + dx * T, by = sy + dy * T; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
+          if (!k) { const w = 22, h = 18; c.fillStyle = '#b7804a'; c.fillRect(bx - w / 2, by - h, w, h); c.strokeRect(bx - w / 2, by - h, w, h); c.fillStyle = '#d9a36a'; c.beginPath(); c.moveTo(bx - w / 2, by - h); c.lineTo(bx - w / 2 + 6, by - h - 6); c.lineTo(bx + w / 2 + 6, by - h - 6); c.lineTo(bx + w / 2, by - h); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(bx - w / 2, by - h); c.lineTo(bx + w / 2, by); c.moveTo(bx + w / 2, by - h); c.lineTo(bx - w / 2, by); c.stroke(); }
+          else for (let p = 0; p < 3; p++) { const y = by - p * 6; c.fillStyle = p % 2 ? '#c99358' : '#b07a42'; c.beginPath(); c.roundRect(bx - 18 + p * 2, y - 6, 36, 6, 2); c.fill(); c.stroke(); } } }
     }
     const items = [], ovl = []; /* c39: badges and star strips draw after every pen, never under a neighbour */
     for (const o of habs) {

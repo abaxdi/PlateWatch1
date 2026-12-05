@@ -10,8 +10,8 @@ Format: [impact/effort] item — source/evidence
 - DONE c56 Coin bubble above the sprite top (cache sprite top per hab)
 - [med/S] (c55 Advocate #3) Job XP shown as share of level, not "+360k XP"
 - [med/S] (c55 FTUE #1) Phone: show the first affordable goal on top
-- [med/S] (c55 Slop #2/#3) Rare-chance wording one way; wild projects one verb ("Fund"), toast not repeating the row
-- [med/S] (c55 Style #2) Construction plot: inked props instead of ⚠ triangles
+- DONE c57 Rare-chance wording one way; wild projects one verb ("Fund"), toast not repeating the row
+- DONE c57 Construction plot: inked props instead of ⚠ triangles
 - [high/S] (c52 Econ #1 b) Report-only 21-day metrics: no_progress_d15_21_pct, peak_coins_d15_21
 - [med/S] (c52 Econ #3) Late land price max(curve, .05 × daily income) once every species is owned
 - [med/M] (c52 Loop #2) Late goal trophies: halve late coin rewards, add a unique gold decor per big goal
