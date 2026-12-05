@@ -18,7 +18,7 @@ window.Z = window.Z || {};
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
-    landBase: 300, landGrowth: 1.5, landCap: 1500000, fundXp: .6, starBaseTop: 1.75, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
+    landBase: 300, landGrowth: 1.5, landCap: 400000, fundXp: .6, starBaseTop: 1.75, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
     jobW: { litter: .1, collect: .5, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
