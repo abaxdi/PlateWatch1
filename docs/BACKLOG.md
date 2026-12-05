@@ -2,6 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [watch] (c96) fps at z.4 a bit lower after the sea depth image (A/B 36–44 vs 48–49)
 - [watch] (c94) rares 29→22 after Pizzly/Geep: the bot's hybrid breeding takes nest time; consider a crossbreed nest or shorter hybrid times
 - [med/S] (c94 Econ #2) From ★5, upgradeCost ≤ .6 × a collect round (late stars as a steady sink)
 - [med/S] (c94 Econ #3) sweep.mjs takes a seed list; median of 3 seeds for econ revert rules
@@ -10,7 +11,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c94 FTUE #2) Litter goal centres on litter near the zoo, not trash[0] at the edge
 - [med/S] (c94 Advocate #3) First habitat panel: star button secondary while Add is cheaper
 - [high/M] (c94 Style #1 / c85 / c45) Land animals in 3/4 view: legs on an iso baseline, iso contact shadow
-- [med/S] (c94 Style #3 / c79) Open sea: depth falloff, wider turquoise shallows, fewer identical ticks
 - [med/S] (c94 Slop #1) Partner-zoo toasts: fold into one short line or the Nursery claim
 - [med/S] (c91 Econ #1) Mid ★6 at L23, early ★3 at L24 (22 of 40 pens are capped by day 14)
 - [med/S] (c91 Econ #2) L30 ★8 mid, L31 ★4 early, L32 Nursery 5 (L30 is reached at 483h)
@@ -56,7 +56,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c79 FTUE #3) Income line "+🪙6 / 30s" on shop cards and habitat panel
 - [med/S] (c79 Advocate #2) Cut filler star goals g48e2/g48f2; late rewards scale
 - [med/S] (c79 Advocate #3) "Welcome N babies" job only when a habitat has room
-- [med/M] (c79 Style #3) Open sea: depth variation, flatter iso wave marks instead of identical ticks
 - [med/S] (c79 Slop #3) Shop: drop the "N built / in your Album" card; Nursery card name stays stable
 - DONE c77 (rares 28, jobs 79) watch: rares 32 → 24 and jobs 80 → 61: check next run (Spotlight star mode, Album filter changed nothing in the engine)
 - [high/M] (c76 Econ #1 / c34) Stars in instalments so late players can save toward a 5–9M star without hoarding

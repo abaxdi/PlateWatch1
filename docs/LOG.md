@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 96 — 2026-12-05 — sea depth: turquoise shallows, deeper blue offshore; flatter, fewer crests
+- Style #3 (c94 / c79): the open sea has depth. Each tile's distance from the island (owned plots plus the plot being built) is baked once per island shape into a tile-sized canvas: turquoise within 1 tile, clear at 2, then deepening blue out to 6. It is drawn smoothed through the iso transform right after the sea gradient, under the island, so the falloff is soft with no grid. Wave crests are flattened (ellipse arcs, .55 high) and fewer (1 in 6 tiles, was 1 in 4).
+- Perf: the first attempt filled tile rects every frame (fps 53, z1.5 19) and was replaced by the baked canvas. A/B vs c95 (302f84c): z1 steady state is the same (old 46/40, 53/48; new 40/50, 43/52). z.4 is a bit lower (new 44/36 vs old 48/49); watch.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60→55, fps_z1 40→33 (host range, see A/B), fps_z15 36. Jobs 69, rares 22, slop 7/41/29.
+- Seat scores: no council this cycle (next c97; last average 6.13).
+
 ## Cycle 95 — 2026-12-05 — construction plot in iso; the Expand sign stays on screen
 - Style #2 (c94): the plot under construction is one smooth sand surface with soft low-alpha patches and raked lines (no tile checkerboard or dark stains). The crate is an A.isoBox, and the plank stack is three iso planks (top face along both grid axes, an edge face, ink).
 - FTUE #3 (c94, queued since c22): the Expand / Building sign is clamped inside the screen horizontally, and tapping the sign itself opens the plot (R.signAt hit test, reset each frame).

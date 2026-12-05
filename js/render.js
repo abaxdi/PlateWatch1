@@ -325,6 +325,15 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     const sea = c.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#2a8fc4'); sea.addColorStop(1, '#1f78ad');
     c.fillStyle = sea; c.fillRect(0, 0, W, H);
+    { /* c96 Style #3 (c94/c79): sea depth baked once per island shape into a tile-sized canvas and drawn smoothed under the island: turquoise shallows, deeper blue further out */
+      const bk = Z.S.land && Z.S.land.key, dk = Z.S.chunks.length + '|' + bk;
+      if (R.depthKey !== dk) { R.depthKey = dk; const M = 30, w = C.mapW + 2 * M, h = C.mapH + 2 * M, cv = R.depthCv || (R.depthCv = document.createElement('canvas')); cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h), U = new Uint8Array(w * h);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) U[y * w + x] = Z.unlocked(x - M, y - M) || Z.chunkOf(x - M, y - M) === bk ? 1 : 0;
+        const ok = (x, y) => x >= 0 && y >= 0 && x < w && y < h && U[y * w + x];
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let d = 6; if (U[y * w + x]) d = 0; else for (let r = 1; r <= 5 && d === 6; r++) for (let i = -r; i <= r; i++) if (ok(x + i, y - r) || ok(x + i, y + r) || ok(x - r, y + i) || ok(x + r, y + i)) { d = r; break; }
+          const o = (y * w + x) * 4, sh = d <= 1, deep = Math.min(1, Math.max(0, (d - 2) / 4)); if (sh) { im.data[o] = 120; im.data[o + 1] = 226; im.data[o + 2] = 224; im.data[o + 3] = 60; } else { im.data[o] = 16; im.data[o + 1] = 60; im.data[o + 2] = 120; im.data[o + 3] = Math.round(deep * 56); } }
+        g.putImageData(im, 0, 0); R.depthM = M; }
+      const z = R.cam.z, M = R.depthM; c.save(); c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, -dpr * z * R.cam.x, -dpr * z * R.cam.y); c.imageSmoothingEnabled = true; c.drawImage(R.depthCv, -M * T, -M * T, R.depthCv.width * T, R.depthCv.height * T); c.restore(); }
           upright();
       for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
         c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
@@ -346,11 +355,11 @@
       const bk = Z.S.land && Z.S.land.key, wx0 = Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1, wx1 = Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1, wy0 = Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1, wy1 = Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1;
       const sea = (x, y) => !Z.unlocked(x, y) && Z.chunkOf(x, y) !== bk, far = R.cam.z < .6; // zoomed out: fewer crests, no glints or swells
       c.lineCap = 'round'; c.lineWidth = 3; const gl = [], bands = [[], [], []];
-      for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) { const hh = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (hh % (far ? 9 : 4) !== 0 || !sea(x, y)) continue; // hashed: no lattice
+      for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) { const hh = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (hh % (far ? 11 : 6) !== 0 || !sea(x, y)) continue; /* c96: fewer crests */ // hashed: no lattice
         const jx = (hh >>> 4) % 41 - 20, jy = (hh >>> 9) % 31 - 15, rr = 7 + (hh >>> 13) % 7, ph = t * .8 + x * 1.3 + y * .7, cx = x * T + 32 + jx + Math.sin(ph) * 7, cy = y * T + 32 + jy + Math.cos(ph * .7) * 3;
         const band = bands[(hh >>> 17) % 3]; band.push([cx, cy, rr]);
         const a = far ? 0 : Math.sin(t * 1.7 + x * y); if (a > .6) gl.push([cx + 14, cy - 6, (a - .6) * 2.2]); }
-      bands.forEach((b, i) => { c.strokeStyle = 'rgba(255,255,255,' + [.24, .34, .46][i] + ')'; c.beginPath(); for (const [cx, cy, rr] of b) { c.moveTo(cx + rr * Math.cos(3.6), cy + rr * Math.sin(3.6)); c.arc(cx, cy, rr, 3.6, 5.8); } c.stroke(); }); c.strokeStyle = 'rgba(127,211,238,.35)'; c.lineWidth = 2; c.beginPath();
+      bands.forEach((b, i) => { c.strokeStyle = 'rgba(255,255,255,' + [.24, .34, .46][i] + ')'; c.beginPath(); for (const [cx, cy, rr] of b) { c.moveTo(cx + rr * Math.cos(3.6), cy + rr * .55 * Math.sin(3.6)); c.ellipse(cx, cy, rr, rr * .55, 0, 3.6, 5.8); /* c96: flatter crests, laid on the water */ } c.stroke(); }); c.strokeStyle = 'rgba(127,211,238,.35)'; c.lineWidth = 2; c.beginPath();
       if (!far) for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) if (((x * 7 + y * 2) % 5 + 5) % 5 === 0 && sea(x, y)) { const cx = x * T + 20 + Math.sin(t * .6 + x) * 6, cy = y * T + 44; c.moveTo(cx - 9, cy); c.quadraticCurveTo(cx, cy - 5, cx + 9, cy); }
       c.stroke(); for (const [gx, gy, a] of gl) { c.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; c.beginPath(); c.arc(gx, gy, 2.6, 0, 7); c.fill(); }
     }
