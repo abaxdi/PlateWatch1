@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 38 — 2026-12-05 — bot: a pair of each hybrid, then rare rolls
+- Finding: the bot sent the nursery to hybrids first every time, even with several already owned, so rare rolls rarely got a turn.
+  Now it stops at 2 of each hybrid (a breeding pair).
+- Result: 18/18. Rares 8 → 10; no-progress 32 → 37%; late unspent 1.15 → 1.62M (limit 2M: the hybrid fees were the
+  late coin sink). L5 18 min, L10 24h, whale 168h, final L24; fps 56, fps_z1 47.
+- Next: a late coin sink a real player would want (backlog: wild-project scenery, stars in instalments).
+
 ## Cycle 37 — 2026-12-05 — owner: habitats hold up to 4 (buy 2, breed 2), one animal shown with a ×N badge
 - Owner direction (answering the open question, following the genre classic): one habitat per species, up to 4 animals:
   the first 2 are bought, the 3rd and 4th are bred in the Nursery from a pair; the habitat shows one big animal and a ×N

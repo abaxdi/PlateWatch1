@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [med/S] (cycle 37) Rares 12 → 8 and unspent 1.15M after the 4-per-habitat change: re-tune breeding priority and a late sink — playtest
+- [high/M] (cycle 38) Late unspent 1.62M (limit 2M) now the bot stops over-breeding hybrids: needs a real late sink. Rares fixed 8 → 10. Was: rares 12 → 8 and unspent 1.15M after the 4-per-habitat change: re-tune breeding priority and a late sink — playtest
 - [high/M] (cycle 34) Stars in instalments ("Chip in"), projects as overflow — Econ #1
 - DONE c36: okapi, walrus, snow leopard (walrus tusks still to draw)
 - [med/S] (cycle 34) xpCap 4e6 with fundXpPerCoin .08 — Econ #3

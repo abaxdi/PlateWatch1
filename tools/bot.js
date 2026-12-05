@@ -26,7 +26,7 @@
     if (n && !n.job) {
       const own = Z.ownedSpecies();
       let pick = null;
-      for (const h of Z.HYBRIDS.slice().sort((a, b) => (Z.count(s, a.r) + (s.inv[a.r] || 0)) - (Z.count(s, b.r) + (s.inv[b.r] || 0)))) if (!Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5) { pick = [h.a, h.b]; break; }
+      for (const h of Z.HYBRIDS.slice().sort((a, b) => (Z.count(s, a.r) + (s.inv[a.r] || 0)) - (Z.count(s, b.r) + (s.inv[b.r] || 0)))) if (Z.count(s, h.r) + (s.inv[h.r] || 0) < 2 && !Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5) { pick = [h.a, h.b]; break; } /* c38: a pair of each hybrid, then the nursery goes to rare rolls */
       if (!pick) {
         const cands = own.filter(sp => !Z.canBreed(sp, sp) && Z.breedCost(sp) < s.coins * .3)
           .sort((a, b) => (+!!(Z.RARE[b] && !(s.rares || []).includes(b)) - +!!(Z.RARE[a] && !(s.rares || []).includes(a))) || Z.SP[b].inc / Z.SP[b].cyc - Z.SP[a].inc / Z.SP[a].cyc); // missing rare colours first
