@@ -12,8 +12,8 @@
   const unP = (ix, iy) => ({ x: (ix / K1 + iy / K2) / 2, y: (iy / K2 - ix / K1) / 2 });
   R.init = canvas => {
     cv = canvas; c = cv.getContext('2d');
-    const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
-    new ResizeObserver(fit).observe(cv); fit();
+    const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2) * (R.rs || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
+    new ResizeObserver(fit).observe(cv); fit(); R.refit = fit;
     R.cam.z = 1; R.centerOn(10 * T, 10 * T); // phones too: the first animals must be readable; pinch out to see more
     if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
     input(); requestAnimationFrame(loop);
@@ -93,6 +93,7 @@
   R.frames = 0;
   function loop(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now; R.frames++;
+    { const a = R.fpsAcc || (R.fpsAcc = { t: now, f: 0 }); a.f++; if (now - a.t > 3000) { const fps = a.f * 1000 / (now - a.t); a.t = now; a.f = 0; const rs = R.rs || 1; if (fps < 38 && rs > .75) { R.rs = rs - .125; R.refit && R.refit(); } else if (fps > 56 && rs < 1) { R.rs = rs + .125; R.refit && R.refit(); } } } /* c68: adaptive resolution: a slow device draws the world a little softer instead of stuttering */
     try { Z.tick(); tickVisitors(dt); draw(now / 1000); } catch (e) { console.error(e); }
     requestAnimationFrame(loop);
   }

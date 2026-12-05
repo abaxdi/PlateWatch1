@@ -2,13 +2,14 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c68) Bot fills appeal with ~28 palms now that tree/bush/flowers are capped: give the bot a varied decor mix or cap palms with bigger late decor
 - [med/M] (c67 Loop #3) Late goals pay a "free star" token instead of half the coins
-- [med/S] (c67 Econ #3 / c52) Land price ≥ 8% of daily income once every species is owned
+- DONE c68 (6%, cap 2M) Land price ≥ 8% of daily income once every species is owned
 - [med/S] (c67 Art #2) Decor in front of small pens: no tall decor on the tile in front of a pen
 - [med/M] (c67 Style #1) One outline weight: animal silhouette ink not scaled with sprite size
 - [med/S] (c67 FTUE #2) Litter goal: centre on a visible piece; marker on litter
 - [med/S] (c67 Slop #2) One verb for Nursery babies ("baby" / "arrives" / "joined")
-- [med/S] (c67 Slop #3) Habitat panel: hint on its own line; no gem rush on ordinary coin timers
+- PART c68 (hint line) Habitat panel: hint on its own line; no gem rush on ordinary coin timers
 - [med/S] (c64 Econ #3 / c52) Playtest adds a 21-day pass: no_progress_d15_21, final_level_d21, peak_coins_d15_21
 - DONE c65 Hippo (small ears, big muzzle, nostrils) and rhino (big horn, long snout) silhouettes
 - DONE c66 ×N badge on the animal, not the pen corner

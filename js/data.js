@@ -130,10 +130,10 @@ window.Z = window.Z || {};
 
   Z.DECOR = [
     { id: 'flowers', name: 'Flower Bed', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12 }, // c67 Advocate #3: no plaza carpet
-    { id: 'tree', name: 'Oak Tree', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2 },
+    { id: 'tree', name: 'Oak Tree', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12 },
     { id: 'bench', name: 'Bench', lvl: 2, cost: 60, w: 1, h: 1, xp: 2, appeal: 2 },
     { id: 'lamp', name: 'Lamp Post', lvl: 3, cost: 90, w: 1, h: 1, xp: 3, appeal: 3 },
-    { id: 'bush', name: 'Round Bush', lvl: 4, cost: 140, w: 1, h: 1, xp: 4, appeal: 4 },
+    { id: 'bush', name: 'Round Bush', lvl: 4, cost: 140, w: 1, h: 1, xp: 4, appeal: 4, max: 12 }, // c68: no tree/bush carpet either
     { id: 'fountain', name: 'Fountain', lvl: 5, cost: 600, w: 2, h: 2, xp: 15, appeal: 12, max: 3 },
     { id: 'palm', name: 'Palm Tree', lvl: 7, cost: 400, w: 1, h: 1, xp: 8, appeal: 7 },
     { id: 'statue', name: 'Lion Statue', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25, max: 3 },
@@ -167,7 +167,7 @@ window.Z = window.Z || {};
     return out.sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); })();
   Z.chunkInfo = () => { // price and build time of the next plot
     const E = Z.ECON, own = Z.S ? Z.S.chunks : Z.CFG.startChunks, n = own.length - Z.CFG.startChunks.length;
-    return { ocean: false, lvl: 1, n, cost: Math.round(Math.min(E.landCap || Infinity, E.landBase * Math.pow(E.landGrowth, n))), time: Math.round(Math.min(E.landTimeCap, E.landTime0 * Math.pow(E.landTimeGrowth, n))) };
+    return { ocean: false, lvl: 1, n, cost: Math.round(Math.max(Math.min(E.landCap || Infinity, E.landBase * Math.pow(E.landGrowth, n)), Z.S && Z.dailyIncome && Z.SPECIES.every(p => p.hybrid || p.lvl > Z.S.lvl || Z.count(Z.S, p.id)) && Z.S.lvl >= 24 ? Math.min(2e6, .06 * Z.dailyIncome(Z.S)) : 0)), /* c68 Econ #3: once every species is owned, land costs ~6% of a day (cap 2M) */ time: Math.round(Math.min(E.landTimeCap, E.landTime0 * Math.pow(E.landTimeGrowth, n))) };
   };
 
   // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)

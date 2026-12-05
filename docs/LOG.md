@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 68 — 2026-12-05 — late land price, tree/bush caps, hint line, adaptive resolution
+- Econ #3: once every unlocked species is owned (L24+), a plot costs max(curve, min(2M, 6% of a day's income)). 8%/3M put
+  late_unspent at 2.03M (limit 2M); 6%/2M gives 1.69M.
+- Oak Tree and Round Bush max 12 (with Flower Bed, c67). Side effect: the bot now fills appeal with palms (~28); watch.
+- Slop #3: the habitat panel's "3rd & 4th from the Nursery · rare: …" hint has its own line above the buttons.
+- Perf: fps_z1 read 27–29 on this host for c67 and c68 alike (side by side 18–34). Layer test: decor + props + text are the
+  raster cost (JS stays < 1 ms). Added adaptive resolution: every 3 s, below 38 fps the backing store drops by 1/8 (to .75),
+  above 56 it climbs back. Result: fps_z1 35, fps_z15 18 → 42; shots stay sharp.
+- Result: 18/18, no errors. Unspent 1.30 → 1.69M; no-progress 22 → 25%; rares 26; whale 156h; L25; fps .4 61, fps_z1 35.
+  Slop 22/68/44.
+
 ## Cycle 67 — 2026-12-05 — council + fixes: badges over their fence, rare drought guard, star chain to 230, appeal grows with stars
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c64 6.13).
 - Checked and rejected: Advocate #1 said okapi/walrus/snow leopard earn 0. They read the data file's placeholder; computed
