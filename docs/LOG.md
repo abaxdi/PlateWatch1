@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 90 — 2026-12-05 — two late crossbreeds: Pizzly (L24) and Geep (L26)
+- Loop #2 (c85/c88): new hybrids. Pizzly = Polar Bear + Brown Bear (L24, 4×4 snow pen, cream-brown bear). Geep = Goat + Sheep (L26, 3×3, woolly with goat horns). Each has a recipe hint, a "Crossbreed a …" goal (300k + 10 gems), an f_ family goal (grow to ×4) and a level-up line ("New crossbreed: …"). canBreed blocks a crossbreed until its level ("Opens at level N"), so the goat + sheep pair can't make a Geep on day 1.
+- Album is now 41. In 14 days the bot reaches L25: the Pizzly is placed at 273h and grown to ×4 at 276h. The Geep is a week-3 unlock, so album_pct is 98 (40/41).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 57, fps_z1 44→52, fps_z15 50. Jobs 63→66, rares 36→31 (nests spent on the new crossbreed), whale_h 153, late_unspent 1.50M, zero_buy_d10_14 90. Slop 7/41/29.
+- Seat scores: no council this cycle (next c91; last average 6.13).
+
 ## Cycle 89 — 2026-12-05 — one ink weight; tank badge on the rim; rewards above the timer
 - Style #2 (c88 / c67): the silhouette ink is capped at 1.6–2.4 px (it was up to ~4 px on the whale, elephant and giraffe), so big and small species share one ink weight.
 - Art #2 (c88 / c70): a tank's ×N/★ badge sits on the front glass rim (pc.bottom − TANK_H), clear of the land pen in front. It used to sit at the ground corner and get covered.

@@ -5,7 +5,6 @@ Format: [impact/effort] item — source/evidence
 - [high/M] (c88 Econ #1 / c76 / c70) Stars in instalments ("Chip in" on the named star); 21-day peak 17.4M and 43% no-progress on days 14–21
 - [med/S] (c88 Econ #2 / Loop #3 / c79 / c73) Late goals pay max(listed, .5 × a collect round); add 230/250 stars and Fund 40
 - [med/S] (c88 Econ #3) sweep.mjs prints noprog15-21 and zerospend15-21; xpCap 9e6 is safe (sweep: L25 unchanged)
-- [high/M] (c88 Loop #2 / c85) Pizzly and Geep late crossbreeds
 - [med/S] (c88 FTUE #2 / c85) A goal route to the shop dims the other Buy buttons
 - [med/S] (c88 FTUE #3 / c82) Expand goal on phones: keep the zoo in view
 - [med/S] (c88 Advocate #1) Rare hunt: keep the last parent pair picked after a claim; a missed roll refunds more
@@ -16,7 +15,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c88 Slop #3) Star goals in one sentence shape
 - [high/S] (c85 Econ #1b) Stars give .14 XP per coin from L19 so a visible ★ beats a project
 - [med/S] (c85 Econ #2) Every 5th fund drops a gift decor piece (Lighthouse → Flower Arch → Golden Elephant) into inventory
-- [high/S] (c85 Loop #1) Two late crossbreeds as data (Pizzly L24, Geep L26) with goals, family goals, a level gate in canBreed
 - [med/S] (c85 Loop #3) Report-only milestone_sessions_d10_14_pct; one rare reveal per claim tap
 - [med/S] (c85 FTUE #1) Phone: the top goal card should be doable now
 - [med/S] (c85 FTUE #2) A goal route to an unaffordable card dims the other Buy buttons

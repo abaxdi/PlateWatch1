@@ -22,7 +22,7 @@ window.Z = window.Z || {};
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.LVL_EXTRA = { 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 25: ['★8'], 27: ['★9'], 26: ['★6 for mid animals'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'] } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
+  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 25: ['★8'], 27: ['★9'], 26: ['★6 for mid animals', 'New crossbreed: Geep'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'] } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
   Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
@@ -108,6 +108,11 @@ window.Z = window.Z || {};
       art: { t: 'quad', b: '#e6a24a', l: '#f8dfb5', a: '#8a521d', ears: 'round', stripes: '#c27a2e', mane: 'small', tail: 'tuft', s: 1.05 } },
     { id: 'wholphin', name: 'Wholphin', zone: 'ocean', lvl: 14, cost: 36000, w: 4, h: 3, cap: 1, herd: 2, cyc: 7200, inc: 1500, xp: 30, ground: 'water', hybrid: 1,
       art: { t: 'cetacean', b: '#3e4b5a', l: '#c9d6e2', a: '#27313c', beak: 1, s: 1.15 } },
+    /* c90 Loop #2 (c85/c88): two late crossbreeds so week 2 still has something new to breed and place */
+    { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 12600, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
+      art: { real: 1.05, t: 'quad', b: '#c9ac80', l: '#efe1c3', a: '#3f2e20', ears: 'round', chunky: 1, bear: 1, s: 1.18 } },
+    { id: 'geep', name: 'Geep', zone: 'land', lvl: 26, cost: 80000, w: 3, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 2000, xp: 35, ground: 'grass', hybrid: 1,
+      art: { real: 0.75, t: 'quad', b: '#e8dcc6', l: '#fbf6ea', a: '#6d5a44', ears: 'pointy', horns: 1, wool: 1, woolC: '#efe5d2', s: 0.8 } },
   ];
   Z.SP = {}; Z.SPECIES.forEach(s => (Z.SP[s.id] = s));
   // income per cycle comes from a payback-time curve: bigger animals pay back slower per coin
@@ -126,6 +131,8 @@ window.Z = window.Z || {};
     { a: 'zebra', b: 'donkey', r: 'zonkey', hint: 'two hoofed grazers, one of them striped' },
     { a: 'lion', b: 'tiger', r: 'liger', hint: 'two big cats' },
     { a: 'dolphin', b: 'orca', r: 'wholphin', hint: 'two clever sea hunters' },
+    { a: 'polarbear', b: 'brownbear', r: 'pizzly', hint: 'two big bears, one white' },
+    { a: 'goat', b: 'sheep', r: 'geep', hint: 'two farmyard climbers, one woolly' },
   ];
 
   Z.DECOR = [
@@ -229,6 +236,8 @@ window.Z = window.Z || {};
     { id: 'g28', lvl: 16, text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
     { id: 'g22', lvl: 21, /* c49 QA #1: the whale unlocks at 21 */ text: 'Welcome a Blue Whale', chk: s => Z.count(s, 'whale') >= 1, prog: s => [Math.min(s.coins, Z.habCost('whale')), Z.habCost('whale')], /* c46: saving shows */ r: { coins: 40000, gems: 10 } },
     { id: 'g29', text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
+    { id: 'g29p', lvl: 24, text: 'Crossbreed a Pizzly', chk: s => Z.count(s, 'pizzly') + (s.inv.pizzly || 0) >= 1, r: { coins: 300000, gems: 10 } },
+    { id: 'g29g', lvl: 26, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g49', after: 'g25', text: 'Collect 20 animals in your Album', chk: s => s.album.length >= 20, prog: s => [s.album.length, 20], r: { coins: 30000, gems: 5 } },
     { id: 'g50', lvl: 12, after: 'g49', text: 'Collect 28 animals in your Album', chk: s => s.album.length >= 28, prog: s => [s.album.length, 28], r: { coins: 80000, gems: 8 } },
     { id: 'g30', lvl: 16, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
@@ -265,7 +274,7 @@ window.Z = window.Z || {};
     { id: 'g32', lvl: 21, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },
-    ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: 'Grow your ' + p.name + ' family to ×4', chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
+    ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale', 'pizzly', 'geep'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: 'Grow your ' + p.name + ' family to ×4', chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
     { id: 'g54a', lvl: 19, text: 'Give a habitat 6 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 6), prog: s => [Math.min(6, Math.max(0, ...s.habs.map(h => h.stars || 0))), 6], r: { coins: 120000, gems: 6 } }, // c67 Loop #2: a step to ★7
     { id: 'g54', lvl: 21, after: 'g54a', text: 'Give a habitat 7 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 7), prog: s => [Math.min(7, Math.max(0, ...s.habs.map(h => h.stars || 0))), 7], r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals
     { id: 'g55', lvl: 25, after: 'g54', text: 'Give a habitat 8 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 8), r: { coins: 300000, gems: 16 } },

@@ -263,6 +263,7 @@
     if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.SP[a].name + 's (buy a 2nd in its habitat)'; // owner c37: a pair breeds, like the genre classic
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
+    if (a !== b && Z.SP[r].lvl > Z.S.lvl) return 'Opens at level ' + Z.SP[r].lvl; /* c90: late crossbreeds wait for their level */
     if (a !== b && Z.noRoom(r)) return 'You already have a ' + Z.SP[r].name;
     if (a !== b && (Z.S.inv[r] || 0) > 0) return 'A ' + Z.SP[r].name + ' is already waiting in storage: place it first';
     return null;
