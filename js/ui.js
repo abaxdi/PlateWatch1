@@ -335,8 +335,8 @@
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
     else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
-    else if (/level/.test(txt) && Z.S.habs.some(h => h.n < Z.habCap(h) && Z.SP[h.sp].cost <= Z.S.coins)) { // fill a pen with room first: same XP, no one-animal pens (c18 FTUE)
-      const h = Z.S.habs.filter(h => h.n < Z.habCap(h) && Z.SP[h.sp].cost <= Z.S.coins).sort((a, b) => Z.SP[a.sp].cost - Z.SP[b.sp].cost)[0], ps = Z.SP[h.sp];
+    else if (/level/.test(txt) && Z.S.habs.some(h => h.n < Z.habCap(h))) { // fill a pen with room first: same XP, no one-animal pens (c18 FTUE)
+      const h = Z.S.habs.filter(h => h.n < Z.habCap(h)).sort((a, b) => Z.SP[a.sp].cost - Z.SP[b.sp].cost)[0], ps = Z.SP[h.sp]; // even when it can't be paid yet: its button says how much more
       R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-add]'); if (b) b.classList.add('pulse'); toast('Buying gives XP', 'good'); }
     else if (/level|different animals|every animal/.test(txt)) { shop('land'); // pulse the cheapest thing you can buy: buying gives XP
       const b = [...$('#sheetBody').querySelectorAll('[data-buy-sp]:not([disabled])')].sort((a, c) => Z.habCost(a.dataset.buySp) - Z.habCost(c.dataset.buySp))[0];

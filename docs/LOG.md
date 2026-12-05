@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 22 — 2026-12-05 — council (8 seats) + fixes: draw order, toasts, slop cuts, goals, sea/tank style
+- Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c18 6.13).
+- Picks:
+  1. [QA #1/#2/#3] Front fences and tank rails are sorted one edge tile at a time (decor in front was overdrawn);
+     toast queue: errors show at once, same-key updates replace in place, waiting toasts cut the visible one short (a coin
+     toast was dropped, an error showed 4.4 s late); "Finish now" button updates live; stale collect jobs drop at L18;
+     the tank fallback no longer forces a ground-layer redraw on every bake.
+  2. [Slop #1/#2/#3] Panel sentences cut (builders, expand, wild projects, nursery, habitat: "Ready!", "★ +25% · cost");
+     one number format (950 · 2.1k · 11k · 1.5M); sentence-case names (Polar bear, Sea turtle, Blue whale);
+     heart pill empty at 0%; "Expand your island", "Build a Duck habitat", "Level N".
+  3. [FTUE #1/#2/#3] Nursery goals need L4 and a "Reach level 4" goal comes first (the level-3 player was sent to a locked card);
+     level goals open a pen with room even when the Add can't be paid yet; phone goal cards sit right under the HUD.
+  4. [Art #3, Art Style #1/#2] Sea crests hashed in place, size and alpha (no lattice); uneven lapping surf; tanks get an
+     outlined plinth with a lit lip and outlined steel posts. [Econ #2] fundXpPerCoin .12 (sweep: no level change).
+- Bug found by screenshot before the playtest: signed shift in the new crest hash gave a negative index and blanked all
+  upright drawing; fixed with unsigned shifts.
+- Result: 20/20. L5 17.6 min; whale 177 → 171h; final L23; no-progress 17 → 15%; jobs done 87 → 111; fps .4 39 → 37;
+  fps_z1 41 → 35; fps_z15 44 → 35. Slop: start 24 → 22 words, shop 87 → 85, panel 52 → 45; toasts/session 3 → 3.5 (now counts
+  same-key updates), toast length 27 → 30.
+- Reverts: none.
+
 ## Cycle 21 — 2026-12-05 — short cycle: static ground layer cache (perf)
 - Pick (backlog, c20 profile): sea base, coast faces, chunk ground/paving, pen floors, tanks and decor shadows are drawn
   into one screen-size canvas, redrawn only when the camera, zoom or zoo changes (signature of chunks, building plot, objects,

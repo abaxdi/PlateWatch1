@@ -93,7 +93,8 @@
     if (ocean) { // tank: raised water box. Front faces: stone plinth + glass showing the water body; a low glass rail on the rim
       const th = TANK_H, ph = th * .38, front = ocean === 'front' || ocean === 'rail', gh = T * .16;
       if (ocean === 'front') {
-        c.fillStyle = '#93a2ad'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - ph); c.lineTo(a.x, a.y - ph); c.closePath(); c.fill();
+        c.fillStyle = '#93a2ad'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - ph); c.lineTo(a.x, a.y - ph); c.closePath(); c.fill(); c.strokeStyle = '#3b2a1a'; c.lineWidth = 2.5; c.stroke(); // outlined plinth, like the fences
+        c.fillStyle = '#b4c1ca'; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - ph + 3); c.lineTo(a.x, a.y - ph + 3); c.closePath(); c.fill(); // lit lip
         c.strokeStyle = '#7a8994'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a.x, a.y - ph * .5); c.lineTo(b.x, b.y - ph * .5); c.stroke();
         const wg = c.createLinearGradient(0, Math.min(a.y, b.y) - th, 0, Math.max(a.y, b.y) - ph); wg.addColorStop(0, 'rgba(70,180,230,.82)'); wg.addColorStop(1, 'rgba(25,95,160,.9)');
         c.fillStyle = wg; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - th); c.lineTo(a.x, a.y - th); c.closePath(); c.fill();
@@ -106,7 +107,7 @@
       const y0 = th; // rim rail at the water line
       c.fillStyle = 'rgba(200,240,255,.22)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill();
       c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = T * .03; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y - y0 - gh); c.lineTo(b.x, b.y - y0 - gh); c.stroke();
-      for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#9fb0bc'; c.beginPath(); c.roundRect(x - T * .035, y - y0 - gh, T * .07, gh + (front ? y0 : 0), 2); c.fill(); }
+      for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#7fa6b8'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .04, y - y0 - gh, T * .08, gh + (front ? y0 : 0), 2); c.fill(); c.stroke(); c.fillStyle = '#c4dbe5'; c.fillRect(x - T * .04 + 1.5, y - y0 - gh + 2, T * .025, gh + (front ? y0 : 0) - 4); }
       return;
     }
     const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
@@ -270,7 +271,7 @@
       c.fillStyle = 'rgba(255,255,255,.8)';
       if (R.cam.z < .6) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 4); c.lineTo(b.x, b.y + D + 4); } c.stroke(); } // zoomed out: one line
       else for (const [a, b] of edges) { const len = Math.hypot(b.x - a.x, b.y - a.y), k = Math.max(2, Math.round(len / (T * .5))); // scalloped foam that laps
-        for (let i = 0; i <= k; i++) { const f = i / k, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f + D + 4 + Math.sin(t * 2 + i) * 2.5; c.beginPath(); c.arc(x, y, 5 + Math.sin(t * 1.3 + i * 1.7), 0, 7); c.fill(); } }
+        for (let i = 0; i <= k; i++) { const hv = Math.abs(Math.sin(i * 12.9898 + a.x * .01) * 43758.5) % 1, f = (i + (hv - .5) * .6) / k, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f + D + 4 + Math.sin(t * 1.2 + i) * 3; c.beginPath(); c.arc(x, y, (3 + hv * 4) * (1 + .15 * Math.sin(t * 1.3 + i * 1.7)), 0, 7); c.fill(); } /* uneven surf, not beads */ }
       };
     }
     // ground (drawn on the grid, shown as diamonds)
@@ -311,11 +312,12 @@
     { // the sea moves: drifting wave crests and blinking glints on every visible sea tile (c18 Art/Art Style: the sea was a still gradient)
       const bk = Z.S.land && Z.S.land.key, wx0 = Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1, wx1 = Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1, wy0 = Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1, wy1 = Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1;
       const sea = (x, y) => !Z.unlocked(x, y) && Z.chunkOf(x, y) !== bk, far = R.cam.z < .6; // zoomed out: fewer crests, no glints or swells
-      c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.42)'; c.lineWidth = 3; c.beginPath(); const gl = [];
-      for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) if (((x * 5 + y * 3) % (far ? 8 : 4) + (far ? 8 : 4)) % (far ? 8 : 4) === 0 && sea(x, y)) {
-        const ph = t * .8 + x * 1.3 + y * .7, cx = x * T + 32 + Math.sin(ph) * 7, cy = y * T + 32 + Math.cos(ph * .7) * 3; c.moveTo(cx + 11 * Math.cos(3.6), cy + 11 * Math.sin(3.6)); c.arc(cx, cy, 11, 3.6, 5.8);
+      c.lineCap = 'round'; c.lineWidth = 3; const gl = [], bands = [[], [], []];
+      for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) { const hh = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (hh % (far ? 9 : 4) !== 0 || !sea(x, y)) continue; // hashed: no lattice
+        const jx = (hh >>> 4) % 41 - 20, jy = (hh >>> 9) % 31 - 15, rr = 7 + (hh >>> 13) % 7, ph = t * .8 + x * 1.3 + y * .7, cx = x * T + 32 + jx + Math.sin(ph) * 7, cy = y * T + 32 + jy + Math.cos(ph * .7) * 3;
+        const band = bands[(hh >>> 17) % 3]; band.push([cx, cy, rr]);
         const a = far ? 0 : Math.sin(t * 1.7 + x * y); if (a > .6) gl.push([cx + 14, cy - 6, (a - .6) * 2.2]); }
-      c.stroke(); c.strokeStyle = 'rgba(127,211,238,.35)'; c.lineWidth = 2; c.beginPath();
+      bands.forEach((b, i) => { c.strokeStyle = 'rgba(255,255,255,' + [.24, .34, .46][i] + ')'; c.beginPath(); for (const [cx, cy, rr] of b) { c.moveTo(cx + rr * Math.cos(3.6), cy + rr * Math.sin(3.6)); c.arc(cx, cy, rr, 3.6, 5.8); } c.stroke(); }); c.strokeStyle = 'rgba(127,211,238,.35)'; c.lineWidth = 2; c.beginPath();
       if (!far) for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) if (((x * 7 + y * 2) % 5 + 5) % 5 === 0 && sea(x, y)) { const cx = x * T + 20 + Math.sin(t * .6 + x) * 6, cy = y * T + 44; c.moveTo(cx - 9, cy); c.quadraticCurveTo(cx, cy - 5, cx + 9, cy); }
       c.stroke(); for (const [gx, gy, a] of gl) { c.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; c.beginPath(); c.arc(gx, gy, 2.6, 0, 7); c.fill(); }
     }

@@ -2,6 +2,17 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (cycle 22) ★8 at L23 for lvl ≥ 14 species (+1 place) as a week-3 buy; 21-day targets zerobuy_d15_21 ≤ 35, peak ≤ 2M — Econ #1
+- [med/S] (cycle 22) Land curve knee: growth 1.25 for n ≥ 16 (with ★8 only) — Econ #3
+- [high/M] (cycle 22) Pens bank up to 2 cycles for cyc ≥ 1h ("×2" bubble), collectsPerDay re-tuned — Loop #1
+- [high/S] (cycle 22) Late goal chain: own 40 plots, fund 20, reach 40 stars; jobXp .03 from L20 — Loop #2
+- [med/S] (cycle 22) "Next: baby 1h20 · plot 5h" line + welcome-back toast — Loop #3
+- [high/S] (cycle 22) Job reward ≤ 50% of the cheapest open fixed goal; PITY 6 from L13; "Find 10 rares" → 8 — Advocate #2
+- [med/S] (cycle 22) Funded projects place a free themed decor piece — Advocate #3
+- [high/S] (cycle 22) Two-lane swim for 3+ big sea animals; size by tank depth — Art #1
+- [high/S] (cycle 22) Coin sprites fly to the coin pill on collect, pill bumps — Art #2
+- [med/S] (cycle 22) Visitors chibi (bigger head), outlined rainbow and lighthouse — Art Style #3
+- [low/S] (cycle 22) Expand sign clipped at screen edge on phones — FTUE #2
 - DONE c21: static ground layer cache (fps_z1 30 → 41)
 - DONE c19: tank front rail over the animals (clip/transparency still open) — Art Style #2
 - DONE c20: fence/paving materials (tank rails still plain) — Art Style #3
