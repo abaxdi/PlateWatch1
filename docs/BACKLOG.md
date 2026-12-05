@@ -4,15 +4,15 @@ Format: [impact/effort] item — source/evidence
 
 - [high/M] (c100 Econ #1 / c91 Econ #3 / Loop #2) Late landmarks L26–L29 (one-off decor, priced ~1.5 rounds, +5% appeal cap) so week 3 has something to buy
 - [med/S] (c100 Econ #3) xpCollectLate .06 and xpSpentLate .14 from L24 (levels follow choices)
-- [med/S] (c100 Loop #1) Gold arc on the ★ pill for starPaid; report-only no_visible_progress
+- PART c102 (c100 Loop #1) gold bar done; report-only no_visible_progress left
 - [med/S] (c100 Loop #2) After the star job lands, name the next cheapest star at once
 - [med/S] (c100 Loop #3) LVL_EXTRA L30–L36 (Nursery 5, ★10 top, ★8 mid, ★4 early)
-- [med/S] (c100 Art #2) Late badge wallpaper: hide ×4 on full families, show only ★ (or on hover/select)
+- [rejected] (c100 Art #2) hide ×4 on full families: conflicts with the owner rule (one animal + ×N badge)
 - [med/S] (c100 FTUE #1) Phone shop: tab row moves between tabs (panel top changes); fix the panel height
 - [med/S] (c100 FTUE #2 / c97) Expand sign hidden until the Donkey or room is short
 - [med/S] (c100 FTUE #3) Litter marker: a small bouncing arrow; one piece only while it teaches
 - [med/S] (c100 Advocate #3) Late breeding reward: something to collect, not only coins
-- [med/S] (c100 Style #2) Sea animals: lower in the water, fins inside the glass
+- [med/M] (c100 Style #2) Sea animals lower in the water: needs the baked waterline (art.wl) moved with it
 - [med/S] (c100 Slop #2 / c79) Late Shop: open on a tab with something to buy; drop the "built" card
 - [med/S] (c100 Slop #3 / c88) Star goals in one sentence shape
 - [high/S] (c97 Econ #1 / c94) From ★4 on lvl ≥ 16 species, star price ≤ .6 × a collect round

@@ -420,7 +420,7 @@
         if (!st || R.cam.z < .7) return;
         const bx = ax0, by = ay0, w = 2 * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
-        c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★' + st /* c97 Slop #2: one format everywhere, like the far pill */, bx, by + 1);
+        if (o.o.starPaid > 0) { const fr = Math.min(1, o.o.starPaid / Math.max(1, Z.upgradeCost(o.o))); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(bx - w / 2 + 4, by + 7, w - 8, 3); c.fillStyle = '#ffd23f'; c.fillRect(bx - w / 2 + 4, by + 7, (w - 8) * fr, 3); } /* c102 Loop #1 (c100): coins put in show on the map */ c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★' + st /* c97 Slop #2: one format everywhere, like the far pill */, bx, by + 1);
       } });
       const prop = Z.art.PROPS[sp.ground];
       if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }

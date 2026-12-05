@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 102 — 2026-12-05 — coins put in show on the map
+- Loop #1 (c100): a pen with coins put in toward its next star shows a thin gold bar under its ★ pill, filled to starPaid / star cost. A put-in is now visible at the next check-in, not only inside the panel.
+- Tried and reverted: lowering sea animals by T*.1 (Style #2). The sprite's baked waterline moved below the tank surface and left an untinted band. That needs a waterline-aware change.
+- Not taken: c100 Art #2 "hide ×4 on full families". It conflicts with the owner rule that every habitat shows one animal with a ×N badge.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 57, fps_z1 38→41, fps_z15 28. Jobs 67, rares 24, slop 7/41/25.
+- Seat scores: no council this cycle (next c103; last average 6.25).
+
 ## Cycle 101 — 2026-12-05 — clean coast, one continuous cliff
 - Style #1 (c100): grass noise blobs, tufts and wildflowers are clipped to their own chunk, so nothing spills over the cliff top onto the sea or sand lip.
 - Style #3: each cliff face is filled through a transform that maps it to a unit square, so the earth gradient runs down the face. It no longer restarts at every 5-tile chunk border (no panel steps).
