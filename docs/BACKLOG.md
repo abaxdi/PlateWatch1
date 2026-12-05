@@ -2,10 +2,10 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/S] (c73 Econ #1 / c70 / c58) No plot buys (sign, goals) once every species is owned and a 4×4 still fits
+- DONE c74 No plot buys (sign, goals) once every species is owned and a 4×4 still fits
 - [med/S] (c73 Econ #3) 21-day pass + peak_coins_d15_21 target ≤ 2M
 - [med/S] (c73 Loop #3) Late goals pay one round of zoo income (not flat 100k)
-- [med/S] (c73 Art #2) "Built!" float readable over the scrim (screen-space or darker stroke)
+- DONE c74 "Built!" float readable over the scrim (screen-space or darker stroke)
 - [med/S] (c73 Art #3 / Style #1) Tank fins: scale sea animals .22 → .18 or clip tighter; opaque body under water
 - [med/S] (c73 Style #2) Statue and gold elephant plinths as iso boxes; baked statue sprite
 - [med/S] (c73 Style #3) Paving: varied stone sizes, warmer tone

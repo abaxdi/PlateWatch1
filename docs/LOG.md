@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 74 — 2026-12-05 — no empty-land sink at the end; readable "Built!"
+- Econ #1 (c73/c70/c58): Z.landDone — at L24+, once every species is owned and a 4×4 still fits on owned land, there is no
+  next plot: no Expand sign, no plot buy, and the "Own N plots" goals leave the list. Coins go to stars and wild projects.
+- Art #2: big floats ("Built!", "Moved") have a dark outer ink and a white inner edge, so they read under the panel scrim.
+- Result: 18/18, no errors. Rares 30 → 32; jobs 80; no-progress 0%; whale 150h (seed 777: 156h); L25; unspent 1.43 → 1.42M;
+  stuck_no_space 0; fps .4 61, fps_z1 47. Slop 22/56/44.
+
 ## Cycle 73 — 2026-12-05 — council + fixes: no empty HUD pill, no dev comment in the Album, steady Spotlight that counts
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 5 → avg 6.00 (c70 6.13).
 - Bugs I shipped and fixed:

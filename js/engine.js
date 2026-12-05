@@ -229,7 +229,8 @@
 
   /* ---------- expansion ---------- */
   const adj = (s, k) => { const [cx, cy] = k.split(',').map(Number); return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => s.chunks.includes((cx + a) + ',' + (cy + b))); };
-  Z.nextChunk = () => { const s = Z.S; return Z.LAND_ORDER.find(k => !s.chunks.includes(k) && adj(s, k)) || null; }; // the island's next plot
+  Z.landDone = (s = Z.S) => s.lvl >= 24 && Z.SPECIES.every(p => p.hybrid || p.lvl > s.lvl || Z.count(s, p.id)) && !!Z.findSpot(4, 4, 'land'); // c74 Econ #1: every species owned and room to spare: no more plots to buy
+  Z.nextChunk = () => { const s = Z.S; if (Z.landDone(s) && !s.land) return null; return Z.LAND_ORDER.find(k => !s.chunks.includes(k) && adj(s, k)) || null; }; // the island's next plot
   Z.landLeft = () => Z.S.land ? Math.max(0, Z.S.land.end - Z.now()) : 0;
   Z.chunkBuyable = key => !Z.S.land && key === Z.nextChunk();
   Z.buyChunk = key => { // start building the next plot (key optional: it is always the next one)
@@ -373,7 +374,7 @@
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
-    const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after)))
+    const s = Z.S, ld = Z.landDone(s), fixed = Z.GOALS.filter(g => !(ld && /plots/.test(g.text)) && !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after)))
       .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : Math.max(g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : .5, (g.lvl || 0) >= s.lvl - 1 ? 1.5 : 0)) /* c61 Loop #1: fresh goals show even with a counter */ /* c46 Loop #1: a fresh goal with no counter shows; an old one beats barely-started ones */ : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
       .slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
