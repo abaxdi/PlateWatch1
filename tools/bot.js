@@ -44,12 +44,12 @@
       const opts = [];
       for (const p of Z.SPECIES) {
         if (p.hybrid || p.lvl > s.lvl) continue;
-        const rate = p.inc * Z.collectsPerDay(p.cyc), room = s.habs.find(h => h.sp === p.id && h.n < Z.habCap(h));
+        const rate = p.inc * Z.collectsPerDay(p.cyc), room = s.habs.find(h => h.sp === p.id && h.n < Z.BUY_MAX); // only the first 2 are bought
         let mult = 1;
         if (!Z.count(s, p.id)) mult *= 3;
         if (!room && Z.pensOf(s, p.id) >= Z.MAX_PENS) continue;                                                   // species cap
         if (goalTxt.includes(p.name.toLowerCase())) mult *= 4;            // and goals
-        if (room) opts.push({ k: 'add', p, cost: p.cost, val: rate / p.cost * mult, h: room });
+        if (room) opts.push({ k: 'add', p, cost: Z.animalCost(p.id), val: rate / Z.animalCost(p.id) * mult, h: room });
         else opts.push({ k: 'hab', p, cost: Z.habCost(p.id), val: rate / Z.habCost(p.id) * mult, tileRate: rate * p.cap / (p.w * p.h) });
       }
       opts.sort((a, b) => b.val - a.val);

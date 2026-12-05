@@ -116,7 +116,7 @@ window.Z = window.Z || {};
   Z.applyEcon = () => Z.SPECIES.forEach(s => {
     const E = Z.ECON, early = Math.min(s.lvl, E.roiSplitLvl) - 1, late = Math.max(0, s.lvl - E.roiSplitLvl);
     const roi = E.roiBase * Math.pow(E.roiDecay, early) * Math.pow(E.roiDecayLate, late) * (s.hybrid ? E.hybridRoi : 1);
-    s.inc = Math.max(1, Math.round(s.cost * (s.herd || 1) * Z.penScale(s) * roi / Z.collectsPerDay(s.cyc))); // one animal per habitat: it earns what a full pen of the species used to (herd = old pen size)
+    s.inc = Math.max(1, Math.round(s.cost * (s.herd || 1) * Z.penScale(s) * roi * (E.perAnimal || .5) / Z.collectsPerDay(s.cyc))); // per animal: 2 animals earn what one habitat earned in c25–36, 4 earn double // one animal per habitat: it earns what a full pen of the species used to (herd = old pen size)
     s.xp = Math.max(1, Math.round(s.inc * E.xpPerCoinCollect));
   });
   Z.applyEcon();

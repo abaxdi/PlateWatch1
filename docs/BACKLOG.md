@@ -2,6 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (cycle 37) Rares 12 → 8 and unspent 1.15M after the 4-per-habitat change: re-tune breeding priority and a late sink — playtest
 - [high/M] (cycle 34) Stars in instalments ("Chip in"), projects as overflow — Econ #1
 - DONE c36: okapi, walrus, snow leopard (walrus tusks still to draw)
 - [med/S] (cycle 34) xpCap 4e6 with fundXpPerCoin .08 — Econ #3
@@ -20,7 +21,7 @@ Format: [impact/effort] item — source/evidence
 - [med/M] (cycle 26) Week 3: flatter XP from L22, ★8 at L22, 21-day targets — Econ #3
 - [med/M] (cycle 26) "Send to reserve" instead of selling a habitat (keeps the collection) — Advocate #3
 - [med/S] (cycle 26) Common babies: show a rare meter on the habitat panel; same-kind breed costs time only — Advocate #1
-- [high/S] (cycle 25) Owner question open: 1 animal per habitat (now) or up to 4 (buy 2, breed 2)
+- DONE c37 (owner): up to 4 per habitat, buy 2, breed 2, one animal shown with ×N
 - DONE c26: wool, hump, nose horn, muzzle, ape variants
 - [med/S] (cycle 25) no-progress 55% (limit 60): more goals for the 33-species album, species-count goals — loop
 - [med/S] (cycle 25) Shop words 85 → 142 with 33 cards: category tabs or compact cards — slop

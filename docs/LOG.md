@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 37 — 2026-12-05 — owner: habitats hold up to 4 (buy 2, breed 2), one animal shown with a ×N badge
+- Owner direction (answering the open question, following the genre classic): one habitat per species, up to 4 animals:
+  the first 2 are bought, the 3rd and 4th are bred in the Nursery from a pair; the habitat shows one big animal and a ×N
+  count badge. Income is per animal (perAnimal .5: two animals earn what one c25–36 habitat earned, four earn double);
+  the 2nd animal costs .6 × the habitat price; same-species breeding needs a pair again; babies join until 4, then go to a
+  partner zoo. Panel: "×2/4", "Add <animal> · cost" while under 2, "3rd & 4th from the Nursery".
+- Result (first try): 18/18. L5 16 → 18 min; L10 13 → 24h; seal 24 → 33h; whale 171 → 168h; final L24; no-progress 46 → 32%;
+  unspent peak 0.33 → 1.15M (limit 2M); rares 12 → 8; fps .4 55; fps_z1 44. Slop: panel 39 → 44 words.
+
 ## Cycle 36 — 2026-12-05 — short: three late animals
 - Pick (c34 Econ #2): okapi (L22, striped legs), walrus (L23, tank) and snow leopard (L24) with rare colours, so late levels
   unlock animals again. Album now 39 species (36 buyable + 3 crossbreeds).

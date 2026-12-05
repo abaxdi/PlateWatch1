@@ -39,6 +39,7 @@
   Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
+  Z.animalCost = sp => Math.round(Z.habCost(sp) * (Z.ECON.addFrac || .6)); // the 2nd animal you buy for a habitat
   Z.habCost = sp => Math.round(Z.SP[sp].cost * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].starter ? 1 : Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // starter animals stay cheap (first session) // the price of a full pen, paid once
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
   Z.penFee = sp => Z.SP[sp].hybrid ? Math.max(0, Z.habCost(sp) - Z.breedCost(sp)) : Math.round(Z.SP[sp].cost * (C.habPriceMult - 1)); // a crossbreed's habitat costs what a bought habitat of its value would, minus the breeding fee
@@ -129,9 +130,10 @@
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     const p = Z.SP[h.sp];
     if (h.n >= Z.habCap(h)) return no('Habitat is full');
+    if (!free && h.n >= Z.BUY_MAX) return no('Breed the 3rd and 4th in the Nursery');
     let rare = false; if (free) { if (!(Z.S.inv[h.sp] > 0)) return no('None in storage'); Z.S.inv[h.sp]--; if ((Z.S.invRare || {})[h.sp] > 0) { Z.S.invRare[h.sp]--; rare = true; } }
-    else { if (p.hybrid) return no('Only from the Nursery'); const e = pay(p.cost); if (e) return no(e); h.paid = (h.paid || 0) + p.cost; }
-    h.n++; if (rare) h.rare = (h.rare || 0) + 1; if (free) h.kids = (h.kids || []).concat(Z.now()); else Z.addXp(Math.ceil(p.cost * Z.ECON.xpPerCoinSpent));
+    else { if (p.hybrid) return no('Only from the Nursery'); const c = Z.animalCost(h.sp), e = pay(c); if (e) return no(e); h.paid = (h.paid || 0) + c; }
+    h.n++; if (rare) h.rare = (h.rare || 0) + 1; if (free) h.kids = (h.kids || []).concat(Z.now()); else Z.addXp(Math.ceil(Z.animalCost(h.sp) * Z.ECON.xpPerCoinSpent));
     Z.emit('added', { hab: h }); Z.checkGoals(); return ok();
   };
   // babies: a bred animal arrives small and grows up; until then it earns half (fits one or two 3h check-ins)
@@ -164,7 +166,8 @@
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
   Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) : top; }; // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
-  Z.habCap = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
+  Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
+  Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
   Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
   Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + (Z.ECON.starOff ?? 1))); // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
@@ -242,7 +245,7 @@
   Z.canBreed = (a, b) => {
     if (!a || !b) return 'Pick two parents';
     const r = Z.breedResult(a, b); if (!r) return 'These two cannot have a baby together';
-    // one of each animal (owner, c25): a same-species baby uses your animal plus a mate a partner zoo sends
+    if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.SP[a].name + 's (buy a 2nd in its habitat)'; // owner c37: a pair breeds, like the genre classic
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
     if (a !== b && Z.noRoom(r)) return 'You already have a ' + Z.SP[r].name;

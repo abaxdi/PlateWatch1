@@ -377,7 +377,9 @@
       }
       const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
-        const st = o.o.stars || 0; if (!st) return;
+        const st = o.o.stars || 0, cnt = o.o.n || 1;
+        if (cnt > 1) { const bx2 = pc.bottom.x + (st ? st * 6.5 + 22 : 0), by2 = pc.bottom.y + 10; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.beginPath(); c.arc(bx2, by2, 11, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold 12px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('×' + cnt, bx2, by2 + 1); } // how many animals live here
+        if (!st) return;
         const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
         c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★'.repeat(st), bx, by + 1);
@@ -386,7 +388,7 @@
       if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
       const prop2 = Z.art.PROPS2[sp.ground];
       if (prop2) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
-      for (let i = 0; i < o.o.n; i++) {
+      for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
@@ -408,7 +410,7 @@
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = (oc ? svx : vx) >= 0 ? 1 : -1;
         const live = hop > 0 || R.selected === o.o /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
-        const art = i >= o.o.n - (o.o.rare || 0) ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
+        const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
         items.push({ y: q.y, f: () => { if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); if (!live) return; // cached sea sprites already carry the underwater tint and foam ring
