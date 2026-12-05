@@ -191,7 +191,7 @@
       ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap && !(Z.S.stats.bred > 0) /* c81 Slop #2: only until the first baby */ ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${Z.animalCost(h.sp) > Z.S.coins ? 'Need ' + fmt(Z.animalCost(h.sp) - Z.S.coins) + ' more' : fmt(Z.animalCost(h.sp))}</button>` : ''}
-        ${maxed ? '' : `<button class="act" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${uc > Z.S.coins ? 'Need ' + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : fmt(uc)}</button>`}
+        ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${uc > Z.S.coins ? 'Need ' + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : fmt(uc)}</button>`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
@@ -322,13 +322,13 @@
     }
     if (t === 'goal') toast('✓ ' + d.g.text, 'gold');
     if (t === 'ui:hint') toast(d, 'good');
-    if (t === 'released' && d.bred) toast((d.rare ? '✨ Rare ' : 'Baby ') + Z.SP[d.sp].name + ' went to a partner zoo · +' + fmt(d.coins), 'good');
+    if (t === 'released' && d.bred) toast('+' + fmt(d.coins) + ' · ' + (d.rare ? '✨ ' : '') + Z.SP[d.sp].name + ' to a partner zoo', 'good', 'release'); /* c97 Slop #1 (c94): shorter, and a burst collapses into one */
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
         toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up' : n + ' babies grew up', 'good'); }, 50);
     }
-    if (t === 'baby' && d.rare) toast('✨ Rare ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · a common one went to a partner zoo, +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'good', 'baby');
+    if (t === 'baby' && d.rare) toast('✨ Rare ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'good', 'baby');
     else if (t === 'baby') toast(d.placed ? 'Baby ' + Z.SP[d.sp].name + ' joined its family' : 'Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
     if (!t.startsWith('ui:')) Z.save();
@@ -360,7 +360,7 @@
     else if (/expand|plots/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
     else if (/star/.test(txt)) { const need = +((txt.match(/(\d+) stars/) || [])[1] || 0); const h = Z.S.habs.filter(q => (q.stars || 0) < Z.maxStars(q) && Z.maxStars(q) >= need).sort( /* c73 QA #2: only pens that can reach the goal */(a, b) => (b.stars || 0) - (a.stars || 0) || Z.upgradeCost(a) - Z.upgradeCost(b))[0]; if (h) { const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); } else toast('Tap a habitat, then ★', 'good'); } /* c70 Loop #1: star goals open the habitat to star */
-    else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
+    else if (/litter/.test(txt)) { const hs = Z.S.habs, mx = hs.reduce((a, h) => a + h.x, 0) / (hs.length || 1), my = hs.reduce((a, h) => a + h.y, 0) / (hs.length || 1), tr = Z.S.trash.slice().sort((a, b) => (a.x - mx) ** 2 + (a.y - my) ** 2 - ((b.x - mx) ** 2 + (b.y - my) ** 2))[0]; /* c97 FTUE #2 (c94): the litter nearest the zoo */ if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
     else if (/level/.test(txt) && Z.S.habs.some(h => h.n < Z.BUY_MAX)) { /* c58 FTUE #1: only pens you can still buy into */ // fill a pen with room first: same XP, no one-animal pens (c18 FTUE)
       const h = Z.S.habs.filter(h => h.n < Z.BUY_MAX).sort((a, b) => Z.SP[a.sp].cost - Z.SP[b.sp].cost)[0], ps = Z.SP[h.sp]; // even when it can't be paid yet: its button says how much more
       R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-add]:not([disabled])') || $('#sheetBody [data-upgrade]:not([disabled])'); if (b) b.classList.add('pulse'); toast('Buying gives XP', 'good'); } /* c52 FTUE #1: pulse what can be bought */
