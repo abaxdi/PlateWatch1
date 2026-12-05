@@ -416,7 +416,7 @@
     water: ['#5cc4e6', '#4bb4da'], deep: ['#3a93c9', '#2f82b8'],
   }; A.GROUND = GROUND;
   A.habitat = (c, sp, x, y, w, h, T, t, seed) => {
-    const g = GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
+    L = Math.max(1, T * .03); const g = GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
     rr(c, x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25, g[0], false);
     c.save(); c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.clip();
     let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
@@ -444,13 +444,23 @@
         else { c.strokeStyle = A.shade(g[0], -.2); c.lineWidth = 2; c.beginPath(); c.moveTo(px - 4, py - 5); c.lineTo(px, py + 2); c.lineTo(px + 4, py - 6); c.stroke(); if (gr === 'jungle' && i % 2) ellNo(c, px + 6, py + 4, T * .06, T * .03, '#3f8a3c', i); }
       }
       if (gr === 'dirt') { c.strokeStyle = '#a57f55'; c.lineWidth = 2; for (let k = 0; k < 2; k++) { const px = x + W * (.3 + rnd() * .4), py = y + H * (.3 + rnd() * .4); c.beginPath(); c.moveTo(px, py); c.lineTo(px + T * .2, py + T * .08); c.lineTo(px + T * .3, py - T * .05); c.stroke(); } }
-      if (gr === 'savanna') { ell(c, x + W * .7, y + H * .68, W * .16, H * .1, '#6cc3e0'); c.strokeStyle = '#f0dca0'; c.lineWidth = 3; c.stroke(); }
+      if (gr === 'savanna') A.water(c, x + W * .7, y + H * .68, W * .16, H * .1, '#c9a86a');
       ellNo(c, x + W * .82, y + H * .82, W * .14, H * .1, A.shade(g[0], .1));
       c.save(); c.globalAlpha = .35; c.strokeStyle = A.shade(g[1], -.3); c.lineWidth = T * .28; c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.stroke(); c.restore();
-      if (sp.ground === 'pond') { ell(c, x + W * .55, y + H * .55, W * .32, H * .24, '#5cc4e6'); ellNo(c, x + W * .5, y + H * .5, W * .12, H * .06, 'rgba(255,255,255,.4)'); }
-      if (sp.ground === 'snow') ell(c, x + W * .62, y + H * .62, W * .22, H * .16, '#a9dcf2');
+      if (sp.ground === 'pond') A.water(c, x + W * .55, y + H * .55, W * .32, H * .24, A.shade(g[0], -.25));
+      if (sp.ground === 'snow') A.water(c, x + W * .62, y + H * .62, W * .22, H * .16, '#c8dff0', 1);
     }
     c.restore();
+  };
+  // c40 Style #2: one water material for every pool (tank floors use the same colours): bank ring, deep-to-light fill, highlight, wave squiggles
+  A.water = (c, cx, cy, rx, ry, bank, ice) => {
+    ellNo(c, cx, cy + ry * .08, rx * 1.12, ry * 1.16, ice ? '#ffffff' : bank);
+    const lg = c.createRadialGradient(cx - rx * .2, cy - ry * .2, 0, cx, cy, Math.max(rx, ry));
+    lg.addColorStop(0, ice ? '#5fb8e0' : '#2f94c9'); lg.addColorStop(.7, '#3aa6d6'); lg.addColorStop(1, '#7fdcf0');
+    c.fillStyle = lg; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill(); c.strokeStyle = OUT; c.lineWidth = L; c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = Math.max(1.5, rx * .06); c.lineCap = 'round';
+    c.beginPath(); c.ellipse(cx, cy, rx * .8, ry * .72, 0, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+    for (const [fx, fy] of [[.15, .2], [-.3, .35]]) { const qx = cx + rx * fx, qy = cy + ry * fy, w = rx * .22; c.beginPath(); c.moveTo(qx - w, qy); c.quadraticCurveTo(qx - w / 2, qy - ry * .12, qx, qy); c.quadraticCurveTo(qx + w / 2, qy - ry * .12, qx + w, qy); c.stroke(); }
   };
   // land ground never changes: draw it once per habitat (and resolution step), then blit. Ocean ripples animate, so they stay live.
   const HGC = new Map();

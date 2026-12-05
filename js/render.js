@@ -376,14 +376,14 @@
         items.push({ y: Math.max(a.y, b.y) + 1, f: oc ? () => fenceEdge(a, b, 1, 'rail') : () => fenceCached(o, 'front', xr) });
       }
       const ocf = oc && 'front';
-      ovl.push(() => {
+      items.push({ y: pc.bottom.y + T * .5, f: () => { /* c40: depth-sorted at the gate (on top of its own pen, behind pens in front); drawing over everything covered animals */
         const st = o.o.stars || 0, cnt = o.o.n || 1, kz = Math.max(1, 1 / R.cam.z);
-        if (cnt > 1 && R.cam.z >= .5) { const bx2 = pc.bottom.x + (st ? st * 6.5 + 10 : 0) + 12 * kz, by2 = pc.bottom.y + 10 - T * .3; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.arc(bx2, by2, 13 * kz, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('×' + cnt, bx2, by2 + 1); } /* how many animals live here; stays readable when zoomed out */
+        if (cnt > 1 && R.cam.z >= .5) { const bx2 = pc.bottom.x + (st ? st * 6.5 + 10 : 0) + 12 * kz, by2 = pc.bottom.y + 10; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.arc(bx2, by2, 13 * kz, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('×' + cnt, bx2, by2 + 1); } /* how many animals live here; stays readable when zoomed out */
         if (!st) return;
-        const bx = pc.bottom.x, by = pc.bottom.y + 10 - T * .3, w = st * 13 + 12;
+        const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
         c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★'.repeat(st), bx, by + 1);
-      });
+      } });
       const prop = Z.art.PROPS[sp.ground];
       if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
       const prop2 = Z.art.PROPS2[sp.ground];

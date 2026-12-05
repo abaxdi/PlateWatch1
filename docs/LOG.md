@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 40 — 2026-12-05 — one water material; rare chain never pays less; badges back in depth order
+- Style #2: new A.water() (bank ring, deep-to-light fill matching the tanks, ink outline, highlight arc, wave squiggles) for
+  pen ponds, savanna waterholes and snow pools (white ice rim). Habitat floors now set the outline width themselves.
+- Loop #3 / Advocate #1: rare chain g43 300k+12 → g51 300k+14 → g52 300k+18 → g53 400k+24 → g44 600k+40 (was 500k, 200k,
+  300k, 400k, 600k: it paid less for the 12-rare step).
+- c39 badge fix revised: drawn over everything they covered animals in the pen behind (seen at zoom 1.5). Now they sit at the
+  gate in depth order at y + T/2 (above their own pen, behind anything really in front); the bigger, zoom-safe size stays.
+- Result: 18/18, no errors. Unspent 1.62 → 1.56M; rares 10; fps .4 55; fps_z1 47 (c38) → 41, z1 cold 37 → 33, z1.5 42 → 31
+  (report-only). Side-by-side runs here: c38 44–48 vs now 37–41 at z1. Likely cause: animals at ×2–4 are drawn ~1.8× bigger
+  (c39). Watch: if fps_z1 goes under 35, cache the scaled sprites per size step.
+
 ## Cycle 39 — 2026-12-05 — council + fixes: one size per animal, badges on top, Move in, quieter shop/panel/toasts
 - Council: Econ 6 · Loop 6 · Art 6 · FTUE 7 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c34 6.00).
 - Built (all S, bugs and art first):
