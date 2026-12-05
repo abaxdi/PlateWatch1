@@ -77,7 +77,7 @@
   function shop(tab) {
     if (tab && tab !== shopTab) markSeen();
     shopTab = tab || shopTab; const s = Z.S;
-    const narrow = innerWidth < 600, tabs = [['land', 'Animals'], ['ocean', narrow ? 'Sea' : 'Aquarium'], ['decor', 'Decor'], ['build', narrow ? 'Build' : 'Buildings']];
+    const narrow = innerWidth < 600, tabs = [['land', 'Animals'], ['ocean', 'Sea'], ['decor', 'Decor'], ['build', 'Build']];
     let cards = '';
     const inv = Object.entries(s.inv).filter(([, n]) => n > 0);
     if (inv.length && (shopTab === 'land' || shopTab === 'ocean')) {
@@ -99,11 +99,11 @@
     }
     if (shopTab === 'decor') cards = Z.DECOR.map(d => {
       const lock = d.lvl > s.lvl, poor = d.cost > s.coins || (d.gems || 0) > s.gems;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal · +${d.xp} XP</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div><button class="act" data-buy-decor="${d.id}" ${lock || poor ? 'disabled' : ''}>${lock ? 'Locked' : poor ? 'Need more' : 'Buy'}</button></div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal · +${d.xp} XP</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div><button class="act" data-buy-decor="${d.id}" ${lock || poor ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : poor ? (d.gems ? 'Need ' + (d.gems - s.gems) + ' gems' : 'Need ' + fmt(d.cost - s.coins) + ' more') : 'Buy'}</button></div>`;
     }).join('');
     if (shopTab === 'build') cards = Z.BUILDINGS.map(d => {
       const lock = d.lvl > s.lvl, have = s.builds.filter(b => b.t === d.id).length >= d.max, poor = d.cost > s.coins;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">${esc(d.desc || '')}</div><div class="price">${coinIc}${fmt(d.cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Locked' : have ? 'Built' : poor ? 'Need more' : 'Buy'}</button></div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">${esc(d.desc || '')}</div><div class="price">${coinIc}${fmt(d.cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : have ? 'Built' : poor ? 'Need ' + fmt(d.cost - s.coins) + ' more' : 'Buy'}</button></div>`;
     }).join('');
     open(`<h2>Shop</h2>${shopTab === 'decor' ? '<p>Decor raises appeal: more coins from every animal.</p>' : ''}
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === shopTab}" data-tab="${k}">${n}</button>`).join('')}</div>
@@ -173,11 +173,10 @@
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
-      <div class="stat"><span>Pays <b>${fmt(per)}</b> / <b>${dur(p.cyc)}</b></span></div></div></div>
+      <div class="stat"><span>+<b>${fmt(per)}</b> / ${dur(p.cyc)} · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : Z.RARE[h.sp] && Z.S.builds.some(b => b.t === 'nursery') ? `<p class="hint">Rare colour: sure within ${Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)} Nursery babies</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : Z.RARE[h.sp] && Z.S.builds.some(b => b.t === 'nursery') ? `<p class="hint">Rare in ≤${Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0))} Nursery babies</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
-      <p data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? '<b>' + time(left) + '</b>' : 'Ready!'}</p>
       <div class="row">
         <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? '★'.repeat(Math.min(7, Z.maxStars(h))) : '★ +25% · ' + fmt(uc)}</button>
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
@@ -239,10 +238,10 @@
     open(`<h2>Wildtide Zoo</h2>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
       <h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
-      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : 'Level ' + p.lvl}</span>`).join('')}</div>
+      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas></span>`).join('')}</div>
-      <p class="hint">1 in 12 bred babies is rare: +50% coins.</p>
+      <p class="hint">Rare = +50% coins</p>
       ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Help wild animals</button></div>` : ''}
       <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
@@ -272,7 +271,7 @@
       const h = Z.S.habs.find(q => q.id === +el.dataset.leftHab); if (!h) return;
       const left = Z.habLeft(h), m = $('#sheetBody [data-meter-hab="' + h.id + '"]');
       if (m) m.style.width = (1 - left / (Z.SP[h.sp].cyc * 1000)) * 100 + '%';
-      if (left > 0) el.innerHTML = '<b>' + time(left) + '</b>'; else if (el.dataset.ready !== '1') { el.textContent = 'Ready!'; rebuild = true; } // once, on the change to ready (was every second, which killed button pulses)
+      if (left > 0) el.textContent = time(left); else if (el.dataset.ready !== '1') { el.textContent = 'Ready!'; rebuild = true; } // once, on the change to ready (was every second, which killed button pulses)
     });
     $('#sheetBody').querySelectorAll('[data-left-n]').forEach(el => {
       const n = Z.S.builds.find(q => q.id === +el.dataset.leftN); if (!n || !n.job) return;
@@ -299,7 +298,7 @@
     }
     if (t === 'goal') toast('✓ ' + d.g.text, 'gold');
     if (t === 'ui:hint') toast(d, 'good');
-    if (t === 'released' && d.bred) toast('Baby ' + Z.SP[d.sp].name + ' went to a partner zoo · +' + fmt(d.coins), 'good');
+    if (t === 'released' && d.bred) toast((d.rare ? '✨ Rare ' : 'Baby ') + Z.SP[d.sp].name + ' went to a partner zoo · +' + fmt(d.coins), 'good');
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);

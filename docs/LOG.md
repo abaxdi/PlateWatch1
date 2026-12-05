@@ -5,8 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 30 — 2026-12-05 — short: text consistency + QA fixes from the c29 council
+- Picks: [Slop #2/#3] habitat panel shows "+12 / 30s · 25s" on one line; fixed shop tabs (Animals/Sea/Decor/Build);
+  "Need N more" (or "Need N gems") everywhere, locked decor shows "Level N"; album chips without "Level N"; "Rare = +50% coins";
+  "Rare in ≤N Nursery babies". [QA #1/#2/#3] a rare baby that can't move in pays 1.5× a common one (was less) and says so;
+  countdown never below 1; animal tap box sized like the drawn animal (small ones no longer steal taps from the pen behind);
+  decor job counts placements (selling can't undo it) and is only offered when there is room; old-save merge keeps a rare.
+- Result: 18/18. whale 168h; final L24; no-progress 52%; jobs 65; fps .4 44; fps_z1 38; fps_z15 38. Slop: panel 40 → 39 words.
+
 ## Cycle 29 — 2026-12-05 — council + fixes: late goals unstuck, art weight/size, shop text
-- Council (6 of 8 at commit): Econ 6 · Loop 5 · Art 6 · Advocate 6 · Art Style 6 · Slop 6 (FTUE, QA pending).
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 (scored at c26, re-run pending) · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 5.88 (c26 5.63).
 - Picks:
   1. [Loop #1/#2, Advocate #1] From L18 open goals are sorted by progress (no goal finished after 204h: two stalled long goals
      held both slots); rare steps 12/18/25; every rare within 6 tries once the album is complete.

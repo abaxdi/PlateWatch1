@@ -200,7 +200,7 @@
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
     const e = pay(d.cost, d.gems); if (e) return no(e);
     const o = { id: Z.S.nextId++, t, x, y }; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
-    Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o });
+    Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; return ok({ o });
   };
   Z.buyBuilding = (t, x, y) => {
     const d = Z.BD[t]; if (!d) return no('Unknown');
@@ -275,7 +275,7 @@
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (rare && !room && Z.S.habs.some(h => h.sp === r) && Z.S.habs.filter(h => h.sp === r).every(h => (h.rare || 0) >= h.n)) { // already rare: this one goes to a partner zoo for its full price
-      const c = Z.breedCost(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, rare: true }); Z.addXp(Z.SP[r].xp); Z.checkGoals(); return ok({ r });
+      const c = Math.round(Z.releaseValue(r) * 1.5); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, rare: true }); // a rare pays more than a common one Z.addXp(Z.SP[r].xp); Z.checkGoals(); return ok({ r });
     }
     if (rare && !room) { // pens full: the rare moves in and one common adult goes to storage
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
@@ -339,7 +339,7 @@
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
     { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL },
-    { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.decor.length, n: () => 3 },
+    { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') }, // counts placements: selling decor can't undo it
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
@@ -417,8 +417,8 @@
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       { // c26: one habitat per species. Older saves may hold several: keep the best (stars, then rare), sell the rest
-        const best = {}; for (const h of S.habs) { const b = best[h.sp]; if (!b || (h.stars || 0) > (b.stars || 0) || ((h.stars || 0) === (b.stars || 0) && (h.rare || 0) > (b.rare || 0))) best[h.sp] = h; }
-        S.habs = S.habs.filter(h => { if (best[h.sp] === h) return true; S.coins += Math.floor((num(h.paid) && h.paid > 0 ? h.paid : 0) * C.sellRefund); return false; }); // duplicates are sold for you, at the normal sell price
+        const best = {}, rareMax = {}; for (const h of S.habs) { h.stars = int(h.stars) && h.stars > 0 ? h.stars : 0; h.rare = num(h.rare) ? Math.max(0, Math.floor(h.rare)) : 0; rareMax[h.sp] = Math.max(rareMax[h.sp] || 0, h.rare); const b = best[h.sp]; if (!b || (h.stars || 0) > (b.stars || 0) || ((h.stars || 0) === (b.stars || 0) && (h.rare || 0) > (b.rare || 0))) best[h.sp] = h; }
+        S.habs = S.habs.filter(h => { if (best[h.sp] === h) { h.rare = Math.max(h.rare, rareMax[h.sp] ? 1 : 0); return true; } S.coins += Math.floor((num(h.paid) && h.paid > 0 ? h.paid : 0) * C.sellRefund); return false; }); // duplicates are sold for you, at the normal sell price
       }
       for (const h of S.habs) {
         if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 2) h.stars = Z.MAX_STARS + 2; /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
