@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 41 — 2026-12-05 — sea animals swim half under water; snow leopard rosettes
+- Style #1: tank animals get a waterline 55% down their own baked body (measured from the sprite, so seal, shark, orca and
+  whale all sit right). Below it the body is water-tinted (.62) with no ink outline, so it reads as a soft shape under water.
+  The dark foam blob is replaced by three white ripple arcs. The 3/4 tilt is not done yet.
+- QA extra: snow leopard spots are rosettes (a broken ring of 3 dabs, art flag ros) instead of 4-sided patches.
+- Note: screenshots taken in the first ~2 s show some live-drawn (thin-ink) animals until the sprite bakes finish.
+- Result: 18/18, no errors. fps .4 56, fps_z1 41 → 38, z1 cold 33 → 34, z1.5 31 → 40 (noisy; fps_z1 watch stays, floor 35).
+
 ## Cycle 40 — 2026-12-05 — one water material; rare chain never pays less; badges back in depth order
 - Style #2: new A.water() (bank ring, deep-to-light fill matching the tanks, ink outline, highlight arc, wave squiggles) for
   pen ponds, savanna waterholes and snow pools (white ice rim). Habitat floors now set the outline width themselves.

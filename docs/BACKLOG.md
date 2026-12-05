@@ -6,14 +6,14 @@ Format: [impact/effort] item — source/evidence
 - DONE c40 (coins/gems; trophies not yet) Rare chain rewards never drop: g51 150k+14 gems, g52 150k+18 gems + rare trophy, g53 150k+24, g44 200k+40 + golden trophy
 - [high/M] (c39 Econ #1) 2nd nest L12 250k, 3rd nest L18 3M; bot fills every nest
 - DONE c40 One A.water() for tank, pond, waterhole and snow pool
-- [high/M] (c39 Style #1) Sea animals half under water in tanks, ripple arcs instead of a dark blob, 3/4 tilt
+- PART c41 (tilt left) Sea animals half under water in tanks, ripple arcs instead of a dark blob, 3/4 tilt
 - [high/S] (c39 Econ #2) priceMult 3 for species lvl ≥ 19 (price only, not income)
 - [high/M] (c39 Loop #1) L25–32 decor unlocks + "Next: X at Lv N"
 - [med/S] (c39 FTUE #1) Goal rewards read as rewards (not prices)
 - [med/S] (c39 Econ #3) Late land price ≥ 8% daily income (cap 3M); fund milestones every 10th with a landmark
 - [med/S] (c39 Style #3) Raised flower planters in 3 colour schemes; inked palm trunk and fronds
 - [med/S] (c39 QA extra) Load merges duplicate habitats into one (up to 4) instead of selling; refunds only paid animals
-- [low/S] (c39 QA extra) Snow leopard rosettes, not patches
+- DONE c41 Snow leopard rosettes, not patches
 - [high/M] (cycle 38) Late unspent 1.62M (limit 2M) now the bot stops over-breeding hybrids: needs a real late sink. Rares fixed 8 → 10. Was: rares 12 → 8 and unspent 1.15M after the 4-per-habitat change: re-tune breeding priority and a late sink — playtest
 - [high/M] (cycle 34) Stars in instalments ("Chip in"), projects as overflow — Econ #1
 - DONE c36: okapi, walrus, snow leopard (walrus tusks still to draw)

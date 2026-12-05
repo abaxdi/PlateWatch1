@@ -63,7 +63,7 @@
   };
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
   const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
-  const OCEAN_ART = new Set(['cetacean', 'shark', 'whale', 'seal', 'turtle']);
+  const OCEAN_ART = new Set(['cetacean', 'shark', 'whale', 'seal', 'turtle']); const WL = .95; /* c41: tank waterline height (u above the feet point) */
   const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
   // crop a canvas to its visible pixels (drawing big mostly-transparent canvases is the main frame cost)
   const crop = cv => {
@@ -90,17 +90,18 @@
       const g = cv.getContext('2d'); g.scale(sc, sc);
       A.baking = true; A.bakeShadow = null;
       try { A.animal(g, art, u * 2.3, u * 3.5, sz, fr ? (fr === 1 ? Math.PI / 20 : 3 * Math.PI / 20) : 3, dir, fr > 0); } finally { A.baking = false; } // t=3: spout phase is off, the spout is drawn live by A.spout
-      const sea = OCEAN_ART.has(art.t), fx = u * 2.3 * sc, fy = u * 3.5 * sc;
+      let wlY = 0; const sea = OCEAN_ART.has(art.t), fx = u * 2.3 * sc, fy = u * 3.5 * sc;
       if (sea) { // half-submerged: tint the lower body, then a foam ring at the waterline
-        const wl = fy - u * .32 * sc; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(40,140,200,.5)'; g.fillRect(0, wl, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
+        g.setTransform(1, 0, 0, 1, 0, 0); const dd = g.getImageData(0, 0, cv.width, cv.height).data; let ya = -1, yb = -1; for (let yy = 0; yy < cv.height && ya < 0; yy++) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { ya = yy; break; } for (let yy = cv.height - 1; yy >= 0 && yb < 0; yy--) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { yb = yy; break; } wlY = ya < 0 ? fy - u * WL * sc : ya + (yb - ya) * .55; const wl = wlY; /* c41: waterline 55% down the body, whatever the species' float height */ g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(58,166,214,.62)'; /* c41 Style #1: waterline at mid-body */ g.fillRect(0, wl, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
       }
       // bold silhouette: stamp the sprite 8 times around, fill that dark, then put the sprite back on top
       const r = Math.max(1.5, u * .05) * sc, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d');
       for (let k8 = 0; k8 < 8; k8++) og.drawImage(cv, Math.cos(k8 * Math.PI / 4) * r, Math.sin(k8 * Math.PI / 4) * r);
       og.globalCompositeOperation = 'source-in'; og.fillStyle = '#2b1b12'; og.fillRect(0, 0, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.drawImage(cv, 0, 0);
+      if (sea) { const wl = wlY; og.save(); og.beginPath(); og.rect(0, wl, ol.width, ol.height); og.clip(); og.clearRect(0, wl, ol.width, ol.height); og.globalAlpha = .8; og.drawImage(cv, 0, 0); og.restore(); /* no ink under water: the body shows through as a soft shape */
+        og.strokeStyle = 'rgba(255,255,255,.85)'; og.lineCap = 'round'; og.lineWidth = Math.max(1.5, u * .06 * sc); for (const [rx, a0, a1] of [[.8, .15, 2.99], [1, .55, 1.25], [1, 1.9, 2.6]]) { og.beginPath(); og.ellipse(fx, wl, u * rx * sc, u * .16 * rx * sc, 0, a0, a1); og.stroke(); } } /* ripple arcs at the waterline, no dark blob */
       og.globalCompositeOperation = 'destination-over';
-      if (sea) { og.strokeStyle = 'rgba(255,255,255,.75)'; og.lineWidth = Math.max(1.5, u * .06 * sc); og.beginPath(); og.ellipse(fx, fy - u * .32 * sc, u * 1.15 * sc, u * .18 * sc, 0, 0, 7); og.stroke(); og.fillStyle = 'rgba(30,110,170,.25)'; og.fill(); }
-      else if (A.bakeShadow) { og.fillStyle = 'rgba(40,30,20,.28)'; og.beginPath(); og.ellipse(fx, fy, A.bakeShadow[0] * sc, A.bakeShadow[1] * .8 * sc, 0, 0, 7); og.fill(); }
+      if (!sea && A.bakeShadow) { og.fillStyle = 'rgba(40,30,20,.28)'; og.beginPath(); og.ellipse(fx, fy, A.bakeShadow[0] * sc, A.bakeShadow[1] * .8 * sc, 0, 0, 7); og.fill(); }
       og.globalCompositeOperation = 'source-over';
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(ol, 0, 0);
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
@@ -178,7 +179,7 @@
     }
     if (a.spots) {
       c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip();
-      [[-.5, -.2], [-.15, -.3], [.25, -.15], [.55, -.3], [-.35, .1], [.1, .12], [.5, .05]].forEach(([sx, sy], i) =>
+      [[-.5, -.2], [-.15, -.3], [.25, -.15], [.55, -.3], [-.35, .1], [.1, .12], [.5, .05]].forEach(([sx, sy], i) => a.ros ? (() => { /* c41: rosettes, a broken ring of 3 dabs (snow leopard) */ for (let k = 0; k < 3; k++) { const an = k * 2.1 + i; c.fillStyle = a.spots; c.beginPath(); c.ellipse(sx * u + Math.cos(an) * u * .09, by + sy * u + Math.sin(an) * u * .06, u * .06, u * .04, an, 0, 7); c.fill(); } })() :
         poly(c, [sx * u - u * .1, by + sy * u - u * .08, sx * u + u * .09, by + sy * u - u * .1, sx * u + u * .12, by + sy * u + u * .07, sx * u - u * .07, by + sy * u + u * .1], a.spots, false));
       c.restore();
     }

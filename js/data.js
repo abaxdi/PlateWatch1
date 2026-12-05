@@ -82,7 +82,7 @@ window.Z = window.Z || {};
     { id: 'okapi', name: 'Okapi', zone: 'land', lvl: 22, cost: 220000, w: 3, h: 3, cap: 1, herd: 2, cyc: 21600, inc: 0, xp: 0, ground: 'jungle',
       art: { real: 1.0, t: 'quad', b: '#5a3424', l: '#8a5a40', a: '#2a1810', ears: 'tall', legStripes: '#f4efe6', s: 1.0 } },
     { id: 'snowleopard', name: 'Snow leopard', zone: 'land', lvl: 24, cost: 320000, w: 3, h: 3, cap: 1, herd: 2, cyc: 25200, inc: 0, xp: 0, ground: 'snow',
-      art: { real: .85, t: 'quad', b: '#dcdcd6', l: '#f6f6f2', a: '#3a3a3e', ears: 'round', spots: '#4a4a50', tail: 'long', s: 0.9 } },
+      art: { real: .85, t: 'quad', b: '#dcdcd6', l: '#f6f6f2', a: '#3a3a3e', ears: 'round', spots: '#4a4a50', ros: 1, tail: 'long', s: 0.9 } },
     // ---------- sea animals (tanks on land; zone 'ocean' = Aquarium shop tab + tank art) ----------
     { id: 'seal', name: 'Seal', zone: 'ocean', lvl: 10, cost: 6000, w: 3, h: 3, cap: 1, herd: 3, cyc: 3600, inc: 380, xp: 12, ground: 'water',
       art: { t: 'seal', b: '#7d8a96', l: '#b6c2cc', a: '#3b4650', s: 0.9 } },
