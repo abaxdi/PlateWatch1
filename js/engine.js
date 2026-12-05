@@ -183,7 +183,7 @@
   Z.sell = (kind, id) => {
     const s = Z.S, list = kind === 'hab' ? s.habs : kind === 'decor' ? s.decor : s.builds;
     const i = list.findIndex(o => o.id === id); if (i < 0) return no('Not found');
-    const o = list[i];
+    const o = list[i]; if (kind === 'decor' && Z.DC[o.t] && Z.DC[o.t].wild) return no('A gift from a wild project');
     if (kind === 'build' && o.job) return no('Nursery is busy');
     // refund only what was actually paid (free nursery babies are worth nothing when sold)
     let v = kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1))
@@ -362,6 +362,7 @@
     const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
     const xp = Z.fundXp(id);
     s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
+    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], sp = t && Z.findSpot(1, 1, 'land', { x: Z.rand() * C.mapW, y: Z.rand() * C.mapH }); if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); clearTrashUnder(sp.x, sp.y, 1, 1); } } /* c60 Loop #1: each project leaves scenery on the island */
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp });
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);

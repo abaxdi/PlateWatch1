@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 60 — 2026-12-05 — wild projects leave scenery on the island
+- Loop #1 (c58) / c45: each funded coin project now places one piece of scenery on a free owned tile near a random spot:
+  small → Mangrove (tree on arched roots over a wet patch), mid → Turtle Nest (sand mound, 3 eggs), big → Palm Grove (3
+  palms). They are decor marked wild (appeal 0, not in the shop, cannot be sold: "A gift from a wild project"), baked, saved
+  like decor. If no tile is free, the project gives XP only, as before.
+- Host note: the container restarted again (cold); the first run read fps_z1 18. Side by side, c59 and c60 measure the same
+  (19–34); re-run 35.
+- Result: 18/18, no errors; metrics as c59 (rares 26, unspent 1.36M, stuck_no_space 0, fps .4 51, fps_z1 35). Slop 22/68/44.
+
 ## Cycle 59 — 2026-12-05 — sound and level-up confetti
 - Art #1 (c58): Z.sfx makes tiny WebAudio sounds with oscillators (no files): coin ding (rises a semitone per coin in a quick
   burst), build/decor thunk, baby/added pop, level-up 4-note arpeggio. It starts on the first tap, is off when ?bot=1, and

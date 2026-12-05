@@ -509,7 +509,7 @@
   };
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
-  const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
+  const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);
@@ -531,6 +531,9 @@
   };
   A.decor = (c, id, x, y, T, t, v = 0) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;
+    if (id === 'mangrove') { c.lineCap = 'round'; for (const k of [-1, 0, 1]) for (const [col, w] of [[OUT, T * .06 + 2 * L], ['#7a5a3a', T * .06]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(cx + k * T * .05, by - T * .28); c.quadraticCurveTo(cx + k * T * .22, by - T * .2, cx + k * T * .26, by); c.stroke(); } A.decor(c, 'tree', x, y - T * .1, T, t, 2); ellNo(c, cx, by + T * .02, T * .34, T * .08, 'rgba(60,140,180,.35)'); return; } // c60: tree on arched roots over a wet patch
+    if (id === 'turtlenest') { ell(c, cx, by - T * .06, T * .34, T * .14, '#e8d4a0'); ellNo(c, cx - T * .06, by - T * .1, T * .2, T * .07, '#f4e6bc'); for (const [ex, ey] of [[-.1, -.12], [.06, -.14], [-.01, -.07]]) ell(c, cx + ex * T, by + ey * T, T * .06, T * .07, '#fffaf0'); return; }
+    if (id === 'palmgrove') { for (const [dx, dy, k] of [[-.22, .04, .75], [.2, .06, .7], [0, .12, .85]]) A.decor(c, 'palm', x + dx * T + T * (1 - k) / 2, y + dy * T + T * (1 - k) * .85, T * k, t); return; }
     if (id === 'tree') { // 3 variants: size, green, fruit; canopy is a cluster of three blobs
       const k = [1, .88, 1.12][v], g = ['#4e9a3a', '#3f8a45', '#69a83a'][v], ty = by - T * .62 * k;
       ellNo(c, cx, by, T * .32 * k, T * .1, 'rgba(0,0,0,.18)'); rr(c, cx - T * .07, by - T * .45 * k, T * .14, T * .45 * k, 3, '#8b5a2b');

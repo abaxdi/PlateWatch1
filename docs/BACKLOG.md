@@ -3,7 +3,7 @@
 Format: [impact/effort] item — source/evidence
 
 - DONE c59 WebAudio sfx (coin ding, build thunk, baby pop, level-up arpeggio) + Sound toggle; level-up confetti
-- [high/M] (c58 Loop #1 / c45) Funded projects leave a counted scenery object (mangrove / turtle nest / palm cluster)
+- DONE c60 Funded projects leave a counted scenery object (mangrove / turtle nest / palm cluster)
 - [high/S] (c58 Econ #1) appealNeed = 6×habs + 3×stars; 2 big late decor (Coral Fountain L20 1.5M, Grand Aviary L24 4M)
 - [med/S] (c58 Econ #3) Late goals pay XP share (.15–.25 of a level)
 - [med/S] (c58 Advocate #2) Hide plot goals/sign while free land fits the next species
@@ -46,7 +46,7 @@ Format: [impact/effort] item — source/evidence
 - DONE c46 From L18, goals without prog (whale, wild projects, 3-star orca/whale) never show; score them by unlock level, add prog
 - PART c51 Late unlock ladder L25–28 (★8, coral reef, golden whale fountain, wild shore row) + "Next: X at Lv N"
 - DONE c46 (badge + title; Album frame left) Rares invisible on the map: gold ring + ✨ on the badge, rare name in the panel title, gold Album frame
-- [high/M] (c45 Advocate #2 / Loop #3) Funded projects stamp themed scenery on empty owned plots; small k .15 → .06
+- PART c60 (one piece per project) Funded projects stamp themed scenery on empty owned plots; small k .15 → .06
 - [high/M] (c45 Style #1) 3/4 view cheat for quads (far legs up, both eyes, rotated shadow)
 - DONE c47 Tank glass back panes, stone coping, sand floor with rocks
 - DONE c47 (centring left) Expand panel: "Collect all · +N" or coins-per-minute line when short; don't centre away from pens

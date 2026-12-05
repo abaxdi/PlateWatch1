@@ -101,7 +101,7 @@
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length && s.builds.some(b => b.t === 'nursery')) cards += hy.filter(p => Z.pensOf(s, p.id) < Z.MAX_PENS).map(/* c48 Slop #2: crossbreed teasers only once there is a Nursery */p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : esc(h.hint)}</div></div>`; }).join('');
     }
-    if (shopTab === 'decor') cards = Z.DECOR.map(d => {
+    if (shopTab === 'decor') cards = Z.DECOR.filter(d => !d.wild).map(d => {
       const lock = d.lvl > s.lvl, poor = d.cost > s.coins || (d.gems || 0) > s.gems;
       return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal · +${d.xp} XP</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div>${lock ? '' : `<button class="act" data-buy-decor="${d.id}" ${lock || poor || (d.max && s.decor.filter(q => q.t === d.id).length >= d.max) ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : d.max && s.decor.filter(q => q.t === d.id).length >= d.max ? d.max + '/' + d.max : poor ? (d.gems ? 'Need ' + (d.gems - s.gems) + ' gems' : 'Need ' + fmt(d.cost - s.coins) + ' more') : 'Buy'}</button>`}</div>`;
     }).join('');
@@ -229,7 +229,7 @@
   function decorPanel(o) {
     const d = Z.DC[o.t];
     open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>+${d.appeal} appeal</p></div></div>
-      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button><button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button></div>`);
+      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? '' : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();

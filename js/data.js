@@ -141,6 +141,9 @@ window.Z = window.Z || {};
     { id: 'lighthouse', name: 'Lighthouse', lvl: 18, cost: 50000, w: 2, h: 2, xp: 300, appeal: 130, max: 3 },
     { id: 'rainbow', name: 'Rainbow Arch', lvl: 10, cost: 0, gems: 40, w: 2, h: 2, xp: 50, appeal: 40, max: 3 },
     { id: 'gstatue', name: 'Golden Elephant', lvl: 15, cost: 0, gems: 120, w: 2, h: 2, xp: 150, appeal: 100, max: 3 },
+    { id: 'mangrove', name: 'Mangrove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 }, // c60: left on the island by a funded wild project (not in the shop, not sold)
+    { id: 'turtlenest', name: 'Turtle Nest', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
+    { id: 'palmgrove', name: 'Palm Grove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
   ];
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
