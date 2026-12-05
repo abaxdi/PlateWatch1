@@ -27,7 +27,7 @@
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
-    $('#appeal').textContent = '+' + Math.round((Z.incomeMult(s) - 1) * 100) + '% coins' + (Z.appeal(s) >= Z.appealNeed(s) ? ' max' : ''); // what appeal does, not a half-full bar (Advocate c14)
+    { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : Z.appeal(s) >= Z.appealNeed(s) ? '+' + pc + '% max' : '+' + pc + '%'; } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
@@ -168,20 +168,20 @@
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
-      <div class="stat"><span>Animals <b>${h.n}/${cap}</b></span><span>Pays <b>${fmt(per)}</b> every <b>${dur(p.cyc)}</b></span></div></div></div>
+      <div class="stat"><span>Animals <b>${h.n}/${cap}</b></span><span>Pays <b>${fmt(per)}</b> / <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
       ${h.rare ? `<p class="hint">✨ ${h.rare} rare ${esc(Z.RARE[h.sp].name)}${h.rare > 1 ? 's' : ''}: +50% coins each.</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} ${Z.babies(h) > 1 ? 'babies are' : 'baby is'} growing up (${time(Z.growLeft(h))}). Babies earn half until grown.</p>` : ''}
-      <p data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? 'Coins ready in <b>' + time(left) + '</b>' : 'Coins are ready — tap the habitat to collect.'}</p>
+      <p data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? '<b>' + time(left) + '</b>' : 'Ready!'}</p>
       <div class="row">
         ${inv > 0 && !full ? `<button class="go" data-add="${h.id}" data-free="1">Add from Nursery (${inv})</button>` : ''}
         ${!p.hybrid ? `<button class="act" data-add="${h.id}" ${full || p.cost > Z.S.coins ? 'disabled' : ''}>${full ? 'Habitat full' : 'Add ' + p.name + ' · ' + fmt(p.cost)}</button>` : ''}
-        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? 'All ' + Z.maxStars(h) + ' stars!' : 'Add a star · ' + fmt(uc)}</button>
+        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? '★'.repeat(Math.min(7, Z.maxStars(h))) : '★ +25%' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) > Z.habCap(h) ? ' +1 place' : '') + ' · ' + fmt(uc)}</button>
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
       </div>
-      <p class="hint">${maxed ? 'Top rank reached.' : 'Each star: +25% coins' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) > Z.habCap(h) ? '. Next star: +' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) - Z.habCap(h)) + ' animal place' : '') + '.'}</p>`, () => habPanel(h));
+      `, () => habPanel(h));
   }
   /* ---------- nursery ---------- */
   let bsel = [];
@@ -198,7 +198,7 @@
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
-      body = `<p>Pick two parents. Two of the same animal make a baby. Some different pairs make a rare crossbreed.</p>
+      body = `<p>Same pair = baby. Some mixed pairs = crossbreed.</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
         ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p>Makes a <b>${esc(Z.SP[res].name)}</b> in ${dur(Z.breedTime(res))} for ${fmt(Z.breedCost(res))} coins.</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'guaranteed on the next baby' : '1 in 12 chance, guaranteed within ' + k + ' babies'}.</p>`)(Z.PITY - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
         <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)} ×${Z.count(Z.S, id)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>
@@ -210,9 +210,9 @@
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
-    open(`<h2>Wild projects</h2><p>Your zoo helps wild animals. Each project costs part of your zoo's income and gives XP.</p>
+    open(`<h2>Wild projects</h2><p>Donate coins, earn XP.</p>
       <div class="stat"><span>Projects <b>${s.stats.fund || 0}</b></span><span>Donated <b>${fmt(s.stats.fundCoins || 0)}</b></span></div>
-      ${Z.FUND.map(p => { const c = Z.fundCost(p.id), poor = p.gems ? p.gems > s.gems : c > s.coins; return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(Z.fundXp(p.id))} XP (${(p.xpPct * 100).toFixed(1).replace('.0', '')}% of a level)</small></span><button class="act" data-fund="${p.id}" ${poor ? 'disabled' : ''}>${p.gems ? gemIc + p.gems : coinIc + fmt(c)}</button></div>`; }).join('')}
+      ${Z.FUND.map(p => { const c = Z.fundCost(p.id), poor = p.gems ? p.gems > s.gems : c > s.coins; return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(Z.fundXp(p.id))} XP</small></span><button class="act" data-fund="${p.id}" ${poor ? 'disabled' : ''}>${p.gems ? gemIc + p.gems : coinIc + fmt(c)}</button></div>`; }).join('')}
       <div class="row"><button class="ghost" data-menu="1">Back</button></div>`, wildPanel);
   }
   function decorPanel(o) {
@@ -222,21 +222,19 @@
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
-    if (s.land) return open(`<h2>Builders at work</h2><p>Your new land is being built. It is ready in <b data-left-land="1">${time(left)}</b>.</p>
+    if (s.land) return open(`<h2>Builders at work</h2><p>Ready in <b data-left-land="1">${time(left)}</b></p>
       <div class="meter"><i data-meter-land="1" style="width:${Math.max(0, Math.min(1, 1 - left / s.land.dur)) * 100}%"></i></div>
-      <p class="hint">One plot is built at a time. Keep your builders busy: the next plot can start as soon as this one is done.</p>
       ${s.gems >= Z.rushCost(left) ? `<div class="row"><button class="act" data-rush-land="1">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) === 1 ? '' : 's'}</button></div>` : ''}`, chunkPanel);
     if (!nk) return open('<h2>Your island is complete</h2><p>Every plot of land is yours.</p>');
-    open(`<h2>Expand your island</h2><p>Add the next plot of land: 25 new tiles for habitats, tanks and decor.</p>
-      <p>Costs <b>${fmt(info.cost)} coins</b> · builders take <b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
+    open(`<h2>Expand your island</h2><p>+25 tiles · <b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
       <div class="row"><button class="act" data-chunk="${nk}" ${info.cost > s.coins ? 'disabled' : ''}>${info.cost > s.coins ? 'Need ' + fmt(info.cost - s.coins) + ' more' : 'Expand · ' + fmt(info.cost)}</button></div>`, chunkPanel);
   }
   function menu() {
     const s = Z.S;
     open(`<h2>Wildtide Zoo</h2>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
-      <h3>Animal Album · ${s.album.length}/${Z.SPECIES.length}</h3>
-      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : 'Lv ' + p.lvl}</span>`).join('')}</div>
+      <h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
+      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : 'Level ' + p.lvl}</span>`).join('')}</div>
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas></span>`).join('')}</div>
       <p class="hint">1 in 12 bred babies is rare: +50% coins.</p>
@@ -269,7 +267,7 @@
       const h = Z.S.habs.find(q => q.id === +el.dataset.leftHab); if (!h) return;
       const left = Z.habLeft(h), m = $('#sheetBody [data-meter-hab="' + h.id + '"]');
       if (m) m.style.width = (1 - left / (Z.SP[h.sp].cyc * 1000)) * 100 + '%';
-      if (left > 0) el.innerHTML = 'Coins ready in <b>' + time(left) + '</b>'; else if (el.dataset.ready !== '1') { el.textContent = 'Coins are ready — tap the habitat to collect.'; rebuild = true; } // once, on the change to ready (was every second, which killed button pulses)
+      if (left > 0) el.innerHTML = '<b>' + time(left) + '</b>'; else if (el.dataset.ready !== '1') { el.textContent = 'Ready!'; rebuild = true; } // once, on the change to ready (was every second, which killed button pulses)
     });
     $('#sheetBody').querySelectorAll('[data-left-n]').forEach(el => {
       const n = Z.S.builds.find(q => q.id === +el.dataset.leftN); if (!n || !n.job) return;
