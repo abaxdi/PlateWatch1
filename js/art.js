@@ -78,6 +78,7 @@
   const CROPS = new Map(), SANY = new Map(); // SANY: latest sprite per animal+size+facing+pose at any resolution
   A.bakeMs = 0; A.baked = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
+  A.topU = art => { const id = sprIds.get(art); if (!id) return 0; const a1 = CROPS.get(id + '|1|0'), a2 = CROPS.get(id + '|-1|0'); return Math.max(a1 ? 3.5 - a1[1] : 0, a2 ? 3.5 - a2[1] : 0); }; // sprite height above the feet, in u (once measured)
   A.animalCached = (c, art, x, y, size, dir, px, fr = 0, dry = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
     const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc + (dry ? '|d' : ''), k = base + '|' + fr;

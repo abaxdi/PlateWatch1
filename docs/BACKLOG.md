@@ -7,7 +7,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c79 Loop #2) Late slot 2 rotates daily through other open fixed goals (★6 chain, 3★ whale)
 - [med/S] (c79 Econ #2) starMult +.5 per star above ★5
 - [med/S] (c79 Econ #3) L30 ★8 mid, L31 Nursery 5; report-only 21-day metrics
-- [med/S] (c79 Art #2) Tall/chunky land animals spill over the back fence (giraffe, kangaroo, polar bear); re-cap to pen
 - [med/S] (c79 Art #3) "Built!" as a DOM float above the scrim
 - [med/S] (c79 FTUE #1) Phone: the top goal card should be one you can do now (affordable/appeal) first
 - [med/S] (c79 FTUE #2) Phone: toasts cover the sheet title; cap .panel height below the toast

@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 80 — 2026-12-05 — tall animals stay inside their pen
+- Art #2 (c79): each land animal's sprite height is measured once (A.topU, from the existing crop box). If its head would pass the pen's back corner (with a T*.55 allowance), it is shrunk, down to 72% at most (R.hcap). Fixes the giraffe off-screen and the kangaroo and polar bear over the fence behind. Size uses the rest position, so there are no rebakes while the animal wanders.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 46→51. Rares 28, jobs 79, slop 7/41/29 (unchanged).
+- Seat scores: no council this cycle (next c82; last average 6.13).
+
 ## Cycle 79 — 2026-12-05 — council; families visible zoomed out; 3 QA fixes; paving
 - Council c79 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c76: 6.13).
 - Art #1 / Advocate #1: below zoom .7 each habitat shows one compact "×4 ★5" pill. Before, every badge and star was hidden in the overview.

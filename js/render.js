@@ -210,6 +210,7 @@
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
   const CGC = new Map();
   const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
+  R.hcap = (art, room, sz0) => { const tu = Z.art.topU(art); if (!tu || room <= 0) return 1; const k = room / (tu * sz0 * art.s); return k >= 1 ? 1 : Math.max(.72, k); }; // shrink (to 72% at most) when the sprite top would pass the back corner
   function chunkGround(cx, cy, paved) {
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
@@ -424,7 +425,7 @@
         }
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
-        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
+        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1) * (oc ? 1 : R.hcap(sp.art, P(sx0, sy0).y - (pc.top.y - T * .55), T * .62 * ANI * sz)); /* c79 Art #2: tall animals stay inside their own back fence */
         (R.apos || (R.apos = {}))[o.o.id] = { x: ax, y: q.y + (oc ? -TANK_H * .3 : 0) }; if (!oc) (R.top || (R.top = {}))[o.o.id] = ay + hop + bh - sizeA * 1.45; /* c58 QA #1: rest position, so hops don't move the bubble */ /* c56: sprite top, so the coin bubble sits above the head */
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = ((oc ? svx : vx) >= 0 ? 1 : -1) * ((R.flip && R.flip[o.o.id] || 0) > performance.now() ? -1 : 1);
