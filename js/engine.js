@@ -41,7 +41,7 @@
   Z.repeatMult = () => 1;
   Z.habCost = sp => Math.round(Z.SP[sp].cost * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].starter ? 1 : Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // starter animals stay cheap (first session) // the price of a full pen, paid once
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
-  Z.penFee = sp => Math.round(Z.SP[sp].cost * (C.habPriceMult - 1));
+  Z.penFee = sp => Z.SP[sp].hybrid ? Math.max(0, Z.habCost(sp) - Z.breedCost(sp)) : Math.round(Z.SP[sp].cost * (C.habPriceMult - 1)); // a crossbreed's habitat costs what a bought habitat of its value would, minus the breeding fee
   Z.isWater = x => x >= C.oceanX;
   Z.chunkOf = (x, y) => Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk);
   Z.unlocked = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && Z.S.chunks.includes(Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk));
@@ -111,7 +111,7 @@
     if (!p) return no('Unknown animal');
     if (!free && (p.hybrid || p.lvl > s.lvl)) return no('Locked');
     if (free && !(s.inv[sp] > 0)) return no('None to place');
-    if (Z.pensOf(s, sp) >= Z.MAX_PENS) return no('Max ' + Z.MAX_PENS + ' ' + p.name + ' habitats: try a new animal!');
+    if (Z.pensOf(s, sp) >= Z.MAX_PENS) return no('You already have a ' + p.name);
     if (!Z.canPlace(x, y, p.w, p.h, p.zone)) return no("Can't build there");
     const cost = free ? Z.penFee(sp) : Z.habCost(sp);
     { const e = pay(cost); if (e) return no(e); }
@@ -166,7 +166,7 @@
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.habCap = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
   Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
-  Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + 1)); // top animals' stars grow slower so they stay reachable
+  Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + 1)); // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
@@ -245,7 +245,7 @@
     // one of each animal (owner, c25): a same-species baby uses your animal plus a mate a partner zoo sends
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
-    if (a !== b && Z.noRoom(r)) return 'All ' + Z.SP[r].name + ' habitats are full';
+    if (a !== b && Z.noRoom(r)) return 'You already have a ' + Z.SP[r].name;
     if (a !== b && (Z.S.inv[r] || 0) > 0) return 'A ' + Z.SP[r].name + ' is already waiting in storage: place it first';
     return null;
   };
@@ -274,6 +274,9 @@
     if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + 1;
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
+    if (rare && !room && Z.S.habs.some(h => h.sp === r) && Z.S.habs.filter(h => h.sp === r).every(h => (h.rare || 0) >= h.n)) { // already rare: this one goes to a partner zoo for its full price
+      const c = Z.breedCost(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, rare: true }); Z.addXp(Z.SP[r].xp); Z.checkGoals(); return ok({ r });
+    }
     if (rare && !room) { // pens full: the rare moves in and one common adult goes to storage
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
       if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n);
@@ -281,7 +284,7 @@
         Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
     }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
-    else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); }
+    else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil((Z.breedCost(r) - c) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
   };
@@ -335,6 +338,8 @@
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
+    { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL },
+    { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.decor.length, n: () => 3 },
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
@@ -406,15 +411,19 @@
       if (!S.chunks.length) S.chunks = fresh.chunks;
       S.land = S.land && typeof S.land.key === 'string' && /^\d,\d$/.test(S.land.key) && num(S.land.end) && num(S.land.dur) && S.land.dur > 0 && S.land.dur <= Z.ECON.landTimeCap * 1000 && !S.chunks.includes(S.land.key) ? { key: S.land.key, end: S.land.end, dur: S.land.dur } : null;
       if (!Array.isArray(S.goals)) S.goals = [];
-      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
+      S.jobs = arr(S.jobs, j => typeof j.id === 'string' && ['collect', 'star', 'litter', 'breed', 'fund', 'decor'].includes(j.k) && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
+      { // c26: one habitat per species. Older saves may hold several: keep the best (stars, then rare), sell the rest
+        const best = {}; for (const h of S.habs) { const b = best[h.sp]; if (!b || (h.stars || 0) > (b.stars || 0) || ((h.stars || 0) === (b.stars || 0) && (h.rare || 0) > (b.rare || 0))) best[h.sp] = h; }
+        S.habs = S.habs.filter(h => { if (best[h.sp] === h) return true; S.coins += Math.floor((num(h.paid) && h.paid > 0 ? h.paid : 0) * C.sellRefund); return false; }); // duplicates are sold for you, at the normal sell price
+      }
       for (const h of S.habs) {
         if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 2) h.stars = Z.MAX_STARS + 2; /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
         h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;
-        if (h.n > Z.habCap(h)) { const x = h.n - Z.habCap(h), c = Z.SP[h.sp].hybrid ? 0 : Z.SP[h.sp].cost * x; S.coins += c; h.paid = Math.max(0, h.paid - c); h.n = Z.habCap(h); h.rare = Math.min(h.rare, h.n); h.kids = h.kids.slice(-h.n); } // c25: one animal per habitat; extra animals are refunded at full price
+        if (h.n > Z.habCap(h)) { const x = h.n - Z.habCap(h), c = Z.SP[h.sp].hybrid ? 0 : Z.SP[h.sp].cost * Math.max(0, x - (h.kids || []).length); S.coins += c; /* only bought animals are refunded */ h.paid = Math.max(0, h.paid - c); h.n = Z.habCap(h); h.rare = Math.min(h.rare, h.n); h.kids = h.kids.slice(-h.n); } // c25: one animal per habitat; extra animals are refunded at full price
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
       S.coins += refund;

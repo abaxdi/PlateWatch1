@@ -2,8 +2,12 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (cycle 26) fps_z15 17 / fps_z1 34: single big sprites cost more; cap sprite cache size or draw at lower res when zoomed in — perf
+- [med/M] (cycle 26) Week 3: flatter XP from L22, ★8 at L22, 21-day targets — Econ #3
+- [med/M] (cycle 26) "Send to reserve" instead of selling a habitat (keeps the collection) — Advocate #3
+- [med/S] (cycle 26) Common babies: show a rare meter on the habitat panel; same-kind breed costs time only — Advocate #1
 - [high/S] (cycle 25) Owner question open: 1 animal per habitat (now) or up to 4 (buy 2, breed 2)
-- [med/S] (cycle 25) Sheep needs wool (looks like the goat); camel hump; rhino nose horn — art
+- DONE c26: wool, hump, nose horn, muzzle, ape variants
 - [med/S] (cycle 25) no-progress 55% (limit 60): more goals for the 33-species album, species-count goals — loop
 - [med/S] (cycle 25) Shop words 85 → 142 with 33 cards: category tabs or compact cards — slop
 - [med/S] (cycle 24) Rares 7 → 5 and jobs 111 → 75 after the late chain: bot breed priority near pity; verify on 3 seeds — playtest

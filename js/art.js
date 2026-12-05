@@ -127,7 +127,7 @@
     rr(c, -u * .62 - sw, -u * .62, u * .3, u * .62, u * .12, far); // far leg
     rr(c, u * .42 + sw, -u * 1.02, u * .26, u * 1.02, u * .12, far); // far arm
     ell(c, -u * .1, -u * .9 + br, u * .78, u * .58, a.b, -.22); // body
-    ellNo(c, -u * .28, -u * 1.12 + br, u * .42, u * .17, a.l, -.25); // silver saddle
+    if (a.silver) ellNo(c, -u * .28, -u * 1.12 + br, u * .42, u * .17, a.l, -.25); // silver saddle (gorilla only)
     rr(c, -u * .42 + sw, -u * .58, u * .32, u * .58, u * .12, a.b); // near leg
     rr(c, u * .22 - sw, -u * 1.0, u * .32, u * 1.0, u * .14, a.b); // near arm
     ell(c, u * .38 - sw, -u * .05, u * .2, u * .09, face); // knuckles
@@ -136,14 +136,16 @@
     rr(c, u * .62, -u * 1.5 + br, u * .42, u * .1, u * .05, A.shade(face, -.2)); // brow ridge
     eye(c, u * .86, -u * 1.36 + br, u * .055);
     ellNo(c, u * .98, -u * 1.22 + br, u * .035, u * .025, '#1c1612'); ellNo(c, u * .9, -u * 1.22 + br, u * .035, u * .025, '#1c1612'); // nostrils
-    ellNo(c, u * .52, -u * 1.62 + br, u * .12, u * .07, a.a); // crest
+    if (a.silver) ellNo(c, u * .52, -u * 1.62 + br, u * .12, u * .07, a.a); // crest
+    if (a.ears === 'c') ell(c, u * .5, -u * 1.36 + br, u * .14, u * .16, face); // chimp/monkey: big round ears
+    if (a.tail) { c.lineCap = 'round'; c.strokeStyle = a.b; c.lineWidth = u * .1; c.beginPath(); c.moveTo(-u * .8, -u * .9); c.bezierCurveTo(-u * 1.4, -u * 1.0, -u * 1.3, -u * 1.7, -u * .95, -u * 1.6 + Math.sin(t * 2) * u * .06); c.stroke(); } // monkey tail
   };
   A.d_quad = (c, a, u, t, mv) => {
     const step = mv ? Math.sin(t * 10) : 0, bob = mv ? Math.abs(Math.sin(t * 10)) * u * .05 : Math.sin(t * 2) * u * .015;
     const ch = a.chunky ? 1.18 : 1, dk = A.shade(a.b, -.18);
     shadow(c, u * .95, u * .22);
     const legH = u * (a.neck ? .75 : a.bear ? .38 : .5), legW = u * (a.bear ? .3 : a.chunky ? .24 : .16), by = -legH - u * .28 * ch;
-    const legC = a.panda ? '#1f1f1f' : null;
+    const legC = a.panda ? '#1f1f1f' : a.wool ? a.a : null;
     [[-.55, 1, dk], [.4, -1, dk], [-.35, -1, a.b], [.6, 1, a.b]].forEach(([lx, ph, col]) => {
       const sw = step * ph * u * .08;
       const lc = legC || col, x0 = lx * u + sw, tw = legW * .68, bw = legW * .48, top = by + u * .1; // tapered leg reaching up under the belly
@@ -161,8 +163,10 @@
     else c.quadraticCurveTo(-u * 1.05, by + u * .1, -u * 1.0 + tw * .3, by + u * .35);
     c.stroke();
     if (a.tail === 'tuft') ellNo(c, -u * 1.0 + tw * .3, by + u * .38, u * .09, u * .12, a.a);
+    if (a.hump) ell(c, -u * .08, by - u * .4 * ch, u * .42, u * .36, a.b); // camel hump, above the back line
     // body
     ell(c, 0, by, u * .88, u * .45 * ch, a.b);
+    if (a.wool) { const pts = []; for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2, r = 1 + (k % 2 ? .09 : -.02); pts.push(Math.cos(an) * u * .95 * r, by + Math.sin(an) * u * .55 * ch * r); } poly(c, pts, a.woolC || '#fbf8ef'); [[-.4, -.1], [.1, -.2], [.45, 0], [-.1, .12]].forEach(([wx, wy]) => ellNo(c, wx * u, by + wy * u, u * .13, u * .1, '#ffffff')); } // fluffy wool coat
     ellNo(c, u * .05, by + u * .2 * ch, u * .6, u * .2 * ch, a.l);
     if (a.panda) { c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip(); rr(c, u * .05, by - u, u * .4, u * 2, 0, '#1f1f1f', false); c.restore(); }
     if (a.stripes) {
@@ -203,8 +207,10 @@
       if (a.ears === 'fan') { ell(c, ex - hr * .55, ey + hr * .55, hr * .7, hr * .85, A.shade(a.b, -.08)); ellNo(c, ex - hr * .5, ey + hr * .55, hr * .45, hr * .6, '#d9b8b8'); }
     };
     ear(hx - hr * .45, hy - hr * .75); if (a.ears !== 'fan') ear(hx + hr * .25, hy - hr * .85);
-    if (a.horns) { rr(c, hx - hr * .25, hy - hr * 1.25, hr * .14, hr * .5, 2, a.a); rr(c, hx + hr * .1, hy - hr * 1.25, hr * .14, hr * .5, 2, a.a); }
-    ell(c, hx, hy, hr * (a.mane === 'short' || a.mane === 'stripe' ? 1.05 : 1), hr, a.b);
+    if (a.horns && a.horn !== 'nose') { rr(c, hx - hr * .25, hy - hr * 1.25, hr * .14, hr * .5, 2, a.a); rr(c, hx + hr * .1, hy - hr * 1.25, hr * .14, hr * .5, 2, a.a); }
+    ell(c, hx, hy, hr * (a.mane === 'short' || a.mane === 'stripe' ? 1.05 : 1), hr, a.wool ? a.a : a.b);
+    if (a.horn === 'nose') { poly(c, [hx + hr * .55, hy - hr * .1, hx + hr * .95, hy - hr * .1, hx + hr * .9, hy - hr * .95], '#ece3cf'); poly(c, [hx + hr * .2, hy - hr * .45, hx + hr * .5, hy - hr * .45, hx + hr * .38, hy - hr * .85], '#ece3cf'); } // rhino: horns on the nose
+    if (a.muzzle) { ell(c, hx + hr * .55, hy + hr * .25, hr * .8, hr * .55, a.l); ellNo(c, hx + hr * .7, hy - hr * .05, hr * .08, hr * .06, '#3a2a30'); ellNo(c, hx + hr * 1.0, hy - hr * .02, hr * .08, hr * .06, '#3a2a30'); } // hippo: wide muzzle with nostrils on top
     if (a.stripes && !a.mane) { c.strokeStyle = a.stripes; c.lineWidth = u * .05; for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + k * hr * .3, hy - hr * .95); c.lineTo(hx + k * hr * .3 + hr * .1, hy - hr * .55); c.stroke(); } }
     if (a.ears === 'fan') ear(hx - hr * .3, hy - hr * .1);
     if (a.panda) { ellNo(c, hx + hr * .45, hy - hr * .1, hr * .26, hr * .2, '#1f1f1f', -.5); }

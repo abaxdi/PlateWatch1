@@ -81,7 +81,7 @@
     let cards = '';
     const inv = Object.entries(s.inv).filter(([, n]) => n > 0);
     if (inv.length && (shopTab === 'land' || shopTab === 'ocean')) {
-      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ${n} waiting · free in an existing pen</div>${Z.noRoom(id) ? `<button class="go" data-release-inv="${id}">No room · release (+${fmt(Z.releaseValue(id))})</button>` : `<button class="go" data-place-inv="${id}">New pen · ${fmt(Z.penFee(id))}</button>`}</div>`).join('');
+      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ×${n}</div>${Z.noRoom(id) ? `<button class="go" data-release-inv="${id}">Release · +${fmt(Z.releaseValue(id))}</button>` : `<button class="go" data-place-inv="${id}">Build habitat · ${fmt(Z.penFee(id))}</button>`}</div>`).join('');
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
       cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).sort((a, b) => a.lvl - b.lvl || a.cost - b.cost).map(p => {
@@ -117,7 +117,7 @@
     if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Funded · +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
     if (d.wild) return wildPanel();
-    if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
+    if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
     if (d.upgrade) { const r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else toast('★'.repeat(Math.min(r.stars, 7)), 'gold'); return sheetRefresh && sheetRefresh(); }
@@ -171,15 +171,13 @@
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
-      <div class="stat"><span>Animals <b>${h.n}/${cap}</b></span><span>Pays <b>${fmt(per)}</b> / <b>${dur(p.cyc)}</b></span></div></div></div>
+      <div class="stat"><span>Pays <b>${fmt(per)}</b> / <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
       ${h.rare ? `<p class="hint">✨ ${h.rare} rare ${esc(Z.RARE[h.sp].name)}${h.rare > 1 ? 's' : ''}: +50% coins each.</p>` : ''}
-      ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} ${Z.babies(h) > 1 ? 'babies are' : 'baby is'} growing up (${time(Z.growLeft(h))}). Babies earn half until grown.</p>` : ''}
+      ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <p data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? '<b>' + time(left) + '</b>' : 'Ready!'}</p>
       <div class="row">
-        ${inv > 0 && !full ? `<button class="go" data-add="${h.id}" data-free="1">Add from Nursery (${inv})</button>` : ''}
-        ${!p.hybrid ? `<button class="act" data-add="${h.id}" ${full || p.cost > Z.S.coins ? 'disabled' : ''}>${full ? 'Habitat full' : 'Add ' + p.name + ' · ' + fmt(p.cost)}</button>` : ''}
-        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? '★'.repeat(Math.min(7, Z.maxStars(h))) : '★ +25%' + (Z.habCap({ ...h, stars: (h.stars || 0) + 1 }) > Z.habCap(h) ? ' +1 place' : '') + ' · ' + fmt(uc)}</button>
+        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? '★'.repeat(Math.min(7, Z.maxStars(h))) : '★ +25% · ' + fmt(uc)}</button>
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
@@ -188,7 +186,9 @@
   }
   /* ---------- nursery ---------- */
   let bsel = [];
-  function breedPick(id) { if (bsel.length >= 2) bsel = []; bsel.push(id); sheetRefresh && sheetRefresh(); }
+  function breedPick(id) { // one tap = a baby of that animal (both slots); a second, different animal = a crossbreed pair
+    if (bsel.length === 2 && bsel[0] === bsel[1] && id !== bsel[0]) bsel = [bsel[0], id]; else bsel = [id, id];
+    sheetRefresh && sheetRefresh(); }
   function nursery(n) {
     if (!Z.S.builds.includes(n)) return close();
     let body = '';
@@ -201,10 +201,10 @@
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
-      body = `<p>One animal = baby (a partner zoo sends a mate). Two kinds = crossbreed.</p>
+      body = `<p>Same kind: coins + rare-colour chance. Two kinds: crossbreed.</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
         ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p>Makes a <b>${esc(Z.SP[res].name)}</b> in ${dur(Z.breedTime(res))} for ${fmt(Z.breedCost(res))} coins.</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'guaranteed on the next baby' : '1 in 12 chance, sure within ' + k + ' babies'}.</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
-        <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)} ×${Z.count(Z.S, id)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>
+        <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>
         <h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '??? + ??? → ??? <small>(hint: ' + esc(h.hint) + ')</small>').join('<br>')}</p>
         <div class="row"><button class="go" data-breed="${n.id}" ${bsel.length === 2 && !err ? '' : 'disabled'}>Start breeding</button></div>`;
     }
@@ -297,7 +297,7 @@
     }
     if (t === 'goal') toast('✓ ' + d.g.text, 'gold');
     if (t === 'ui:hint') toast(d, 'good');
-    if (t === 'released' && d.bred) toast('No room: baby ' + Z.SP[d.sp].name + ' sent to a partner zoo · +' + fmt(d.coins), 'good');
+    if (t === 'released' && d.bred) toast('Baby ' + Z.SP[d.sp].name + ' went to a partner zoo · +' + fmt(d.coins), 'good');
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
@@ -325,7 +325,7 @@
     const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
     const room = sp && Z.S.habs.find(h => h.sp === sp.id && h.n < Z.habCap(h));
     const own = sp && (/\bstar/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);
-    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } habPanel(own); const b = $('#sheetBody [data-add]'); if (b && !/\bstar/.test(txt)) b.classList.add('pulse'); }
+    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } habPanel(own); const b = $('#sheetBody [data-upgrade]'); if (b && !/\bstar/.test(txt)) b.classList.add('pulse'); }
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
@@ -333,11 +333,11 @@
     else if (/nursery/.test(txt)) shop('build');
     else if (/expand|plots of land/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
-    else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
+    else if (/star/.test(txt)) toast('Tap a habitat, then ★', 'good');
     else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
     else if (/level/.test(txt) && Z.S.habs.some(h => h.n < Z.habCap(h))) { // fill a pen with room first: same XP, no one-animal pens (c18 FTUE)
       const h = Z.S.habs.filter(h => h.n < Z.habCap(h)).sort((a, b) => Z.SP[a.sp].cost - Z.SP[b.sp].cost)[0], ps = Z.SP[h.sp]; // even when it can't be paid yet: its button says how much more
-      R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-add]'); if (b) b.classList.add('pulse'); toast('Buying gives XP', 'good'); }
+      R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); toast('Buying gives XP', 'good'); }
     else if (/level|different animals|every animal/.test(txt)) { shop('land'); // pulse the cheapest thing you can buy: buying gives XP
       const b = [...$('#sheetBody').querySelectorAll('[data-buy-sp]:not([disabled])')].sort((a, c) => Z.habCost(a.dataset.buySp) - Z.habCost(c.dataset.buySp))[0];
       if (b) { b.closest('.card').classList.add('pulse'); b.scrollIntoView({ block: 'nearest' }); } if (/level/.test(txt)) toast('Buying gives XP', 'good'); }

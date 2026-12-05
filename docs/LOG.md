@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 26 — 2026-12-05 — council on the one-of-each redesign + fixes
+- Council (7 of 8 in at commit): Econ 6 · Loop 5 · Art 6 · QA 5 · Advocate 6 · Art Style 6 · Slop 5 (FTUE pending).
+- Picks:
+  1. [Art Style #1/#2/#3, Art #1/#2] Signature features: camel hump, rhino nose horn, hippo muzzle, sheep wool (and a black-
+     sheep rare), ape variants (silver saddle/crest only on the gorilla; chimp brown with big ears; monkey with tail);
+     true-to-species size for single animals (bunny/duck .55 … deer .88); sea animals larger in their tanks.
+  2. [QA #1/#2/#3] Released Nursery babies give XP for the coins they cost (was a 20× XP pump); crossbreed habitat fee and
+     star costs follow the new habitat value (a Zonkey out-earned a Zebra for a third of the price); a rare baby for an animal
+     that is already rare goes to a partner zoo for its full price; old saves merge duplicate habitats (best kept, the rest sold
+     at the normal 25%), and only bought animals are refunded; error texts "You already have a X".
+  3. [Econ #1, Advocate #3] The bot never sells part of its collection for room (sold 11 → 0).
+  4. [Loop #1/#2/#3, Advocate #2] Album goals 20 / 28 / all 36; rare colours for the 14 new species (33 in all, goal counts
+     all); hippo L17, brown bear L19, orangutan L20 (late levels unlock animals again); zoo jobs "Fund a wild project" and
+     "Place 3 decor" (the bot does them).
+  5. [Slop #1/#2/#3, QA #3] Habitat panel without the dead Add / Habitat full / Animals 1/1; Nursery-baby cards "From the
+     Nursery · ×n", "Build habitat · fee", "Release · +coins"; Nursery copy "Same kind: coins + rare-colour chance. Two kinds:
+     crossbreed."; one tap on an animal picks it for a baby.
+- Result: 18/18. L5 17.6 min; whale 150 → 168h; final L24; no-progress 55 → 54%; jobs 49 → 65; rares 10 → 13; sold 11 → 0;
+  fps .4 50 → 40; fps_z1 41 → 34; fps_z15 24 → 17 (report-only: bigger single sprites). Slop: panel 43 → 40 words.
+- Old save (54 habitats, c24): loads as 19, no duplicates, +9.2M coins from the sold duplicates.
+
 ## Cycle 25 — 2026-12-05 — owner redesign: one habitat per species, one big animal per habitat, 14 new species, gorilla
 - Owner direction: no repeated animals (one habitat per species, like the genre's classic), one animal per habitat drawn to
   fill it, giraffe 4×4, add a gorilla. Council skipped this tick (owner work first); runs next cycle.
