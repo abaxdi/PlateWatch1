@@ -100,7 +100,7 @@
     const s = Z.S;
     if ((coins || 0) > s.coins) return 'Not enough coins';
     if ((gems || 0) > s.gems) return 'Not enough gems';
-    s.coins -= coins || 0; s.gems -= gems || 0; return null;
+    s.coins -= coins || 0; s.gems -= gems || 0; if (coins > 0) s.stats.spent = (s.stats.spent || 0) + coins; return null; // stats.spent: every coin spent on anything (playtest spend meter)
   };
   const ok = (extra) => Object.assign({ ok: true }, extra);
   const no = err => ({ ok: false, err });

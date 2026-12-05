@@ -125,7 +125,7 @@ const m = {
   'stuck_no_buy_strict': sum.stuckStrict,
   'late_buys_avg_d10_14': +((l => l.reduce((a, s) => a + s.buys, 0) / Math.max(1, l.length))(sum.sessions.filter(s => s.at >= 9 * 86400))).toFixed(2),
   'zero_buy_sessions_d10_14_pct': (l => Math.round(l.filter(s => !s.buys).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
-  'zero_spend_d10_14_pct': (l => Math.round(l.filter(s => !s.buys && !s.ups).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
+  'zero_spend_d10_14_pct': (l => Math.round(l.filter(s => !s.spent).length / Math.max(1, l.length) * 100))(sum.sessions.filter(s => s.at >= 9 * 86400)),
   'jobs_done': sum.jobsDone,
   'album': sum.album,
   'rares': sum.rares,

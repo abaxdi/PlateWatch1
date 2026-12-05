@@ -131,7 +131,7 @@
     Z.on((t, d) => { if (t === 'levelup') B.log.levels[d.lvl] = Math.round(simT()); });
     for (const ses of sessions) {
       if (simT() < ses.at) advance(ses.at - simT());
-      const startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
+      const spent0 = Z.S.stats.spent || 0, startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
       for (let t = 0; t < ses.len; t += step) {
         Z.spawnTrash(); Z.landTick();
         const d = act(ses); steps++; if (d) { busy++; maxIdle = Math.max(maxIdle, t - lastAct); lastAct = t; }
@@ -140,7 +140,7 @@
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0;
-      B.log.sessions.push({ at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
+      B.log.sessions.push({ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };
