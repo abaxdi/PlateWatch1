@@ -352,7 +352,7 @@
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after))).slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
-    s.jobs = s.jobs.filter(j => j && JOBS.some(d => d.k === j.k)); // retired job kinds (litter) drop out of old saves
+    s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s)); }); // retired kinds, and kinds that no longer apply (collect from L18), drop out
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (fixed.length + s.jobs.length < 3) {
         s.jobN = (s.jobN || 0) + 1;

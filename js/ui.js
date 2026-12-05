@@ -44,13 +44,16 @@
     (Z.toastLog || (Z.toastLog = [])).push(msg.length); // slop meter: every toast the game asks for
     const q = toast.q || (toast.q = []), now = performance.now();
     for (let i = q.length - 1; i >= 0; i--) if (q[i].msg === msg || (key && q[i].key === key)) q.splice(i, 1);
-    q.push({ msg, cls, key, at: now }); if (!toast.busy) toastNext();
+    const shown = toast.cur;
+    if (cls === 'bad' || (shown && ((key && shown.key === key) || shown.msg === msg))) { q.unshift({ msg, cls, key, at: now }); return toastNext(); } // errors and same-kind updates show at once
+    q.push({ msg, cls, key, at: now });
+    if (!toast.busy) toastNext(); else if (shown && now - shown.at > 700) { clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 500); } // something waits: cut the visible one short
   }
   function toastNext() {
-    const q = toast.q, now = performance.now(); while (q.length && now - q[0].at > 4000 && q.length > 1) q.shift();
-    const t = q.shift(); if (!t) { toast.busy = false; return; } toast.busy = true;
-    const box = $('#toasts'); box.textContent = ''; const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
-    setTimeout(() => { el.remove(); toastNext(); }, q.length ? 1800 : 2600);
+    clearTimeout(toast.tm); const q = toast.q, now = performance.now(); while (q.length > 1 && now - q[0].at > 2500) q.shift();
+    const t = q.shift(); const box = $('#toasts'); box.textContent = ''; if (!t) { toast.busy = false; toast.cur = null; return; } toast.busy = true; t.at = now; toast.cur = t;
+    const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
+    toast.tm = setTimeout(toastNext, q.length ? 1500 : 2600);
   }
   Z.toast = toast;
 
@@ -262,7 +265,7 @@
     if ($('#sheet').hidden) return;
     let rebuild = false;
     $('#sheetBody').querySelectorAll('[data-left-land]').forEach(el => { const left = Z.landLeft(), m = $('#sheetBody [data-meter-land]');
-      if (!Z.S.land) { rebuild = true; return; } el.textContent = time(left); if (m) m.style.width = Math.max(0, Math.min(1, 1 - left / Z.S.land.dur)) * 100 + '%'; });
+      if (!Z.S.land || (Z.S.gems >= Z.rushCost(left)) !== !!$('#sheetBody [data-rush-land]')) { rebuild = true; return; } el.textContent = time(left); const rb = $('#sheetBody [data-rush-land]'); if (rb) rb.textContent = 'Finish now · ' + Z.rushCost(left) + ' gem' + (Z.rushCost(left) === 1 ? '' : 's'); if (m) m.style.width = Math.max(0, Math.min(1, 1 - left / Z.S.land.dur)) * 100 + '%'; });
     $('#sheetBody').querySelectorAll('[data-left-hab]').forEach(el => {
       const h = Z.S.habs.find(q => q.id === +el.dataset.leftHab); if (!h) return;
       const left = Z.habLeft(h), m = $('#sheetBody [data-meter-hab="' + h.id + '"]');

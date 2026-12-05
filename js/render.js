@@ -133,7 +133,7 @@
     const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
     let e = TKC.get(k);
     if (!e) {
-      if ((bakeBudget <= 0 || Z.art.over())) e = ANY.get('t' + o.o.id); R.fell = true; // out of bakes: this tank at any resolution
+      if ((bakeBudget <= 0 || Z.art.over())) { e = ANY.get('t' + o.o.id); R.fell = true; } // out of bakes: this tank at any resolution
       if (!e) { // a tank is never drawn without its glass walls: bake now even over budget
  bakeBudget--; Z.art.baked++; const b0 = performance.now();
         const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
@@ -153,7 +153,7 @@
   }
   // land pen fences baked per pen and side (back / front): drawn live they cost ~10 fps at play zoom (c20)
   const FNC = new Map();
-  function fenceCached(o, side) {
+  function fenceCached(o, side, xr) {
     const sc = Z.art.step(R.cam.z * dpr), k = o.o.id + '|' + o.w + '|' + o.h + '|' + side + '|' + sc + '|' + (R.cam.z >= .6);
     const pl = penCorners(0, 0, o.w, o.h), mx = T * .3, top = T * .34 + T * .15, x0 = pl.left.x - mx, x1 = pl.right.x + mx, y0 = (side === 'back' ? pl.top.y : Math.min(pl.left.y, pl.right.y)) - top, y1 = (side === 'back' ? Math.max(pl.left.y, pl.right.y) : pl.bottom.y) + T * .12;
     let e = FNC.get(k);
@@ -161,8 +161,11 @@
     if (!e) { bakeBudget--; Z.art.baked++; const b0 = performance.now(), cvs = document.createElement('canvas'); cvs.width = Math.ceil((x1 - x0) * sc); cvs.height = Math.ceil((y1 - y0) * sc);
       const g = cvs.getContext('2d'); g.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc); const prev = c; c = g;
       try { if (side === 'back') { fenceEdge(pl.left, pl.top, o.h, false); fenceEdge(pl.top, pl.right, o.w, false); } else { fenceEdge(pl.left, pl.bottom, o.w, false); fenceEdge(pl.bottom, pl.right, o.h, false); } } finally { c = prev; }
-      e = { cv: cvs, x0, y0, w: x1 - x0, h: y1 - y0 }; if (FNC.size > 400) FNC.delete(FNC.keys().next().value); FNC.set(k, e); FNC.set(o.o.id + '|' + side + '|any', e); Z.art.bakeMs += performance.now() - b0; }
-    const q = P(o.x * T, o.y * T); c.drawImage(e.cv, q.x + e.x0, q.y + e.y0, e.w, e.h);
+      e = { cv: cvs, x0, y0, w: x1 - x0, h: y1 - y0, sc }; if (FNC.size > 400) FNC.delete(FNC.keys().next().value); FNC.set(k, e); FNC.set(o.o.id + '|' + side + '|any', e); Z.art.bakeMs += performance.now() - b0; }
+    const q = P(o.x * T, o.y * T);
+    if (!xr) return c.drawImage(e.cv, q.x + e.x0, q.y + e.y0, e.w, e.h);
+    const sx = Math.max(0, xr[0] - q.x - e.x0), sw = Math.min(e.w - sx, xr[1] - xr[0]); if (sw <= 0) return; // one column slice = one edge tile
+    c.drawImage(e.cv, sx * e.sc, 0, sw * e.sc, e.cv.height, q.x + e.x0 + sx, q.y + e.y0, sw, e.h);
   }
   function penCorners(x, y, w, h) {
     const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
@@ -344,10 +347,14 @@
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
       if (!oc) items.push({ y: pc.top.y, f: () => fenceCached(o, 'back') });
-      else items.push({ y: pc.bottom.y + 1, f: () => tankRail(sp, o) });
+      // front fences / tank rails are sorted one edge tile at a time, so decor standing in front of a tile is drawn over it (c22 QA)
+      for (const [A, B, nn] of [[pc.left, pc.bottom, o.w], [pc.bottom, pc.right, o.h]]) for (let i = 0; i < nn; i++) {
+        const a = { x: A.x + (B.x - A.x) * i / nn, y: A.y + (B.y - A.y) * i / nn }, b = { x: A.x + (B.x - A.x) * (i + 1) / nn, y: A.y + (B.y - A.y) * (i + 1) / nn };
+        const xr = [a.x - (i === 0 ? T * .3 : 0), b.x + (i === nn - 1 ? T * .3 : 0)];
+        items.push({ y: Math.max(a.y, b.y) + 1, f: oc ? () => fenceEdge(a, b, 1, 'rail') : () => fenceCached(o, 'front', xr) });
+      }
       const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
-        if (!oc) fenceCached(o, 'front');
         const st = o.o.stars || 0; if (!st) return;
         const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
