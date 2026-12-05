@@ -447,8 +447,8 @@
       if (Z.habReady(o.o)) bubbleAt(b.x, b.y, t, 'coin');
       else if (R.selected === o.o) {
         const p = 1 - Z.habLeft(o.o) / (sp.cyc * 1000);
-        c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.roundRect(b.x - 30, b.y - 6, 60, 12, 6); c.fill();
-        c.fillStyle = '#ffd23f'; c.beginPath(); c.roundRect(b.x - 28, b.y - 4, 56 * p, 8, 4); c.fill();
+        c.fillStyle = '#fff8e6'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.beginPath(); c.roundRect(b.x - 30, b.y - 7, 60, 14, 7); c.fill(); c.stroke(); /* c71 Art #3: a light pill, readable at 0% */
+        c.fillStyle = '#ffd23f'; c.beginPath(); c.roundRect(b.x - 27, b.y - 4, Math.max(8, 54 * p), 8, 4); c.fill();
       }
     }
     for (const o of objs.filter(o => o.k === 'build' && o.o.job && Z.breedLeft(o.o) === 0)) { const q = at(o); bubbleAt(q.x, q.y - T * 2.2, t, 'heart'); }

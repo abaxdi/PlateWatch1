@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 71 — 2026-12-05 — tank water, fountain, timer pill
+- Style #3: tank water is light in the middle and deep toward the walls (was pale at the walls, an ice-rink look), and the
+  tank rim is warm paving stone instead of cold grey.
+- Style #2: the Fountain has a raised stone basin with an outlined wall and lit rim, filled with the shared A.water.
+- Art #3: the selected pen's timer is a light outlined pill whose gold fill shows from 0% (it was a 45%-black slab).
+- Result: 18/18, no errors; metrics as c70 (rares 26, fps .4 60, fps_z1 47). Slop 22/56/44.
+
 ## Cycle 70 — 2026-12-05 — council + fixes: a star never lowers income, drought guard fixed, adaptive resolution recovers
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c67 6.13).
 - Built:

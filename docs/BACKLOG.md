@@ -7,9 +7,9 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c70 Econ #3) From L24 small-species pity 12 → 16 so the hunt spans week 3
 - [high/S] (c70 Loop #2 / c52) Daily Spotlight species (first collect ×3, double pity), no streaks
 - [med/S] (c70 Art #1) Tank ×N badge beside the tank's animal area, not the cliff corner
-- [med/S] (c70 Art #3) Selected-pen timer bar: light pill with fill, readable at 0%
-- [med/S] (c70 Style #2) Fountain: raised stone basin with wall, inked spray
-- [med/S] (c70 Style #3) Tank water: deep at the edges, light at centre; warmer coping
+- DONE c71 Selected-pen timer bar: light pill with fill, readable at 0%
+- DONE c71 Fountain: raised stone basin with wall, inked spray
+- DONE c71 Tank water: deep at the edges, light at centre; warmer coping
 - [med/M] (c70 Advocate #1 / c16) 2–3 late crossbreeds (week 2) to keep discovery going
 - [med/S] (c70 Advocate #3) "Welcome 2 babies" job only while a habitat has room
 - [med/S] (c70 Slop #3) Goal-done toast shows the reward, not the order
