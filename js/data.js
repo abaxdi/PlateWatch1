@@ -258,8 +258,10 @@ window.Z = window.Z || {};
     { id: 'g48c', after: 'g48b', text: 'Reach 110 habitat stars', chk: s => Z.totalStars(s) >= 110, prog: s => [Z.totalStars(s), 110], r: { coins: 300000, gems: 12 } },
     { id: 'g48d', after: 'g48c', text: 'Reach 140 habitat stars', chk: s => Z.totalStars(s) >= 140, prog: s => [Z.totalStars(s), 140], r: { coins: 100000, gems: 12 } }, // c67 Econ #1: week-3 star chain
     { id: 'g48e', after: 'g48d', text: 'Reach 170 habitat stars', chk: s => Z.totalStars(s) >= 170, prog: s => [Z.totalStars(s), 170], r: { coins: 100000, gems: 15 } },
-    { id: 'g48f', after: 'g48e', text: 'Reach 200 habitat stars', chk: s => Z.totalStars(s) >= 200, prog: s => [Z.totalStars(s), 200], r: { coins: 100000, gems: 18 } },
-    { id: 'g48g', after: 'g48f', text: 'Reach 230 habitat stars', chk: s => Z.totalStars(s) >= 230, prog: s => [Z.totalStars(s), 230], r: { coins: 100000, gems: 24 } },
+    { id: 'g48e2', after: 'g48e', text: 'Reach 185 habitat stars', chk: s => Z.totalStars(s) >= 185, prog: s => [Z.totalStars(s), 185], r: { coins: 100000, gems: 10 } },
+    { id: 'g48f', after: 'g48e2', text: 'Reach 200 habitat stars', chk: s => Z.totalStars(s) >= 200, prog: s => [Z.totalStars(s), 200], r: { coins: 100000, gems: 18 } },
+    { id: 'g48f2', after: 'g48f', text: 'Reach 210 habitat stars', chk: s => Z.totalStars(s) >= 210, prog: s => [Z.totalStars(s), 210], r: { coins: 100000, gems: 12 } }, // c70 Econ #2: steps every day or two
+    { id: 'g48g', after: 'g48f2', text: 'Reach 220 habitat stars', chk: s => Z.totalStars(s) >= 220, prog: s => [Z.totalStars(s), 220], r: { coins: 100000, gems: 24 } },
     { id: 'g32', lvl: 21, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },

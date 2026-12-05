@@ -93,7 +93,7 @@
         const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
-          <div class="meta">+${fmt(p.inc)} · ${dur(p.cyc)} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
+          <div class="meta">+${fmt(p.inc)} · ${dur(p.cyc)}</div>
           <div class="price">${coinIc}${fmt(cost)}</div>
           ${lock ? '' : `<button class="act" data-buy-sp="${p.id}" ${poor || maxed ? 'disabled' : ''}>${maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
       }).join('');
@@ -104,7 +104,7 @@
     }
     if (shopTab === 'decor') cards = Z.DECOR.filter(d => !d.wild).map(d => {
       const lock = d.lvl > s.lvl, poor = d.cost > s.coins || (d.gems || 0) > s.gems;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal · +${d.xp} XP</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div>${lock ? '' : `<button class="act" data-buy-decor="${d.id}" ${lock || poor || (d.max && s.decor.filter(q => q.t === d.id).length >= d.max) ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : d.max && s.decor.filter(q => q.t === d.id).length >= d.max ? d.max + '/' + d.max : poor ? (d.gems ? 'Need ' + (d.gems - s.gems) + ' gems' : 'Need ' + fmt(d.cost - s.coins) + ' more') : 'Buy'}</button>`}</div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div>${lock ? '' : `<button class="act" data-buy-decor="${d.id}" ${lock || poor || (d.max && s.decor.filter(q => q.t === d.id).length >= d.max) ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : d.max && s.decor.filter(q => q.t === d.id).length >= d.max ? d.max + '/' + d.max : poor ? (d.gems ? 'Need ' + (d.gems - s.gems) + ' gems' : 'Need ' + fmt(d.cost - s.coins) + ' more') : 'Buy'}</button>`}</div>`;
     }).join('');
     if (shopTab === 'build') cards = Z.BUILDINGS.map(d => {
       const lock = d.lvl > s.lvl, own = Z.bdOwned(d.id), have = own >= Z.bdMax(d), nx = Z.bdNext(d), cost = Z.bdCost(d), poor = cost > s.coins;
@@ -250,7 +250,7 @@
       ${s.album.length >= Z.SPECIES.length ? `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length} ✓</h3>` : `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
       <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>`}
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
-      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} <small>${Z.count(s, k) >= 2 ? rareOdds(k) : Z.count(s, k) ? "need a pair" : "not built"}</small></button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
+      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} ${Z.count(s, k) >= 2 && rareOdds(k) !== "1 in 12" ? `<small>${rareOdds(k)}</small>` : ""} /* c70 Slop #1: odds only where they say something */</button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
       <p class="hint">✨ Rare colour · +50% coins</p>
       ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
@@ -294,7 +294,7 @@
 
   /* ---------- events ---------- */
   /* ---------- sound (c58 Art #1): tiny WebAudio blips, no files; off in bot runs; Menu toggle ---------- */
-  const rareOdds = sp => { if (!(Z.S.rares || []).length && (Z.S.stats.firstHunt || 0) >= 2) return 'next baby'; /* c67 QA #3 */ const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < 12 ? 'sure in ' + k : '1 in 12' /* c64 QA #3: big species say 'sure in 6' from the start */; }; // c61 Slop #1: one wording everywhere
+  const rareOdds = sp => { if (!(Z.S.rares || []).length && (Z.S.stats.firstHunt || 0) >= 2) return 'next baby'; if (!(Z.S.rares || []).includes(sp) && (Z.S.stats.lastRareAt || 0) && Z.now() - Z.S.stats.lastRareAt > 24 * 3600e3) return 'next baby'; /* c67 QA #3 */ const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < 12 ? 'sure in ' + k : '1 in 12' /* c64 QA #3: big species say 'sure in 6' from the start */; }; // c61 Slop #1: one wording everywhere
   Z.sfx = (() => { let ac = null, on = !/bot=1/.test(location.search) && localStorage.getItem('wt-sound') !== '0', last = 0, burst = 0;
     const ctx = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } return ac; };
     addEventListener('pointerdown', () => { if (on) { const a = ctx(); if (a && a.state === 'suspended') a.resume(); } }, { passive: true });
@@ -355,7 +355,7 @@
     else if (/nursery/.test(txt)) { shop('build'); const c = $('#sheetBody [data-buy-build="nursery"]'); if (c) c.closest('.card').classList.add('pulse'); }
     else if (/expand|plots/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
-    else if (/star/.test(txt)) toast('Tap a habitat, then ★', 'good');
+    else if (/star/.test(txt)) { const h = Z.S.habs.filter(q => (q.stars || 0) < Z.maxStars(q)).sort((a, b) => (b.stars || 0) - (a.stars || 0) || Z.upgradeCost(a) - Z.upgradeCost(b))[0]; if (h) { const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); const b = $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); } else toast('Tap a habitat, then ★', 'good'); } /* c70 Loop #1: star goals open the habitat to star */
     else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
     else if (/level/.test(txt) && Z.S.habs.some(h => h.n < Z.BUY_MAX)) { /* c58 FTUE #1: only pens you can still buy into */ // fill a pen with room first: same XP, no one-animal pens (c18 FTUE)
       const h = Z.S.habs.filter(h => h.n < Z.BUY_MAX).sort((a, b) => Z.SP[a.sp].cost - Z.SP[b.sp].cost)[0], ps = Z.SP[h.sp]; // even when it can't be paid yet: its button says how much more

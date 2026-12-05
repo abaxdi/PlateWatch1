@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 70 — 2026-12-05 — council + fixes: a star never lowers income, drought guard fixed, adaptive resolution recovers
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c67 6.13).
+- Built:
+  - QA #1 (bug from c67): appealNeed's 4×stars term made a star lower total income; reverted to 6×habs. "Reach 230 stars"
+    (impossible at L25–26, max 228) is now 220; the star chain steps 140/170/185/200/210/220 (Econ #2).
+  - QA #2: the 24h drought guard only fires for a species whose rare is missing, ignores a clock set back, and the odds read
+    "next baby" while it applies.
+  - QA #3: adaptive resolution undoes a step that didn't raise fps (30 Hz caps), drops below 36, climbs back above 48.
+  - Loop #1: star goals open the habitat with the most stars that can still take one, with ★ pulsed (was a toast).
+  - Loop #3: the playtest counts a finished zoo job as session progress (jobs never went to S.goals). This changes the
+    metric: no-progress 20 → 8% is mostly the new definition.
+  - Art #2 / Style #1: the Lion Statue is a small stone lion on a tall lit plinth (it read as a loose grey lion).
+  - Slop #1: Album rare chips show odds only when they say something ("sure in N", "next baby"). Slop #2: shop cards drop the
+    XP number ("+6 · 30s"; decor "+2 appeal").
+- Result: 18/18, no errors. no-progress 8% (new measure); rares 26; jobs 67; whale 159h; L25; unspent 1.98 → 1.49M;
+  fps .4 60, fps_z1 47. Slop shop 68 → 56; start 22; panel 44.
+
 ## Cycle 69 — 2026-12-05 — the bot decorates like a player
 - Bot: decor picks are scored by appeal per tile divided by (1 + copies already placed / 5), so it mixes lion statues,
   fountains, arches, a lighthouse and some palms instead of ~28 palms (c68 watch item).

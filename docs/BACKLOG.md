@@ -2,7 +2,19 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [watch] (c69) late_unspent 1.98M (limit 2M): if it fails, late land 6% → 5% / cap 1.6M
+- [high/M] (c70 Econ #1 / c34) Stars in instalments ("Chip in"); hide plot buys once land is plentiful and every species owned
+- [high/S] (c70 Econ #2 / c64) 21-day pass in playtest; no_progress_d18_21 target ≤ 50 (now 67% at d18–21)
+- [med/S] (c70 Econ #3) From L24 small-species pity 12 → 16 so the hunt spans week 3
+- [high/S] (c70 Loop #2 / c52) Daily Spotlight species (first collect ×3, double pity), no streaks
+- [med/S] (c70 Art #1) Tank ×N badge beside the tank's animal area, not the cliff corner
+- [med/S] (c70 Art #3) Selected-pen timer bar: light pill with fill, readable at 0%
+- [med/S] (c70 Style #2) Fountain: raised stone basin with wall, inked spray
+- [med/S] (c70 Style #3) Tank water: deep at the edges, light at centre; warmer coping
+- [med/M] (c70 Advocate #1 / c16) 2–3 late crossbreeds (week 2) to keep discovery going
+- [med/S] (c70 Advocate #3) "Welcome 2 babies" job only while a habitat has room
+- [med/S] (c70 Slop #3) Goal-done toast shows the reward, not the order
+- [med/S] (c70 FTUE #3) Phone: first goal card is one you can progress now
+- DONE c70 (1.49M) late_unspent 1.98M (limit 2M): if it fails, late land 6% → 5% / cap 1.6M
 - DONE c69 (bot mixes decor) Bot fills appeal with ~28 palms now that tree/bush/flowers are capped: give the bot a varied decor mix or cap palms with bigger late decor
 - [med/M] (c67 Loop #3) Late goals pay a "free star" token instead of half the coins
 - DONE c68 (6%, cap 2M) Land price ≥ 8% of daily income once every species is owned

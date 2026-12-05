@@ -27,7 +27,7 @@
   Z.totalStars = s => s.habs.reduce((n, h) => n + (h.stars || 0), 0);
   Z.appeal = s => s.decor.reduce((n, d) => n + Z.DC[d.t].appeal, 0);
   // appeal needed for the full bonus grows with the zoo (6 per habitat, at least 30)
-  Z.appealNeed = s => Math.max(30, 6 * s.habs.length + 4 * (Z.totalStars ? Z.totalStars(s) : 0)); /* c67 Econ #2: stars raise the appeal bar, so decor stays a buy */
+  Z.appealNeed = s => Math.max(30, 6 * s.habs.length); /* c70 QA #1: the c67 stars term made a star lower total income; reverted */
   Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100;
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
   Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
@@ -279,7 +279,7 @@
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
     const r = n.job.r, same = n.job.a === n.job.b; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const pity = Z.S.pity || (Z.S.pity = {}), roll = same && Z.RARE[r] && Z.rand() < Z.rareChance;
-    if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3) || (Z.now() - (Z.S.stats.lastRareAt || Z.now()) > 24 * 3600e3))); /* c67 Loop #1: 24h without a rare guarantees the next */ /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
+    if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3) || (!(Z.S.rares || []).includes(r) && Z.now() - Math.min(Z.now(), Z.S.stats.lastRareAt || Z.now()) > 24 * 3600e3))); /* c70 QA #2: only for a missing rare; a clock set back can't stall it */ /* c67 Loop #1: 24h without a rare guarantees the next */ /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
     if (rare) Z.S.stats.lastRareAt = Z.now(); if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + 1;
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));

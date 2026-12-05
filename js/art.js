@@ -578,7 +578,7 @@
       rr(c, fx - T * .62, fy - T * .45, T * 1.24, T * .45, 4, '#8a6db8'); rr(c, fx - T * .66, fy - T * .52, T * 1.32, T * .12, 3, '#a58ad0');
       Z.art.animal(c, Object.assign({}, Z.SP.elephant.art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }), fx - T * .05, fy - T * .52, T * .42, 0, 1, false);
       const sp = .5 + .5 * Math.sin(t * 3); ellNo(c, fx + T * .3, fy - T * .95, T * .05 * sp, T * .05 * sp, '#fffbe0'); ellNo(c, fx - T * .25, fy - T * .8, T * .04 * (1 - sp), T * .04 * (1 - sp), '#fffbe0'); }
-    if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; rr(c, fx - T * .6, fy - T * .5, T * 1.2, T * .5, 4, '#c9c3b8'); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#d6d0c4', l: '#e8e3d9', a: '#b3ab9c' }), fx - T * .1, fy - T * .5, T * .75, 0, 1, false); }
+    if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; rr(c, fx - T * .5, fy - T * .75, T * 1.0, T * .75, 3, '#b9b2a5'); rr(c, fx - T * .56, fy - T * .85, T * 1.12, T * .16, 3, '#ddd7cb'); rr(c, fx - T * .44, fy - T * .55, T * .88, T * .08, 2, '#a59e91', false); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#c9c2b4', l: '#d6d0c4', a: '#b3ab9c', mane: 'lion' }), fx, fy - T * .85, T * .5, 0, 1, false); } /* c70 Art #2 / Style #1: a small stone lion on a tall lit plinth, not a loose grey lion */
   };
   A.building = (c, id, x, y, T, t, busy) => {
     L = Math.max(1, T * .03);
