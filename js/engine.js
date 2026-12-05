@@ -31,7 +31,7 @@
   Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100;
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
   Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
-  Z.MAX_PENS = 3; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
+  Z.MAX_PENS = 4; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
   Z.pensOf = (s, sp) => s.habs.filter(h => h.sp === sp).length;
   // no pen with room and no new pen allowed: a Nursery baby (or a stored one) can only be released, for a small refund
   Z.noRoom = sp => Z.pensOf(Z.S, sp) >= Z.MAX_PENS && !Z.S.habs.some(h => h.sp === sp && h.n < Z.habCap(h));
