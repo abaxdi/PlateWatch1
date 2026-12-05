@@ -5,8 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 27 — 2026-12-05 — short: FTUE fixes from the c26 council
+- Picks: [FTUE #1] the partner zoo pays 1.3× the breeding fee, so a common baby is a small win (it was −50%) and the Nursery
+  copy is true; [FTUE #2] phone toasts sit below the goal cards while a sheet or the place bar is open; [FTUE #3] the big
+  animal's body is tappable (opens its habitat), not just the pen floor; "Build the Nursery" pulses its card.
+- Result: 18/18. L5 17.6 min; whale 168 → 159h; final L24; no-progress 54%; fps .4 40 → 38; fps_z1 34 → 33.
+  fps_z15 19 is the one-time re-bake of the big single sprites after a zoom (settled: 32 fps).
+
 ## Cycle 26 — 2026-12-05 — council on the one-of-each redesign + fixes
-- Council (7 of 8 in at commit): Econ 6 · Loop 5 · Art 6 · QA 5 · Advocate 6 · Art Style 6 · Slop 5 (FTUE pending).
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 · QA 5 · Advocate 6 · Art Style 6 · Slop 5 → avg 5.63 (c22 6.13; the redesign opened new issues).
 - Picks:
   1. [Art Style #1/#2/#3, Art #1/#2] Signature features: camel hump, rhino nose horn, hippo muzzle, sheep wool (and a black-
      sheep rare), ape variants (silver saddle/crest only on the gorilla; chimp brown with big ears; monkey with tail);

@@ -35,7 +35,7 @@
   Z.pensOf = (s, sp) => s.habs.filter(h => h.sp === sp).length;
   // no pen with room and no new pen allowed: a Nursery baby (or a stored one) can only be released, for a small refund
   Z.noRoom = sp => Z.pensOf(Z.S, sp) >= Z.MAX_PENS && !Z.S.habs.some(h => h.sp === sp && h.n < Z.habCap(h));
-  Z.releaseValue = sp => Math.round(Z.breedCost(sp) * .5);
+  Z.releaseValue = sp => Math.round(Z.breedCost(sp) * 1.3); // the partner zoo pays more than the fee: a common baby is a small win (c26 FTUE)
   Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
@@ -284,7 +284,7 @@
         Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
     }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
-    else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil((Z.breedCost(r) - c) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
+    else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil(Z.breedCost(r) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
     Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
   };

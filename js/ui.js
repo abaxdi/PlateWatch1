@@ -330,7 +330,7 @@
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const n = Z.S.builds.find(b => b.t === 'nursery'); if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/wild project/.test(txt)) wildPanel();
-    else if (/nursery/.test(txt)) shop('build');
+    else if (/nursery/.test(txt)) { shop('build'); const c = $('#sheetBody [data-buy-build="nursery"]'); if (c) c.closest('.card').classList.add('pulse'); }
     else if (/expand|plots of land/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
     else if (/star/.test(txt)) toast('Tap a habitat, then ★', 'good');

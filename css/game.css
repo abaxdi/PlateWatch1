@@ -138,3 +138,6 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 .flycoin { position: fixed; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3a6, #ffd23f 45%, #e0a012 80%); border: 2px solid #8a5a0a; z-index: 9; pointer-events: none; }
 #coinPill.bump { animation: pillbump .22s ease-out; }
 @keyframes pillbump { 50% { transform: scale(1.15); } }
+
+/* phones: while a sheet or the place bar is open, toasts sit below the goal cards (c26 FTUE) */
+@media (max-width: 600px) { #sheet:not([hidden]) ~ #toasts, #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } }

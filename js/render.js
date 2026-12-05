@@ -507,8 +507,9 @@
     const nb = Z.S.builds.find(n => { if (!n.job || Z.breedLeft(n) !== 0) return false; const q = ctr(Z.objects().find(x => x.k === 'build' && x.o === n) || n); return Math.abs(ip.x - q.x) <= 28 && ip.y >= q.y - T * 2.2 - 28 && ip.y <= q.y - T * 2.2 + 30; });
     if (nb) { Z.emit('ui:build', nb); return; }
     // upright sprites (trees, lamps, buildings) stand above their footprint: hit-test their drawn box, frontmost first
-    const DS = 1.2, TT = T * DS, up = Z.objects().filter(o => o.k === 'decor' || o.k === 'build').map(o => {
-      const q = ctr(o); if (o.k === 'build') return { o, q, x0: q.x - TT, x1: q.x + TT, y0: q.y - TT * 1.6, y1: q.y + T * K2 };
+    const DS = 1.2, TT = T * DS, up = Z.objects().filter(o => o.k === 'decor' || o.k === 'build' || (o.k === 'hab' && Z.SP[o.o.sp].zone !== 'ocean')).map(o => {
+      const q = ctr(o); if (o.k === 'hab') { const hw = (o.w + o.h) * T * K1 * .3; return { o, q, x0: q.x - hw, x1: q.x + hw, y0: q.y - T * (1 + o.h * .35), y1: q.y }; } // the big animal stands above its pen: its body is tappable too
+      if (o.k === 'build') return { o, q, x0: q.x - TT, x1: q.x + TT, y0: q.y - TT * 1.6, y1: q.y + T * K2 };
       const d = Z.DC[o.o.t], dx = q.x - d.w * TT / 2, dy = q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), bx = Z.art.decorBox(o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), TT); // same anchor as the draw
       return { o, q, x0: dx - bx.ox, x1: dx - bx.ox + bx.w, y0: dy - bx.oy, y1: dy - bx.oy + bx.h };
     }).filter(b => ip.x >= b.x0 && ip.x <= b.x1 && ip.y >= b.y0 && ip.y <= b.y1).sort((a, b) => b.q.y - a.q.y)[0];
