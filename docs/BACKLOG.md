@@ -2,6 +2,17 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c61 Loop #2) Pens with cyc ≥ 6h store up to 2 cycles (bubble ×2)
+- [med/S] (c61 Econ #2) Coin projects pay .30 XP/coin from L24
+- [med/S] (c61 Art #2) One pill next to the animal (not the pen corner)
+- [med/S] (c61 Art #3) Build moment: squash-in + dust ring; one merged "Built! +N XP" float with outline
+- [high/S] (c61 Advocate #2) Album: missing rares show name + "sure in N"; tap opens the Nursery with that pair
+- [med/S] (c61 Advocate #3) Each found rare unlocks a "Rare plinth" decor
+- [med/S] (c61 Advocate #1) Below zoom .7: a small ×4 dot for full families
+- [high/M] (c61 Style #3) Coast: shallow-water ring, grass lip, lapping foam band
+- [med/S] (c61 FTUE #1) After level-up, Shop pulses the card the top goal names
+- [low/S] (c61 FTUE #3) Skip the Expand sign when off-screen
+- [med/S] (c61 Slop #3) HUD appeal "+N%" and one tap message
 - DONE c59 WebAudio sfx (coin ding, build thunk, baby pop, level-up arpeggio) + Sound toggle; level-up confetti
 - DONE c60 Funded projects leave a counted scenery object (mangrove / turtle nest / palm cluster)
 - [high/S] (c58 Econ #1) appealNeed = 6×habs + 3×stars; 2 big late decor (Coral Fountain L20 1.5M, Grand Aviary L24 4M)

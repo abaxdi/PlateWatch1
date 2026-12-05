@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 61 — 2026-12-05 — council + fixes: scenery capped and removable, ★8/★9 reachable, fresh goals visible, species size order
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c58 6.25).
+- Built:
+  - QA #1: wild scenery is capped at 12 pieces, placed toward the island corners (away from pen space), and can be removed
+    ("Remove", no refund). Its panel says "From a wild project" (was "+0 appeal").
+  - QA #2: "Next:" skips the wild scenery (it said "Mangrove at level 99" from L27). QA #3: Collect all plays a rising run of
+    dings (50 ms apart), not one chord.
+  - Econ #1: above ★5 each star costs ×1.4 more (was ×1.75/×2), so ★8/★9 are reachable. Econ #3: the sweep's d10–14 peak and
+    zero-buy filters stop at day 14.
+  - Loop #1: from L18 a goal unlocked this level or last ranks 1.5 even with a counter; "Wild projects" listed at L20.
+  - Art #1: species order inside a pen size: size × clamp(real / largest real of that pen size, .72, 1), so the elephant is
+    the biggest, hippo/rhino next, bears after.
+  - Slop #1: one rare-odds helper ("1 in 12" / "sure in N" / "next baby") for habitat panel and Nursery. Slop #2: projects
+    named for what they leave: Mangroves, Turtle beach, Palm valley, Sea reserve.
+  - FTUE #2: a 500 ms lock after placing decor, so a double tap on Place no longer buys twice.
+- Not done: pens bank 2 cycles (Loop #2), project XP after L24 (Econ #2), pills by the animal (Art #2), build squash/dust
+  (Art #3), Album rare targets (Advocate #2), rare plinths (Advocate #3), 3/4 animals and coast (Style), shop pulse after
+  level-up (FTUE #1), off-screen sign (FTUE #3), HUD appeal wording (Slop #3).
+- Result: 18/18, no errors (first run fps_z1 28 under load 3; side-by-side with c60 identical; re-run 34). No-progress 29 →
+  25%; whale 156 → 168h; final L24; unspent 1.36 → 1.24M; rares 26 → 25; jobs 71 → 52; g39 at 198h. Slop 22/68/44.
+
 ## Cycle 60 — 2026-12-05 — wild projects leave scenery on the island
 - Loop #1 (c58) / c45: each funded coin project now places one piece of scenery on a free owned tile near a random spot:
   small → Mangrove (tree on arched roots over a wet patch), mid → Turtle Nest (sand mound, 3 eggs), big → Palm Grove (3

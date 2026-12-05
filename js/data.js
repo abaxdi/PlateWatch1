@@ -22,7 +22,7 @@ window.Z = window.Z || {};
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.LVL_EXTRA = { 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3'], 21: ['★7'], 23: ['Nursery 4'], 25: ['★8'], 27: ['★9'] }; // c51 Econ #1: late levels unlock something (shown on level-up)
+  Z.LVL_EXTRA = { 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 25: ['★8'], 27: ['★9'] }; // c51 Econ #1: late levels unlock something (shown on level-up)
   Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
@@ -153,10 +153,10 @@ window.Z = window.Z || {};
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;
   Z.FUND = [
-    { id: 'small', name: 'Plant a mangrove grove', k: .15, xpPct: .025 },
-    { id: 'mid', name: 'Fund a sea turtle beach', k: .35, xpPct: .06 },
-    { id: 'big', name: 'Protect a rainforest valley', k: .8, xpPct: .14 },
-    { id: 'pledge', name: 'Gem pledge for a sea reserve', gems: 30, xpPct: .025 },
+    { id: 'small', name: 'Mangroves', k: .15, xpPct: .025 },
+    { id: 'mid', name: 'Turtle beach', k: .35, xpPct: .06 },
+    { id: 'big', name: 'Palm valley', k: .8, xpPct: .14 },
+    { id: 'pledge', name: 'Sea reserve', gems: 30, xpPct: .025 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 

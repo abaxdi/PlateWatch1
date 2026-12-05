@@ -155,7 +155,7 @@
   }
   $('#placeCancel').onclick = cancelPlace;
   $('#placeOk').onclick = () => {
-    const P = R.placing; if (!P) return; let r;
+    const P = R.placing; if (!P || (P.lock || 0) > Date.now()) return; let r; /* c61 FTUE #2: a quick double tap no longer buys twice */
     if (P.kind === 'hab') r = Z.buyHabitat(P.sp, P.x, P.y);
     if (P.kind === 'inv') r = Z.buyHabitat(P.sp, P.x, P.y, true);
     if (P.kind === 'decor') r = Z.buyDecor(P.decor, P.x, P.y);
@@ -163,7 +163,7 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x + P.w / 2, y: P.y + P.h / 2 }); /* c52 QA #3: anchor at the centre */ if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x + P.w / 2, y: P.y + P.h / 2 }); /* c52 QA #3: anchor at the centre */ if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; P.lock = Date.now() + 500; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
@@ -184,7 +184,7 @@
       ${h.rare ? `<p class="hint">✨ +50% coins</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <div class="row">
-        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare: sure in ' + Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
+        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare: ' + rareOdds(h.sp) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${fmt(Z.animalCost(h.sp))}</button>` : ''}
         ${maxed ? '' : `<button class="act" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${fmt(uc)}</button>`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
@@ -212,7 +212,7 @@
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
       body = `<p>Same kind: rare chance · two kinds: crossbreed</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
-        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'next baby' : k < 12 ? 'sure in ' + k : '1 in 12'}</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
+        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${rareOdds(res)}</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
         <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>
         <h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '<b>' + esc(Z.SP[h.r].name) + '</b> <small>· ' + esc(h.hint) + '</small>').join('<br>')}</p>
         <div class="row"><button class="go" data-breed="${n.id}" ${bsel.length === 2 && !err ? '' : 'disabled'}>Start breeding</button></div>`;
@@ -228,8 +228,8 @@
   }
   function decorPanel(o) {
     const d = Z.DC[o.t];
-    open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>+${d.appeal} appeal</p></div></div>
-      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? '' : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
+    open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>${d.wild ? 'From a wild project' : '+' + d.appeal + ' appeal'}</p></div></div>
+      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-sell="decor:${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
@@ -291,12 +291,13 @@
 
   /* ---------- events ---------- */
   /* ---------- sound (c58 Art #1): tiny WebAudio blips, no files; off in bot runs; Menu toggle ---------- */
+  const rareOdds = sp => { const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < n ? 'sure in ' + k : '1 in 12'; }; // c61 Slop #1: one wording everywhere
   Z.sfx = (() => { let ac = null, on = !/bot=1/.test(location.search) && localStorage.getItem('wt-sound') !== '0', last = 0, burst = 0;
     const ctx = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } return ac; };
     addEventListener('pointerdown', () => { if (on) { const a = ctx(); if (a && a.state === 'suspended') a.resume(); } }, { passive: true });
     const tone = (f0, f1, dur, type, vol, delay = 0) => { const a = ac; if (!on || !a || a.state !== 'running') return; const t0 = a.currentTime + delay, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + .02); };
     return { get on() { return on; }, set(v) { on = v; localStorage.setItem('wt-sound', v ? '1' : '0'); if (v) { const a = ctx(); if (a) a.resume(); } },
-      coin() { const n = performance.now(); burst = n - last < 400 ? Math.min(burst + 1, 8) : 0; last = n; const k = Math.pow(2, burst / 12); tone(880 * k, 1320 * k, .08, 'square', .04); },
+      coin() { const n = performance.now(); burst = n - last < 400 ? Math.min(burst + 1, 8) : 0; last = n; const k = Math.pow(2, burst / 12); tone(880 * k, 1320 * k, .08, 'square', .04, burst * .05); } /* c61 QA #3: a rising run, not a chord */,
       build() { tone(140, 70, .18, 'triangle', .25); }, pop() { tone(520, 1040, .09, 'sine', .16); },
       level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .16, 'triangle', .14, i * .09)); } }; })();
   Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor') Z.sfx.build(); else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });

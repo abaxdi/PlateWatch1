@@ -156,7 +156,7 @@
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
   };
-  Z.nextUnlock = () => { const L = Z.S.lvl, c = []; for (const p of [...Z.SPECIES.filter(q => !q.hybrid), ...Z.DECOR, ...Z.BUILDINGS]) if (p.lvl > L) c.push([p.lvl, p.name]); for (const [l, a] of Object.entries(Z.LVL_EXTRA)) if (+l > L) c.push([+l, a[0]]); c.sort((a, b) => a[0] - b[0]); return c[0] ? { lvl: c[0][0], name: c[0][1] } : null; };
+  Z.nextUnlock = () => { const L = Z.S.lvl, c = []; for (const p of [...Z.SPECIES.filter(q => !q.hybrid), ...Z.DECOR.filter(q => !q.wild && q.lvl < 90), ...Z.BUILDINGS]) if (p.lvl > L) c.push([p.lvl, p.name]); for (const [l, a] of Object.entries(Z.LVL_EXTRA)) if (+l > L) c.push([+l, a[0]]); c.sort((a, b) => a[0] - b[0]); return c[0] ? { lvl: c[0][0], name: c[0][1] } : null; };
   Z.collectAll = () => {
     let coins = 0, xp = 0, n = 0; const each = [];
     for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; each.push({ h, coins: r.coins }); } }
@@ -171,7 +171,7 @@
   Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
   Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
   Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
-  Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * (Z.SP[h.sp].lvl >= 21 ? .85 : 1) /* c50 Econ #3: late species' stars pay back like mid ones */ * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + (Z.ECON.starOff ?? 1))); // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
+  Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * (Z.SP[h.sp].lvl >= 21 ? .85 : 1) /* c50 Econ #3: late species' stars pay back like mid ones */ * (k => Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, Math.min(k, 5 + (Z.ECON.starOff ?? 1))) * Math.pow(1.4, Math.max(0, k - 5 - (Z.ECON.starOff ?? 1))))((h.stars || 0) + (Z.ECON.starOff ?? 1))); /* c61 Econ #1: above ★5 each star costs ×1.4, so ★8/★9 are reachable */ // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
@@ -183,7 +183,7 @@
   Z.sell = (kind, id) => {
     const s = Z.S, list = kind === 'hab' ? s.habs : kind === 'decor' ? s.decor : s.builds;
     const i = list.findIndex(o => o.id === id); if (i < 0) return no('Not found');
-    const o = list[i]; if (kind === 'decor' && Z.DC[o.t] && Z.DC[o.t].wild) return no('A gift from a wild project');
+    const o = list[i];
     if (kind === 'build' && o.job) return no('Nursery is busy');
     // refund only what was actually paid (free nursery babies are worth nothing when sold)
     let v = kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1))
@@ -362,13 +362,13 @@
     const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
     const xp = Z.fundXp(id);
     s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
-    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], sp = t && Z.findSpot(1, 1, 'land', { x: Z.rand() * C.mapW, y: Z.rand() * C.mapH }); if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); clearTrashUnder(sp.x, sp.y, 1, 1); } } /* c60 Loop #1: each project leaves scenery on the island */
+    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], nw = s.decor.filter(d => Z.DC[d.t] && Z.DC[d.t].wild).length, sp = t && nw < 12 && Z.findSpot(1, 1, 'land', [{ x: 0, y: 0 }, { x: C.mapW, y: 0 }, { x: 0, y: C.mapH }, { x: C.mapW, y: C.mapH }][nw % 4]); /* c61 QA #1: at most 12, placed toward the island's corners, away from pen space; removable */ if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); clearTrashUnder(sp.x, sp.y, 1, 1); } } /* c60 Loop #1: each project leaves scenery on the island */
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp });
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after)))
-      .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : (g.lvl || 0) >= s.lvl - 1 ? 1.5 : .5) /* c46 Loop #1: a fresh goal with no counter shows; an old one beats barely-started ones */ : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
+      .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : Math.max(g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : .5, (g.lvl || 0) >= s.lvl - 1 ? 1.5 : 0)) /* c61 Loop #1: fresh goals show even with a counter */ /* c46 Loop #1: a fresh goal with no counter shows; an old one beats barely-started ones */ : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
       .slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s) || d.stat(s) - j.base >= j.n); }); /* retired kinds and kinds that no longer apply drop out, but a finished job is kept until it pays */
