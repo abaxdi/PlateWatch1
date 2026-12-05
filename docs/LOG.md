@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 84 — 2026-12-05 — rainbow arch on the iso axis; bigger small species
+- Style #2 (c82): the Rainbow Arch stands along the iso axis (skewed), with softer band colours, a shaded inner edge per band, shaded two-puff clouds at its feet and a ground shadow. It no longer faces the screen like a sticker.
+- Art #3: animals in 2×2 pens get a size floor of .9 (was .72), so the bunny, duck and penguin read next to the donkey. The c80/c82 height cap still applies.
+- fps watch (c83): A/B vs c82 at zoom 1.5. Steady state is the same (33–56 for both; host noise). The first 1.5 s after the zoom is lower (17 vs 23) from baking the bigger sprites; fps_z15 measures that window. Kept, as it is report-only.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 46→44, fps_z15 28→32. Jobs 82, rares 30, slop 7/41/29.
+- Seat scores: no council this cycle (next c85; last average 6.13).
+
 ## Cycle 83 — 2026-12-05 — panda band, soft lion mane, hop on tap
 - Style #1 (c82): the panda's markings are a soft shoulder band (a rotated ellipse clipped to the body) instead of a screen-aligned bar. All panda black uses a.a, so rare colours and the c81 charcoal lift apply.
 - Style #3: the lion mane (and the Lion Statue) is 11 soft scalloped lobes instead of a 44-point gear.

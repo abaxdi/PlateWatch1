@@ -575,13 +575,13 @@
       c.beginPath(); c.moveTo(fx - T * .38, fy); c.lineTo(fx - T * .22, fy - T * 1.45); c.lineTo(fx + T * .22, fy - T * 1.45); c.lineTo(fx + T * .38, fy); c.closePath(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
       rr(c, fx - T * .3, fy - T * 1.5, T * .6, T * .07, 2, '#3c4650'); rr(c, fx - T * .2, fy - T * 1.75, T * .4, T * .3, 4, '#ffe58a'); poly(c, [fx - T * .28, fy - T * 1.75, fx, fy - T * 2.0, fx + T * .28, fy - T * 1.75], '#3c4650'); // gallery rail, lamp room, roof (outlined)
       ellNo(c, fx, fy - T * 1.6, T * (.5 + .1 * Math.sin(t * 2)), T * .25, 'rgba(255,230,120,.25)'); }
-    if (id === 'rainbow') { const fx = x + T, fy = y + T * 1.75, cols = ['#ff5a5f', '#ff9f3d', '#ffd23f', '#5cc46a', '#4aa3f0', '#9b6cf0'];
-      ellNo(c, fx, fy, T * .95, T * .14, 'rgba(0,0,0,.15)'); c.lineCap = 'butt';
-      c.strokeStyle = OUT; c.lineWidth = T * .6 + 2 * L; c.beginPath(); c.arc(fx, fy - T * .1, T * .6, Math.PI, 0); c.stroke(); // one outline around the whole band stack
-      cols.forEach((col, i) => { c.strokeStyle = col; c.lineWidth = T * .1 + .5; c.beginPath(); c.arc(fx, fy - T * .1, T * (.85 - i * .1), Math.PI, 0); c.stroke(); });
-      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .03; c.beginPath(); c.arc(fx, fy - T * .1, T * .88, Math.PI * 1.08, Math.PI * 1.45); c.stroke(); // highlight
-      for (const sx of [-1, 1]) { ell(c, fx + sx * T * .72, fy - T * .1, T * .24, T * .16, '#ffffff'); ell(c, fx + sx * T * .55, fy - T * .02, T * .2, T * .14, '#f3f6fb'); }
-      for (let i = 0; i < 4; i++) { const ph = (t * .7 + i / 4) % 1; ellNo(c, fx + Math.cos(i * 1.9) * T * .5, fy - T * (.4 + .6 * ph), T * .035, T * .035, 'rgba(255,255,255,' + (1 - ph) + ')'); } }
+    if (id === 'rainbow') { const fx = x + T, fy = y + T * 1.75, cols = ['#f2686b', '#f6a356', '#f7d35a', '#6cc47a', '#5aa6e6', '#9a7be6'], sk = 1; /* c84 Style #2: arch stands along the iso axis, softer bands with a shaded inner edge, shaded clouds */
+      ellNo(c, fx, fy, T * .95, T * .3, 'rgba(0,0,0,.13)'); c.save(); c.translate(fx, fy - T * .1); c.transform(1, -sk * .5, 0, 1, 0, 0); c.lineCap = 'butt';
+      c.strokeStyle = OUT; c.lineWidth = T * .6 + 2 * L; c.beginPath(); c.arc(0, 0, T * .6, Math.PI, 0); c.stroke(); // one outline around the whole band stack
+      cols.forEach((col, i) => { const r = T * (.85 - i * .1); c.strokeStyle = col; c.lineWidth = T * .1 + .5; c.beginPath(); c.arc(0, 0, r, Math.PI, 0); c.stroke(); c.strokeStyle = 'rgba(60,30,60,.14)'; c.lineWidth = T * .025; c.beginPath(); c.arc(0, 0, r - T * .035, Math.PI, 0); c.stroke(); });
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = T * .03; c.beginPath(); c.arc(0, 0, T * .88, Math.PI * 1.08, Math.PI * 1.45); c.stroke(); c.restore(); // highlight
+      for (const sxx of [-1, 1]) { const cx2 = fx + sxx * T * .66, cy2 = fy - T * .06 - sxx * T * .66 * sk * .5; ell(c, cx2, cy2, T * .26, T * .17, '#ffffff'); ellNo(c, cx2 + T * .03, cy2 + T * .06, T * .2, T * .08, '#dfe6f0'); ell(c, cx2 - sxx * T * .14, cy2 + T * .07, T * .17, T * .12, '#f6f8fc'); ellNo(c, cx2 - sxx * T * .12, cy2 + T * .12, T * .12, T * .04, '#dfe6f0'); }
+      for (let i = 0; i < 4; i++) { const ph = (t * .7 + i / 4) % 1; ellNo(c, fx + Math.cos(i * 1.9) * T * .5, fy - T * (.4 + .6 * ph) - Math.cos(i * 1.9) * T * .5 * sk * .5, T * .035, T * .035, 'rgba(255,255,255,' + (1 - ph) + ')'); } }
     if (id === 'gstatue') { const fx = x + T, fy = y + T * 1.6; ellNo(c, fx, fy + T * .02, T * .75, T * .14, 'rgba(0,0,0,.18)');
       A.isoBox(c, fx, fy, T * .62, T * .3, '#b49be0', '#8a6db8', '#6f559c');
       Z.art.animal(c, Object.assign({}, Z.SP.elephant.art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }), fx, fy - T * .6, T * .42, 0, 1, false);

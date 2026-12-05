@@ -2,17 +2,14 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [watch] (c83) fps_z15 28 (was 43–53): re-check next run
 - [high/S] (c82 Econ #1) Bot saves for stars late; late_unspent minus the cheapest next star; no_progress_d15_21 report-only
 - [med/S] (c82 Econ #2) After all wild pieces are at stage 3: sea-edge coral/kelp pieces (12 more, 3 stages)
 - [med/S] (c82 Econ #3) xpCap 9e6 together with L30 ★8 for mid animals (sweep: 14-day unchanged)
 - [high/S] (c82 Loop #1) From L19 the star job names one pen ("Give your Hippo habitat ★6"), pays 30% of that star; deep-star goals pay ≥ .5 × the star cost
 - [med/S] (c82 Loop #3) g47a/g47b Fund 30/45; a named landmark every 10th project once all pieces are grown
-- [med/S] (c82 Art #3) Small 2×2 species (bunny, duck, penguin) larger next to the donkey
 - [med/S] (c82 FTUE #3) Expand goal: keep pens in view, don't park the camera on the sea plot
 - [med/S] (c82 Advocate #1) Late discovery: something new to find in days 10–14
 - [med/S] (c82 Advocate #3) Plot goals L18–23 when land is unused: gate them like landDone
-- [med/S] (c82 Style #2) Rainbow arch: iso-aligned, softer bands, shaded clouds
 - [med/S] (c82 Slop #2) Money written one way: coin icon on habitat buttons, placebar, sign, toasts, Sell; gem icon on rush buttons
 - [med/S] (c82 Slop #3) Menu: no "sure in N" on every chip; Nursery ✨ only on the top few; hide the crossbreed rule line once all are found
 - [med/S] (c79 Loop #1 / c73) Late jobs skip the half-goal cap from L18; late fixed goals pay max(listed, .5 round)
