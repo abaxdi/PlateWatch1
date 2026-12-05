@@ -4,7 +4,7 @@ Format: [impact/effort] item — source/evidence
 
 - [med/S] (c64 Econ #3 / c52) Playtest adds a 21-day pass: no_progress_d15_21, final_level_d21, peak_coins_d15_21
 - DONE c65 Hippo (small ears, big muzzle, nostrils) and rhino (big horn, long snout) silhouettes
-- [med/S] (c64 Art #3 / c61) ×N badge on the animal, not the pen corner
+- DONE c66 ×N badge on the animal, not the pen corner
 - DONE c65 (3rd same-kind baby overall) A first rare early: first same-kind breed of a cheap species has pity 3
 - [med/S] (c64 Advocate #3) Appeal per decor type diminishing (no 50 flower beds)
 - [med/S] (c64 FTUE #1/#2) Phone: expand goal keeps pens in view; affordable goal on top
@@ -13,7 +13,7 @@ Format: [impact/effort] item — source/evidence
 - [low/S] (c63) Foam/shallow band drawn on grass where an owned plot's edge meets the plot under construction (edges list includes S.land)
 - [med/S] (c61 Loop #2) Pens with cyc ≥ 6h store up to 2 cycles (bubble ×2)
 - [med/S] (c61 Econ #2) Coin projects pay .30 XP/coin from L24
-- [med/S] (c61 Art #2) One pill next to the animal (not the pen corner)
+- DONE c66 One pill next to the animal (not the pen corner)
 - [med/S] (c61 Art #3) Build moment: squash-in + dust ring; one merged "Built! +N XP" float with outline
 - DONE c62 Album: missing rares show name + "sure in N"; tap opens the Nursery with that pair
 - [med/S] (c61 Advocate #3) Each found rare unlocks a "Rare plinth" decor
@@ -44,7 +44,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c52 Econ #3) Late land price max(curve, .05 × daily income) once every species is owned
 - [med/M] (c52 Loop #2) Late goal trophies: halve late coin rewards, add a unique gold decor per big goal
 - [med/S] (c52 Loop #3) Daily "Spotlight" species: first collect ×3, double pity that day; HUD chip; no streaks
-- [med/S] (c52 Art #2) One combined pill anchored to the animal, sorted with it
+- DONE c66 One combined pill anchored to the animal, sorted with it
 - PART c62 (Album targets) Nursery picker: missing rares first, pity meter "sure in N"
 - [med/S] (c52 Advocate #3) Rainbow max 1; "Lucky nest · 20 gems" once per species missing its rare
 - PART c53 (ink under water done; body shading left) Sea animals: shaded bodies, ink below the waterline at low alpha, less ghostly

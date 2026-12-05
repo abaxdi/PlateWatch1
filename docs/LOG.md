@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 66 — 2026-12-05 — badges at the animal's feet
+- Art #3 (c52/c61/c64): the ★ strip and ×N pill are anchored at the drawn animal's feet (position kept per habitat while
+  drawing) and depth-sorted with it, not at the pen's front corner on the path, so it is clear which animal they belong to.
+- Result: 18/18, no errors; metrics as c65 (rares 24, fps .4 52, fps_z1 38). Slop 22/68/44.
+
 ## Cycle 65 — 2026-12-05 — hippo and rhino look like themselves; the first rare comes early
 - Art #2 (c64): hippo and rhino get small ears; the hippo a big pink muzzle with nostrils on top and a smile line; the rhino a
   long snout and a big front horn (they read as a bear and a cat before).
