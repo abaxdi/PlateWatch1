@@ -51,7 +51,7 @@
  },
  "late_unspent_coins": {
   "max": 2000000,
-  "why": "late game must keep giving coins something worth buying (cycle 5: measured as the PEAK over days 10-14, not the final value, so a hoard that was spent at the last minute still counts)"
+  "why": "late game must keep giving coins something worth buying (cycle 5: measured as the PEAK over days 10-14, not the final value, so a hoard that was spent at the last minute still counts); c46: minus the price of the cheapest unlocked animal not yet owned (a save-up target is not hoarding)"
  },
  "fps": {
   "min": 30,

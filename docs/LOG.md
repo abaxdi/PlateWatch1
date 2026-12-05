@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 46 — 2026-12-05 — late goals show up; rares visible on the map; save-up-aware unspent metric
+- Loop #1: from L18 a goal with no counter scores 1.5 the level it unlocks (and the next), else .5, so "Welcome a Blue whale",
+  "Fund your first wild project" etc. show instead of hiding behind half-done goals. Counters added: whale (coins saved /
+  price), 3-star Orca and Blue whale tanks (stars / 3).
+- Advocate #1: a rare habitat's badge is a gold pill with ✨ (and ×N), and the panel title is the rare name ("Spirit Bear").
+- Econ #3: late_unspent_coins now subtracts the price of the cheapest unlocked animal not yet owned (bot logs it per session):
+  the c46 run hit 2.34M only while saving for the 2.4M snow leopard. Target unchanged at 2M.
+- Result: 18/18, no errors. Unspent 1.35M (new measure); rares 20; whale 159h; L24; no-progress 35 → 31%; fps .4 58,
+  fps_z1 46. Slop 22/88/44. g39 first fund 273 → 297h; g32 (3-star whale) still not done by day 14.
+
 ## Cycle 45 — 2026-12-05 — council + bug fixes: tanks stay in the water, one toast per burst, nest card, small animals bigger
 - Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c39 6.13).
 - Built:

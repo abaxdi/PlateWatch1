@@ -364,7 +364,7 @@
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after)))
-      .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : 0) : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
+      .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : (g.lvl || 0) >= s.lvl - 1 ? 1.5 : .5) /* c46 Loop #1: a fresh goal with no counter shows; an old one beats barely-started ones */ : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
       .slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s) || d.stat(s) - j.base >= j.n); }); /* retired kinds and kinds that no longer apply drop out, but a finished job is kept until it pays */
