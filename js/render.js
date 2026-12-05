@@ -114,7 +114,9 @@
         return; // the front rim rail is its own image, drawn over the animals (tankRail)
       }
       const y0 = th; // rim rail at the water line
-      c.fillStyle = 'rgba(200,240,255,.22)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(200,240,255,.34)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill(); c.strokeStyle = 'rgba(59,42,26,.55)'; c.lineWidth = 1.5; c.stroke(); /* c47 Style #2: a real glass pane, outlined */
+      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = T * .035; c.lineCap = 'round'; for (const k of [.22, .3]) { const x1 = a.x + (b.x - a.x) * k, y1 = a.y + (b.y - a.y) * k; c.beginPath(); c.moveTo(x1, y1 - y0 - gh * .2); c.lineTo(x1 + T * .12, y1 + (b.y - a.y) / (b.x - a.x || 1) * T * .12 - y0 - gh * .85); c.stroke(); } /* glints */
+      { const ct = T * .07; c.fillStyle = '#e8e2d6'; c.beginPath(); c.moveTo(a.x, a.y - y0 + ct * .3); c.lineTo(b.x, b.y - y0 + ct * .3); c.lineTo(b.x, b.y - y0 - ct * .7); c.lineTo(a.x, a.y - y0 - ct * .7); c.closePath(); c.fill(); c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.stroke(); } /* stone coping at the water line, same stone as the paving */
       c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = T * .03; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y - y0 - gh); c.lineTo(b.x, b.y - y0 - gh); c.stroke();
       for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#7fa6b8'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .04, y - y0 - gh, T * .08, gh + (front ? y0 : 0), 2); c.fill(); c.stroke(); c.fillStyle = '#c4dbe5'; c.fillRect(x - T * .04 + 1.5, y - y0 - gh + 2, T * .025, gh + (front ? y0 : 0) - 4); }
       return;

@@ -122,6 +122,7 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Funded · +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
+    if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
     if (d.wild) return wildPanel();
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
@@ -237,7 +238,7 @@
       ${s.gems >= Z.rushCost(left) ? `<div class="row"><button class="act" data-rush-land="1">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) === 1 ? '' : 's'}</button></div>` : ''}`, chunkPanel);
     if (!nk) return open('<h2>Your island is complete</h2><p>Every plot of land is yours.</p>');
     open(`<h2>Expand your island</h2><p>+25 tiles · <b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
-      <div class="row"><button class="act" data-chunk="${nk}" ${info.cost > s.coins ? 'disabled' : ''}>${info.cost > s.coins ? 'Need ' + fmt(info.cost - s.coins) + ' more' : 'Expand · ' + fmt(info.cost)}</button></div>`, chunkPanel);
+      <div class="row"><button class="act" data-chunk="${nk}" ${info.cost > s.coins ? 'disabled' : ''}>${info.cost > s.coins ? 'Need ' + fmt(info.cost - s.coins) + ' more' : 'Expand · ' + fmt(info.cost)}</button>${info.cost > s.coins ? (() => { const pay = h => Math.round(Z.SP[h.sp].inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), rd = s.habs.filter(Z.habReady); return rd.length ? `<button class="go" data-collect-all="1">Collect all · +${fmt(rd.reduce((t, h) => t + pay(h), 0))}</button>` : `<small class="hint">Your animals earn ~${fmt(s.habs.reduce((t, h) => t + pay(h) / Z.SP[h.sp].cyc * 60, 0))} a minute</small>`; })() : ''}</div>`, chunkPanel); /* c47 FTUE #1: say where the coins come from */
   }
   function menu() {
     const s = Z.S;

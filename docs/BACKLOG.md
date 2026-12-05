@@ -7,8 +7,8 @@ Format: [impact/effort] item — source/evidence
 - DONE c46 (badge + title; Album frame left) Rares invisible on the map: gold ring + ✨ on the badge, rare name in the panel title, gold Album frame
 - [high/M] (c45 Advocate #2 / Loop #3) Funded projects stamp themed scenery on empty owned plots; small k .15 → .06
 - [high/M] (c45 Style #1) 3/4 view cheat for quads (far legs up, both eyes, rotated shadow)
-- [high/S] (c45 Style #2 rest) Tank glass back panes, stone coping, sand floor with rocks
-- [high/S] (c45 FTUE #1) Expand panel: "Collect all · +N" or coins-per-minute line when short; don't centre away from pens
+- DONE c47 Tank glass back panes, stone coping, sand floor with rocks
+- DONE c47 (centring left) Expand panel: "Collect all · +N" or coins-per-minute line when short; don't centre away from pens
 - [med/S] (c45 Art #2) One combined "★5 ×4" pill, scaled, hidden below zoom .5
 - [med/S] (c45 Art #3) Floats stack: count live floats within 70×60 px
 - [med/S] (c45 Advocate #3) "Breed again" after a claim; picker sorted by missing rare with "✨ in N"

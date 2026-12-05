@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 47 — 2026-12-05 — glass tanks and a helpful expand panel
+- Style #2 (rest): tank back walls are outlined glass panes (alpha .34) with two glints and a stone coping at the water line
+  in the paving stone; tank floors get sandy patches and two outlined rocks.
+- FTUE #1: when the expand panel says "Need N more" it adds "Collect all · +N" if any pen is ready, otherwise "Your animals
+  earn ~N a minute". (Not changed: the goal tap still centres on the sign.)
+- Result: 18/18, no errors; metrics as c46 (unspent 1.35M, rares 20, fps .4 57, fps_z1 37). Slop 22/88/44.
+
 ## Cycle 46 — 2026-12-05 — late goals show up; rares visible on the map; save-up-aware unspent metric
 - Loop #1: from L18 a goal with no counter scores 1.5 the level it unlocks (and the next), else .5, so "Welcome a Blue whale",
   "Fund your first wild project" etc. show instead of hiding behind half-done goals. Counters added: whale (coins saved /
