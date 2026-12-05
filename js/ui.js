@@ -233,8 +233,8 @@
   }
   function decorPanel(o) {
     const d = Z.DC[o.t];
-    open(`<div class="hero"><canvas data-pv="decor:${o.t}${o.g ? ':' + o.g : ''}"></canvas><div><h2>${esc(d.name)}</h2><p>${d.wild ? 'From a wild project' : '+' + d.appeal + ' appeal'}</p></div></div>
-      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-remove="${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
+    open(`<div class="hero"><canvas data-pv="decor:${o.t}${o.g ? ':' + o.g : ''}"></canvas><div><h2>${esc(d.name)}</h2>${d.wild ? '<p>From a wild project</p>' : Z.appeal(Z.S) >= Z.appealNeed(Z.S) ? '' /* c97 Slop #3 */ : '<p>+' + d.appeal + ' appeal</p>'}</div></div>
+      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-remove="${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? gemIc + Math.floor(d.gems * Z.CFG.sellRefund) : coinIc + fmt(Math.round(d.cost * Z.CFG.sellRefund))}</button>`}</div>`);
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
@@ -348,6 +348,7 @@
     if (el.dataset.more) { $('#goals').classList.toggle('open'); return; }
     const g = Z.activeGoals().find(q => q.id === el.dataset.goal); if (!g) return;
     const txt = g.text.toLowerCase(), sp = /^breed .+ \+ /.test(txt) ? null /* c79 QA #1: a named pair goes to the Nursery */ : Z.SPECIES.find(p => (!p.hybrid || /★|family/.test(txt)) /* c88/c91 QA #1: crossbreed pens too */ && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
+    if (sp && sp.hybrid && /family/.test(txt) && (Z.S.inv[sp.id] || 0) > 0) { shop(sp.zone); const c = $('#sheetBody .card.new canvas[data-pv="sp:' + sp.id + '"]'); /* the stored crossbreed's card */ if (c) { const cd = c.closest('.card'); if (cd) { cd.classList.add('pulse'); cd.scrollIntoView({ block: 'center' }); } } return; } /* c97 QA #3: a stored crossbreed is placed from the Shop first */
     if (sp && sp.hybrid && /family/.test(txt)) { const hy = Z.HYBRIDS.find(q => q.r === sp.id), ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n && hy) { bsel = [hy.a, hy.b]; nursery(n); return; } } /* c94 QA #1: a crossbreed family grows in the Nursery */
     const room = sp && Z.S.habs.find(h => h.sp === sp.id && h.n < Z.habCap(h));
     const own = sp && (/\bstar|★/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);

@@ -191,7 +191,7 @@
     if (icon === 'heart') Z.art.heart(c, x, by - 2, 12); else Z.art.coin(c, x, by - 2, 13);
   }
   // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
-  const TALL = new Set(['tree', 'palm', 'rainbow', 'arch', 'lamp', 'lighthouse', 'mangrove', 'palmgrove', 'statue', 'gstatue']);
+  const TALL = new Set(['tree', 'palm', 'mangrove', 'palmgrove']); // c97 Art #1: only leafy pieces fade
   const VARD = new Set(['tree', 'flowers', 'bush']); // decor with 3 drawn variants (by id % 3)
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
   const anySet = (k, cv) => { ANY.delete(k); ANY.set(k, cv); if (ANY.size > 120) ANY.delete(ANY.keys().next().value); }; // latest canvas per chunk / pen only
@@ -391,10 +391,11 @@
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); c.fillText(bld ? time(Z.landLeft()) : fmt(info.cost) + ' coins', sx, sy - 16);
       if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
-        for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = sx + dx * T, by = sy + dy * T; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
+        for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = q.x + dx * T, by = sy + dy * T; /* c97 QA #1: props stay on the plot */ c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
           if (!k) Z.art.isoBox(c, bx, by, 14, 16, '#d9a36a', '#b7804a', '#9a6838'); /* c95 Style #2: an iso crate */
           else for (let p = 0; p < 3; p++) { const y = by - p * 6, ox = (p % 2 ? 4 : -2), L2 = 20, Wd = 14; /* iso planks along the grid */ const P0 = [bx + ox - L2, y - L2 * .5 + Wd * .5], P1 = [bx + ox + L2, y + L2 * .5 + Wd * .5]; c.fillStyle = p % 2 ? '#c99358' : '#b07a42'; c.beginPath(); c.moveTo(P0[0] + Wd * .8, P0[1] - Wd * .4); c.lineTo(P1[0] + Wd * .8, P1[1] - Wd * .4); c.lineTo(P1[0], P1[1]); c.lineTo(P0[0], P0[1]); c.closePath(); /* width along the other iso axis */ c.fill(); c.stroke(); c.fillStyle = '#8a5a30'; c.beginPath(); c.moveTo(P0[0], P0[1]); c.lineTo(P1[0], P1[1]); c.lineTo(P1[0], P1[1] + 5); c.lineTo(P0[0], P0[1] + 5); c.closePath(); c.fill(); c.stroke(); } } }
     }
+    if (R.apos) { const live = new Set(Z.S.habs.map(h => String(h.id))); for (const k of Object.keys(R.apos)) if (!live.has(k)) { delete R.apos[k]; if (R.top) delete R.top[k]; } } /* c97 QA #2: no positions of sold pens */
     const items = [], ovl = []; /* c39: badges and star strips draw after every pen, never under a neighbour */
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
@@ -413,11 +414,11 @@
         if (R.cam.z < .7) { const sc2 = R.cam.z >= .5 && cnt > 1; if (!sc2 && !st) return; const lb = (sc2 ? '×' + cnt : '') + (st ? (sc2 ? ' ' : '') + '★' + st : ''), ax0 = pc.bottom.x, ay0 = pc.bottom.y + 4 * kz; /* c82 Art #1 / Slop #1: on the path at the pen's front corner, smaller; ★ only below .5 */ /* c79 Art #1 / Advocate #1: one compact ×N ★S pill when zoomed out, so families and stars stay visible */
           ovl.push(() => { c.font = 'bold ' + Math.round(11 * kz) + 'px Fredoka, sans-serif'; const tw = c.measureText(lb).width + 12 * kz; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.roundRect(ax0 - tw / 2, ay0 - 9 * kz, tw, 18 * kz, 9 * kz); c.fill(); c.stroke();
           c.fillStyle = '#5a3a1a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lb, ax0, ay0 + kz); }); /* c94 Art #1: drawn over everything at far zoom (it sits on the path) */ return; }
-        const rr = (o.o.rare || 0) > 0 && R.selected === o.o; /* c58 Art #2: ✨ only on the selected pen (most pens are rare late) */ if ((cnt > 1 || rr) && R.cam.z >= .7) { const gold = rr && R.selected === o.o; /* c49: gold only on the selected rare, pills hidden when zoomed out */ const lbl = (rr ? '✨' : '') + (cnt > 1 ? '×' + cnt : ''), w2 = (rr && cnt > 1 ? 9 : 0) * kz, bx2 = ax0 + (st ? (st > 5 ? 2 : st) * 6.5 + 10 : 0) + (12 + w2 / kz) * kz, by2 = ay0; c.fillStyle = gold ? '#fff4c2' : '#ffffff'; c.strokeStyle = gold ? '#d99a00' : '#5a3a1a'; c.lineWidth = (gold ? 3 : 2) * kz; c.beginPath(); c.roundRect(bx2 - 13 * kz - w2, by2 - 13 * kz, 26 * kz + w2 * 2, 26 * kz, 13 * kz); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lbl, bx2, by2 + 1); } /* c46 Advocate #1: a rare colour gets a gold ✨ badge, so it never reads as a wrong species */ /* how many animals live here; stays readable when zoomed out */
+        const rr = (o.o.rare || 0) > 0 && R.selected === o.o; /* c58 Art #2: ✨ only on the selected pen (most pens are rare late) */ if ((cnt > 1 || rr) && R.cam.z >= .7) { const gold = rr && R.selected === o.o; /* c49: gold only on the selected rare, pills hidden when zoomed out */ const lbl = (rr ? '✨' : '') + (cnt > 1 ? '×' + cnt : ''), w2 = (rr && cnt > 1 ? 9 : 0) * kz, bx2 = ax0 + (st ? 2 * 6.5 + 10 : 0) + (12 + w2 / kz) * kz, by2 = ay0; c.fillStyle = gold ? '#fff4c2' : '#ffffff'; c.strokeStyle = gold ? '#d99a00' : '#5a3a1a'; c.lineWidth = (gold ? 3 : 2) * kz; c.beginPath(); c.roundRect(bx2 - 13 * kz - w2, by2 - 13 * kz, 26 * kz + w2 * 2, 26 * kz, 13 * kz); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lbl, bx2, by2 + 1); } /* c46 Advocate #1: a rare colour gets a gold ✨ badge, so it never reads as a wrong species */ /* how many animals live here; stays readable when zoomed out */
         if (!st || R.cam.z < .7) return;
-        const bx = ax0, by = ay0, w = (st > 5 ? 2 : st) * 13 + 12;
+        const bx = ax0, by = ay0, w = 2 * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
-        c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(st > 5 ? '★' + st : '★'.repeat(st) /* c94 Slop #3 */, bx, by + 1);
+        c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★' + st /* c97 Slop #2: one format everywhere, like the far pill */, bx, by + 1);
       } });
       const prop = Z.art.PROPS[sp.ground];
       if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
@@ -455,7 +456,7 @@
     }
 
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
-    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k]; return ap.y < q.y - 4 && ap.y > q.y - TT * (d.h > 1 ? 1.9 : 1.3) && Math.abs(ap.x - q.x) < hw; }); /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .5; Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr); if (fade) c.globalAlpha = 1; } }); }
+    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k], tp = R.top && R.top[k]; return ap.y < q.y - 4 && ap.y > q.y - TT * .9 && Math.abs(ap.x - q.x) < hw * .7 && (tp == null || tp > q.y - TT * 1.3); }); /* c97 Art #1: only when the animal sits right behind the crown */ /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .7; Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr); if (fade) c.globalAlpha = 1; } }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
     for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr) }); }
@@ -550,7 +551,6 @@
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
-    if (R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95: the (clamped) sign itself opens the plot */
     // nursery heart bubble
     const ctr = o => P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T);
     const nb = Z.S.builds.find(n => { if (!n.job || Z.breedLeft(n) !== 0) return false; const q = ctr(Z.objects().find(x => x.k === 'build' && x.o === n) || n); return Math.abs(ip.x - q.x) <= 28 && ip.y >= q.y - T * 2.2 - 28 && ip.y <= q.y - T * 2.2 + 30; });
@@ -576,6 +576,7 @@
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }
     if (o && o.k === 'decor') { Z.emit('ui:decor', o.o); return; }
+    if (!o && R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit */
     if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy) && [Z.S.land && Z.S.land.key, Z.nextChunk()].includes(Z.chunkOf(gx, gy))) { Z.emit(Z.S.habs.length ? 'ui:chunk' : 'ui:hint', Z.S.habs.length ? Z.chunkOf(gx, gy) : 'Build your first habitat first: tap Shop'); return; } // only the next plot (or the one being built) opens the builders: other sea is just sea
     R.selected = null;
   }

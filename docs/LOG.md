@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 97 — 2026-12-05 — council 6.13; four c94/c95 regressions fixed; shorter toasts
+- Council c97 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c94: 6.13). Econ: the c94 star-job cap cut the days 15–21 peak from 14.7M to 4.76M on seed 12345, but no-progress on days 15–21 is still 36–40%.
+- Art #1 (c94 regression): see-through decor was permanently 50% faded (statue, rainbow, trees). Now only trees, palms and mangroves fade, only when an animal stands right behind the crown, and to 70%.
+- QA #2: R.apos/R.top drop sold pens every frame, so no stale fades.
+- QA #1 (c95 regression): the clamped Expand sign only takes a tap when no pen, tank or decor was hit, and its crate and planks stay on the plot.
+- QA #3: with a crossbreed waiting in storage, its family goal opens the Shop on that stored card, not a blocked Nursery pair.
+- Slop #2: star plinths use one format everywhere ("★5"), like the far-zoom pill. Slop #3: the decor panel drops "+N appeal" once maxed, and Sell uses the coin or gem icon.
+- Done before the council: the litter goal centres on the litter nearest the zoo (c94 FTUE #2). Partner-zoo toasts are short ("+24 · Bunny to a partner zoo") and a burst collapses into one (c94 Slop #1). While Add is open, the star button is secondary (c94 Advocate #3).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 55→58, fps_z1 33→41, fps_z15 32. Jobs 69, rares 22, toast_avg_chars 31→26, slop 7/41/29.
+
 ## Cycle 96 — 2026-12-05 — sea depth: turquoise shallows, deeper blue offshore; flatter, fewer crests
 - Style #3 (c94 / c79): the open sea has depth. Each tile's distance from the island (owned plots plus the plot being built) is baked once per island shape into a tile-sized canvas: turquoise within 1 tile, clear at 2, then deepening blue out to 6. It is drawn smoothed through the iso transform right after the sea gradient, under the island, so the falloff is soft with no grid. Wave crests are flattened (ellipse arcs, .55 high) and fewer (1 in 6 tiles, was 1 in 4).
 - Perf: the first attempt filled tile rects every frame (fps 53, z1.5 19) and was replaced by the baked canvas. A/B vs c95 (302f84c): z1 steady state is the same (old 46/40, 53/48; new 40/50, 43/52). z.4 is a bit lower (new 44/36 vs old 48/49); watch.
