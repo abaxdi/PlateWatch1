@@ -151,7 +151,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_spend_d10_14_pct', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold', 'fps_z15', 'slop_words_start', 'slop_words_shop', 'slop_words_panel', 'toasts_per_session', 'toast_avg_chars'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_buy_sessions_d10_14_pct', 'late_buys_avg_d10_14', 'later_sessions_buys_avg', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold', 'fps_z15', 'slop_words_start', 'slop_words_shop', 'slop_words_panel', 'toasts_per_session', 'toast_avg_chars'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');

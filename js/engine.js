@@ -31,7 +31,7 @@
   Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100;
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
   Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
-  Z.MAX_PENS = 4; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
+  Z.MAX_PENS = 1; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
   Z.pensOf = (s, sp) => s.habs.filter(h => h.sp === sp).length;
   // no pen with room and no new pen allowed: a Nursery baby (or a stored one) can only be released, for a small refund
   Z.noRoom = sp => Z.pensOf(Z.S, sp) >= Z.MAX_PENS && !Z.S.habs.some(h => h.sp === sp && h.n < Z.habCap(h));
@@ -39,7 +39,7 @@
   Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
-  Z.habCost = sp => Math.round(Z.SP[sp].cost * ((Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // the price of a full pen, paid once
+  Z.habCost = sp => Math.round(Z.SP[sp].cost * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // the price of a full pen, paid once
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
   Z.penFee = sp => Math.round(Z.SP[sp].cost * (C.habPriceMult - 1));
   Z.isWater = x => x >= C.oceanX;
@@ -242,7 +242,7 @@
   Z.canBreed = (a, b) => {
     if (!a || !b) return 'Pick two parents';
     const r = Z.breedResult(a, b); if (!r) return 'These two cannot have a baby together';
-    if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.SP[a].name + 's';
+    // one of each animal (owner, c25): a same-species baby uses your animal plus a mate a partner zoo sends
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
     if (a !== b && Z.noRoom(r)) return 'All ' + Z.SP[r].name + ' habitats are full';

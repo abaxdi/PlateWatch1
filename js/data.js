@@ -18,7 +18,7 @@ window.Z = window.Z || {};
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
-    landBase: 300, landGrowth: 1.5, landCap: 400000, fundXp: .6, starBaseTop: 1.75, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
+    landBase: 300, landGrowth: 1.35, landCap: 400000, fundXp: .6, starBaseTop: 1.75, penScale: 3, penRamp: .2, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
     jobW: { litter: .1, collect: .5, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
@@ -77,10 +77,12 @@ window.Z = window.Z || {};
   Z.SP = {}; Z.SPECIES.forEach(s => (Z.SP[s.id] = s));
   // income per cycle comes from a payback-time curve: bigger animals pay back slower per coin
   // but earn far more per tile, so upgrading is always worth it.
+  // one habitat per species: a habitat is worth more the higher the animal (starter animals stay cheap so the first session flows)
+  Z.penScale = sp => Math.min(Z.ECON.penScale || 1, 1 + Math.max(0, sp.lvl - 1) * (Z.ECON.penRamp || 0));
   Z.applyEcon = () => Z.SPECIES.forEach(s => {
     const E = Z.ECON, early = Math.min(s.lvl, E.roiSplitLvl) - 1, late = Math.max(0, s.lvl - E.roiSplitLvl);
     const roi = E.roiBase * Math.pow(E.roiDecay, early) * Math.pow(E.roiDecayLate, late) * (s.hybrid ? E.hybridRoi : 1);
-    s.inc = Math.max(1, Math.round(s.cost * (s.herd || 1) * roi / Z.collectsPerDay(s.cyc))); // one animal per habitat: it earns what a full pen of the species used to (herd = old pen size)
+    s.inc = Math.max(1, Math.round(s.cost * (s.herd || 1) * Z.penScale(s) * roi / Z.collectsPerDay(s.cyc))); // one animal per habitat: it earns what a full pen of the species used to (herd = old pen size)
     s.xp = Math.max(1, Math.round(s.inc * E.xpPerCoinCollect));
   });
   Z.applyEcon();
@@ -153,7 +155,7 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck habitat', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Build 2 Bunny habitats', chk: s => Z.count(s, 'bunny') >= 2, prog: s => [Z.count(s, 'bunny'), 2], r: { coins: 120, xp: 10 } },
+    { id: 'g6', text: 'Add a star to your Bunny habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), r: { coins: 120, xp: 10 } },
     { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g9', text: 'Expand your island', chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },
@@ -180,7 +182,6 @@ window.Z = window.Z || {};
     { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
     { id: 'g28', lvl: 16, text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
     { id: 'g22', lvl: 20, text: 'Welcome a Blue whale', chk: s => Z.count(s, 'whale') >= 1, r: { coins: 40000, gems: 10 } },
-    { id: 'g33', lvl: 20, after: 'g22', text: 'Grow a whale pod (2 Blue whales)', chk: s => Z.count(s, 'whale') >= 2, prog: s => [Z.count(s, 'whale'), 2], r: { coins: 80000, gems: 5 } },
     { id: 'g29', text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
     { id: 'g30', lvl: 20, text: 'Complete the Animal album (21)', chk: s => s.album.length >= 21, prog: s => [s.album.length, 21], r: { coins: 100000, gems: 10 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },

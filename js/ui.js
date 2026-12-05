@@ -90,7 +90,7 @@
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
           <div class="meta">${fmt(p.inc)} coins every ${dur(p.cyc)}<br>${p.w}×${p.h} · up to ${p.cap} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
           <div class="price">${coinIc}${fmt(cost)}</div>
-          <button class="act" data-buy-sp="${p.id}" ${lock || poor || maxed ? 'disabled' : ''}>${lock ? 'Locked' : maxed ? Z.MAX_PENS + '/' + Z.MAX_PENS + ' built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>${maxed && !lock ? '<small class="hint">Tap a habitat to add more</small>' : ''}</div>`;
+          <button class="act" data-buy-sp="${p.id}" ${lock || poor || maxed ? 'disabled' : ''}>${lock ? 'Locked' : maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
       }).join('');
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length) cards += hy.map(p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">Crossbreed ${esc(Z.SP[h.a].name)} + ${esc(Z.SP[h.b].name)}</div></div>`; }).join('');
@@ -201,7 +201,7 @@
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
-      body = `<p>Same pair = baby. Some mixed pairs = crossbreed.</p>
+      body = `<p>One animal = baby (a partner zoo sends a mate). Two kinds = crossbreed.</p>
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
         ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p>Makes a <b>${esc(Z.SP[res].name)}</b> in ${dur(Z.breedTime(res))} for ${fmt(Z.breedCost(res))} coins.</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">Rare colour: ${k <= 1 ? 'guaranteed on the next baby' : '1 in 12 chance, sure within ' + k + ' babies'}.</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
         <div class="chips">${own.map(id => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)} ×${Z.count(Z.S, id)}</button>`).join('') || '<p>Build some habitats first.</p>'}</div>

@@ -41,11 +41,6 @@
   "min": 16,
   "why": "over 14 days the player should see almost every animal"
  },
- "later_sessions_buys_avg": {
-  "min": 1,
-  "max": 8,
-  "why": "every check-in should let the player buy something"
- },
  "sessions_without_progress_after_day3_pct": {
   "max": 60,
   "why": "a check-in after day 3 should usually bring a level, goal, new animal or star (redefined cycle 1: level-only was impossible with final_level<=24)"
@@ -70,14 +65,6 @@
   "max": 0,
   "why": "core UI flow works"
  },
- "zero_buy_sessions_d10_14_pct": {
-  "max": 40,
-  "why": "added cycle 5 (evolve): week 2 must still give most check-ins an animal or habitat to buy; was 73-83% with all other targets green. Star upgrades do NOT count (Econ: counting them hides the hoard); zero_spend_d10_14_pct is report-only"
- },
- "late_buys_avg_d10_14": {
-  "min": 1,
-  "why": "added cycle 5 (evolve): average buys per check-in on days 10-14"
- },
  "album_pct": {
   "min": 90,
   "why": "added cycle 5: by day 14 the Album should be almost complete (collection is the long goal)"
@@ -85,5 +72,9 @@
  "fps_z1": {
   "min": 30,
   "why": "added cycle 5 (QA): play zoom 1.0 on the day-14 zoo; zoom .4 alone hid an 18-21 fps cliff. Cycle 13: measured 1.5 s after the zoom jump; the first 1.5 s (one-time re-bake at the new resolution step) is report-only fps_z1_cold"
+ },
+ "zero_spend_d10_14_pct": {
+  "max": 40,
+  "why": "cycle 25 (owner: one animal per habitat, one habitat per species): animal buys are now rare, big events, so week-2 check-ins are judged on any spend (animal, star, land, decor, project); late_unspent_coins still catches hoarding. Old buy metrics stay report-only."
  }
 }
