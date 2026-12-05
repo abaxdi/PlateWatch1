@@ -355,7 +355,10 @@
   // after the fixed list: repeatable "zoo jobs" fill the empty goal slots (no streaks, no timers, rewards scale with the zoo)
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
-    { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
+    { k: 'star', text: (n, j) => { const h = j && j.sp && Z.S.habs.find(q => q.sp === j.sp); return h ? 'Give your ' + Z.SP[h.sp].name + ' habitat ★' + ((j.base || 0) + 1) : 'Add a star to any habitat'; }, stat: (s, j) => { if (!j || !j.sp) return s.stats.stars || 0; const h = s.habs.find(q => q.sp === j.sp); return h ? h.stars || 0 : 0; }, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)),
+      /* c85 Loop #1: from L19 the star job names one pen, the highest-starred one below its cap that costs at most ~3 collect rounds, and pays 30% of that star */
+      pick: s => { if (s.lvl < 19) return undefined; const cs = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)), lim = 3 * zooIncome(s), c2 = cs.filter(h => Z.upgradeCost(h) <= lim); return ((c2.length ? c2 : cs).sort((a, b) => (b.stars || 0) - (a.stars || 0) || Z.upgradeCost(a) - Z.upgradeCost(b))[0] || {}).sp; },
+      stale: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); return !!j.sp && (!h || (h.stars || 0) >= Z.maxStars(h)); }, pay: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); return h ? Math.round(Z.upgradeCost(h) * .3 / 1000) * 1000 : 0; } },
     { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL && s.goals.includes('g39') }, /* c58 Slop #1: never next to 'Fund your first' (c55 had undone it) */ /* c49 Slop #1: not next to 'Fund your first wild project' */
     { k: 'rarebreed', text: (n, j) => j && j.sp && Z.SP[j.sp] ? 'Breed ' + Z.SP[j.sp].name + ' + ' + Z.SP[j.sp].name : 'Breed a pair still missing a rare', pick: s => Object.keys(Z.RARE).filter(k => !(s.rares || []).includes(k) && Z.count(s, k) >= 2 && !s.builds.some(b => b.job && b.job.a === k && b.job.b === k) /* c79 QA #3: not a pair already in a nest */).sort((a, b) => (Z.pityFor(a) - ((s.pity || {})[a] || 0)) - (Z.pityFor(b) - ((s.pity || {})[b] || 0)) || Z.SP[a].lvl - Z.SP[b].lvl)[0], stat: (s, j) => j && j.sp ? ((s.stats.rareTryBy || {})[j.sp] || 0) : s.stats.rareTries || 0, n: () => 1, /* c82 QA #3: only the named pair counts */ /* c77 Loop #2: names the pair closest to its rare */ ok: s => s.lvl >= 18 && s.builds.some(b => b.t === 'nursery') && Object.keys(Z.RARE).some(k => !(s.rares || []).includes(k) && Z.count(s, k) >= 2 && !s.builds.some(b => b.job && b.job.a === k && b.job.b === k)) /* c82 QA #2: same filter as pick */ }, /* c52 Advocate #1: replaces 'Use Collect all' (it paid for a tap players make anyway) */
     { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') && Z.appeal(s) < Z.appealNeed(s) }, // counts placements: selling decor can't undo it
@@ -382,7 +385,7 @@
       .slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s) || d.stat(s, j) - j.base >= j.n); }); /* retired kinds and kinds that no longer apply drop out, but a finished job is kept until it pays */
-    s.jobs.forEach(j => { const d = JOBS.find(d => d.k === j.k); if (d.pick && (!j.sp || (s.rares || []).includes(j.sp)) && d.stat(s, j) - j.base < j.n) { const np = d.pick(s); if (np && np !== j.sp) { j.sp = np; j.base = d.stat(s, j); } } }); /* c79/c82 QA #2: no pair or a found rare re-picks the named pair */
+    s.jobs.forEach(j => { const d = JOBS.find(d => d.k === j.k); if (d.pick && (d.stale ? d.stale(s, j) : !j.sp || (s.rares || []).includes(j.sp)) && d.stat(s, j) - j.base < j.n) { const np = d.pick(s); if (np && np !== j.sp) { j.sp = np; j.base = d.stat(s, j); } } }); /* c79/c82 QA #2: no pair or a found rare re-picks the named pair */
     const capC = Math.min(Infinity, ...fixed.filter(g => g.r && g.r.coins).map(g => g.r.coins * .5));
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (fixed.length + s.jobs.length < 3) {
@@ -390,7 +393,7 @@
         const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!all.length) break;
         const cands = all.filter(d => d.k !== s.lastJobK).length ? all.filter(d => d.k !== s.lastJobK) : all, d = cands[s.jobN % cands.length]; s.lastJobK = d.k; // never the same job twice in a row
         s.jobs.push({ id: 'j' + s.jobN, k: d.k, sp: d.pick ? d.pick(s) : undefined, n: d.n(s), base: 0, coins: Math.max(200, Math.min(capC, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100)), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (s.lvl >= 20 ? .03 : (Z.ECON.jobXp || 0))) }); // a quick job never pays more than half the smallest open long goal
-        { const nj = s.jobs[s.jobs.length - 1]; nj.base = d.stat(s, nj); } /* c82 QA #3: base counts the named pair */
+        { const nj = s.jobs[s.jobs.length - 1]; nj.base = d.stat(s, nj); if (d.pay && nj.sp) nj.coins = Math.max(nj.coins, d.pay(s, nj)); } /* c82 QA #3: base counts the named pair */
       }
     }
     return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);
