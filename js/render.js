@@ -408,7 +408,7 @@
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
         const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : T * .25, my = cols > 1 ? ch * wf : T * .25; // a single big animal shifts a little, it does not roam
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
-        const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
+        const hop = bk > 0 && bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;
         if (oc) { // sea animals swim one loop around their tank, spaced evenly, each facing the way it swims
           const inner = nn >= 3 && i % 2 === 1, lane = inner ? Math.floor(nn / 2) : Math.ceil(nn / 3 > 0 && nn >= 3 ? nn / 2 : nn), li = nn >= 3 ? Math.floor(i / 2) : i, dirS = inner ? -1 : 1; // 3+ animals: two lanes, the inner one swims the other way
@@ -455,7 +455,7 @@
     // floating text and sparks (iso px)
     const now = performance.now();
     R.pops = R.pops.filter(p => now - p.t0 < 300);
-    for (const p of R.pops) { const k = (now - p.t0) / 300; c.globalAlpha = 1 - k;
+    for (const p of R.pops) { if (now < p.t0) continue; const k = (now - p.t0) / 300; /* c77: delayed pops wait */ c.globalAlpha = 1 - k;
       for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = 10 + k * 30; c.fillStyle = j % 2 ? '#ffd23f' : '#fff6c2'; c.beginPath(); c.arc(p.x + Math.cos(an) * r, p.y + Math.sin(an) * r, 5 * (1 - k) + 1, 0, 7); c.fill(); }
       c.globalAlpha = 1; }
     R.fx = R.fx.filter(f => now - f.t0 < 1400);

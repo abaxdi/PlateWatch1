@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 77 — 2026-12-05 — the rare job names a pair; a small build burst
+- Loop #2 (c76): the late "rarebreed" job names one pair, the missing rare closest to its guarantee, ties to the lowest
+  species level ("Breed Bunny + Bunny"), n = 1; tapping it opens a nest with that pair preselected.
+- Art #2: building something pops three spark bursts across the footprint, and a new habitat's animal hops (150 ms later).
+  Delayed pops wait, and a hop never goes negative.
+- Result: 18/18, no errors. Rares 24 → 28, jobs 61 → 79 (c76 watch item); no-progress 9 → 3%; whale 153h; unspent 1.37M;
+  fps .4 60, fps_z1 49. Slop 7/41/29.
+
 ## Cycle 76 — 2026-12-05 — council + fixes: sticky land-done, honest star extras, coin icons on goals, star Spotlight
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c73 6.00).
 - Bugs (QA): Z.landDone is sticky once true (decor filling the last 4×4 brought plots and plot goals back); level-up extras
