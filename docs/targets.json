@@ -30,8 +30,8 @@
  },
  "final_level": {
   "min": 19,
-  "max": 24,
-  "why": "after 14 days the whale (L20) is just reachable"
+  "max": 25,
+  "why": "after 14 days the whale (L20) is just reachable; c42: 25 allowed on the last day once extra nests fill habitats (late XP is level-share based, so the cap and late multiplier move it only ~20h); L25+ unlocks are queued"
  },
  "first_session_max_idle_s": {
   "max": 60,

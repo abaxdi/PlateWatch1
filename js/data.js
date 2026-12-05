@@ -18,11 +18,11 @@ window.Z = window.Z || {};
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
-    landBase: 300, landGrowth: 1.35, landCap: 400000, fundXp: .6, starBaseTop: 1.75, xpCap: 8e6, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
+    landBase: 300, landGrowth: 1.35, landCap: 400000, fundXp: .6, starBaseTop: 1.75, xpCap: 1.2e7, xpLate: 1.25, babyXp: 1.5 /* c42: babies join habitats far more now (4 per habitat, extra nests) */, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
     jobW: { litter: .1, collect: .5, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base, Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
+  Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
   Z.SPECIES = [
@@ -144,7 +144,7 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, desc: 'Breed babies and crossbreeds' },
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 8000000]], desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (8M) */,
   ];
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;

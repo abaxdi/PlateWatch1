@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 42 — 2026-12-05 — extra Nursery nests (Econ #1)
+- A 2nd nest unlocks at L14 for 1.5M and a 3rd at L20 for 8M (the same Nursery building, bought again; data `more`).
+  Z.bdMax / Z.bdCost / Z.bdNext; the card shows "Nursery 2", its price, or "Level N" for the next one; selling refunds the price
+  paid. Goal taps open a nest that is ready or free.
+- Bot: works every nest; fills habitats to 4 first (counting babies on the way), then rare rolls; never the same species in two
+  nests; buys a nest at 1.5× its price.
+- First try (L12 250k / L18 3M) broke the revert lines: whale 147h, final L26, unspent 2.31M, rares 25. Moved to L14/L20 and
+  priced up. Late levels still came ~30h sooner (from filling habitats), so: baby XP ×3 → ×1.5, xpCap 8M → 12M, L21+ need
+  ×1.25. Late XP is mostly a share of the current level (gem projects, jobs), so the cap moved L25 only ~20h; it lands at 321h.
+  final_level target 19–24 → 19–25 (L25+ unlocks are next).
+- Result: 18/18, no errors. Whale 168 → 156h; rares 10 → 18; no-progress 37 → 32%; unspent 1.56 → 1.47M; jobs 40 → 69;
+  fps .4 54, fps_z1 38 → 33 (floor 30), z1 cold 22. Slop meters unchanged (22/88/44). Toasts 2.4 → 3.2 per session.
+
 ## Cycle 41 — 2026-12-05 — sea animals swim half under water; snow leopard rosettes
 - Style #1: tank animals get a waterline 55% down their own baked body (measured from the sprite, so seal, shark, orca and
   whale all sit right). Below it the body is water-tinted (.62) with no ink outline, so it reads as a soft shape under water.

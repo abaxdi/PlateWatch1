@@ -16,24 +16,24 @@
     for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; }
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }
     // nursery
-    const n = s.builds.find(b => b.t === 'nursery');
-    if (n && n.job && Z.breedLeft(n) === 0) { Z.claimBaby(n.id); did++; }
+    const nests = s.builds.filter(b => b.t === 'nursery'); /* c42: every nest */
+    for (const n of nests) if (n.job && Z.breedLeft(n) === 0) { Z.claimBaby(n.id); did++; }
     for (const [sp, k] of Object.entries(s.inv)) if (k > 0) {
       const room = s.habs.find(h => h.sp === sp && h.n < Z.habCap(h));
       if (room) { Z.addAnimal(room.id, true); did++; }
       else { const p = Z.SP[sp], spot = Z.findSpot(p.w, p.h, p.zone); if (spot && Z.buyHabitat(sp, spot.x, spot.y, true).ok) { did++; mark('place:' + sp); } }
     }
-    if (n && !n.job) {
-      const own = Z.ownedSpecies();
+    for (const n of nests) if (!n.job) {
+      const own = Z.ownedSpecies(), pend = r => nests.filter(q => q.job && q.job.r === r).length, roomFor = sp => { const h = s.habs.find(q => q.sp === sp); return h && h.n + pend(sp) < Z.habCap(h); };
       let pick = null;
       for (const h of Z.HYBRIDS.slice().sort((a, b) => (Z.count(s, a.r) + (s.inv[a.r] || 0)) - (Z.count(s, b.r) + (s.inv[b.r] || 0)))) if (Z.count(s, h.r) + (s.inv[h.r] || 0) < 2 && !Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5) { pick = [h.a, h.b]; break; } /* c38: a pair of each hybrid, then the nursery goes to rare rolls */
       if (!pick) {
-        const cands = own.filter(sp => !Z.canBreed(sp, sp) && Z.breedCost(sp) < s.coins * .3)
-          .sort((a, b) => (+!!(Z.RARE[b] && !(s.rares || []).includes(b)) - +!!(Z.RARE[a] && !(s.rares || []).includes(a))) || Z.SP[b].inc / Z.SP[b].cyc - Z.SP[a].inc / Z.SP[a].cyc); // missing rare colours first
+        const cands = own.filter(sp => !Z.canBreed(sp, sp) && Z.breedCost(sp) < s.coins * .3 && !pend(sp))
+          .sort((a, b) => (+!!roomFor(b) - +!!roomFor(a)) || (+!!(Z.RARE[b] && !(s.rares || []).includes(b)) - +!!(Z.RARE[a] && !(s.rares || []).includes(a))) || Z.SP[b].inc / Z.SP[b].cyc - Z.SP[a].inc / Z.SP[a].cyc); // missing rare colours first
         if (cands[0]) pick = [cands[0], cands[0]];
       }
       if (!pick) { // late game: roll for rare colours you don't have yet (full pens are fine: a rare swaps in)
-        const rc = own.filter(sp => Z.RARE[sp] && !(s.rares || []).includes(sp) && !Z.canBreed(sp, sp) && Z.breedCost(sp) < s.coins * .3).sort((a, b) => Z.SP[a].cost - Z.SP[b].cost);
+        const rc = own.filter(sp => Z.RARE[sp] && !(s.rares || []).includes(sp) && !Z.canBreed(sp, sp) && !pend(sp) && Z.breedCost(sp) < s.coins * .3).sort((a, b) => Z.SP[a].cost - Z.SP[b].cost);
         if (rc[0]) pick = [rc[0], rc[0]];
       }
       if (pick && Z.startBreed(n.id, pick[0], pick[1]).ok) { did++; mark('breed:' + pick.join('+')); }
@@ -57,6 +57,7 @@
         if (s.coins >= Z.BD.nursery.cost) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('nursery', sp.x, sp.y).ok) { did++; mark('nursery'); continue; } }
         else break; // saving for the nursery
       }
+      { const d = Z.BD.nursery, k = Z.bdOwned('nursery'); if (k && k < Z.bdMax(d) && s.coins >= Z.bdCost(d) * 1.5) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('nursery', sp.x, sp.y).ok) { did++; mark('nest' + (k + 1)); continue; } } } /* c42: extra nests */
       let done = false;
       for (const o of opts) {
         if (o.cost > s.coins) { if (o === opts[0] && o.cost <= s.coins * 1.6) break; continue; } // close to the best? save for it

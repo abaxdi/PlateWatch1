@@ -185,7 +185,7 @@
     if (kind === 'build' && o.job) return no('Nursery is busy');
     // refund only what was actually paid (free nursery babies are worth nothing when sold)
     let v = kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1))
-      : kind === 'decor' ? Z.DC[o.t].cost : Z.BD[o.t].cost;
+      : kind === 'decor' ? Z.DC[o.t].cost : (o.paid != null ? o.paid : Z.BD[o.t].cost);
     v = Math.round(v * C.sellRefund); s.coins += v; list.splice(i, 1);
     const g = kind === 'decor' ? Math.floor((Z.DC[o.t].gems || 0) * C.sellRefund) : 0; s.gems += g; // gem decor refunds gems
     Z.emit('sold', { kind, coins: v, gems: g }); return ok({ coins: v, gems: g });
@@ -205,13 +205,17 @@
     const o = { id: Z.S.nextId++, t, x, y }; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
     Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o }); // count first, so the 3rd placement completes the job at once
   };
+  Z.bdOwned = t => Z.S.builds.filter(b => b.t === t).length;
+  Z.bdMax = d => (d.max || 1) + (d.more || []).filter(([l]) => Z.S.lvl >= l).length; // c42: extra nests unlock with level
+  Z.bdCost = d => { const k = Z.bdOwned(d.id); return k && d.more && d.more[k - 1] ? d.more[k - 1][1] : d.cost; };
+  Z.bdNext = d => { const k = Z.bdOwned(d.id); return d.more && d.more[k - 1] && k >= Z.bdMax(d) ? d.more[k - 1][0] : 0; }; // level of the next locked extra, if any
   Z.buyBuilding = (t, x, y) => {
     const d = Z.BD[t]; if (!d) return no('Unknown');
     if (d.lvl > Z.S.lvl) return no('Locked');
-    if (Z.S.builds.filter(b => b.t === t).length >= d.max) return no('You already have one');
+    if (Z.bdOwned(t) >= Z.bdMax(d)) return no(Z.bdNext(d) ? 'Another opens at level ' + Z.bdNext(d) : 'You already have one');
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
-    const e = pay(d.cost); if (e) return no(e);
-    const o = { id: Z.S.nextId++, t, x, y, job: null }; Z.S.builds.push(o); clearTrashUnder(x, y, d.w, d.h);
+    const cost = Z.bdCost(d), e = pay(cost); if (e) return no(e);
+    const o = { id: Z.S.nextId++, t, x, y, job: null, paid: cost }; Z.S.builds.push(o); clearTrashUnder(x, y, d.w, d.h);
     Z.addXp(d.xp); Z.emit('building', { o }); Z.checkGoals(); return ok({ o });
   };
 
@@ -284,12 +288,12 @@
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
       if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n);
         let rel = 0; if (Z.noRoom(r)) { rel = Z.releaseValue(r); Z.S.coins += rel; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
-        Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r }); }
+        Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
     }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
     else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil(Z.breedCost(r) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
-    Z.addXp(Z.SP[r].xp * 3); Z.checkGoals(); return ok({ r });
+    Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r });
   };
   Z.rushHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
