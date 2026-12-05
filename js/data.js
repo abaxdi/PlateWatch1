@@ -144,7 +144,7 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 8000000]], desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (8M) */,
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 5000000]], desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (8M) */,
   ];
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;

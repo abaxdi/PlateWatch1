@@ -2,6 +2,22 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c45 Loop #1) From L18, goals without prog (whale, wild projects, 3-star orca/whale) never show; score them by unlock level, add prog
+- [high/M] (c45 Econ #1 / Loop #2) Late unlock ladder L25–28 (★8, coral reef, golden whale fountain, wild shore row) + "Next: X at Lv N"
+- [high/S] (c45 Advocate #1) Rares invisible on the map: gold ring + ✨ on the badge, rare name in the panel title, gold Album frame
+- [high/M] (c45 Advocate #2 / Loop #3) Funded projects stamp themed scenery on empty owned plots; small k .15 → .06
+- [high/M] (c45 Style #1) 3/4 view cheat for quads (far legs up, both eyes, rotated shadow)
+- [high/S] (c45 Style #2 rest) Tank glass back panes, stone coping, sand floor with rocks
+- [high/S] (c45 FTUE #1) Expand panel: "Collect all · +N" or coins-per-minute line when short; don't centre away from pens
+- [med/S] (c45 Art #2) One combined "★5 ×4" pill, scaled, hidden below zoom .5
+- [med/S] (c45 Art #3) Floats stack: count live floats within 70×60 px
+- [med/S] (c45 Advocate #3) "Breed again" after a claim; picker sorted by missing rare with "✨ in N"
+- [med/S] (c45 Slop #2) Hybrid cards only after the Nursery; drop "Nursery secret ·"; Nursery list "Liger · two big cats"
+- [med/S] (c45 Slop #3) Shop meta "+6 · 30s · +N XP"; Title Case species names
+- [med/S] (c45 FTUE #3) Coin bubble above the animal sprite, hit box moved too
+- [med/S] (c45 Style #3) Wild land: low-frequency noise groves and open meadow
+- [med/S] (c45 Econ #3) late_unspent minus the next save-up target, max over 3 seeds; then retry priceMult
+- [low/S] (c45 QA extra) habPanel: Move in when a stored baby exists
 - DONE c43 (fps_z1 33 → 47) fps_z1 now 33 (floor 30), cold 22: cache scaled animal sprites / cut per-frame cost. Was: fps_z1 47 → 41 since animals at ×2–4 are drawn bigger: watch; cache scaled sprites if < 35
 - DONE c40 (coins/gems; trophies not yet) Rare chain rewards never drop: g51 150k+14 gems, g52 150k+18 gems + rare trophy, g53 150k+24, g44 200k+40 + golden trophy
 - DONE c42 (L14 1.5M, L20 8M) extra nests

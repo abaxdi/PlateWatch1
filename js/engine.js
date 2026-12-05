@@ -207,7 +207,7 @@
   };
   Z.bdOwned = t => Z.S.builds.filter(b => b.t === t).length;
   Z.bdMax = d => (d.max || 1) + (d.more || []).filter(([l]) => Z.S.lvl >= l).length; // c42: extra nests unlock with level
-  Z.bdCost = d => { const k = Z.bdOwned(d.id); return k && d.more && d.more[k - 1] ? d.more[k - 1][1] : d.cost; };
+  Z.bdCost = d => { const k = Z.bdOwned(d.id); return !k ? d.cost : d.more && d.more[k - 1] ? d.more[k - 1][1] : 0; }; // 0 = no more to buy
   Z.bdNext = d => { const k = Z.bdOwned(d.id); return d.more && d.more[k - 1] && k >= Z.bdMax(d) ? d.more[k - 1][0] : 0; }; // level of the next locked extra, if any
   Z.buyBuilding = (t, x, y) => {
     const d = Z.BD[t]; if (!d) return no('Unknown');

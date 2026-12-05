@@ -34,7 +34,7 @@
     const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>${[g.r.coins ? '+' + fmt(g.r.coins) + ' coins' : '', g.r.gems ? '+' + g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => n > 1 ? ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>` : '')(g.prog(Z.S)) : ''}<small>${[g.r.coins ? '+' + fmt(g.r.coins) + ' coins' : '', g.r.gems ? '+' + g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
     }
   }
 
@@ -47,10 +47,12 @@
     const shown = toast.cur;
     if (cls === 'bad' || (shown && ((key && shown.key === key) || shown.msg === msg))) { q.unshift({ msg, cls, key, at: now }); return toastNext(); } // errors and same-kind updates show at once
     q.push({ msg, cls, key, at: now });
-    if (!toast.busy) toastNext(); else if (shown && now - shown.at > 700) { clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 500); } // something waits: cut the visible one short
+    if (!toast.busy) { toast.busy = true; clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 0); } else /* c45: wait one tick so a burst is summarised, not shown oldest-first */ if (shown && now - shown.at > 700) { clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 500); } // something waits: cut the visible one short
   }
   function toastNext() {
-    clearTimeout(toast.tm); const q = toast.q, now = performance.now(); while (q.length && now - q[0].at > (q.length > 1 ? 2500 : 5000)) q.shift(); if (q.length > 2) { const goals = q.filter(x => x.msg.startsWith('✓ ')).length, bad = q.filter(x => x.cls === 'bad'), last = q[q.length - 1]; q.length = 0; q.push(...bad); if (goals > 1) q.push({ msg: '✓ ' + goals + ' goals done', cls: 'good', at: now }); else if (!bad.includes(last)) q.push(last); } /* c39 Slop: a catch-up burst shows a summary, not the oldest toast */ /* stale toasts are dropped, even the last: no old goal toasts later (c29) */
+    clearTimeout(toast.tm); const q = toast.q, now = performance.now();
+    { const goals = q.filter(x => x.msg.startsWith('✓ ') && !x.sum).length; if (goals > 1) { const bad = q.filter(x => x.cls === 'bad'), rest = q.filter(x => x.cls !== 'bad' && !x.msg.startsWith('✓ ')), last = rest[rest.length - 1]; q.length = 0; q.push(...bad, { msg: '✓ ' + goals + ' goals done', cls: 'gold', at: now, sum: 1 }); if (last) q.push(last); } } /* c45: a same-tick burst collapses BEFORE anything shows */
+    while (q.length && q[0].cls !== 'bad' && !q[0].sum && now - q[0].at > (q.length > 1 ? 2500 : 5000)) q.shift(); /* stale toasts are dropped; errors and the summary never (c29, c45) */
     const t = q.shift(); const box = $('#toasts'); box.textContent = ''; if (!t) { toast.busy = false; toast.cur = null; return; } toast.busy = true; t.at = now; toast.cur = t;
     const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
     toast.tm = setTimeout(toastNext, q.length ? 1500 : 2600);
@@ -105,7 +107,7 @@
     }).join('');
     if (shopTab === 'build') cards = Z.BUILDINGS.map(d => {
       const lock = d.lvl > s.lvl, own = Z.bdOwned(d.id), have = own >= Z.bdMax(d), nx = Z.bdNext(d), cost = Z.bdCost(d), poor = cost > s.coins;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}${own ? ' ' + (own + (have ? 0 : 1)) : ''}</b><div class="meta">${esc(d.desc || '')}</div><div class="price">${coinIc}${fmt(cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : have ? (nx ? 'Level ' + nx : 'Built') : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}${own && cost ? ' ' + (own + 1) : own > 1 ? ' ×' + own : ''}</b><div class="meta">${esc(d.desc || '')}</div>${cost ? `<div class="price">${coinIc}${fmt(cost)}</div>` : ''}<button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : have ? (nx ? 'Level ' + nx : 'Built') : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
     }).join('');
     open(`<h2>Shop</h2>${shopTab === 'decor' ? '<p>Decor raises appeal: more coins from every animal.</p>' : ''}
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === shopTab}" data-tab="${k}">${n}</button>`).join('')}</div>
@@ -140,7 +142,7 @@
   });
 
   /* ---------- placement ---------- */
-  function showPlace() { $('#placebar').hidden = false; $('#bar').style.visibility = 'hidden'; updatePlace(); }
+  function showPlace() { $('#placeCancel').textContent = 'Cancel'; $('#placeOk').textContent = 'Place'; $('#placebar').hidden = false; $('#bar').style.visibility = 'hidden'; updatePlace(); }
   function updatePlace() { const P = R.placing; if (!P) return; $('#placeName').textContent = P.label; }
   function cancelPlace() { R.placing = null; $('#placebar').hidden = true; $('#bar').style.visibility = ''; setTimeout(flushLevel, 0); }
   function startMove(kind, id) {
@@ -159,14 +161,14 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; P.again = 1; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
     for (let y = P.y; y < P.y + P.h; y++) for (let x = P.x; x < P.x + P.w; x++) { if (x < 0 || y < 0 || x >= Z.CFG.mapW || y >= Z.CFG.mapH || !Z.unlocked(x, y)) return "Can't build here: not your land yet"; if (Z.isWater(x)) return 'This needs dry land'; }
     return "Can't build here: something is in the way";
   };
-  setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
+  setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : P.again ? 'Placed ✓' : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
 
   /* ---------- habitat panel ---------- */
   const stars = (n, max) => '<span class="stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(Math.max(0, (max || Z.MAX_STARS) - n)) + '</i></span>';
@@ -202,7 +204,7 @@
       body = `<div class="pair"><div class="slot"><canvas data-pv="sp:${n.job.a}"></canvas></div>+<div class="slot"><canvas data-pv="sp:${n.job.b}"></canvas></div>→<div class="slot"><canvas data-pv="sp:${r.id}"></canvas></div></div>
         <p ${left > 0 ? `data-left-n="${n.id}"` : ''}>${left > 0 ? 'Baby ' + esc(r.name) + ' arrives in <b>' + time(left) + '</b>' : 'Your baby ' + esc(r.name) + ' is here!'}</p>
         <div class="meter"><i data-meter-n="${n.id}" style="width:${(1 - left / n.job.dur) * 100}%"></i></div>
-        <div class="row">${left > 0 ? `<button class="act" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gems</button>` : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
+        <div class="row">${left > 0 ? `<button class="act" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
@@ -336,7 +338,7 @@
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) { bsel = []; nursery(n); } else shop('build'); }
     else if (/wild project/.test(txt)) wildPanel();
     else if (/nursery/.test(txt)) { shop('build'); const c = $('#sheetBody [data-buy-build="nursery"]'); if (c) c.closest('.card').classList.add('pulse'); }
-    else if (/expand|plots of land/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
+    else if (/expand|plots/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
     else if (/star/.test(txt)) toast('Tap a habitat, then ★', 'good');
     else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }

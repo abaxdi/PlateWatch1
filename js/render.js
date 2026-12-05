@@ -393,7 +393,7 @@
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = 1, cnt = o.o.n || 1, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
-        const sz = (1 + .04 * (cnt - 1)) * (nn === 1 ? (oc ? Math.min(1.9, isoW * .28 / half) : Math.min(1.9, isoW * .24 / half, 1.45 * Math.max(.7, sp.art.real || 1)))  /* land: species size, not pen width, decides scale (c34) */ : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half)); /* c39: one size whatever the count, a fuller habitat a touch bigger */ // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
+        const sz = (1 + .04 * (cnt - 1)) * (nn === 1 ? (oc ? Math.min(1.9, isoW * .22 / half) : Math.max(isoW * .17 / half, Math.min(1.9, isoW * .24 / half, 1.45 * Math.max(.9, sp.art.real || 1)))) /* c45: small species fill their pen (bunny was a dot), sea animals stay inside the glass */  /* land: species size, not pen width, decides scale (c34) */ : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half)); /* c39: one size whatever the count, a fuller habitat a touch bigger */ // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
         const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : T * .25, my = cols > 1 ? ch * wf : T * .25; // a single big animal shifts a little, it does not roam
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
@@ -409,14 +409,11 @@
         const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1);
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = (oc ? svx : vx) >= 0 ? 1 : -1;
-        const live = hop > 0 || R.selected === o.o /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
+        const live = !oc && (hop > 0 || R.selected === o.o) /* c45 QA #1: tank animals always use the baked sprite (it carries the waterline) */ /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); if (!live) return; // cached sea sprites already carry the underwater tint and foam ring
-          const wl = ay - sizeA * .22; // water line on the body: the lower body is tinted as if under water
-          c.fillStyle = 'rgba(45,150,210,.5)'; c.beginPath(); c.ellipse(ax, wl + sizeA * .18, sizeA * .78, sizeA * .26, 0, 0, Math.PI * 2); c.fill();
-          if (R.cam.z >= .6) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ax, wl, sizeA * (.55 + .05 * Math.sin(t * 2 + seed)), sizeA * .12, 0, 0, Math.PI * 2); c.stroke(); } } });
+        items.push({ y: q.y, f: () => { if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); } });
       }
     }
 

@@ -57,7 +57,7 @@
         if (s.coins >= Z.BD.nursery.cost) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('nursery', sp.x, sp.y).ok) { did++; mark('nursery'); continue; } }
         else break; // saving for the nursery
       }
-      { const d = Z.BD.nursery, k = Z.bdOwned('nursery'); if (k && k < Z.bdMax(d) && s.coins >= Z.bdCost(d) * 1.5) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('nursery', sp.x, sp.y).ok) { did++; mark('nest' + (k + 1)); continue; } } } /* c42: extra nests */
+      { const d = Z.BD.nursery, k = Z.bdOwned('nursery'); if (k && k < Z.bdMax(d) && s.coins >= Z.bdCost(d)) { const sp = Z.findSpot(2, 2, 'land'); if (sp && Z.buyBuilding('nursery', sp.x, sp.y).ok) { did++; mark('nest' + (k + 1)); continue; } } } /* c42: extra nests */
       let done = false;
       for (const o of opts) {
         if (o.cost > s.coins) { if (o === opts[0] && o.cost <= s.coins * 1.6) break; continue; } // close to the best? save for it
@@ -111,7 +111,7 @@
     if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5 || (s.lvl >= Z.FUND_LVL && Z.chunkInfo().cost <= s.coins)) expand('land');
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
     if (s.lvl >= Z.FUND_LVL) {
-      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0);
+      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0, !want && Z.bdOwned('nursery') && Z.bdOwned('nursery') < Z.bdMax(Z.BD.nursery) ? Z.bdCost(Z.BD.nursery) : 0); /* c45 Econ #2: save for the next nest once no new species is waiting */
       if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
       for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }

@@ -5,6 +5,26 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 45 — 2026-12-05 — council + bug fixes: tanks stay in the water, one toast per burst, nest card, small animals bigger
+- Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c39 6.13).
+- Built:
+  - QA #1: a tapped or bumped tank no longer draws its animal live (out of the water, old blob); tank animals always use the
+    baked waterline sprite. The old live tint/ring block is gone.
+  - QA #2 / Slop #1: toasts wait one tick, and a burst with 2+ goals collapses to one gold "✓ N goals done" (plus errors and
+    the newest other toast) before anything shows; errors and the summary are never dropped as stale. Checked in Playwright:
+    3 goals + a baby → "✓ 3 goals done", then "Baby Lion is in the Shop".
+  - QA #3: the nest card names the nest you would buy ("Nursery 2") and hides the price when none is left (was "800 · Built");
+    nest babies are baked dry (no waterline in the straw).
+  - QA extra: tapping "Grow your island to 40 plots" now opens the expansion. Slop: "1 gem" plural in the Nursery; one-step
+    jobs show no "0/1" (prog stays for the late goal sort).
+  - FTUE #2: after placing a decor item the bar reads "Placed ✓", "Done" and "Another · 20".
+  - Art #1: small land species get a minimum size (bunny/duck were dots); tank animals sized .28 → .22 so they stay inside the
+    glass (Style #2, part).
+  - Econ #2: nest 3 costs 5M (was 8M); the bot buys nests at their price (was 1.5×) and saves for the next nest once no new
+    species is waiting. Nest 2 now at 120h (was 192h), nest 3 at 270h (was never).
+- Result: 18/18, no errors. Whale 156 → 159h; L24 final; rares 18 → 21; unspent 1.47 → 1.49M; no-progress 32 → 35%; snow
+  leopard 273 → 315h (L24 later); jobs 69 → 30 (report-only; nests busy earlier); fps .4 59, fps_z1 43. Slop 22/88/44.
+
 ## Cycle 44 — 2026-12-05 — goal rewards read as rewards; late price multiplier tried and parked
 - FTUE #1: goal cards show "+50 coins · +12 XP" (a "+" on every reward) so they no longer read like prices. A gift emoji was
   tried and dropped: it counted as a word on every card (slop start 22 → 25).

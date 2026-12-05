@@ -78,9 +78,9 @@
   const CROPS = new Map(), SANY = new Map(); // SANY: latest sprite per animal+size+facing+pose at any resolution
   A.bakeMs = 0; A.baked = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
-  A.animalCached = (c, art, x, y, size, dir, px, fr = 0) => {
+  A.animalCached = (c, art, x, y, size, dir, px, fr = 0, dry = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
-    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc, k = base + '|' + fr;
+    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc + (dry ? '|d' : ''), k = base + '|' + fr;
     let e = SPR.get(k);
     const ak = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|';
     if (!e && (A.sprBudget <= 0 || A.over())) { e = SPR.get(base + '|0') || SANY.get(ak + fr) || SANY.get(ak + 0); if (!e) { A.animal(c, art, x, y, size, 3, dir, false); return; } } // out of bakes: reuse this sprite at any resolution (zooming no longer draws herds live)
@@ -90,7 +90,7 @@
       const g = cv.getContext('2d'); g.scale(sc, sc);
       A.baking = true; A.bakeShadow = null;
       try { A.animal(g, art, u * 2.3, u * 3.5, sz, fr ? (fr === 1 ? Math.PI / 20 : 3 * Math.PI / 20) : 3, dir, fr > 0); } finally { A.baking = false; } // t=3: spout phase is off, the spout is drawn live by A.spout
-      let wlY = 0; const sea = OCEAN_ART.has(art.t), fx = u * 2.3 * sc, fy = u * 3.5 * sc;
+      let wlY = 0; const sea = OCEAN_ART.has(art.t) && !dry, fx = u * 2.3 * sc, fy = u * 3.5 * sc;
       if (sea) { // half-submerged: tint the lower body, then a foam ring at the waterline
         g.setTransform(1, 0, 0, 1, 0, 0); const dd = g.getImageData(0, 0, cv.width, cv.height).data; let ya = -1, yb = -1; for (let yy = 0; yy < cv.height && ya < 0; yy++) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { ya = yy; break; } for (let yy = cv.height - 1; yy >= 0 && yb < 0; yy--) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { yb = yy; break; } wlY = ya < 0 ? fy - u * WL * sc : ya + (yb - ya) * .55; const wl = wlY; /* c41: waterline 55% down the body, whatever the species' float height */ g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(58,166,214,.62)'; /* c41 Style #1: waterline at mid-body */ g.fillRect(0, wl, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
       }
@@ -574,7 +574,7 @@
     L = Math.max(1, T * .03);
     // the Nursery is an open animal-care yard, not a house: straw patch, low wooden fence, a thatched shelter on posts, a baby-bottle sign
     const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
-    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animalCached(c, sp.art, bx, byy, T * .34, 1, A.curPx || 1, 0); /* c43: was drawn live every frame per nest */
+    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animalCached(c, sp.art, bx, byy, T * .34, 1, A.curPx || 1, 0, 1); /* dry: no waterline in the straw (c45 QA #3) */ /* c43: was drawn live every frame per nest */
       const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); return; }
     if (id === 'nursery') {
       const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh]; // (u,v) in [0,1]^2 across the footprint; (1,1) = front corner
