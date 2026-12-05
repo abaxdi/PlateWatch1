@@ -2,12 +2,23 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [watch] (c94) rares 29→22 after Pizzly/Geep: the bot's hybrid breeding takes nest time; consider a crossbreed nest or shorter hybrid times
+- [med/S] (c94 Econ #2) From ★5, upgradeCost ≤ .6 × a collect round (late stars as a steady sink)
+- [med/S] (c94 Econ #3) sweep.mjs takes a seed list; median of 3 seeds for econ revert rules
+- [med/S] (c94 Loop #2 / c76) Fence or rim tint by star tier (bronze/silver/gold) + sparkle on star buy
+- [med/S] (c94 FTUE #1 / c79) Phone: goal-done toast over the Shop header
+- [med/S] (c94 FTUE #2) Litter goal centres on litter near the zoo, not trash[0] at the edge
+- [med/S] (c94 FTUE #3) Phone: clamp the Expand sign inside the viewport
+- [med/S] (c94 Advocate #3) First habitat panel: star button secondary while Add is cheaper
+- [high/M] (c94 Style #1 / c85 / c45) Land animals in 3/4 view: legs on an iso baseline, iso contact shadow
+- [med/S] (c94 Style #2) Construction plot: smooth sand, iso crate and planks
+- [med/S] (c94 Style #3 / c79) Open sea: depth falloff, wider turquoise shallows, fewer identical ticks
+- [med/S] (c94 Slop #1) Partner-zoo toasts: fold into one short line or the Nursery claim
 - [med/S] (c91 Econ #1) Mid ★6 at L23, early ★3 at L24 (22 of 40 pens are capped by day 14)
 - [med/S] (c91 Econ #2) L30 ★8 mid, L31 ★4 early, L32 Nursery 5 (L30 is reached at 483h)
 - [med/S] (c91 Econ #3) Coral Fountain (L20, 1.5M) and Grand Aviary (L24, 4M) as late decor sinks
 - [high/M] (c91 Loop #2) Landmark ladder L30–L40 so "Next:" never runs out; cut the g48e2/g48f2 filler
 - [med/S] (c91 Loop #3 / c88) "Chip in" on the named star job only
-- [med/S] (c91 Art #3 / c67) Tall decor hides small animals: fade or skip decor in front of 2×2 pens
 - [med/S] (c91 FTUE #1) Goal routes on phones return the camera to the zoo
 - [med/S] (c91 FTUE #3) Playtest: a non-bot first-screen shot (welcome toast)
 - [med/S] (c91 Advocate #2) Rares fell 36→29: give crossbreeds their own nest slot or a shorter time

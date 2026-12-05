@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 94 — 2026-12-05 — council 6.13; star job never asks for a multi-round save; album completes in 14 days
+- Council c94 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c91: 6.25). Econ fell back: the 21-day peak is 14.7M on seed 12345 and 13.2M on seed 777, so c91's 9.5M does not reproduce on other seeds.
+- Econ #1 / Loop #1 / Advocate #2: the star job picks the best payback within half a collect round, then within one round, else the cheapest star. The goal-tier and whale picks are capped at .6 of a round. No more 3–19M named saves.
+- Advocate #1 / Loop #3: the Geep opens at L25 (with "Crossbreed a Geep" and the album goal). The album now completes in 14 days (Geep placed and g30 done at 321h).
+- QA #1: the Pizzly and Geep family goals open the Nursery with the crossbreed pair preselected, not the star button.
+- QA #2: a job that has started is kept even if its condition no longer holds (no lost 1/2 progress).
+- QA #3: the Nursery crossbreed header hides when nothing is listed under it.
+- Art #1: far-zoom ×N ★S pills draw in the overlay pass, so nothing paints over them.
+- Slop #2: the star job says "tank" for sea animals. Slop #3: 6+ stars show as a compact "★8" plinth instead of a row of 8 glyphs.
+- Done before the council (c91 Art #3): tall decor in front of an animal's feet turns 50% see-through.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 58, fps_z1 44, fps_z15 41. album 40→41 (100%), jobs 65→69, rares 29→22 (nests on Pizzly/Geep pairs; watch), no-progress after day 3 8%, late_unspent 1.49M, whale_h 153, final L25. Slop 7/41/29.
+
 ## Cycle 93 — 2026-12-05 — the next plot is a sand bank with foam
 - Style #3 (c91, third raise): the next plot is an irregular sand bank. A wobbly rounded-square blob (seeded per plot) sits in a shallow turquoise rim, with a warm sand core and a moving white foam line around the sand. No concentric frosted squares.
 - Slop #3: decor cards drop "+N appeal" once appeal is maxed (the HUD already reads "+50% max").

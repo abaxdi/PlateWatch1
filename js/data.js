@@ -22,7 +22,7 @@ window.Z = window.Z || {};
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 25: ['★8'], 27: ['★9'], 26: ['★6 for mid animals', 'New crossbreed: Geep'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'] } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
+  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly'], 25: ['★8', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 27: ['★9'], 26: ['★6 for mid animals'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'] } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
   Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
@@ -111,7 +111,7 @@ window.Z = window.Z || {};
     /* c90 Loop #2 (c85/c88): two late crossbreeds so week 2 still has something new to breed and place */
     { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 12600, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
       art: { real: 1.05, t: 'quad', b: '#c9ac80', l: '#efe1c3', a: '#3f2e20', ears: 'round', chunky: 1, bear: 1, s: 1.18 } },
-    { id: 'geep', name: 'Geep', zone: 'land', lvl: 26, cost: 80000, w: 3, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 2000, xp: 35, ground: 'grass', hybrid: 1,
+    { id: 'geep', name: 'Geep', zone: 'land', lvl: 25 /* c94 Advocate #1 / Loop #3 */, cost: 80000, w: 3, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 2000, xp: 35, ground: 'grass', hybrid: 1,
       art: { real: 0.75, t: 'quad', b: '#e8dcc6', l: '#fbf6ea', a: '#6d5a44', ears: 'pointy', horns: 1, wool: 1, woolC: '#efe5d2', s: 0.8 } },
   ];
   Z.SP = {}; Z.SPECIES.forEach(s => (Z.SP[s.id] = s));
@@ -237,10 +237,10 @@ window.Z = window.Z || {};
     { id: 'g22', lvl: 21, /* c49 QA #1: the whale unlocks at 21 */ text: 'Welcome a Blue Whale', chk: s => Z.count(s, 'whale') >= 1, prog: s => [Math.min(s.coins, Z.habCost('whale')), Z.habCost('whale')], /* c46: saving shows */ r: { coins: 40000, gems: 10 } },
     { id: 'g29', text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
     { id: 'g29p', lvl: 24, text: 'Crossbreed a Pizzly', chk: s => Z.count(s, 'pizzly') + (s.inv.pizzly || 0) >= 1, r: { coins: 300000, gems: 10 } },
-    { id: 'g29g', lvl: 26, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
+    { id: 'g29g', lvl: 25, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g49', after: 'g25', text: 'Collect 20 animals in your Album', chk: s => s.album.length >= 20, prog: s => [s.album.length, 20], r: { coins: 30000, gems: 5 } },
     { id: 'g50', lvl: 12, after: 'g49', text: 'Collect 28 animals in your Album', chk: s => s.album.length >= 28, prog: s => [s.album.length, 28], r: { coins: 80000, gems: 8 } },
-    { id: 'g30', lvl: 26 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
+    { id: 'g30', lvl: 25 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g46a', lvl: 18, after: 'g16', text: 'Own 32 plots', chk: s => s.chunks.length >= 32, prog: s => [s.chunks.length, 32], r: { coins: 50000, gems: 4 } },
     { id: 'g46c', lvl: 18, after: 'g46a', text: 'Own 34 plots', chk: s => s.chunks.length >= 34, prog: s => [s.chunks.length, 34], r: { coins: 30000, gems: 3 } }, // c58 Loop #2: in-between steps
