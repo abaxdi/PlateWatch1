@@ -122,6 +122,7 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
+    if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (!n) return toast('Nests busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
     if (d.sound) { Z.sfx.set(!Z.sfx.on); return menu(); }
     if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
     if (d.wild) return wildPanel();
@@ -247,7 +248,7 @@
       <h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
       <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
-      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas></span>`).join('')}</div>
+      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} <small>${Z.count(s, k) >= 2 ? rareOdds(k) : Z.count(s, k) ? "need a pair" : "not built"}</small></button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
       <p class="hint">✨ Rare colour · +50% coins</p>
       ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);

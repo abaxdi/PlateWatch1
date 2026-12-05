@@ -6,7 +6,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c61 Econ #2) Coin projects pay .30 XP/coin from L24
 - [med/S] (c61 Art #2) One pill next to the animal (not the pen corner)
 - [med/S] (c61 Art #3) Build moment: squash-in + dust ring; one merged "Built! +N XP" float with outline
-- [high/S] (c61 Advocate #2) Album: missing rares show name + "sure in N"; tap opens the Nursery with that pair
+- DONE c62 Album: missing rares show name + "sure in N"; tap opens the Nursery with that pair
 - [med/S] (c61 Advocate #3) Each found rare unlocks a "Rare plinth" decor
 - [med/S] (c61 Advocate #1) Below zoom .7: a small ×4 dot for full families
 - [high/M] (c61 Style #3) Coast: shallow-water ring, grass lip, lapping foam band
@@ -36,7 +36,7 @@ Format: [impact/effort] item — source/evidence
 - [med/M] (c52 Loop #2) Late goal trophies: halve late coin rewards, add a unique gold decor per big goal
 - [med/S] (c52 Loop #3) Daily "Spotlight" species: first collect ×3, double pity that day; HUD chip; no streaks
 - [med/S] (c52 Art #2) One combined pill anchored to the animal, sorted with it
-- [med/S] (c52 Advocate #2) Nursery picker: missing rares first, pity meter "sure in N"
+- PART c62 (Album targets) Nursery picker: missing rares first, pity meter "sure in N"
 - [med/S] (c52 Advocate #3) Rainbow max 1; "Lucky nest · 20 gems" once per species missing its rare
 - PART c53 (ink under water done; body shading left) Sea animals: shaded bodies, ink below the waterline at low alpha, less ghostly
 - PART c54 (flowers + palm inked; baked silhouette for all decor left) One outline system

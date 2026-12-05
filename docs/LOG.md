@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 62 — 2026-12-05 — the Album shows what to hunt
+- Advocate #2 (c61): missing rare colours in the Album now show their name and odds ("Pink Hippo · sure in 4", "1 in 12",
+  "need a pair", "not built") instead of a blank black chip. Tapping one opens a free or ready nest with that pair picked;
+  if every nest is busy it says "Nests busy · free in 31m".
+- Result: 18/18, no errors; metrics as c61 (rares 25, unspent 1.24M, fps .4 58, fps_z1 32). Slop 22/68/44.
+
 ## Cycle 61 — 2026-12-05 — council + fixes: scenery capped and removable, ★8/★9 reachable, fresh goals visible, species size order
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c58 6.25).
 - Built:
