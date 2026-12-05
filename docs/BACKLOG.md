@@ -2,6 +2,16 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c55 perf) fps_z1 drifted 44 (c43) → 34–38; layer test: "no decor + props" +16 fps, single decor types ±3: profile props/decor per frame, cache more
+- [med/S] (c55 Econ #2) ★6+ adds +.5 each (not +.25); star XP .15/coin from ★6
+- [med/S] (c55 Loop #3) From L18 fill the job slot with a Nursery job while a nest is free and work remains
+- [med/S] (c55 Art #1) Idle beats: every 4–7 s one on-screen animal hops, turns, ♥ float
+- [med/M] (c55 Art #2) Planters as iso boxes joining neighbours (hedge rows)
+- [med/S] (c55 Art #3 / c45 FTUE #3) Coin bubble above the sprite top (cache sprite top per hab)
+- [med/S] (c55 Advocate #3) Job XP shown as share of level, not "+360k XP"
+- [med/S] (c55 FTUE #1) Phone: show the first affordable goal on top
+- [med/S] (c55 Slop #2/#3) Rare-chance wording one way; wild projects one verb ("Fund"), toast not repeating the row
+- [med/S] (c55 Style #2) Construction plot: inked props instead of ⚠ triangles
 - [high/S] (c52 Econ #1 b) Report-only 21-day metrics: no_progress_d15_21_pct, peak_coins_d15_21
 - [med/S] (c52 Econ #3) Late land price max(curve, .05 × daily income) once every species is owned
 - [med/M] (c52 Loop #2) Late goal trophies: halve late coin rewards, add a unique gold decor per big goal
@@ -14,7 +24,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c52 Slop #3) "·" format in the crossbreed panel; Sell · price everywhere; dead branches out
 - [med/S] (c52 FTUE #2) Phone toasts above the open sheet, never over the goal cards
 - [low/S] (c52 FTUE #3) Off-screen expand sign → small edge chip
-- [watch] (c52) rares 23 → 18, nest 3 later (300h): check next run
+- DONE c55 (rares 27, nest 3 222h) watch: rares 23 → 18
 - PART c51 (★8/★9/nest 4/Next done; Golden Elephant ×6 left) L25–28 unlocks from existing systems: ★8 at L25, 4th nest at L26 (12M), ★9 at L27, Golden Elephant max 6 at L28; "Next: X at Lv N"
 - PART c50 (×.85; ×.72 gave L26) Late-species star discount so whale/okapi/walrus/snow leopard get starred
 - [med/S] (c49 Loop #2) Fund chain 1/3/6/10; first small project per level at half price

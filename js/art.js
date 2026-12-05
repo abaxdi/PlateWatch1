@@ -430,7 +430,7 @@
       const lg = c.createRadialGradient(x + W / 2, y + H / 2, 0, x + W / 2, y + H / 2, Math.max(W, H) * .55);
       lg.addColorStop(0, deep ? '#2a7fb5' : '#3aa6d6'); lg.addColorStop(1, '#7fdcf0'); c.fillStyle = lg; c.fillRect(x, y, W, H);
       for (let i = 0; i < w * h * 1.5; i++) { const px = x + rnd() * W, py = y + rnd() * H; ellNo(c, px, py, T * .16, T * .05, 'rgba(255,255,255,.16)'); } // caustics
-      for (let i = 0; i < 2; i++) { const px = x + W * (.25 + rnd() * .5), py = y + H * (i ? .78 : .22); ellNo(c, px, py, W * .2, H * .09, 'rgba(240,215,150,.55)'); } /* c47: sandy floor patches */
+      for (let i = 0; i < 2; i++) { const px = x + W * (.25 + rnd() * .5), py = y + H * (i ? .78 : .22); ellNo(c, px, py, W * .2, H * .09, 'rgba(255,248,220,.28)'); } /* c47: sandy floor patches; c55 Style #1: pale, so the water stays clean blue */
       for (let i = 0; i < 2; i++) { const px = x + W * (i ? .78 : .2), py = y + H * (.4 + rnd() * .3), r = T * (.1 + rnd() * .06); ell(c, px, py, r, r * .75, '#8f9aa3'); ellNo(c, px - r * .25, py - r * .25, r * .45, r * .3, '#b8c2ca'); } /* rocks on the floor */
       const n = 3 + Math.floor(rnd() * 3);
       for (let i = 0; i < n; i++) { const side = i % 4, f = .15 + rnd() * .7, px = side < 2 ? x + W * f : x + (side === 2 ? W * .14 : W * .86), py = side < 2 ? y + (side ? H * .86 : H * .14) : y + H * f;
@@ -509,7 +509,7 @@
   };
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
-  const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue']);
+  const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);

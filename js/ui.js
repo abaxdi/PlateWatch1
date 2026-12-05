@@ -260,7 +260,7 @@
     if (!$('#sheet').hidden || R.placing) return; // shown when the current sheet closes / placement ends
     const d = pendingLvl; pendingLvl = null;
     open(`<div class="levelup"><h2>Level up!</h2><div class="num">${d.lvl}</div><p>+${d.gems} gem${d.gems > 1 ? 's' : ''}</p>
-      ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(', ')}</b></p>` : ''}${(n => n ? `<p class="hint">Next: ${esc(n.name)} at Lv ${n.lvl}</p>` : '')(Z.nextUnlock())}
+      ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(', ')}</b></p>` : ''}${(n => n ? `<p class="hint">Next: ${esc(n.name)} at level ${n.lvl}</p>` : '')(Z.nextUnlock())}
       <div class="row" style="justify-content:center"><button class="act" data-go-shop="${Z.SPECIES.some(p => p.lvl === d.lvl && p.zone === 'ocean') ? 'ocean' : 'land'}">Open shop</button><button class="ghost" data-close>Keep playing</button></div></div>`);
   }
   let pointerInSheet = false;
@@ -333,7 +333,7 @@
     const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
     const room = sp && Z.S.habs.find(h => h.sp === sp.id && h.n < Z.habCap(h));
     const own = sp && (/\bstar/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);
-    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } habPanel(own); const b = $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); }
+    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } habPanel(own); const b = (/family/.test(txt) && $('#sheetBody [data-add]:not([disabled])')) || $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); }
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) { bsel = []; nursery(n); } else shop('build'); }

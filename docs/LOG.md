@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 55 — 2026-12-05 — council + fixes: rare job pays at once, nests in rising order, family goals, visible pen glow
+- Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c52 6.00).
+- Built:
+  - QA #1: startBreed checks goals, so the rare-hunt job pays when the 2nd pair starts (it waited for another action).
+  - QA #3 / Econ #3: nest prices rise in order: 1.5M (L14), 3M (L20), 4M (L23, was L26). Nest 3 at 300 → 222h, nest 4 at 240h.
+  - QA #2: the selected-pen glow is drawn over the scene with a slower pulse (3 rad/s), stroke 4 (it was hidden behind the
+    fence and the animal). Art Style #3 (part): a selected animal keeps its baked bold sprite (only a hop draws live).
+  - Econ #1 (a): late star goals reachable: 2 habitats at ★7, one at ★8, one at ★9.
+  - Loop #1: "Grow your <Species> family to ×4" for 11 late species (rhino … whale), coins = half the species price + 3 gems;
+    goal taps pulse "Add". Loop #2: "Fund your first wild project" has a saving bar; the fund job opens from L21 regardless.
+  - Slop: "Grow your island to N plots" → "Own N plots"; level-up "Next: X at level N".
+  - Art Style #1 (part): tank floor patches pale (.28) so the water stays blue. Perf: palms and lamps are baked decor.
+- Not done: Art #1 idle beats, Art #2 tiled planters, bubble above sprite, phone goal/toast items, Slop rare/fund wording.
+- Result: 18/18, no errors. Rares 18 → 27; no-progress 32 → 28%; g39 252 → 216h; unspent 1.40 → 1.41M; whale 159 → 156h;
+  L25; toasts 3.3 → 4.0 (family goals); fps .4 59, fps_z1 39 → 36 (warm 34–38 here; watch, floor 30). Slop 22/68/44.
+
 ## Cycle 54 — 2026-12-05 — flower beds become planters; palms inked
 - Style #2/#3 (part): the Flower Bed is a raised wooden planter (outlined wall, soil, green bed) with outlined flower heads in
   one colour scheme per variant (pink/white, yellow/orange, purple/blue). Palm trunks get an ink pass and 3 ring marks.
