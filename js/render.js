@@ -237,10 +237,13 @@
         if (hash(gx * 13, gy * 7) < .12) { const fx = x * T + T * .3 + hash(gx, gy * 3) * T * .4, fy = y * T + T * .3 + hash(gx * 5, gy) * T * .4; for (let j = 0; j < 3; j++) { g.fillStyle = j === 1 ? '#ffd23f' : '#ffffff'; g.beginPath(); g.arc(fx + j * 5, fy + (j % 2) * 4, 2.4, 0, 7); g.fill(); } }
       }
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') {
-        const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y; g.fillStyle = '#b9a47c'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); // grout
-        [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]].forEach(([a, b], i) => { const w = T / 2 - 5, hv = hash(gx * 4 + i, gy * 3 + i);
-          g.fillStyle = hv < .33 ? '#e9dcbc' : hv < .66 ? '#e1d1ab' : '#f0e6cc'; g.fillRect(X + a, Y + b, w, w); // stones in three tones
-          g.fillStyle = '#fff6e0'; g.fillRect(X + a, Y + b, w, 1.5); g.fillRect(X + a, Y + b, 1.5, w); g.fillStyle = '#c9b68e'; g.fillRect(X + a, Y + b + w - 1.5, w, 1.5); g.fillRect(X + a + w - 1.5, Y + b, 1.5, w); });
+        const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y, h = T / 2, lay = hash(gx * 9 + 5, gy * 7 + 2); g.fillStyle = '#b39a70'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); // grout
+        /* c79 Style (c73 #3): three stone layouts and warmer tones so long walks don't read as a grid */
+        const st = lay < .45 ? [[0, 0, h, h], [h, 0, h, h], [0, h, h, h], [h, h, h, h]] : lay < .75 ? [[0, 0, T, h], [0, h, h * 1.3, h], [h * 1.3, h, T - h * 1.3, h]] : [[0, 0, T * .62, T * .62], [T * .62, 0, T * .38, T * .38], [T * .62, T * .38, T * .38, T * .62], [0, T * .62, T * .62, T * .38]];
+        st.forEach(([a, b, sw, sh], i) => { const hv = hash(gx * 4 + i, gy * 3 + i), w = sw - 5, v = sh - 5, ax = X + a + 2.5, by = Y + b + 2.5;
+          g.fillStyle = hv < .33 ? '#ecd8ae' : hv < .66 ? '#e2c99b' : '#f3e4c3'; g.fillRect(ax, by, w, v); // stones in three warm tones
+          g.fillStyle = '#fff4dc'; g.fillRect(ax, by, w, 1.5); g.fillRect(ax, by, 1.5, v); g.fillStyle = '#c4a978'; g.fillRect(ax, by + v - 1.5, w, 1.5); g.fillRect(ax + w - 1.5, by, 1.5, v);
+          if (hv > .86) { g.fillStyle = 'rgba(150,120,80,.35)'; g.beginPath(); g.arc(ax + w * .6, by + v * .45, 1.6, 0, 7); g.arc(ax + w * .35, by + v * .7, 1.1, 0, 7); g.fill(); } }); // the odd speckled stone
       }
       if (TM) { // natural fill on unused owned land (c31: late zoos were bare lawn); low props only, cleared when something is built there
         g.save(); g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);
