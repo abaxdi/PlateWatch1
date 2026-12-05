@@ -244,9 +244,9 @@
         const spots = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '2') spots.push([x, y, hash(cx * n + x + 11, cy * n + y + 29)]);
         spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
         for (const [x, y, hv] of spots) { const q = P((x + .5) * T, (y + .5) * T), TT = T * (.8 + hv * .3);
-          if (hv < .45) Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0);
+          if (hv < .45) { const mir = (hv * 1e4 | 0) & 1; if (mir) { g.save(); g.translate(q.x, 0); g.scale(-1, 1); g.translate(-q.x, 0); } Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0, (hv * 97 | 0) % 3); if (mir) g.restore(); }
           else if (hv < .75) { for (let j = 0; j < 7; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; g.fillStyle = ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4]; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill(); g.fillStyle = '#5a9e3a'; g.fillRect(fx - .8, fy + 2, 1.6, 4); } }
-          else Z.art.prop(g, 'rock', q.x, q.y, T * .5, 0); }
+          else if (hv < .85) { g.strokeStyle = '#4f8f32'; g.lineWidth = 2; g.lineCap = 'round'; for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(q.x + j * 3, q.y); g.quadraticCurveTo(q.x + j * 5, q.y - 7, q.x + j * 8, q.y - 11 + Math.abs(j) * 2); g.stroke(); } } /* grass tuft */ else Z.art.prop(g, (hv * 1e3 | 0) % 3 ? 'rock' : 'log', q.x, q.y, T * .5, 0); }
         g.restore();
       }
       if (bld) { // builders at work: raw sand with darker patches
@@ -365,7 +365,7 @@
       if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
         for (const [dx, dy] of [[-1.6, .9], [1.7, .6]]) { const bx = sx + dx * T, by = sy + dy * T; c.fillStyle = '#f2b632'; c.beginPath(); c.moveTo(bx, by - 30); c.lineTo(bx + 13, by); c.lineTo(bx - 13, by); c.closePath(); c.fill(); c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5a3a1a'; c.fillRect(bx - 1.5, by - 22, 3, 11); c.fillRect(bx - 1.5, by - 8, 3, 3); } } // builders' warning cones
     }
-    const items = [];
+    const items = [], ovl = []; /* c39: badges and star strips draw after every pen, never under a neighbour */
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
       if (!oc) items.push({ y: pc.top.y, f: () => fenceCached(o, 'back') });
@@ -376,14 +376,14 @@
         items.push({ y: Math.max(a.y, b.y) + 1, f: oc ? () => fenceEdge(a, b, 1, 'rail') : () => fenceCached(o, 'front', xr) });
       }
       const ocf = oc && 'front';
-      items.push({ y: pc.bottom.y + 1, f: () => {
-        const st = o.o.stars || 0, cnt = o.o.n || 1;
-        if (cnt > 1) { const bx2 = pc.bottom.x + (st ? st * 6.5 + 22 : 0), by2 = pc.bottom.y + 10; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.beginPath(); c.arc(bx2, by2, 11, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold 12px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('×' + cnt, bx2, by2 + 1); } // how many animals live here
+      ovl.push(() => {
+        const st = o.o.stars || 0, cnt = o.o.n || 1, kz = Math.max(1, 1 / R.cam.z);
+        if (cnt > 1 && R.cam.z >= .5) { const bx2 = pc.bottom.x + (st ? st * 6.5 + 10 : 0) + 12 * kz, by2 = pc.bottom.y + 10 - T * .3; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.arc(bx2, by2, 13 * kz, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('×' + cnt, bx2, by2 + 1); } /* how many animals live here; stays readable when zoomed out */
         if (!st) return;
-        const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
+        const bx = pc.bottom.x, by = pc.bottom.y + 10 - T * .3, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
         c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★'.repeat(st), bx, by + 1);
-      } });
+      });
       const prop = Z.art.PROPS[sp.ground];
       if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
       const prop2 = Z.art.PROPS2[sp.ground];
@@ -391,9 +391,9 @@
       for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
-        const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
+        const nn = 1, cnt = o.o.n || 1, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
-        const sz = nn === 1 ? (oc ? Math.min(1.9, isoW * .28 / half) : Math.min(1.9, isoW * .24 / half, 1.45 * Math.max(.7, sp.art.real || 1)))  /* land: species size, not pen width, decides scale (c34) */ : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half); // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
+        const sz = (1 + .04 * (cnt - 1)) * (nn === 1 ? (oc ? Math.min(1.9, isoW * .28 / half) : Math.min(1.9, isoW * .24 / half, 1.45 * Math.max(.7, sp.art.real || 1)))  /* land: species size, not pen width, decides scale (c34) */ : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half)); /* c39: one size whatever the count, a fuller habitat a touch bigger */ // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
         const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : T * .25, my = cols > 1 ? ch * wf : T * .25; // a single big animal shifts a little, it does not roam
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
@@ -431,7 +431,7 @@
       else if (PL.decor) { const d = Z.DC[PL.decor], TT = T * DS; Z.art.decor(c, PL.decor, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t); }
       else if (PL.build) { const TT = T * DS; Z.art.building(c, PL.build, q.x - TT, q.y - TT * 1.6, TT, t); }
       c.globalAlpha = 1; } }); }
-    items.sort((a, b) => a.y - b.y).forEach(i => i.f());
+    items.sort((a, b) => a.y - b.y).forEach(i => i.f()); ovl.forEach(f => f());
     // bubbles and timers on top
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], b = R.bubble(o.o);

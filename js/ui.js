@@ -50,7 +50,7 @@
     if (!toast.busy) toastNext(); else if (shown && now - shown.at > 700) { clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 500); } // something waits: cut the visible one short
   }
   function toastNext() {
-    clearTimeout(toast.tm); const q = toast.q, now = performance.now(); while (q.length && now - q[0].at > (q.length > 1 ? 2500 : 5000)) q.shift(); /* stale toasts are dropped, even the last: no old goal toasts later (c29) */
+    clearTimeout(toast.tm); const q = toast.q, now = performance.now(); while (q.length && now - q[0].at > (q.length > 1 ? 2500 : 5000)) q.shift(); if (q.length > 2) { const goals = q.filter(x => x.msg.startsWith('✓ ')).length, bad = q.filter(x => x.cls === 'bad'), last = q[q.length - 1]; q.length = 0; q.push(...bad); if (goals > 1) q.push({ msg: '✓ ' + goals + ' goals done', cls: 'good', at: now }); else if (!bad.includes(last)) q.push(last); } /* c39 Slop: a catch-up burst shows a summary, not the oldest toast */ /* stale toasts are dropped, even the last: no old goal toasts later (c29) */
     const t = q.shift(); const box = $('#toasts'); box.textContent = ''; if (!t) { toast.busy = false; toast.cur = null; return; } toast.busy = true; t.at = now; toast.cur = t;
     const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
     toast.tm = setTimeout(toastNext, q.length ? 1500 : 2600);
@@ -81,11 +81,12 @@
     let cards = '';
     const inv = Object.entries(s.inv).filter(([, n]) => n > 0);
     if (inv.length && (shopTab === 'land' || shopTab === 'ocean')) {
-      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ×${n}</div>${Z.noRoom(id) ? `<button class="go" data-release-inv="${id}">Release · +${fmt(Z.releaseValue(id))}</button>` : `<button class="go" data-place-inv="${id}">Build habitat · ${fmt(Z.penFee(id))}</button>`}</div>`).join('');
+      cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ×${n}</div>${(h => h ? `<button class="go" data-add="${h.id}" data-free="1">Move in</button>` : '')(s.habs.find(h => h.sp === id && h.n < Z.habCap(h))) || (Z.noRoom(id) || Z.pensOf(s, id) >= Z.MAX_PENS ? `<button class="go" data-release-inv="${id}">Release · +${fmt(Z.releaseValue(id))}</button>` : `<button class="go" data-place-inv="${id}">Build habitat · ${fmt(Z.penFee(id))}</button>`)}</div>`).join('');
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
       const list = Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).sort((a, b) => (Z.pensOf(s, a.id) >= Z.MAX_PENS) - (Z.pensOf(s, b.id) >= Z.MAX_PENS) || a.lvl - b.lvl || a.cost - b.cost) /* built ones go last */, nextL = (list.find(p => p.lvl > s.lvl) || {}).lvl, later = list.filter(p => p.lvl > nextL).length; // locked: only the next level's animals are shown (c29 Slop)
-      cards += list.filter(p => !(p.lvl > nextL)).map(p => {
+      const built = list.filter(p => Z.pensOf(s, p.id) >= Z.MAX_PENS).length; /* c39 Slop: built species leave the shop (one each); one card points to the Album */
+      cards += list.filter(p => !(p.lvl > nextL) && Z.pensOf(s, p.id) < Z.MAX_PENS).map(p => {
         const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
@@ -94,6 +95,7 @@
           ${lock ? '' : `<button class="act" data-buy-sp="${p.id}" ${poor || maxed ? 'disabled' : ''}>${maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
       }).join('');
       if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
+      if (built) cards += `<div class="card more" data-menu="1"><b>${built} built</b><div class="meta">in your Album</div></div>`;
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length) cards += hy.map(p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? 'Crossbreed ' + esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : 'Nursery secret · ' + esc(h.hint)}</div></div>`; }).join('');
     }
@@ -111,7 +113,7 @@
     shopOpen = true;
   }
   $('#sheetBody').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const b = e.target.closest('button, .card[data-menu]'); if (!b || b.disabled) return;
     const d = b.dataset;
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
@@ -157,7 +159,7 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; return; } } // keep placing decor
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
@@ -173,14 +175,14 @@
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
-      <div class="stat"><span>×<b>${h.n}</b>/4</span><span>+<b>${fmt(per)}</b> / ${dur(p.cyc)} · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
+      <div class="stat"><span>×<b>${h.n}</b>/${cap}</span><span>+<b>${fmt(per)}</b> · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : Z.RARE[h.sp] && Z.S.builds.some(b => b.t === 'nursery') ? `<p class="hint">Rare in ≤${Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0))} Nursery babies</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <div class="row">
-        ${h.n >= Z.BUY_MAX && h.n < 4 ? '<small class="hint">3rd & 4th from the Nursery</small>' : ''}
+        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare within ' + Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? '3rd & 4th from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${fmt(Z.animalCost(h.sp))}</button>` : ''}
-        <button class="act" data-upgrade="${h.id}" ${maxed || uc > Z.S.coins ? 'disabled' : ''}>${maxed ? '★'.repeat(Math.min(7, Z.maxStars(h))) : '★ +25% · ' + fmt(uc)}</button>
+        ${maxed ? '' : `<button class="act" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${fmt(uc)}</button>`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>

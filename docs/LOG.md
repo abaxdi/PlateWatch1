@@ -5,6 +5,28 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 39 — 2026-12-05 — council + fixes: one size per animal, badges on top, Move in, quieter shop/panel/toasts
+- Council: Econ 6 · Loop 6 · Art 6 · FTUE 7 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c34 6.00).
+- Built (all S, bugs and art first):
+  - Art #1: the one drawn animal keeps its single-animal size and pen-centre spot at every count (it shrank about 40% and slid
+    to the back at ×2–4); a full habitat is drawn 4% bigger per animal.
+  - Art #2 / QA #2: the ×N badge and star strip draw after every pen (never under a neighbour), are lifted onto the pen floor,
+    keep at least 13 px on screen, and are hidden below zoom .5.
+  - QA #1: a stored Nursery baby whose species has a habitat with room gets "Move in" (before, the only button always failed).
+  - QA #3: capped decor no longer re-opens placement after the cap.
+  - Slop #1: a burst of toasts after a catch-up collapses to "✓ N goals done" (plus any errors) instead of a level-1 goal toast.
+  - Slop #2: built species leave the shop; one "N built · in your Album" card opens the menu.
+  - Slop #3: the panel drops the repeated cycle ("+6 / 30s · 30s" → "+6 · 30s"), hides the star button once maxed, merges
+    the two Nursery hints, and uses the cap instead of a hard-coded 4.
+  - Art #3: wild-land fill uses the 3 bush variants with mirroring, grass tufts and some logs (it was one bush and one rock).
+- Result: 18/18, no errors; metrics as c38 (L5 18 min, L10 24h, whale 168h, final L24, rares 10, unspent 1.62M);
+  fps .4 56, fps_z1 cold 37 → 31 (warm z1 unchanged at 47 in c38; re-check next run). Slop meters as before (they read the
+  first-minute shop and panel).
+- Queued from the council: 2nd/3rd nest (Econ #1), late price multiplier (Econ #2), late land price and fund milestones
+  (Econ #3), L25+ decor unlocks (Loop #1), nest queue (Loop #2), rare-chain rewards that never drop (Loop #3 / Advocate #1),
+  sea animals half under water (Style #1), one water material (Style #2), raised flower planters and an inked palm (Style #3),
+  goal rewards that read as rewards (FTUE #1), merging duplicate habitats on load (QA extra), snow leopard rosettes.
+
 ## Cycle 38 — 2026-12-05 — bot: a pair of each hybrid, then rare rolls
 - Finding: the bot sent the nursery to hybrids first every time, even with several already owned, so rare rolls rarely got a turn.
   Now it stops at 2 of each hybrid (a breeding pair).
