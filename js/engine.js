@@ -166,7 +166,7 @@
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.habCap = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
   Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
-  Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + 1)); // top animals' stars grow slower so they stay reachable
+  Z.upgradeCost = h => Math.round(Z.habCost(h.sp) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + (Z.ECON.starOff ?? 1))); // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
