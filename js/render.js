@@ -296,7 +296,7 @@
         if (!own.has(cx + ',' + (cy + 1))) edges.push([P(cx * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, (cy + 1) * n * T), '#a8743f', '#6e4a2a']);
         if (!own.has((cx + 1) + ',' + cy)) edges.push([P((cx + 1) * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, cy * n * T), '#8f6236', '#5c3e22']); }
       R.foam = () => { // c63 Style #3: a shallow-water ring and a lapping foam band (no bead row)
-      for (const [a, b] of edges) { c.fillStyle = 'rgba(140,225,235,.32)'; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.lineTo(b.x, b.y + D + T * .7); c.lineTo(a.x, a.y + D + T * .7); c.closePath(); c.fill(); }
+      /* c98 Style #2 (c97): the hard shallow band is gone; the baked depth canvas gives soft shallows */
       c.lineCap = 'round'; c.lineJoin = 'round';
       if (R.cam.z < .6) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 4); c.lineTo(b.x, b.y + D + 4); } c.stroke(); return; } // zoomed out: one line
       for (const [w, al, off, sp] of [[5, .85, 4, 1.2], [2.5, .45, T * .28, .9]]) { c.strokeStyle = 'rgba(255,255,255,' + al + ')'; c.lineWidth = w; c.beginPath();
@@ -331,16 +331,16 @@
         for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) U[y * w + x] = Z.unlocked(x - M, y - M) || Z.chunkOf(x - M, y - M) === bk ? 1 : 0;
         const ok = (x, y) => x >= 0 && y >= 0 && x < w && y < h && U[y * w + x];
         for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let d = 6; if (U[y * w + x]) d = 0; else for (let r = 1; r <= 5 && d === 6; r++) for (let i = -r; i <= r; i++) if (ok(x + i, y - r) || ok(x + i, y + r) || ok(x - r, y + i) || ok(x + r, y + i)) { d = r; break; }
-          const o = (y * w + x) * 4, sh = d <= 1, deep = Math.min(1, Math.max(0, (d - 2) / 4)); if (sh) { im.data[o] = 120; im.data[o + 1] = 226; im.data[o + 2] = 224; im.data[o + 3] = 60; } else { im.data[o] = 16; im.data[o + 1] = 60; im.data[o + 2] = 120; im.data[o + 3] = Math.round(deep * 56); } }
+          const o = (y * w + x) * 4, sh = d <= 2, deep = Math.min(1, Math.max(0, (d - 3) / 3)); if (sh) { im.data[o] = 120; im.data[o + 1] = 226; im.data[o + 2] = 224; im.data[o + 3] = d <= 1 ? 120 : 50; /* c98: stronger shallows */ } else { im.data[o] = 16; im.data[o + 1] = 60; im.data[o + 2] = 120; im.data[o + 3] = Math.round(deep * 56); } }
         g.putImageData(im, 0, 0); R.depthM = M; }
-      const z = R.cam.z, M = R.depthM; c.save(); c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, -dpr * z * R.cam.x, -dpr * z * R.cam.y); c.imageSmoothingEnabled = true; c.drawImage(R.depthCv, -M * T, -M * T, R.depthCv.width * T, R.depthCv.height * T); c.restore(); }
+      const z = R.cam.z, M = R.depthM; c.save(); c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, -dpr * z * R.cam.x, dpr * z * (T * .45 - R.cam.y)); /* c98: at sea level, below the cliff */ c.imageSmoothingEnabled = true; c.drawImage(R.depthCv, -M * T, -M * T, R.depthCv.width * T, R.depthCv.height * T); c.restore(); }
           upright();
       for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
         c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
         c.fillStyle = '#f2dca0'; c.beginPath(); c.moveTo(a.x, a.y + 5); c.lineTo(b.x, b.y + 5); c.lineTo(b.x, b.y + 11); c.lineTo(a.x, a.y + 11); c.fill(); // sand
         c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.45, .72]) { c.moveTo(a.x, a.y + D * f + 4); c.lineTo(b.x, b.y + D * f + 4); } c.stroke(); // earth strata
         c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.stroke(); }
-      c.fillStyle = 'rgba(95,212,230,.28)'; for (const [a, b] of edges) { c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.lineTo(b.x, b.y + D + 14); c.lineTo(a.x, a.y + D + 14); c.fill(); } // shallows
+      // c98: no hard shallows band (baked depth)
           ground();
     upright();
     for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved);
@@ -451,7 +451,7 @@
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * .45); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); c.restore(); } });
+        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * .45); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ c.fillStyle = 'rgba(8,48,90,.22)'; c.beginPath(); c.ellipse(ax, ay + sizeA * .35, sizeA * (sp.art.t === 'whale' ? 1.3 : .95), sizeA * .2, 0, 0, 7); c.fill(); /* c98 Style #1: a soft water shadow under the swimmer */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); c.restore(); } });
       }
     }
 

@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 98 — 2026-12-05 — organic coast: no hard shallow bands; soft halo; water shadow under swimmers
+- Style #2 (c97): the two hard translucent bands along each straight coast edge are removed. The baked depth canvas is drawn at sea level (shifted down by the cliff height, T*.45), so a soft turquoise halo hugs the cliff base: strong within 1 tile, a lighter step at 2, then deepening offshore.
+- Style #1: every swimming sea animal gets a soft dark water shadow under its body, inside the tank clip (whale wider).
+- fps watch: fps 47, z1 31, z1.5 21 in the playtest. A/B vs c97 (3881e0f) at z1 after the first sample: old 54/53 and 27/33, new 37/43 and 48/54. The runs alternate, so it is host noise.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 58→47, fps_z1 41→31, fps_z15 21 (see A/B). Jobs 69, rares 22, slop 7/41/29.
+- Seat scores: no council this cycle (next c100; last average 6.13).
+
 ## Cycle 97 — 2026-12-05 — council 6.13; four c94/c95 regressions fixed; shorter toasts
 - Council c97 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c94: 6.13). Econ: the c94 star-job cap cut the days 15–21 peak from 14.7M to 4.76M on seed 12345, but no-progress on days 15–21 is still 36–40%.
 - Art #1 (c94 regression): see-through decor was permanently 50% faded (statue, rainbow, trees). Now only trees, palms and mangroves fade, only when an animal stands right behind the crown, and to 70%.

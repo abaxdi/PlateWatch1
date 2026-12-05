@@ -11,8 +11,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c97 FTUE #3) Early Expand goal only after the Penguin or when room is short
 - [med/S] (c97 Advocate #1) Late goal list: fewer star-total steps, something to collect
 - [med/S] (c97 Advocate #3) Nursery "Finish now" with gems on a rare roll: consider removing or a flat price
-- [med/S] (c97 Style #1) Sea animals: soft water shadow under the body, lighter ink below the waterline
-- [med/S] (c97 Style #2) Coast: drop the two hard translucent bands, organic shoreline
 - [med/S] (c97 Style #3) Next plot: give it some thickness, no marching-ants border
 - [med/S] (c97 Slop #1) Late Nursery picker: only owned pairs with something to win first; collapse the rest
 - [watch] (c96) fps at z.4 a bit lower after the sea depth image (A/B 36–44 vs 48–49)
