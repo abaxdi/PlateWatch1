@@ -84,14 +84,16 @@
       cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ×${n}</div>${Z.noRoom(id) ? `<button class="go" data-release-inv="${id}">Release · +${fmt(Z.releaseValue(id))}</button>` : `<button class="go" data-place-inv="${id}">Build habitat · ${fmt(Z.penFee(id))}</button>`}</div>`).join('');
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
-      cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).sort((a, b) => a.lvl - b.lvl || a.cost - b.cost).map(p => {
+      const list = Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).sort((a, b) => a.lvl - b.lvl || a.cost - b.cost), nextL = (list.find(p => p.lvl > s.lvl) || {}).lvl, later = list.filter(p => p.lvl > nextL).length; // locked: only the next level's animals are shown (c29 Slop)
+      cards += list.filter(p => !(p.lvl > nextL)).map(p => {
         const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
-          <div class="meta">${fmt(p.inc)} coins every ${dur(p.cyc)}<br>${p.w}×${p.h} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
+          <div class="meta">${fmt(p.inc)} / ${dur(p.cyc)} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
           <div class="price">${coinIc}${fmt(cost)}</div>
-          <button class="act" data-buy-sp="${p.id}" ${lock || poor || maxed ? 'disabled' : ''}>${lock ? 'Locked' : maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
+          ${lock ? '' : `<button class="act" data-buy-sp="${p.id}" ${poor || maxed ? 'disabled' : ''}>${maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
       }).join('');
+      if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length) cards += hy.map(p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">Crossbreed ${esc(Z.SP[h.a].name)} + ${esc(Z.SP[h.b].name)}</div></div>`; }).join('');
     }
