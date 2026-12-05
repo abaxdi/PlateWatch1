@@ -120,6 +120,24 @@
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 
+  // gorilla: hunched knuckle-walker, broad shoulders, silver saddle, dark face with a heavy brow
+  A.d_ape = (c, a, u, t, mv) => {
+    const sw = mv ? Math.sin(t * 10) * u * .07 : 0, br = Math.sin(t * 2) * u * .015, face = a.face || '#55504b', far = A.shade(a.b, -.18);
+    shadow(c, u * .95, u * .26);
+    rr(c, -u * .62 - sw, -u * .62, u * .3, u * .62, u * .12, far); // far leg
+    rr(c, u * .42 + sw, -u * 1.02, u * .26, u * 1.02, u * .12, far); // far arm
+    ell(c, -u * .1, -u * .9 + br, u * .78, u * .58, a.b, -.22); // body
+    ellNo(c, -u * .28, -u * 1.12 + br, u * .42, u * .17, a.l, -.25); // silver saddle
+    rr(c, -u * .42 + sw, -u * .58, u * .32, u * .58, u * .12, a.b); // near leg
+    rr(c, u * .22 - sw, -u * 1.0, u * .32, u * 1.0, u * .14, a.b); // near arm
+    ell(c, u * .38 - sw, -u * .05, u * .2, u * .09, face); // knuckles
+    ell(c, u * .68, -u * 1.36 + br, u * .36, u * .34, a.b); // head
+    ell(c, u * .84, -u * 1.28 + br, u * .24, u * .22, face); // face
+    rr(c, u * .62, -u * 1.5 + br, u * .42, u * .1, u * .05, A.shade(face, -.2)); // brow ridge
+    eye(c, u * .86, -u * 1.36 + br, u * .055);
+    ellNo(c, u * .98, -u * 1.22 + br, u * .035, u * .025, '#1c1612'); ellNo(c, u * .9, -u * 1.22 + br, u * .035, u * .025, '#1c1612'); // nostrils
+    ellNo(c, u * .52, -u * 1.62 + br, u * .12, u * .07, a.a); // crest
+  };
   A.d_quad = (c, a, u, t, mv) => {
     const step = mv ? Math.sin(t * 10) : 0, bob = mv ? Math.abs(Math.sin(t * 10)) * u * .05 : Math.sin(t * 2) * u * .015;
     const ch = a.chunky ? 1.18 : 1, dk = A.shade(a.b, -.18);

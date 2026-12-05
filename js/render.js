@@ -1,7 +1,7 @@
 /* Wildtide Zoo — world rendering, camera, input. */
 (function (Z) {
   const C = Z.CFG, T = C.tile;
-  const HALF = { quad: 1.15, hopper: .9, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
+  const HALF = { ape: 1.05, quad: 1.15, hopper: .9, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
   const rnd = Math.random.bind(Math); // render's own randomness: never consumes the seeded game/bot RNG (keeps playtests deterministic)
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
   let cv, c, W = 0, H = 0, dpr = 1;
@@ -380,9 +380,9 @@
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = o.o.n, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
-        const sz = Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half); // fits its slot across the diamond, never over the fence
+        const sz = nn === 1 ? Math.min(2.6, isoW * (oc ? .2 : .26) / half) : Math.min(1, isoW * (oc ? .16 : .21) / half, isoW / (Math.max(cols, rows) + 1) * (oc ? .46 : .44) / half); // one animal per habitat: it fills its pen // fits its slot across the diamond, never over the fence
         const sx0 = o.x * T + T * .35 + cw * (col + .5), sy0 = o.y * T + T * .35 + ch * (row + .5);
-        const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : Math.max(0, o.w * T / 2 - T * .7), my = cols > 1 ? ch * wf : Math.max(0, o.h * T / 2 - T * .7);
+        const wf = nn >= 5 ? .12 : .22, mx = cols > 1 ? cw * wf : T * .25, my = cols > 1 ? ch * wf : T * .25; // a single big animal shifts a little, it does not roam
         const ph = t * .25 * sw + seed, bump = R.bump[o.o.id], bk = bump ? (performance.now() - bump) / 350 : 1;
         const hop = bk < 1 ? Math.sin(bk * Math.PI) * T * .22 * (1 - i * .08) : 0;
         let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;

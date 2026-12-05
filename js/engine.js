@@ -39,7 +39,7 @@
   Z.releaseInv = sp => { const s = Z.S; if (!(s.inv[sp] > 0)) return no('None in storage');
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
-  Z.habCost = sp => Math.round(Z.SP[sp].cost * C.habPriceMult);
+  Z.habCost = sp => Math.round(Z.SP[sp].cost * ((Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // the price of a full pen, paid once
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
   Z.penFee = sp => Math.round(Z.SP[sp].cost * (C.habPriceMult - 1));
   Z.isWater = x => x >= C.oceanX;
@@ -164,7 +164,8 @@
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
   Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) : top; }; // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
-  Z.habCap = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
+  Z.habCap = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
+  Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
   Z.upgradeCost = h => Math.round((Z.SP[h.sp].hybrid ? Z.SP[h.sp].cost * 1.5 : Z.habCost(h.sp)) * Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, (h.stars || 0) + 1)); // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
@@ -236,7 +237,7 @@
     const hy = Z.HYBRIDS.find(q => (q.a === a && q.b === b) || (q.a === b && q.b === a));
     return hy ? hy.r : null;
   };
-  Z.breedCost = r => Math.round(Z.SP[r].cost * 0.25);
+  Z.breedCost = r => Math.round(Z.SP[r].cost * (Z.SP[r].herd || 1) * 0.25);
   Z.breedTime = r => Math.round(Math.max(120, Z.SP[r].cyc * 0.6) * (Z.SP[r].hybrid ? 2 : 1));
   Z.canBreed = (a, b) => {
     if (!a || !b) return 'Pick two parents';
@@ -413,6 +414,7 @@
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
         h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;
+        if (h.n > Z.habCap(h)) { const x = h.n - Z.habCap(h), c = Z.SP[h.sp].hybrid ? 0 : Z.SP[h.sp].cost * x; S.coins += c; h.paid = Math.max(0, h.paid - c); h.n = Z.habCap(h); h.rare = Math.min(h.rare, h.n); h.kids = h.kids.slice(-h.n); } // c25: one animal per habitat; extra animals are refunded at full price
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
       S.coins += refund;
