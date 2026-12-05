@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 54 — 2026-12-05 — flower beds become planters; palms inked
+- Style #2/#3 (part): the Flower Bed is a raised wooden planter (outlined wall, soil, green bed) with outlined flower heads in
+  one colour scheme per variant (pink/white, yellow/orange, purple/blue). Palm trunks get an ink pass and 3 ring marks.
+- Result: 18/18, no errors; metrics as c53 (fps .4 59, fps_z1 39). Slop 22/68/44.
+
 ## Cycle 53 — 2026-12-05 — sea animals keep their form under water
 - Style #1 (part): below the waterline a tank animal now keeps a faint ink outline (inked sprite at .5) under the tinted body
   (.55), and the water tint is lighter (.62 → .45), so the lower body reads as a shaded animal under glass, not a pale ghost.
