@@ -122,6 +122,7 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
+    if (d.sound) { Z.sfx.set(!Z.sfx.on); return menu(); }
     if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
     if (d.wild) return wildPanel();
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
@@ -249,7 +250,7 @@
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas></span>`).join('')}</div>
       <p class="hint">✨ Rare colour · +50% coins</p>
       ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
-      <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
+      <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
 
   /* ---------- level-up modal (queued so it is never lost or hidden by the action that caused it) ---------- */
@@ -258,7 +259,7 @@
     if (!pendingLvl || Z.noSave && window.BOT) return;
     if (!$('#sheet').hidden || R.placing) return; // shown when the current sheet closes / placement ends
     const d = pendingLvl; pendingLvl = null;
-    open(`<div class="levelup"><h2>Level up!</h2><div class="num">${d.lvl}</div><p>+${d.gems} gem${d.gems > 1 ? 's' : ''}</p>
+    open(`<div class="levelup"><div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff6b8b', '#4fb3ff', '#6bd66b', '#b084f5'][i % 5]};animation-delay:${(i % 6) * .05}s"></i>`).join('')}</div><h2>Level up!</h2><div class="num">${d.lvl}</div><p>+${d.gems} gem${d.gems > 1 ? 's' : ''}</p>
       ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(', ')}</b></p>` : ''}${(n => n ? `<p class="hint">Next: ${esc(n.name)} at level ${n.lvl}</p>` : '')(Z.nextUnlock())}
       <div class="row" style="justify-content:center"><button class="act" data-go-shop="${Z.SPECIES.some(p => p.lvl === d.lvl && p.zone === 'ocean') ? 'ocean' : 'land'}">Open shop</button><button class="ghost" data-close>Keep playing</button></div></div>`);
   }
@@ -289,6 +290,16 @@
   }
 
   /* ---------- events ---------- */
+  /* ---------- sound (c58 Art #1): tiny WebAudio blips, no files; off in bot runs; Menu toggle ---------- */
+  Z.sfx = (() => { let ac = null, on = !/bot=1/.test(location.search) && localStorage.getItem('wt-sound') !== '0', last = 0, burst = 0;
+    const ctx = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } return ac; };
+    addEventListener('pointerdown', () => { if (on) { const a = ctx(); if (a && a.state === 'suspended') a.resume(); } }, { passive: true });
+    const tone = (f0, f1, dur, type, vol, delay = 0) => { const a = ac; if (!on || !a || a.state !== 'running') return; const t0 = a.currentTime + delay, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + .02); };
+    return { get on() { return on; }, set(v) { on = v; localStorage.setItem('wt-sound', v ? '1' : '0'); if (v) { const a = ctx(); if (a) a.resume(); } },
+      coin() { const n = performance.now(); burst = n - last < 400 ? Math.min(burst + 1, 8) : 0; last = n; const k = Math.pow(2, burst / 12); tone(880 * k, 1320 * k, .08, 'square', .04); },
+      build() { tone(140, 70, .18, 'triangle', .25); }, pop() { tone(520, 1040, .09, 'sine', .16); },
+      level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .16, 'triangle', .14, i * .09)); } }; })();
+  Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor') Z.sfx.build(); else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
     if (t === 'ui:build') { bsel = []; nursery(d); }

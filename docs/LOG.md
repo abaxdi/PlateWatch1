@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 59 — 2026-12-05 — sound and level-up confetti
+- Art #1 (c58): Z.sfx makes tiny WebAudio sounds with oscillators (no files): coin ding (rises a semitone per coin in a quick
+  burst), build/decor thunk, baby/added pop, level-up 4-note arpeggio. It starts on the first tap, is off when ?bot=1, and
+  has a "Sound on/off" toggle in the Menu (localStorage). The level-up modal drops 24 confetti pieces (CSS, hidden with
+  reduced motion).
+- Host note: the container restarted on a slower host; fps_z1 read 27 once. Side by side here, c58 measured 21–31 and this
+  build 29–35, so it is the host, not the change. Re-run: 32.
+- Result: 18/18, no errors; metrics as c58 (rares 26, unspent 1.36M, fps .4 53, fps_z1 32). Slop 22/68/44.
+
 ## Cycle 58 — 2026-12-05 — council + fixes: steady bubble, no thin-ink flicker, goal routes, one rare wording, shark above water
 - Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.25 (c55 6.13).
 - Built:

@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/S] (c58 Art #1) WebAudio sfx (coin ding, build thunk, baby pop, level-up arpeggio) + Sound toggle; level-up confetti
+- DONE c59 WebAudio sfx (coin ding, build thunk, baby pop, level-up arpeggio) + Sound toggle; level-up confetti
 - [high/M] (c58 Loop #1 / c45) Funded projects leave a counted scenery object (mangrove / turtle nest / palm cluster)
 - [high/S] (c58 Econ #1) appealNeed = 6×habs + 3×stars; 2 big late decor (Coral Fountain L20 1.5M, Grand Aviary L24 4M)
 - [med/S] (c58 Econ #3) Late goals pay XP share (.15–.25 of a level)
@@ -251,5 +251,5 @@ Format: [impact/effort] item — source/evidence
 - [med/S] Penguins and ducks (2x2) dominate land: too efficient per tile vs 3x3 animals (penguin 2136 coins/tile/day vs kangaroo 1202) — day-3 screenshot
 - [med/S] Blue whale reads as a shark: tall dorsal fin and pointed head. Needs a tiny fin, rounded head, longer body — final ocean screenshot
 - [med/S] "Baby waiting" toasts stack 3 at once — day-3 screenshot
-- [med/M] No sound — Art & feel
+- DONE c59 No sound — Art & feel
 - [med/M] No tutorial beyond goal list; first-time player may not know to tap the coin bubble — FTUE
