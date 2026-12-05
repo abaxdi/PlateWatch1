@@ -140,4 +140,4 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 @keyframes pillbump { 50% { transform: scale(1.15); } }
 
 /* phones: while a sheet or the place bar is open, toasts sit below the goal cards (c26 FTUE) */
-@media (max-width: 600px) { #sheet:not([hidden]) ~ #toasts, #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } }
+@media (max-width: 600px) { #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } #sheet:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 54px); } } /* sheet open: over the dimmed goal cards, not the sheet tabs */

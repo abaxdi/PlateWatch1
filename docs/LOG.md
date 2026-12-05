@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 32 — 2026-12-05 — short: FTUE fixes from the c29 council
+- Picks: [FTUE #1] "Build a Zebra habitat" needs L5; new goals "Build a Goat habitat" (L2) and "Build a Sheep habitat" (L3)
+  fill the L3 dead zone (minutes 9–13 had no doable goal); [FTUE #2] phone toasts sit over the dimmed goal cards while a sheet
+  is open (they covered the shop tabs); [FTUE #3] star goals pulse the ★ button, a 600 ms guard stops a double tap buying two
+  stars, toast "Bunny ★2 · +25% coins".
+- Result: 18/18. L5 17.6 → 16 min; whale 156h; final L24; no-progress 55%; fps .4 34, fps_z1 32 (no render change since c31's
+  43/38: re-measure next cycle).
+
 ## Cycle 31 — 2026-12-05 — short: natural fill on unused land
 - Pick (c29 Art #2 / Advocate #2): unused owned lawn (not built on, not paved) gets low natural props baked into the ground
   layer — bushes, flower patches, rocks on ~42% of free tiles, chosen by tile hash; they vanish when something is built there.
@@ -19,7 +27,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Result: 18/18. whale 168h; final L24; no-progress 52%; jobs 65; fps .4 44; fps_z1 38; fps_z15 38. Slop: panel 40 → 39 words.
 
 ## Cycle 29 — 2026-12-05 — council + fixes: late goals unstuck, art weight/size, shop text
-- Council: Econ 6 · Loop 5 · Art 6 · FTUE 6 (scored at c26, re-run pending) · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 5.88 (c26 5.63).
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 7 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c26 5.63).
 - Picks:
   1. [Loop #1/#2, Advocate #1] From L18 open goals are sorted by progress (no goal finished after 204h: two stalled long goals
      held both slots); rare steps 12/18/25; every rare within 6 tries once the album is complete.
