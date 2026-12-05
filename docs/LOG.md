@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 51 — 2026-12-05 — late levels unlock something; "Next" on level-up
+- Econ #1 (part): ★8 at L25 and ★9 at L27 for top-tier species, and a 4th nest at L26 (12M). Z.LVL_EXTRA lists these and the
+  earlier extras (Nursery 2/3, ★6/★7), so the level-up modal shows them under "Unlocked". The modal adds one hint line:
+  "Next: <item> at Lv N" (Z.nextUnlock across species, decor, buildings and the extras). Golden Elephant max 6 not done.
+- Result: 18/18, no errors. No-progress 35 → 42% (limit 60; the extra star tier is a new save-up); other metrics as c50
+  (L25 at 297h, unspent 1.29M, rares 23, jobs 95); fps .4 60, fps_z1 40. Slop 22/68/44 (the "Next" line is only on level-up).
+
 ## Cycle 50 — 2026-12-05 — big animals stay in their pens; late stars a bit cheaper
 - Art #1: land animal size caps tightened (pen term .24 → .21, max 1.9 → 1.6, species term 1.45 → 1.35 × real); the small-
   species floor stays. Bears, rhinos and elephants now stand inside their fences; only the giraffe's neck rises above.

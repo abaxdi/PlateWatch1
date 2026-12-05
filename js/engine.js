@@ -93,7 +93,7 @@
       const g = C.gemsPerLevel + (s.lvl % 5 === 0 ? C.gemsEvery5 : 0);
       s.gems += g;
       const unlocks = [...Z.SPECIES.filter(p => p.lvl === s.lvl && !p.hybrid).map(p => p.name),
-        ...Z.DECOR.filter(p => p.lvl === s.lvl).map(p => p.name), ...Z.BUILDINGS.filter(p => p.lvl === s.lvl).map(p => p.name)];
+        ...Z.DECOR.filter(p => p.lvl === s.lvl).map(p => p.name), ...Z.BUILDINGS.filter(p => p.lvl === s.lvl).map(p => p.name), ...(Z.LVL_EXTRA[s.lvl] || [])];
       Z.emit('levelup', { lvl: s.lvl, gems: g, unlocks });
     }
   };
@@ -156,6 +156,7 @@
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
   };
+  Z.nextUnlock = () => { const L = Z.S.lvl, c = []; for (const p of [...Z.SPECIES.filter(q => !q.hybrid), ...Z.DECOR, ...Z.BUILDINGS]) if (p.lvl > L) c.push([p.lvl, p.name]); for (const [l, a] of Object.entries(Z.LVL_EXTRA)) if (+l > L) c.push([+l, a[0]]); c.sort((a, b) => a[0] - b[0]); return c[0] ? { lvl: c[0][0], name: c[0][1] } : null; };
   Z.collectAll = () => {
     let coins = 0, xp = 0, n = 0; const each = [];
     for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; each.push({ h, coins: r.coins }); } }
@@ -165,7 +166,7 @@
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
-  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) : 0); return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) : top; }; // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) : 0); /* c51: ★8 at L25, ★9 at L27 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 : L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) : top; }; // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
   Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat

@@ -260,7 +260,7 @@
     if (!$('#sheet').hidden || R.placing) return; // shown when the current sheet closes / placement ends
     const d = pendingLvl; pendingLvl = null;
     open(`<div class="levelup"><h2>Level up!</h2><div class="num">${d.lvl}</div><p>+${d.gems} gem${d.gems > 1 ? 's' : ''}</p>
-      ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(', ')}</b></p>` : ''}
+      ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(', ')}</b></p>` : ''}${(n => n ? `<p class="hint">Next: ${esc(n.name)} at Lv ${n.lvl}</p>` : '')(Z.nextUnlock())}
       <div class="row" style="justify-content:center"><button class="act" data-go-shop="${Z.SPECIES.some(p => p.lvl === d.lvl && p.zone === 'ocean') ? 'ocean' : 'land'}">Open shop</button><button class="ghost" data-close>Keep playing</button></div></div>`);
   }
   let pointerInSheet = false;

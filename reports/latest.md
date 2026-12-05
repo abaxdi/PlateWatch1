@@ -16,14 +16,14 @@ Simulated 14 days. Final level 25, 519292 coins, 47 goals done.
 | sessions_without_progress_after_day3_pct | 42 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1287681 | –2000000 | PASS |
-| fps | 59 | 30– | PASS |
+| fps | 60 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 100 | 90– | PASS |
-| fps_z1 | 37 | 30– | PASS |
+| fps_z1 | 40 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.7 · jobs_done 95 · later_sessions_busy_pct 17 · album 39 · rares 23 · fixed_goals_out_h null · fps_z1_cold 31 · fps_z15 37 · slop_words_start 22 · slop_words_shop 68 · slop_words_panel 44 · toasts_per_session 3.8 · toast_avg_chars 29
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.7 · jobs_done 95 · later_sessions_busy_pct 17 · album 39 · rares 23 · fixed_goals_out_h null · fps_z1_cold 34 · fps_z15 40 · slop_words_start 22 · slop_words_shop 68 · slop_words_panel 44 · toasts_per_session 3.8 · toast_avg_chars 29
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.16h · L4: 0.26h · L5: 0.30h · L6: 2.00h · L7: 4.04h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 36.00h · L13: 48.00h · L14: 54.00h · L15: 60.00h · L16: 75.00h · L17: 81.00h · L18: 96.00h · L19: 108.00h · L20: 129.00h · L21: 156.00h · L22: 192.00h · L23: 222.00h · L24: 270.00h · L25: 297.00h

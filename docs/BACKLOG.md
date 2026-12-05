@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (c49 Econ #1) L25–28 unlocks from existing systems: ★8 at L25, 4th nest at L26 (12M), ★9 at L27, Golden Elephant max 6 at L28; "Next: X at Lv N"
+- PART c51 (★8/★9/nest 4/Next done; Golden Elephant ×6 left) L25–28 unlocks from existing systems: ★8 at L25, 4th nest at L26 (12M), ★9 at L27, Golden Elephant max 6 at L28; "Next: X at Lv N"
 - PART c50 (×.85; ×.72 gave L26) Late-species star discount so whale/okapi/walrus/snow leopard get starred
 - [med/S] (c49 Loop #2) Fund chain 1/3/6/10; first small project per level at half price
 - [med/S] (c49 Loop #3) Welcome-back toast "Ready: N pens · M babies · plot built" + "Next: baby 1h20 · plot 5h"
@@ -13,7 +13,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c49 Advocate #1) Nursery late: repeat breeding of complete species pays less; picker shows which pairs still matter
 - [med/S] (c49 FTUE #1) Goal tap "Expand" on phones: keep pens in view (centre between sign and zoo)
 - DONE c46 From L18, goals without prog (whale, wild projects, 3-star orca/whale) never show; score them by unlock level, add prog
-- [high/M] (c45 Econ #1 / Loop #2) Late unlock ladder L25–28 (★8, coral reef, golden whale fountain, wild shore row) + "Next: X at Lv N"
+- PART c51 Late unlock ladder L25–28 (★8, coral reef, golden whale fountain, wild shore row) + "Next: X at Lv N"
 - DONE c46 (badge + title; Album frame left) Rares invisible on the map: gold ring + ✨ on the badge, rare name in the panel title, gold Album frame
 - [high/M] (c45 Advocate #2 / Loop #3) Funded projects stamp themed scenery on empty owned plots; small k .15 → .06
 - [high/M] (c45 Style #1) 3/4 view cheat for quads (far legs up, both eyes, rotated shadow)
