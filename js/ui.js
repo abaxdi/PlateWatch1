@@ -150,7 +150,7 @@
   /* ---------- placement ---------- */
   function showPlace() { $('#placeCancel').textContent = 'Cancel'; $('#placeOk').textContent = 'Place'; $('#placebar').hidden = false; $('#bar').style.visibility = 'hidden'; updatePlace(); }
   function updatePlace() { const P = R.placing; if (!P) return; $('#placeName').textContent = P.label; }
-  function cancelPlace() { R.placing = null; $('#placebar').hidden = true; $('#bar').style.visibility = ''; setTimeout(flushLevel, 0); }
+  function cancelPlace() { R.placing = null; $('#placebar').hidden = true; $('#bar').style.visibility = ''; setTimeout(flushLevel, 900); /* c79 QA #2: the build float lands before the level-up */ }
   function startMove(kind, id) {
     const list = kind === 'hab' ? Z.S.habs : kind === 'decor' ? Z.S.decor : Z.S.builds, o = list.find(q => q.id === id);
     const d = kind === 'hab' ? Z.SP[o.sp] : kind === 'decor' ? Z.DC[o.t] : Z.BD[o.t];
@@ -346,7 +346,7 @@
     const el = e.target.closest('.goal'); if (!el) return;
     if (el.dataset.more) { $('#goals').classList.toggle('open'); return; }
     const g = Z.activeGoals().find(q => q.id === el.dataset.goal); if (!g) return;
-    const txt = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
+    const txt = g.text.toLowerCase(), sp = /^breed .+ \+ /.test(txt) ? null /* c79 QA #1: a named pair goes to the Nursery */ : Z.SPECIES.find(p => !p.hybrid && (txt.includes(p.name.toLowerCase()) || txt.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
     const room = sp && Z.S.habs.find(h => h.sp === sp.id && h.n < Z.habCap(h));
     const own = sp && (/\bstar/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);
     if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } if (/family/.test(txt) && own.n >= Z.BUY_MAX) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) { bsel = []; nursery(n); return; } } habPanel(own); const b = (/family/.test(txt) && $('#sheetBody [data-add]:not([disabled])')) || $('#sheetBody [data-upgrade]'); if (b) b.classList.add('pulse'); } /* c58 QA #3: ×2+ families grow in the Nursery */

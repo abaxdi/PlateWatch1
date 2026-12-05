@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 79 — 2026-12-05 — council; families visible zoomed out; 3 QA fixes; paving
+- Council c79 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c76: 6.13).
+- Art #1 / Advocate #1: below zoom .7 each habitat shows one compact "×4 ★5" pill. Before, every badge and star was hidden in the overview.
+- QA #1: tapping the "Breed X + X" job now opens the Nursery with the pair preselected. Before, it opened the habitat panel.
+- QA #2: the level-up after a build now waits 900 ms after placement ends. Before, the c78 delay never applied to builds.
+- QA #3: the rare job never names a pair already breeding in a nest, and it re-picks once that rare is found.
+- Style (c73 #3): paving uses three stone layouts (4 squares, a running bond, one big stone plus 3 small) in warmer tones, with the odd speckled stone.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 46. Rares 28, jobs 79, slop 7/41/29 (unchanged).
+
 ## Cycle 78 — 2026-12-05 — mangroves in water; guests walk the paths
 - Style #2 (c76): mangroves stand in a small pool of water with roots over it. They no longer grow fruit.
 - Style #3: guests spawn on paved tiles and pick a paved step 90% of the time.

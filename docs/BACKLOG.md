@@ -2,6 +2,24 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c79 Econ #1 + Loop #3) Wild projects after 12 placed grow an existing piece (3 stages: thicket, hatchlings, more palms); toast names it
+- [med/S] (c79 Loop #1 / c73) Late jobs skip the half-goal cap from L18; late fixed goals pay max(listed, .5 round)
+- [med/S] (c79 Loop #2) Late slot 2 rotates daily through other open fixed goals (★6 chain, 3★ whale)
+- [med/S] (c79 Econ #2) starMult +.5 per star above ★5
+- [med/S] (c79 Econ #3) L30 ★8 mid, L31 Nursery 5; report-only 21-day metrics
+- [med/S] (c79 Art #2) Tall/chunky land animals spill over the back fence (giraffe, kangaroo, polar bear); re-cap to pen
+- [med/S] (c79 Art #3) "Built!" as a DOM float above the scrim
+- [med/S] (c79 FTUE #1) Phone: the top goal card should be one you can do now (affordable/appeal) first
+- [med/S] (c79 FTUE #2) Phone: toasts cover the sheet title; cap .panel height below the toast
+- [med/S] (c79 FTUE #3) Income line "+🪙6 / 30s" on shop cards and habitat panel
+- [med/S] (c79 Advocate #2) Cut filler star goals g48e2/g48f2; late rewards scale
+- [med/S] (c79 Advocate #3) "Welcome N babies" job only when a habitat has room
+- [med/M] (c79 Style #1) Sea animals: inked body under water, no ghost double, fins in the water
+- [med/S] (c79 Style #2) Black-fur species: lighter ink/rim light so legs and face read
+- [med/M] (c79 Style #3) Open sea: depth variation, flatter iso wave marks instead of identical ticks
+- [med/S] (c79 Slop #1) Menu rare list: hide rares of species not yet owned
+- [med/S] (c79 Slop #2) "3rd & 4th from the Nursery" hint only until the first baby is bred
+- [med/S] (c79 Slop #3) Shop: drop the "N built / in your Album" card; Nursery card name stays stable
 - DONE c77 (rares 28, jobs 79) watch: rares 32 → 24 and jobs 80 → 61: check next run (Spotlight star mode, Album filter changed nothing in the engine)
 - [high/M] (c76 Econ #1 / c34) Stars in instalments so late players can save toward a 5–9M star without hoarding
 - [med/S] (c76 Econ #2 / c64) 21-day report pass (no_progress_d18_21, peak_coins_d15_21, open_goals_d21)
@@ -16,7 +34,6 @@ Format: [impact/effort] item — source/evidence
 - DONE c74 "Built!" float readable over the scrim (screen-space or darker stroke)
 - [med/S] (c73 Art #3 / Style #1) Tank fins: scale sea animals .22 → .18 or clip tighter; opaque body under water
 - DONE c75 Statue and gold elephant plinths as iso boxes; baked statue sprite
-- [med/S] (c73 Style #3) Paving: varied stone sizes, warmer tone
 - PART c75 (warning) Habitat Sell less prominent (inside a "…" or Move-only), warn about stars/rares lost
 - DONE c75 Nursery picker marks pairs still missing a rare
 - [watch] (c73) whale_h 150 at the lower bound this seed
