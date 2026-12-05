@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 21 — 2026-12-05 — short cycle: static ground layer cache (perf)
+- Pick (backlog, c20 profile): sea base, coast faces, chunk ground/paving, pen floors, tanks and decor shadows are drawn
+  into one screen-size canvas, redrawn only when the camera, zoom or zoo changes (signature of chunks, building plot, objects,
+  stars). Frames that used a placeholder or another resolution are not kept. Foam, waves, fences, animals, decor and UI stay live.
+- Result: 20/20. fps .4 36 → 39; fps_z1 30 → 41 (settled 40–49); fps_z15 23 → 44; fps_z1_cold 25 (first frames after a zoom
+  still rebuild). Slop unchanged (24/87/52 words; 3 toasts/session, 27 chars).
+- Reverts: none.
+
 ## Cycle 20 — 2026-12-05 — short cycle: fences and paving with material detail, late jobs rotate
 - Loop: three hourly scheduled tasks (:10, :30, :50) so the loop runs every ~20 min (owner request).
 - Picks (backlog): [Art Style #3] fences get a dark outline, lit top rail, post shadow and lit side; paving is grouted stone in

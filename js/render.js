@@ -133,7 +133,7 @@
     const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
     let e = TKC.get(k);
     if (!e) {
-      if ((bakeBudget <= 0 || Z.art.over())) e = ANY.get('t' + o.o.id); // out of bakes: this tank at any resolution
+      if ((bakeBudget <= 0 || Z.art.over())) e = ANY.get('t' + o.o.id); R.fell = true; // out of bakes: this tank at any resolution
       if (!e) { // a tank is never drawn without its glass walls: bake now even over budget
  bakeBudget--; Z.art.baked++; const b0 = performance.now();
         const cvs = document.createElement('canvas'); cvs.width = Math.ceil(bw * sc); cvs.height = Math.ceil(bh * sc);
@@ -181,7 +181,7 @@
   function isoHab(sp, x, y, w, h, seed) {
     const sc = Z.art.step(R.cam.z * dpr), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
     let cv = HIC.get(k);
-    if (!cv && (bakeBudget <= 0 || Z.art.over())) { cv = ANY.get('h' + seed);
+    if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('h' + seed);
       if (!cv) { const a = P(x * T, y * T), b = P((x + w) * T, y * T), d = P((x + w) * T, (y + h) * T), e = P(x * T, (y + h) * T); // flat placeholder for one frame
         c.fillStyle = (Z.art.GROUND && Z.art.GROUND[sp.ground] || ['#9ccf6a'])[0]; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
     if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
@@ -201,7 +201,7 @@
     let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
     const bk = cx + ',' + cy + '|' + un + bld + '|' + pv, k = cx + ',' + cy + '|' + un + bld + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
-    if (!cv && (bakeBudget <= 0 || Z.art.over())) { cv = ANY.get('c' + cx + ',' + cy);
+    if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('c' + cx + ',' + cy);
       if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
         c.fillStyle = sea ? '#52bce4' : '#8fd062'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
     if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
@@ -250,9 +250,6 @@
     const z = R.cam.z, e = -R.cam.x * z * dpr, f = -R.cam.y * z * dpr;
     const ground = () => c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, e, f);
     const upright = () => c.setTransform(dpr * z, 0, 0, dpr * z, e, f);
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const sea = c.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#2a8fc4'); sea.addColorStop(1, '#1f78ad');
-    c.fillStyle = sea; c.fillRect(0, 0, W, H);
     // visible grid range: un-project the 4 screen corners
     const cs = [[0, 0], [W, 0], [0, H], [W, H]].map(([a, b]) => R.toWorld(a, b));
     const x0 = Math.max(0, Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1), x1 = Math.min(C.mapW, Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1);
@@ -260,22 +257,18 @@
     // island sides (front faces under the land and the sea edge)
     upright();
     const D = T * .45, side = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.closePath(); c.fill(); };
+    let edges = [];
     { // the island's coast follows the plots you own: earth faces under every edge that meets the sea, then a foam line
       const n = C.chunk, own = new Set(Z.S.chunks); if (Z.S.land) own.add(Z.S.land.key);
-      const edges = [];
       for (const k of own) { const [cx, cy] = k.split(',').map(Number);
         if (!own.has(cx + ',' + (cy + 1))) edges.push([P(cx * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, (cy + 1) * n * T), '#a8743f', '#6e4a2a']);
         if (!own.has((cx + 1) + ',' + cy)) edges.push([P((cx + 1) * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, cy * n * T), '#8f6236', '#5c3e22']); }
-      for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
-        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
-        c.fillStyle = '#f2dca0'; c.beginPath(); c.moveTo(a.x, a.y + 5); c.lineTo(b.x, b.y + 5); c.lineTo(b.x, b.y + 11); c.lineTo(a.x, a.y + 11); c.fill(); // sand
-        c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.45, .72]) { c.moveTo(a.x, a.y + D * f + 4); c.lineTo(b.x, b.y + D * f + 4); } c.stroke(); // earth strata
-        c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.stroke(); }
-      c.fillStyle = 'rgba(95,212,230,.28)'; for (const [a, b] of edges) { c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.lineTo(b.x, b.y + D + 14); c.lineTo(a.x, a.y + D + 14); c.fill(); } // shallows
+      R.foam = () => {
       c.fillStyle = 'rgba(255,255,255,.8)';
       if (R.cam.z < .6) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 4); c.lineTo(b.x, b.y + D + 4); } c.stroke(); } // zoomed out: one line
       else for (const [a, b] of edges) { const len = Math.hypot(b.x - a.x, b.y - a.y), k = Math.max(2, Math.round(len / (T * .5))); // scalloped foam that laps
         for (let i = 0; i <= k; i++) { const f = i / k, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f + D + 4 + Math.sin(t * 2 + i) * 2.5; c.beginPath(); c.arc(x, y, 5 + Math.sin(t * 1.3 + i * 1.7), 0, 7); c.fill(); } }
+      };
     }
     // ground (drawn on the grid, shown as diamonds)
     ground();
@@ -284,9 +277,34 @@
     for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
     const paved = (x, y) => { const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || x >= C.oceanX || !Z.unlocked(x, y)) return false;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
+    const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
+    const habs = objs.filter(o => o.k === 'hab');
+    // ---- static ground layer, cached as one screen image until the camera or the zoo changes (c21 perf: pixel fill dominated) ----
+    { const sig = [R.cam.x, R.cam.y, z, W, H, dpr, Z.S.chunks.length, Z.S.land ? Z.S.land.key : '', Z.S.habs.length, Z.S.decor.length, Z.S.builds.length, Z.objects().reduce((a, o) => (a * 31 + o.x * 97 + o.y * 13 + o.w + (o.o.id || 0)) % 1e9, 7), Z.S.habs.reduce((a, h) => a + (h.stars || 0), 0)].join('|');
+      const cvW = c.canvas.width, cvH = c.canvas.height;
+      if (!R.gcv || R.gcv.width !== cvW || R.gcv.height !== cvH) { R.gcv = document.createElement('canvas'); R.gcv.width = cvW; R.gcv.height = cvH; R.gsig = ''; }
+      if (sig !== R.gsig) { const g = R.gcv.getContext('2d'), prev = c; c = g; R.fell = false;
+        try { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cvW, cvH);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sea = c.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#2a8fc4'); sea.addColorStop(1, '#1f78ad');
+    c.fillStyle = sea; c.fillRect(0, 0, W, H);
+          upright();
+      for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
+        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
+        c.fillStyle = '#f2dca0'; c.beginPath(); c.moveTo(a.x, a.y + 5); c.lineTo(b.x, b.y + 5); c.lineTo(b.x, b.y + 11); c.lineTo(a.x, a.y + 11); c.fill(); // sand
+        c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.45, .72]) { c.moveTo(a.x, a.y + D * f + 4); c.lineTo(b.x, b.y + D * f + 4); } c.stroke(); // earth strata
+        c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.stroke(); }
+      c.fillStyle = 'rgba(95,212,230,.28)'; for (const [a, b] of edges) { c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.lineTo(b.x, b.y + D + 14); c.lineTo(a.x, a.y + D + 14); c.fill(); } // shallows
+          ground();
     upright();
     for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved);
     ground();
+    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); else isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground(); // floors baked; a tank is one image with its walls
+    for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
+        } finally { c = prev; }
+        R.gsig = R.fell ? '' : sig; } // a frame that used a placeholder or another resolution is redrawn next frame
+      c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(R.gcv, 0, 0); upright(); R.foam(); ground();
+    }
     { // the sea moves: drifting wave crests and blinking glints on every visible sea tile (c18 Art/Art Style: the sea was a still gradient)
       const bk = Z.S.land && Z.S.land.key, wx0 = Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1, wx1 = Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1, wy0 = Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1, wy1 = Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1;
       const sea = (x, y) => !Z.unlocked(x, y) && Z.chunkOf(x, y) !== bk, far = R.cam.z < .6; // zoomed out: fewer crests, no glints or swells
@@ -304,10 +322,6 @@
       c.setLineDash([12, 9]); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.strokeRect(cx * n * T + 6, cy * n * T + 6, n * T - 12, n * T - 12); c.setLineDash([]);
       signs.push([cx, cy]);
     }
-    const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
-    const habs = objs.filter(o => o.k === 'hab');
-    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); else isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground(); // floors baked; a tank is one image with its walls
-    for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
     const PL = R.placing; let okp = false;
     if (PL && PL.x != null) {
       okp = PL.kind === 'move' ? Z.canPlace(PL.x, PL.y, PL.w, PL.h, PL.zone, PL.obj) : Z.canPlace(PL.x, PL.y, PL.w, PL.h, PL.zone); PL.ok = okp;

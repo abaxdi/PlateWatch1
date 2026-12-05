@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (cycle 20) Perf budget: fps_z1 down to 30–33 settled. Cache the static ground pass (sea base, coast, chunk floors, paving, pen floors) into a screen canvas redrawn only when the camera or the zoo changes; draw waves/animals on top — profile
+- DONE c21: static ground layer cache (fps_z1 30 → 41)
 - DONE c19: tank front rail over the animals (clip/transparency still open) — Art Style #2
 - DONE c20: fence/paving materials (tank rails still plain) — Art Style #3
 - [med/S] (cycle 18) First build: one "Built! +1 XP" float; stacked floats push up — Art #3
