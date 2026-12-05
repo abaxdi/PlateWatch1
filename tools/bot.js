@@ -9,8 +9,9 @@
 
   // deterministic randomness so runs are comparable between cycles
   B.seed = n => { let x = n >>> 0 || 1; Z.rand = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
-  B.reset = () => { B.seed(12345); const base = Date.now(); Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; };
+  B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; };
 
+  const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.upgradeCost(h) : 0; }; // c85: a player saves for the named star
   function act(session) {
     const s = Z.S; let did = 0;
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
@@ -92,7 +93,7 @@
         // nothing new to buy/place: spend on the best star upgrade (income gained per coin),
         // but keep saving for the next animal the player doesn't own yet (players chase new animals)
         const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0];
-        const reserve = want ? Z.habCost(want.id) : 0;
+        const reserve = Math.max(want ? Z.habCost(want.id) : 0, jobStarCost(s));
         const up = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).map(h => {
           const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
@@ -113,7 +114,7 @@
     if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5 || (s.lvl >= Z.FUND_LVL && Z.chunkInfo().cost <= s.coins)) expand('land');
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
     if (s.lvl >= Z.FUND_LVL) {
-      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0, !want && Z.bdOwned('nursery') && Z.bdOwned('nursery') < Z.bdMax(Z.BD.nursery) ? Z.bdCost(Z.BD.nursery) : 0); /* c45 Econ #2: save for the next nest once no new species is waiting */
+      const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(jobStarCost(s), want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0, !want && Z.bdOwned('nursery') && Z.bdOwned('nursery') < Z.bdMax(Z.BD.nursery) ? Z.bdCost(Z.BD.nursery) : 0); /* c45 Econ #2: save for the next nest once no new species is waiting */
       if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
       for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }
@@ -144,7 +145,7 @@
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
-      B.log.sessions.push({ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, saving: (w => w ? Z.habCost(w.id) : 0)(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
+      B.log.sessions.push({ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };

@@ -528,7 +528,7 @@
   }
   function tap(sx, sy) {
     const w = R.toWorld(sx, sy), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
-    if (R.placing && R.placing.again && (gx < R.placing.x - 1 || gy < R.placing.y - 1 || gx > R.placing.x + R.placing.w || gy > R.placing.y + R.placing.h)) Z.emit('ui:placedone'); /* c82 FTUE #1: after a placement, a tap away ends it and is handled normally */
+    if (R.placing && R.placing.again && R.placing.again.x === R.placing.x && R.placing.again.y === R.placing.y /* c85 QA #1: only while it reads Placed ✓ */ && (gx < R.placing.x - 1 || gy < R.placing.y - 1 || gx > R.placing.x + R.placing.w || gy > R.placing.y + R.placing.h)) Z.emit('ui:placedone'); /* c82 FTUE #1: after a placement, a tap away ends it and is handled normally */
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });
@@ -541,7 +541,7 @@
     const DS = 1.2, TT = T * DS, up = Z.objects().filter(o => o.k === 'decor' || o.k === 'build' || (o.k === 'hab' && Z.SP[o.o.sp].zone !== 'ocean')).map(o => {
       const q = ctr(o); if (o.k === 'hab') { const rl = Math.max(.7, Z.SP[o.o.sp].art.real || 1), hw = (o.w + o.h) * T * K1 * .22 * rl; return { o, q, x0: q.x - hw, x1: q.x + hw, y0: q.y - T * (.6 + o.h * .3) * rl, y1: q.y }; } // sized like the drawn animal // the big animal stands above its pen: its body is tappable too
       if (o.k === 'build') return { o, q, x0: q.x - TT, x1: q.x + TT, y0: q.y - TT * 1.6, y1: q.y + T * K2 };
-      const d = Z.DC[o.o.t], dx = q.x - d.w * TT / 2, dy = q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), bx = Z.art.decorBox(o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), TT); // same anchor as the draw
+      const d = Z.DC[o.o.t], dx = q.x - d.w * TT / 2, dy = q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), bx = Z.art.decorBox(o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : ''), TT); /* c85 QA #3: grown stages tap where drawn */ // same anchor as the draw
       return { o, q, x0: dx - bx.ox, x1: dx - bx.ox + bx.w, y0: dy - bx.oy, y1: dy - bx.oy + bx.h };
     }).filter(b => ip.x >= b.x0 && ip.x <= b.x1 && ip.y >= b.y0 && ip.y <= b.y1).sort((a, b) => b.q.y - a.q.y)[0];
     const hitObj = up && up.o;

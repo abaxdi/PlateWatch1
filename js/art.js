@@ -678,14 +678,14 @@
   };
 
   /* -------- small canvas preview for menus -------- */
-  A.preview = (cv, kind, id) => {
+  A.preview = (cv, kind, id, v = 0) => {
     const c = cv.getContext('2d'), d = window.devicePixelRatio || 1, W = cv.clientWidth || 72, H = cv.clientHeight || 72;
     cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
     if (kind === 'sp' || kind === 'rare') {
       const sp = Z.SP[id], art = kind === 'rare' ? Z.rareArt(id) : sp.art, sc = Math.min(1.8, Math.max(.7, 1 / sp.art.s)); // every animal fills its card, small ones included
       if (sp.zone === 'ocean') { ellNo(c, W / 2, H * .72, W * .45, H * .16, '#bfe6f5'); }
       A.animal(c, art, W / 2 - (art.t === 'quad' ? W * .06 : 0), H * .78, H * .34 * sc, 0, 1, false);
-    } else if (kind === 'decor') { const dd = Z.DC[id], T = Math.min(W, H) / Math.max(dd.w, dd.h) * .85; A.decor(c, id, W / 2 - dd.w * T / 2, H / 2 - dd.h * T / 2 + T * .05, T, 0); }
+    } else if (kind === 'decor') { const dd = Z.DC[id], T = Math.min(W, H) / Math.max(dd.w, dd.h) * .85; A.decor(c, id, W / 2 - dd.w * T / 2, H / 2 - dd.h * T / 2 + T * .05, T, 0, v); }
     else if (kind === 'build') { const T = Math.min(W, H) / 2 * .9; A.building(c, id, W / 2 - T, H / 2 - T * .95, T, 0); }
     else if (kind === 'chunk') { c.fillStyle = '#8fcf63'; c.fillRect(8, 8, W - 16, H - 16); }
   };

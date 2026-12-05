@@ -130,7 +130,7 @@ const m = {
   'album': sum.album,
   'rares': sum.rares,
   'fixed_goals_out_h': sum.goalsOutH,
-  'late_unspent_coins': Math.max(sum.coins, ...sum.sessions.filter(s => s.at >= 9 * 86400).map(s => s.coins - (s.saving || 0))), /* c46 Econ #3: minus the next animal it is saving for */
+  'late_unspent_coins': Math.max(sum.coins - ((sum.sessions[sum.sessions.length - 1] || {}).saving || 0) /* c85: the end balance minus its save-up target too */, ...sum.sessions.filter(s => s.at >= 9 * 86400).map(s => s.coins - (s.saving || 0))), /* c46 Econ #3: minus the next animal it is saving for */
   'album_pct': Math.round(sum.album / sum.albumMax * 100),
   'fps': fps,
   'fps_z1': fpsZ1,

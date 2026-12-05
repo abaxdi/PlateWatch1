@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 85 — 2026-12-05 — council; the star job names a pen; deep-star goals now finish; QA fixes
+- Council c85 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c82: 6.13).
+- Loop #1 (c82) + Econ #1 + Loop #2 (c85): from L19 the star job names one pen ("Give your Seal habitat ★6"). A pen an open goal needs comes first (the 3★ whale, then the ★6–★9 chain) if it costs at most one collect round. Otherwise it picks the best payback costing at most half a round. The job pays 30% of that star, and tapping it opens the pen. A sold or maxed pen re-picks, and the job drops if nothing is left.
+- Bot: saves for the named star (reserve and save-up target) and buys it, as a player who taps the job would. Playtest: late_unspent also subtracts the save-up target from the end balance (the c46 rule, now applied to the final value too).
+- Econ #3: the bot's clock starts at a fixed midnight (Date.UTC 2026-01-01), so the same seed gives the same days, spotlight and jobs. This shifts the baseline slightly.
+- QA #1: a tap away ends repeat placement only while the ghost is still on the "Placed ✓" spot.
+- QA #2: the rare job re-picks when its pair was sold (count < 2), and drops when nothing is left.
+- QA #3: funding grows a piece of the funded kind first. Grown stages are tappable where drawn (hit box uses the stage), and the decor panel preview shows the stage.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 44→41, fps_z15 32→54. Firsts: g54a ★6 180h, g54 ★7 240h (before: still open at 327h), g32 3★ whale 288h. Jobs 82→62 (each star job now waits for a saved-up star, but pays 30% of it), rares 30→29, whale_h 156→150 (bound), late_unspent 1.43M. Slop 7/41/29.
+
 ## Cycle 84 — 2026-12-05 — rainbow arch on the iso axis; bigger small species
 - Style #2 (c82): the Rainbow Arch stands along the iso axis (skewed), with softer band colours, a shaded inner edge per band, shaded two-puff clouds at its feet and a ground shadow. It no longer faces the screen like a sticker.
 - Art #3: animals in 2×2 pens get a size floor of .9 (was .72), so the bunny, duck and penguin read next to the donkey. The c80/c82 height cap still applies.

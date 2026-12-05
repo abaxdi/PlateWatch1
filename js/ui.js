@@ -15,7 +15,7 @@
       const r = Math.min(w, h) * .42, k = cv.dataset.ic;
       if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9);
     });
-    (root || document).querySelectorAll('canvas[data-pv]').forEach(cv => { const [k, id] = cv.dataset.pv.split(':'); Z.art.preview(cv, k, id); });
+    (root || document).querySelectorAll('canvas[data-pv]').forEach(cv => { const [k, id, v] = cv.dataset.pv.split(':'); Z.art.preview(cv, k, id, +v || 0); });
   }
   const coinIc = '<canvas class="ic" data-ic="coin"></canvas>', gemIc = '<canvas class="ic" data-ic="gem"></canvas>';
 
@@ -233,7 +233,7 @@
   }
   function decorPanel(o) {
     const d = Z.DC[o.t];
-    open(`<div class="hero"><canvas data-pv="decor:${o.t}"></canvas><div><h2>${esc(d.name)}</h2><p>${d.wild ? 'From a wild project' : '+' + d.appeal + ' appeal'}</p></div></div>
+    open(`<div class="hero"><canvas data-pv="decor:${o.t}${o.g ? ':' + o.g : ''}"></canvas><div><h2>${esc(d.name)}</h2><p>${d.wild ? 'From a wild project' : '+' + d.appeal + ' appeal'}</p></div></div>
       <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-remove="${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? Math.floor(d.gems * Z.CFG.sellRefund) + ' gems' : fmt(Math.round(d.cost * Z.CFG.sellRefund)) + ' coins'}</button>`}</div>`);
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
