@@ -7,10 +7,10 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c73 Loop #3) Late goals pay one round of zoo income (not flat 100k)
 - DONE c74 "Built!" float readable over the scrim (screen-space or darker stroke)
 - [med/S] (c73 Art #3 / Style #1) Tank fins: scale sea animals .22 → .18 or clip tighter; opaque body under water
-- [med/S] (c73 Style #2) Statue and gold elephant plinths as iso boxes; baked statue sprite
+- DONE c75 Statue and gold elephant plinths as iso boxes; baked statue sprite
 - [med/S] (c73 Style #3) Paving: varied stone sizes, warmer tone
-- [med/S] (c73 Advocate #1) Habitat Sell less prominent (inside a "…" or Move-only), warn about stars/rares lost
-- [med/S] (c73 Advocate #3) Nursery picker marks pairs still missing a rare
+- PART c75 (warning) Habitat Sell less prominent (inside a "…" or Move-only), warn about stars/rares lost
+- DONE c75 Nursery picker marks pairs still missing a rare
 - [watch] (c73) whale_h 150 at the lower bound this seed
 - DONE c73 (rares 30) watch: rares 26 → 20 with the Spotlight
 - [high/M] (c70 Econ #1 / c34) Stars in instalments ("Chip in"); hide plot buys once land is plentiful and every species owned

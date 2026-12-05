@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 75 — 2026-12-05 — Nursery picker shows what matters; Sell warns; iso plinths
+- Advocate #3: the Nursery picker lists species with a pair still missing its rare first, marked ✨.
+- Advocate #1: tapping Sell on a habitat with stars or a rare asks "Sell? Stars and rares are lost" before the second tap.
+- Style #2: Lion Statue and Golden Elephant stand on isometric plinths (A.isoBox: lit top, two shaded faces), not flat
+  screen rectangles.
+- Result: 18/18, no errors; metrics as c74 (rares 32, jobs 80, fps .4 60, fps_z1 52). Slop 22/56/44.
+
 ## Cycle 74 — 2026-12-05 — no empty-land sink at the end; readable "Built!"
 - Econ #1 (c73/c70/c58): Z.landDone — at L24+, once every species is owned and a 4×4 still fits on owned land, there is no
   next plot: no Expand sign, no plot buy, and the "Own N plots" goals leave the list. Coins go to stars and wild projects.

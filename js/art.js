@@ -529,6 +529,8 @@
     const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0, v); const b = crop(cv);
     e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height }; DBOX.set(k, e); return e;
   };
+  A.isoBox = (c, cx, by, hw, h, top, left, right) => { const hh = hw * .5; // c75 Style #2: an isometric plinth (two lit/shaded faces and a top), not a flat rectangle
+    poly(c, [cx - hw, by - hh, cx, by, cx, by - h, cx - hw, by - hh - h], left); poly(c, [cx, by, cx + hw, by - hh, cx + hw, by - hh - h, cx, by - h], right); poly(c, [cx - hw, by - hh - h, cx, by - h, cx + hw, by - hh - h, cx, by - hh * 2 - h], top); };
   A.decor = (c, id, x, y, T, t, v = 0) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;
     if (id === 'mangrove') { c.lineCap = 'round'; for (const k of [-1, 0, 1]) for (const [col, w] of [[OUT, T * .06 + 2 * L], ['#7a5a3a', T * .06]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(cx + k * T * .05, by - T * .28); c.quadraticCurveTo(cx + k * T * .22, by - T * .2, cx + k * T * .26, by); c.stroke(); } A.decor(c, 'tree', x, y - T * .1, T, t, 2); ellNo(c, cx, by + T * .02, T * .34, T * .08, 'rgba(60,140,180,.35)'); return; } // c60: tree on arched roots over a wet patch
@@ -575,10 +577,10 @@
       for (const sx of [-1, 1]) { ell(c, fx + sx * T * .72, fy - T * .1, T * .24, T * .16, '#ffffff'); ell(c, fx + sx * T * .55, fy - T * .02, T * .2, T * .14, '#f3f6fb'); }
       for (let i = 0; i < 4; i++) { const ph = (t * .7 + i / 4) % 1; ellNo(c, fx + Math.cos(i * 1.9) * T * .5, fy - T * (.4 + .6 * ph), T * .035, T * .035, 'rgba(255,255,255,' + (1 - ph) + ')'); } }
     if (id === 'gstatue') { const fx = x + T, fy = y + T * 1.6; ellNo(c, fx, fy + T * .02, T * .75, T * .14, 'rgba(0,0,0,.18)');
-      rr(c, fx - T * .62, fy - T * .45, T * 1.24, T * .45, 4, '#8a6db8'); rr(c, fx - T * .66, fy - T * .52, T * 1.32, T * .12, 3, '#a58ad0');
-      Z.art.animal(c, Object.assign({}, Z.SP.elephant.art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }), fx - T * .05, fy - T * .52, T * .42, 0, 1, false);
+      A.isoBox(c, fx, fy, T * .62, T * .3, '#b49be0', '#8a6db8', '#6f559c');
+      Z.art.animal(c, Object.assign({}, Z.SP.elephant.art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }), fx, fy - T * .6, T * .42, 0, 1, false);
       const sp = .5 + .5 * Math.sin(t * 3); ellNo(c, fx + T * .3, fy - T * .95, T * .05 * sp, T * .05 * sp, '#fffbe0'); ellNo(c, fx - T * .25, fy - T * .8, T * .04 * (1 - sp), T * .04 * (1 - sp), '#fffbe0'); }
-    if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; rr(c, fx - T * .5, fy - T * .75, T * 1.0, T * .75, 3, '#b9b2a5'); rr(c, fx - T * .56, fy - T * .85, T * 1.12, T * .16, 3, '#ddd7cb'); rr(c, fx - T * .44, fy - T * .55, T * .88, T * .08, 2, '#a59e91', false); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#c9c2b4', l: '#d6d0c4', a: '#b3ab9c', mane: 'lion' }), fx, fy - T * .85, T * .5, 0, 1, false); } /* c70 Art #2 / Style #1: a small stone lion on a tall lit plinth, not a loose grey lion */
+    if (id === 'statue') { const fx = x + T, fy = y + T * 1.6; A.isoBox(c, fx, fy, T * .55, T * .55, '#e4ded2', '#c2bbad', '#a59e91'); Z.art.animal(c, Object.assign({}, Z.SP.lion.art, { b: '#c9c2b4', l: '#d6d0c4', a: '#b3ab9c', mane: 'lion' }), fx, fy - T * .9, T * .5, 0, 1, false); } /* c70 Art #2 / Style #1: a small stone lion on a tall lit plinth, not a loose grey lion */
   };
   A.building = (c, id, x, y, T, t, busy) => {
     L = Math.max(1, T * .03);
