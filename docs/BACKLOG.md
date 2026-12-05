@@ -2,6 +2,16 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (c49 Econ #1) L25–28 unlocks from existing systems: ★8 at L25, 4th nest at L26 (12M), ★9 at L27, Golden Elephant max 6 at L28; "Next: X at Lv N"
+- [med/S] (c49 Econ #3) Late-species star discount (lvl ≥ 21 upgradeCost × .72) so whale/okapi/walrus/snow leopard get starred
+- [med/S] (c49 Loop #2) Fund chain 1/3/6/10; first small project per level at half price
+- [med/S] (c49 Loop #3) Welcome-back toast "Ready: N pens · M babies · plot built" + "Next: baby 1h20 · plot 5h"
+- [high/S] (c49 Art #1) Cap land animal width/height to the pen (giraffe/bear spill over); tank animals not slivers
+- [med/S] (c49 Art #2) Selected animal: draw the baked sprite scaled (no thin live look); timer bar above the sprite
+- [high/M] (c49 Style #1) Sea bodies shaded with vol() like land animals; less ghostly underwater alpha
+- [med/S] (c49 Style #3) Coast foam as a lapping band, not a bead row
+- [med/S] (c49 Advocate #1) Nursery late: repeat breeding of complete species pays less; picker shows which pairs still matter
+- [med/S] (c49 FTUE #1) Goal tap "Expand" on phones: keep pens in view (centre between sign and zoo)
 - DONE c46 From L18, goals without prog (whale, wild projects, 3-star orca/whale) never show; score them by unlock level, add prog
 - [high/M] (c45 Econ #1 / Loop #2) Late unlock ladder L25–28 (★8, coral reef, golden whale fountain, wild shore row) + "Next: X at Lv N"
 - DONE c46 (badge + title; Album frame left) Rares invisible on the map: gold ring + ✨ on the badge, rare name in the panel title, gold Album frame
@@ -9,7 +19,7 @@ Format: [impact/effort] item — source/evidence
 - [high/M] (c45 Style #1) 3/4 view cheat for quads (far legs up, both eyes, rotated shadow)
 - DONE c47 Tank glass back panes, stone coping, sand floor with rocks
 - DONE c47 (centring left) Expand panel: "Collect all · +N" or coins-per-minute line when short; don't centre away from pens
-- [med/S] (c45 Art #2) One combined "★5 ×4" pill, scaled, hidden below zoom .5
+- PART c49 (hidden below .7) One combined "★5 ×4" pill, scaled, hidden below zoom .5
 - [med/S] (c45 Art #3) Floats stack: count live floats within 70×60 px
 - [med/S] (c45 Advocate #3) "Breed again" after a claim; picker sorted by missing rare with "✨ in N"
 - DONE c48 Hybrid cards only after the Nursery; drop "Nursery secret ·"; Nursery list "Liger · two big cats"

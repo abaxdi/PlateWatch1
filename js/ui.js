@@ -87,7 +87,7 @@
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
       const list = Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).sort((a, b) => (Z.pensOf(s, a.id) >= Z.MAX_PENS) - (Z.pensOf(s, b.id) >= Z.MAX_PENS) || a.lvl - b.lvl || a.cost - b.cost) /* built ones go last */, nextL = (list.find(p => p.lvl > s.lvl) || {}).lvl, later = list.filter(p => p.lvl > nextL).length; // locked: only the next level's animals are shown (c29 Slop)
-      const built = list.filter(p => Z.pensOf(s, p.id) >= Z.MAX_PENS).length; /* c39 Slop: built species leave the shop (one each); one card points to the Album */
+      const built = Z.SPECIES.filter(p => p.zone === shopTab && Z.pensOf(s, p.id) >= Z.MAX_PENS).length; /* c49 QA #3: owned crossbreeds count too */ /* c39 Slop: built species leave the shop (one each); one card points to the Album */
       cards += list.filter(p => !(p.lvl > nextL) && Z.pensOf(s, p.id) < Z.MAX_PENS).map(p => {
         const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
@@ -99,17 +99,17 @@
       if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
       if (built) cards += `<div class="card more" data-menu="1"><b>${built} built</b><div class="meta">in your Album</div></div>`;
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
-      if (hy.length && s.builds.some(b => b.t === 'nursery')) cards += hy.map(/* c48 Slop #2: crossbreed teasers only once there is a Nursery */p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? 'Crossbreed ' + esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : esc(h.hint)}</div></div>`; }).join('');
+      if (hy.length && s.builds.some(b => b.t === 'nursery')) cards += hy.filter(p => Z.pensOf(s, p.id) < Z.MAX_PENS).map(/* c48 Slop #2: crossbreed teasers only once there is a Nursery */p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : esc(h.hint)}</div></div>`; }).join('');
     }
     if (shopTab === 'decor') cards = Z.DECOR.map(d => {
       const lock = d.lvl > s.lvl, poor = d.cost > s.coins || (d.gems || 0) > s.gems;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal · +${d.xp} XP</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div><button class="act" data-buy-decor="${d.id}" ${lock || poor || (d.max && s.decor.filter(q => q.t === d.id).length >= d.max) ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : d.max && s.decor.filter(q => q.t === d.id).length >= d.max ? d.max + '/' + d.max : poor ? (d.gems ? 'Need ' + (d.gems - s.gems) + ' gems' : 'Need ' + fmt(d.cost - s.coins) + ' more') : 'Buy'}</button></div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="decor:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">+${d.appeal} appeal · +${d.xp} XP</div><div class="price">${d.gems ? gemIc + d.gems : coinIc + fmt(d.cost)}</div>${lock ? '' : `<button class="act" data-buy-decor="${d.id}" ${lock || poor || (d.max && s.decor.filter(q => q.t === d.id).length >= d.max) ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : d.max && s.decor.filter(q => q.t === d.id).length >= d.max ? d.max + '/' + d.max : poor ? (d.gems ? 'Need ' + (d.gems - s.gems) + ' gems' : 'Need ' + fmt(d.cost - s.coins) + ' more') : 'Buy'}</button>`}</div>`;
     }).join('');
     if (shopTab === 'build') cards = Z.BUILDINGS.map(d => {
       const lock = d.lvl > s.lvl, own = Z.bdOwned(d.id), have = own >= Z.bdMax(d), nx = Z.bdNext(d), cost = Z.bdCost(d), poor = cost > s.coins;
-      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}${own && cost ? ' ' + (own + 1) : own > 1 ? ' ×' + own : ''}</b><div class="meta">${esc(d.desc || '')}</div>${cost ? `<div class="price">${coinIc}${fmt(cost)}</div>` : ''}<button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : have ? (nx ? 'Level ' + nx : 'Built') : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
+      return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}${own && cost ? ' ' + (own + 1) : own > 1 ? ' ×' + own : ''}</b><div class="meta">${esc(d.desc || '')}</div>${cost ? `<div class="price">${coinIc}${fmt(cost)}</div>` : ''}${lock ? '' : `<button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Level ' + d.lvl : have ? (nx ? 'Level ' + nx : 'Built') : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
     }).join('');
-    open(`<h2>Shop</h2>${shopTab === 'decor' ? '<p>Decor raises appeal: more coins from every animal.</p>' : ''}
+    open(`<h2>Shop</h2>
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === shopTab}" data-tab="${k}">${n}</button>`).join('')}</div>
       <div class="grid">${cards}</div>`, () => shop());
     shopOpen = true;
@@ -162,14 +162,14 @@
     if (P.kind === 'move') r = Z.move(P.mk, P.obj.id, P.x, P.y);
     if (!r.ok) return toast(r.err, 'bad');
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land'); if (s) { P.x = s.x; P.y = s.y; P.again = 1; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => /tree|bench/.test(g.text.toLowerCase()))) && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x, y: P.y }); if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
     for (let y = P.y; y < P.y + P.h; y++) for (let x = P.x; x < P.x + P.w; x++) { if (x < 0 || y < 0 || x >= Z.CFG.mapW || y >= Z.CFG.mapH || !Z.unlocked(x, y)) return "Can't build here: not your land yet"; if (Z.isWater(x)) return 'This needs dry land'; }
     return "Can't build here: something is in the way";
   };
-  setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : P.again ? 'Placed ✓' : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
+  setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : P.again && P.again.x === P.x && P.again.y === P.y ? 'Placed ✓' : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
 
   /* ---------- habitat panel ---------- */
   const stars = (n, max) => '<span class="stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(Math.max(0, (max || Z.MAX_STARS) - n)) + '</i></span>';
@@ -177,13 +177,13 @@
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
-    open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${h.rare ? esc(Z.RARE[h.sp].name) : esc(p.name) + ' habitat'}</h2>${stars(h.stars || 0, Z.maxStars(h))}
+    open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${h.rare ? esc(Z.RARE[h.sp].name) : esc(p.name) + (p.zone === 'ocean' ? ' tank' : ' habitat')}</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>×<b>${h.n}</b>/${cap}</span><span>+<b>${fmt(per)}</b> · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ +50% coins</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <div class="row">
-        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare within ' + Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? '3rd & 4th from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
+        ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') ? 'rare within ' + Math.max(1, Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)) : '', fill = h.n >= Z.BUY_MAX && h.n < cap ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<small class="hint">${[fill, rr].filter(Boolean).join(' · ')}</small>` : ''; })()}
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${fmt(Z.animalCost(h.sp))}</button>` : ''}
         ${maxed ? '' : `<button class="act" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${fmt(uc)}</button>`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
@@ -352,7 +352,7 @@
         if (hs) { const ps = Z.SP[hs.sp]; R.selected = hs; R.centerOn((hs.x + ps.w / 2) * T, (hs.y + ps.h / 2) * T); habPanel(hs); const u = $('#sheetBody [data-upgrade]'); if (u) u.classList.add('pulse'); toast('Stars give XP', 'good'); } }
       else if (/level/.test(txt)) toast('Buying gives XP', 'good'); }
     else if (/album/.test(txt)) menu();
-    else if (/collect/.test(txt)) toast('Tap a coin bubble to collect', 'good');
+    else if (/collect/.test(txt)) { const rd = Z.S.habs.find(Z.habReady); if (rd) toast('Tap a coin bubble to collect', 'good'); else { const nx = Z.S.habs.slice().sort((a, b) => Z.habLeft(a) - Z.habLeft(b))[0]; if (nx) { R.selected = nx; toast('Coins in ' + time(Z.habLeft(nx)), 'good'); } } } /* c49 FTUE #2: no bubble to tap? say when */
   });
   $('#menuBtn').onclick = menu;
   $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast('Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); shop('decor'); };

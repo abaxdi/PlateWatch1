@@ -5,6 +5,25 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 49 — 2026-12-05 — council + fixes: whale goal level, decor ghost, owned crossbreeds, quieter text and badges, Collect all job
+- Council: Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c45 6.00).
+- Built (all S):
+  - QA #1: "Welcome a Blue Whale" and "3-star Blue Whale tank" unlock at L21 with the whale (they showed at L20 with a full bar).
+  - QA #2: the "Another" decor ghost goes next to the one just placed (findSpot anchor), and "Placed ✓" clears once it moves.
+  - QA #3: owned crossbreeds leave the shop and count in "N built".
+  - Slop #1: the "Fund a wild project" job waits until "Fund your first wild project" is done. Slop #2: locked Decor/Build
+    cards have no "Level N" button (the badge says it); the Decor subtitle is gone. Slop #3: "Polar Bear" in g26; tanks are
+    titled "Seal tank"; the rare panel no longer repeats its name; at ×3 the hint says "4th from the Nursery"; found
+    crossbreed cards read "Zebra + Donkey".
+  - Art #3 / Advocate #3: ×N and star pills are hidden below zoom .7; the gold rare pill only on the selected habitat (others
+    show ✨ on a white pill).
+  - FTUE #2: tapping "Collect coins" with no bubble ready selects the next pen and says "Coins in 12s". FTUE #3: litter is
+    bright blue/red/purple, never rock-grey.
+  - Loop #1: new L18+ job "Use Collect all 3 times" (stats.collectAll; jobW .5); the bot taps Collect all with 3+ pens.
+  - Econ #2: landCap 400k → 1.5M (council sweep: peak10-14 1.87 → 1.46M, whale unchanged).
+- Result: 18/18, no errors. jobs 24 → 92; rares 20 → 25; unspent 1.35 → 1.34M; whale 159 → 156h; final L25; no-progress
+  31 → 35%; toasts 3.1 → 3.8 per session (job pays); fps .4 60, fps_z1 39. Slop 22/68/44.
+
 ## Cycle 48 — 2026-12-05 — one way to say things (Slop #2, #3)
 - Crossbreed teasers appear in the shop only once a Nursery exists, and say just the hint ("two big cats"; "Nursery secret ·"
   dropped, the badge already says Nursery). The Nursery list shows "Liger · two big cats" instead of "??? + ??? → ??? (hint:

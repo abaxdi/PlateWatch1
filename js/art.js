@@ -621,9 +621,9 @@
   A.trash = (c, k, x, y, T, t) => {
     L = Math.max(1, T * .025); const cx = x + T / 2, cy = y + T * .62, b = Math.sin(t * 3 + k) * T * .02;
     ellNo(c, cx, cy + T * .12, T * .2, T * .06, 'rgba(0,0,0,.15)');
-    if (k === 0) { poly(c, [cx - T * .16, cy + b, cx + T * .12, cy - T * .08 + b, cx + T * .18, cy + T * .1 + b, cx - T * .1, cy + T * .12 + b], '#e8e3d8'); }
+    if (k === 0) { poly(c, [cx - T * .16, cy + b, cx + T * .12, cy - T * .08 + b, cx + T * .18, cy + T * .1 + b, cx - T * .1, cy + T * .12 + b], '#4fb3ff'); } /* c49 FTUE #3: litter in bright colours, never rock-grey */
     if (k === 1) { rr(c, cx - T * .07, cy - T * .14 + b, T * .14, T * .26, 3, '#e74c3c'); rr(c, cx - T * .07, cy - T * .06 + b, T * .14, T * .06, 0, '#fff', false); }
-    if (k === 2) { ell(c, cx, cy + b, T * .16, T * .12, '#7f8c8d'); poly(c, [cx - T * .04, cy - T * .12 + b, cx + T * .04, cy - T * .12 + b, cx, cy - T * .02 + b], '#7f8c8d'); }
+    if (k === 2) { ell(c, cx, cy + b, T * .16, T * .12, '#b36ad9'); poly(c, [cx - T * .04, cy - T * .12 + b, cx + T * .04, cy - T * .12 + b, cx, cy - T * .02 + b], '#b36ad9'); }
     c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(cx + T * .2, cy - T * .2 + b, T * .04, 0, 7); c.fill();
   };
   A.visitor = (c, v, x, y, T, t, stq) => { // chibi guest: big outlined head, short body, arm stubs, same ink as decor (c35 Art Style)

@@ -76,8 +76,8 @@
     return true;
   };
 
-  Z.findSpot = (w, h, zone) => {
-    const cx = 10, cy = 10; let best = null, bd = 1e9;
+  Z.findSpot = (w, h, zone, near) => {
+    const cx = near ? near.x : 10, cy = near ? near.y : 10; /* c49 QA #2: optional anchor (next decor goes beside the last one) */ let best = null, bd = 1e9;
     for (let y = 0; y <= C.mapH - h; y++) for (let x = 0; x <= C.mapW - w; x++) {
       const d = Math.abs(x + w / 2 - cx) + Math.abs(y + h / 2 - cy);
       if (d < bd && Z.canPlace(x, y, w, h, zone)) { bd = d; best = { x, y }; }
@@ -159,6 +159,7 @@
   Z.collectAll = () => {
     let coins = 0, xp = 0, n = 0; const each = [];
     for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; each.push({ h, coins: r.coins }); } }
+    if (n) { Z.S.stats.collectAll = (Z.S.stats.collectAll || 0) + 1; Z.checkGoals(); }
     return ok({ coins, xp, n, each });
   };
   /* ---------- habitat stars (late-game coin sink) ---------- */
@@ -345,7 +346,8 @@
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
-    { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL },
+    { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL && s.goals.includes('g39') }, /* c49 Slop #1: not next to 'Fund your first wild project' */
+    { k: 'collectall', text: n => 'Use Collect all ' + n + ' times', stat: s => s.stats.collectAll || 0, n: () => 3, ok: s => s.lvl >= 18 }, /* c49 Loop #1: a job every check-in can tick */
     { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') && Z.appeal(s) < Z.appealNeed(s) }, // counts placements: selling decor can't undo it
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
