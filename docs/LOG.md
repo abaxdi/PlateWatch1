@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 91 — 2026-12-05 — council 6.25; c90/c91 regressions fixed; tidier Decor and Nursery
+- Council c91 (8 seats): Econ 7, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c88: 6.13). Econ reached 7 for the first time: on the 21-day sweep, peak coins on days 15–21 fell 17.4M→9.5M and no-progress 43%→26%.
+- Loop #1 / Advocate #1 (c90 regression): "Complete the Animal album" opens at L26, when the Geep can be had. It no longer sits at 40/41 for days.
+- QA #1: the Pizzly and Geep family goals open their pen on tap (the hybrid lookup now covers "family" too).
+- QA #2 / Slop #2: crossbreed teaser cards and Nursery recipe hints show only within 2 levels of the crossbreed's level (no Geep at L4).
+- QA #3: a stale star job re-picks even when it names the same species again (a rebuilt pen resets base, pen id and reward).
+- Advocate #3: "Welcome 2 Nursery babies" is offered only while some pen has room.
+- Art #2: a tank's ×N/★ badge sits on the glass rim near the left corner, outside the swim loop, so it no longer covers the swimmer.
+- Slop #1 (c91 WIP bug): the Decor tab sort works (the cap test returns a boolean; it was NaN). Open items come first, capped items last ("All 12 placed"), and only the next locked item shows.
+- Slop (c88 #1 / c82 #3): the Nursery picker puts Start breeding above the chips (on screen at 390×844). The rule line hides once a parent is picked, and ✨ marks only the top three pairs.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 58, fps_z1 52→37 (host noise range), fps_z15 32. Jobs 66→65, rares 31→29, late_unspent 1.50M→1.14M, album 40/41. Slop 7/41/29.
+
 ## Cycle 90 — 2026-12-05 — two late crossbreeds: Pizzly (L24) and Geep (L26)
 - Loop #2 (c85/c88): new hybrids. Pizzly = Polar Bear + Brown Bear (L24, 4×4 snow pen, cream-brown bear). Geep = Goat + Sheep (L26, 3×3, woolly with goat horns). Each has a recipe hint, a "Crossbreed a …" goal (300k + 10 gems), an f_ family goal (grow to ×4) and a level-up line ("New crossbreed: …"). canBreed blocks a crossbreed until its level ("Opens at level N"), so the goat + sheep pair can't make a Geep on day 1.
 - Album is now 41. In 14 days the bot reaches L25: the Pizzly is placed at 273h and grown to ×4 at 276h. The Geep is a week-3 unlock, so album_pct is 98 (40/41).

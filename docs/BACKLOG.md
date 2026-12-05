@@ -2,6 +2,19 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c91 Econ #1) Mid ★6 at L23, early ★3 at L24 (22 of 40 pens are capped by day 14)
+- [med/S] (c91 Econ #2) L30 ★8 mid, L31 ★4 early, L32 Nursery 5 (L30 is reached at 483h)
+- [med/S] (c91 Econ #3) Coral Fountain (L20, 1.5M) and Grand Aviary (L24, 4M) as late decor sinks
+- [high/M] (c91 Loop #2) Landmark ladder L30–L40 so "Next:" never runs out; cut the g48e2/g48f2 filler
+- [med/S] (c91 Loop #3 / c88) "Chip in" on the named star job only
+- [med/S] (c91 Art #1) Tank clip: animals at the back of the loop stay inside the back glass
+- [med/S] (c91 Art #3 / c67) Tall decor hides small animals: fade or skip decor in front of 2×2 pens
+- [med/S] (c91 FTUE #1) Goal routes on phones return the camera to the zoo
+- [med/S] (c91 FTUE #3) Playtest: a non-bot first-screen shot (welcome toast)
+- [med/S] (c91 Advocate #2) Rares fell 36→29: give crossbreeds their own nest slot or a shorter time
+- [med/S] (c91 Style #2) Bench drawn in iso, not as a flat front-view board
+- [med/S] (c91 Style #3) Next plot: irregular sand bank with foam, not concentric squares
+- [med/S] (c91 Slop #3) Decor cards drop "+N appeal" once appeal is capped
 - [high/M] (c88 Econ #1 / c76 / c70) Stars in instalments ("Chip in" on the named star); 21-day peak 17.4M and 43% no-progress on days 14–21
 - [med/S] (c88 Econ #2 / Loop #3 / c79 / c73) Late goals pay max(listed, .5 × a collect round); add 230/250 stars and Fund 40
 - [med/S] (c88 Econ #3) sweep.mjs prints noprog15-21 and zerospend15-21; xpCap 9e6 is safe (sweep: L25 unchanged)
@@ -10,8 +23,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c88 Advocate #1) Rare hunt: keep the last parent pair picked after a claim; a missed roll refunds more
 - [med/S] (c88 Advocate #2 / c82) Plot goals L18–23 only when land is short
 - [med/S] (c88 Advocate #3 / c85) Appeal cap grows with level
-- [med/S] (c88 Slop #1) Nursery picker: Start breeding above the fold; drop the repeated name and rule line once a pair is picked
-- [med/S] (c88 Slop #2) Decor tab: only the next locked item; capped items last
 - [med/S] (c88 Slop #3) Star goals in one sentence shape
 - [high/S] (c85 Econ #1b) Stars give .14 XP per coin from L19 so a visible ★ beats a project
 - [med/S] (c85 Econ #2) Every 5th fund drops a gift decor piece (Lighthouse → Flower Arch → Golden Elephant) into inventory
@@ -21,7 +32,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c85 FTUE #3) Phone: the Expand sign is half off-screen; clamp it or hide it under the goal cards
 - [med/S] (c85 Advocate #1) Appeal cap grows with level so decor keeps paying (re-raise)
 - [med/S] (c85 Advocate #2) A rare pen still shows a plain animal (rare only on the Nth) or a toggle
-- [med/S] (c85 Advocate #3) rarebreed pick: quickest to finish (cheapest/shortest) first, not fewest tries left
 - [high/M] (c85 Style #1 / c45) Land quads in 3/4 iso view instead of flat side profile
 - [med/S] (c85 Slop #1) New-zoo Menu: hide the empty stat row, the rare header with nothing under it, and the hint line
 - [med/S] (c85 Slop #2) Rare pen: title by species; "+50%" shows the real share

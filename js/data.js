@@ -240,7 +240,7 @@ window.Z = window.Z || {};
     { id: 'g29g', lvl: 26, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g49', after: 'g25', text: 'Collect 20 animals in your Album', chk: s => s.album.length >= 20, prog: s => [s.album.length, 20], r: { coins: 30000, gems: 5 } },
     { id: 'g50', lvl: 12, after: 'g49', text: 'Collect 28 animals in your Album', chk: s => s.album.length >= 28, prog: s => [s.album.length, 28], r: { coins: 80000, gems: 8 } },
-    { id: 'g30', lvl: 16, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
+    { id: 'g30', lvl: 26 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g46a', lvl: 18, after: 'g16', text: 'Own 32 plots', chk: s => s.chunks.length >= 32, prog: s => [s.chunks.length, 32], r: { coins: 50000, gems: 4 } },
     { id: 'g46c', lvl: 18, after: 'g46a', text: 'Own 34 plots', chk: s => s.chunks.length >= 34, prog: s => [s.chunks.length, 34], r: { coins: 30000, gems: 3 } }, // c58 Loop #2: in-between steps
