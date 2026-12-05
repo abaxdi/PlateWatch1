@@ -40,7 +40,7 @@
     s.inv[sp]--; if ((s.invRare || {})[sp] > s.inv[sp]) s.invRare[sp] = s.inv[sp]; const c = Z.releaseValue(sp); s.coins += c; Z.emit('released', { sp, coins: c }); return ok({ coins: c }); };
   Z.repeatMult = () => 1;
   Z.animalCost = sp => Math.round(Z.habCost(sp) * (Z.ECON.addFrac || .6)); // the 2nd animal you buy for a habitat
-  Z.habCost = sp => Math.round(Z.SP[sp].cost * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].starter ? 1 : Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // starter animals stay cheap (first session) // the price of a full pen, paid once
+  Z.habCost = sp => Math.round(Z.SP[sp].cost * (Z.SP[sp].lvl >= 19 ? Z.ECON.priceMult || 1 : 1) /* c44 Econ #2: late animals are a save-up, price only */ * Z.penScale(Z.SP[sp]) * ((Z.SP[sp].starter ? 1 : Z.SP[sp].herd || 1) - 1 + C.habPriceMult)); // starter animals stay cheap (first session) // the price of a full pen, paid once
   // a Nursery baby needs a pen: starting a NEW habitat with it costs the habitat part of the price (babies are not free habitats)
   Z.penFee = sp => Z.SP[sp].hybrid ? Math.max(0, Z.habCost(sp) - Z.breedCost(sp)) : Math.round(Z.SP[sp].cost * (C.habPriceMult - 1)); // a crossbreed's habitat costs what a bought habitat of its value would, minus the breeding fee
   Z.isWater = x => x >= C.oceanX;

@@ -7,9 +7,9 @@ Format: [impact/effort] item — source/evidence
 - DONE c42 (L14 1.5M, L20 8M) extra nests
 - DONE c40 One A.water() for tank, pond, waterhole and snow pool
 - PART c41 (tilt left) Sea animals half under water in tanks, ripple arcs instead of a dark blob, 3/4 tilt
-- [high/S] (c39 Econ #2) priceMult 3 for species lvl ≥ 19 (price only, not income)
+- [low/S] (c39 Econ #2, parked c44) priceMult for lvl ≥ 19: ×3 → unspent 6.8M, ×1.8 → 3.6M (limit 2M); retry after a late sink
 - [high/M] (c39 Loop #1) L25–32 decor unlocks + "Next: X at Lv N"
-- [med/S] (c39 FTUE #1) Goal rewards read as rewards (not prices)
+- DONE c44 Goal rewards read as rewards (+N)
 - [med/S] (c39 Econ #3) Late land price ≥ 8% daily income (cap 3M); fund milestones every 10th with a landmark
 - [med/S] (c39 Style #3) Raised flower planters in 3 colour schemes; inked palm trunk and fronds
 - [med/S] (c39 QA extra) Load merges duplicate habitats into one (up to 4) instead of selling; refunds only paid animals

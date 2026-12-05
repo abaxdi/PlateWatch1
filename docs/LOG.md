@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 44 — 2026-12-05 — goal rewards read as rewards; late price multiplier tried and parked
+- FTUE #1: goal cards show "+50 coins · +12 XP" (a "+" on every reward) so they no longer read like prices. A gift emoji was
+  tried and dropped: it counted as a word on every card (slop start 22 → 25).
+- Econ #2 (price ×3 for lvl ≥ 19, price only): late_unspent 1.47M → 6.77M (×3) and 3.64M (×1.8), because saving up for a 4M+
+  snow leopard sets the days 10–14 peak. That conflicts with the anti-hoarding target, so priceMult stays 1 (the knob is kept
+  in ECON). Parked, not rejected: worth retrying with a late sink that soaks up spare coins first.
+- Result: 18/18, no errors; metrics as c43 (whale 156h, L25, unspent 1.47M, rares 18, fps .4 58, fps_z1 43). Slop 22/88/44.
+
 ## Cycle 43 — 2026-12-05 — fps: guests and nest babies baked instead of drawn live
 - Profiled at zoom 1 by switching layers off: base 38, guests ~5 fps, animals ~10. In steady state each busy nest drew its baby
   live every frame (2 nests since c42), and every guest was drawn live.
