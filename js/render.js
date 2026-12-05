@@ -288,11 +288,13 @@
       for (const k of own) { const [cx, cy] = k.split(',').map(Number);
         if (!own.has(cx + ',' + (cy + 1))) edges.push([P(cx * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, (cy + 1) * n * T), '#a8743f', '#6e4a2a']);
         if (!own.has((cx + 1) + ',' + cy)) edges.push([P((cx + 1) * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, cy * n * T), '#8f6236', '#5c3e22']); }
-      R.foam = () => {
-      c.fillStyle = 'rgba(255,255,255,.8)';
-      if (R.cam.z < .6) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 4); c.lineTo(b.x, b.y + D + 4); } c.stroke(); } // zoomed out: one line
-      else for (const [a, b] of edges) { const len = Math.hypot(b.x - a.x, b.y - a.y), k = Math.max(2, Math.round(len / (T * .5))); // scalloped foam that laps
-        for (let i = 0; i <= k; i++) { const hv = Math.abs(Math.sin(i * 12.9898 + a.x * .01) * 43758.5) % 1, f = (i + (hv - .5) * .6) / k, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f + D + 4 + Math.sin(t * 1.2 + i) * 3; c.beginPath(); c.arc(x, y, (3 + hv * 4) * (1 + .15 * Math.sin(t * 1.3 + i * 1.7)), 0, 7); c.fill(); } /* uneven surf, not beads */ }
+      R.foam = () => { // c63 Style #3: a shallow-water ring and a lapping foam band (no bead row)
+      for (const [a, b] of edges) { c.fillStyle = 'rgba(140,225,235,.32)'; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.lineTo(b.x, b.y + D + T * .7); c.lineTo(a.x, a.y + D + T * .7); c.closePath(); c.fill(); }
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (R.cam.z < .6) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 4); c.lineTo(b.x, b.y + D + 4); } c.stroke(); return; } // zoomed out: one line
+      for (const [w, al, off, sp] of [[5, .85, 4, 1.2], [2.5, .45, T * .28, .9]]) { c.strokeStyle = 'rgba(255,255,255,' + al + ')'; c.lineWidth = w; c.beginPath();
+        for (const [a, b] of edges) { const len = Math.hypot(b.x - a.x, b.y - a.y), k = Math.max(4, Math.round(len / 18)); for (let i = 0; i <= k; i++) { const f = i / k, d = f * len, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f + D + off + Math.sin(d * .08 + t * sp + a.x * .01) * 3 + Math.sin(t * .7 + d * .02) * (off > 5 ? 3 : 0); if (i) c.lineTo(x, y); else c.moveTo(x, y); } }
+        c.stroke(); }
       };
     }
     // ground (drawn on the grid, shown as diamonds)

@@ -2,6 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [low/S] (c63) Foam/shallow band drawn on grass where an owned plot's edge meets the plot under construction (edges list includes S.land)
 - [med/S] (c61 Loop #2) Pens with cyc ≥ 6h store up to 2 cycles (bubble ×2)
 - [med/S] (c61 Econ #2) Coin projects pay .30 XP/coin from L24
 - [med/S] (c61 Art #2) One pill next to the animal (not the pen corner)
@@ -9,7 +10,7 @@ Format: [impact/effort] item — source/evidence
 - DONE c62 Album: missing rares show name + "sure in N"; tap opens the Nursery with that pair
 - [med/S] (c61 Advocate #3) Each found rare unlocks a "Rare plinth" decor
 - [med/S] (c61 Advocate #1) Below zoom .7: a small ×4 dot for full families
-- [high/M] (c61 Style #3) Coast: shallow-water ring, grass lip, lapping foam band
+- DONE c63 (grass lip left) Coast: shallow-water ring, lapping foam band
 - [med/S] (c61 FTUE #1) After level-up, Shop pulses the card the top goal names
 - [low/S] (c61 FTUE #3) Skip the Expand sign when off-screen
 - [med/S] (c61 Slop #3) HUD appeal "+N%" and one tap message

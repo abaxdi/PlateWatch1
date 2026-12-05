@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 63 — 2026-12-05 — coast: shallow water and a lapping foam band
+- Style #3 (c61): along every sea edge a pale shallow-water band (T×.7) sits under two continuous wavy foam lines (a bright
+  one at the cliff foot, a thinner one further out, moving at different speeds) instead of the white bead row. Zoomed out
+  it stays one line. A first version with a gradient per edge and dense points cost ~3 fps at zoom 1; the shipped one uses
+  a flat band and fewer points.
+- Noticed: a foam line can cross grass where an owned plot's south/east edge meets the plot being built; this existed with
+  the old beads too. Queued.
+- Result: 18/18, no errors; metrics as c62 (rares 25, fps .4 54, fps_z1 34). Slop 22/68/44.
+
 ## Cycle 62 — 2026-12-05 — the Album shows what to hunt
 - Advocate #2 (c61): missing rare colours in the Album now show their name and odds ("Pink Hippo · sure in 4", "1 in 12",
   "need a pair", "not built") instead of a blank black chip. Tapping one opens a free or ready nest with that pair picked;
