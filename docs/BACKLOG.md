@@ -2,6 +2,16 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 18) Tanks: split front glass into its own draw item over the animals, semi-transparent, clip bodies to the rim — Art Style #2
+- [med/S] (cycle 18) Outlines/materials on fences, tank rails and paving (OUT stroke, highlights, grout) — Art Style #3
+- [med/S] (cycle 18) First build: one "Built! +1 XP" float; stacked floats push up — Art #3
+- [high/S] (cycle 18) Late jobs: no same kind twice; job rewards ≤ 50% of open fixed goals; no collect job from L18 — Advocate #1
+- [high/S] (cycle 18) Max 3 habitats per species (bridge to one-pen-per-species) — Advocate #3
+- [high/S] (cycle 18) "Help the builders" (−10% build time, free, 3× per plot) so in-between check-ins have a task — Loop #1
+- [med/S] (cycle 18) Island goals 20/30/42/56 plots + "Builders free" HUD chip + "Island N/56" — Loop #3
+- [med/S] (cycle 18) Land price = max(curve, 0.5 × zoo income) so it keeps mattering — Econ #3
+- [high/S] (cycle 18) "Reach level 3": pulse "Add" on a pen with room instead of a new 1-animal pen; g9 before g7 — FTUE #2
+- [med/S] (cycle 18) Shop card meta shorter, hide "Locked" button under the level badge, k-format from 1,000 — Slop #2 rest
 - [high/L] (cycle 17, owner research) One habitat per species holding up to 4: buy 2, breed the 3rd/4th (breeding becomes essential)
 - [high/M] (cycle 17, owner research) More nursery nests + separate crossbreeding slots
 - [high/L] (cycle 17, owner request since v1) Special second island unlocked by a crossbreed, own currency/rules
@@ -15,7 +25,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (cycle 16) Breed time cap 2h50m; pity 8 for lvl ≥ 13 (and 4 for orca/whale per Advocate); g44 → 15 rares — Loop #3 / Advocate #1
 - [med/S] (cycle 16) Replace the collect job with choice jobs (place 3 decor; 2nd pen of a species) — Advocate #2
 - [high/M] (cycle 16) 2 late crossbreeds (polar bear+panda, a sea pair); album 23 — Advocate #3 (c9 item, 6 cycles queued)
-- [med/S] (cycle 16) One toast at a time, top centre; goal-done = flash on the goal card — Art #2
+- DONE c18: one toast at a time
 - [med/S] (cycle 16) Flower bed as a raised planter with 3 colour schemes; mirror every other rainbow — Art #3
 - [med/S] (cycle 16) Shop hybrid cards leak recipes ("Crossbreed Lion + Tiger"); show "Nursery secret · hint"; "Bunnys" plural — FTUE #3
 - DONE c15: [high/S] (cycle 14) Appeal need = 6×habs, so decor stops paying; no decor bought d3–14; base it on land owned, pill shows "+24% coins" — Advocate #1

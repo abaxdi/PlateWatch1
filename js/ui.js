@@ -34,17 +34,23 @@
     const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>Reward: ${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`)(g.prog(Z.S)) : ''}<small>${[g.r.coins ? fmt(g.r.coins) + ' coins' : '', g.r.gems ? g.r.gems + ' gem' + (g.r.gems > 1 ? 's' : '') : '', g.r.xp ? fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : '');
     }
   }
 
   /* ---------- toasts ---------- */
   function toast(msg, cls, key) {
-    const prev = [...$('#toasts').children].find(e => e.textContent === msg || (key && e.dataset.key === key));
-    if (prev) prev.remove();
-    const el = document.createElement('div'); el.className = 'toast ' + (cls || ''); el.textContent = msg; if (key) el.dataset.key = key;
-    $('#toasts').appendChild(el); setTimeout(() => el.remove(), 2600);
-    while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+    // one toast at a time (c18 Slop/Art: three stacked toasts covered the zoo); the rest wait in a short queue, stale ones are dropped
+    (Z.toastLog || (Z.toastLog = [])).push(msg.length); // slop meter: every toast the game asks for
+    const q = toast.q || (toast.q = []), now = performance.now();
+    for (let i = q.length - 1; i >= 0; i--) if (q[i].msg === msg || (key && q[i].key === key)) q.splice(i, 1);
+    q.push({ msg, cls, key, at: now }); if (!toast.busy) toastNext();
+  }
+  function toastNext() {
+    const q = toast.q, now = performance.now(); while (q.length && now - q[0].at > 4000 && q.length > 1) q.shift();
+    const t = q.shift(); if (!t) { toast.busy = false; return; } toast.busy = true;
+    const box = $('#toasts'); box.textContent = ''; const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
+    setTimeout(() => { el.remove(); toastNext(); }, q.length ? 1800 : 2600);
   }
   Z.toast = toast;
 
@@ -94,9 +100,8 @@
       const lock = d.lvl > s.lvl, have = s.builds.filter(b => b.t === d.id).length >= d.max, poor = d.cost > s.coins;
       return `<div class="card ${lock ? 'locked' : ''}">${lock ? `<span class="lock">Level ${d.lvl}</span>` : ''}<canvas data-pv="build:${d.id}"></canvas><b>${esc(d.name)}</b><div class="meta">${esc(d.desc || '')}</div><div class="price">${coinIc}${fmt(d.cost)}</div><button class="act" data-buy-build="${d.id}" ${lock || have || poor ? 'disabled' : ''}>${lock ? 'Locked' : have ? 'Built' : poor ? 'Need more' : 'Buy'}</button></div>`;
     }).join('');
-    open(`<h2>Shop</h2>${Z.appeal(s) ? `<p>Appeal ${Z.appeal(s)} of ${Z.appealNeed(s)} gives +${Math.round((Z.incomeMult(s) - 1) * 100)}% coins from every animal.</p>` : '<p>Decor adds appeal, and appeal boosts every animal\'s coins.</p>'}
+    open(`<h2>Shop</h2>${shopTab === 'decor' ? '<p>Decor raises appeal: more coins from every animal.</p>' : ''}
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === shopTab}" data-tab="${k}">${n}</button>`).join('')}</div>
-      ${shopTab === 'ocean' ? '<p>Sea animals live in tanks: build them on any free land.</p>' : ''}
       <div class="grid">${cards}</div>`, () => shop());
     shopOpen = true;
   }
@@ -106,21 +111,21 @@
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.habCost(p.id)) }); return showPlace(); }
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
-    if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Thank you! Project funded: +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); return wildPanel(); }
+    if (d.fund) { const r = Z.donate(d.fund); if (r.ok) toast('Funded · +' + fmt(r.xp) + ' XP', 'good'); else toast(r.err || 'Not enough coins'); return wildPanel(); }
     if (d.menu) return menu();
     if (d.wild) return wildPanel();
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' · new pen ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(p.cost) }); return showPlace(); }
-    if (d.upgrade) { const r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else toast('Habitat now has ' + r.stars + ' star' + (r.stars > 1 ? 's' : '') + '!', 'gold'); return sheetRefresh && sheetRefresh(); }
-    if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); else toast('New animal added!', 'good'); return sheetRefresh && sheetRefresh(); }
+    if (d.upgrade) { const r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else toast('★'.repeat(Math.min(r.stars, 7)), 'gold'); return sheetRefresh && sheetRefresh(); }
+    if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); else toast('Animal added', 'good'); return sheetRefresh && sheetRefresh(); }
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }
     if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to sell'; return; } const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + (r.gems ? r.gems + ' gems' + (r.coins ? ' + ' : '') : '') + (r.coins || !r.gems ? fmt(r.coins) + ' coins' : ''), 'gold'); else toast(r.err, 'bad'); return close(); }
     if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) { const [cx, cy] = r.key.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } if (r.ok) toast('Builders started: new land in ' + dur(Z.chunkInfo().time > 0 ? Math.ceil(Z.landLeft() / 1000) : 0), 'good'); else toast(r.err, 'bad'); return; }
     if (d.rushLand) { const r = Z.rushLand(); if (!r.ok) toast(r.err, 'bad'); else close(); return; }
     if (d.pick) { breedPick(d.pick); return; }
-    if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else { toast('Breeding started!', 'good'); bsel = []; } return sheetRefresh && sheetRefresh(); }
+    if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else { toast('Breeding started', 'good'); bsel = []; } return sheetRefresh && sheetRefresh(); }
     if (d.rushBreed) { const r = Z.rushBreed(+d.rushBreed); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.claim) { const r = Z.claimBaby(+d.claim); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.reset) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again: erase everything'; return; } Z.reset(); R.visitors = []; close(); toast('New zoo started', 'good'); return; }
@@ -228,16 +233,14 @@
   }
   function menu() {
     const s = Z.S;
-    open(`<h2>Wildtide Zoo</h2><p>Animals earn coins on a timer — tap a habitat when the coin bubble shows. Spend coins on new animals, land and decor. Decor raises appeal, which boosts every animal's income. Build the Nursery at level 4 to breed babies and rare crossbreeds. Sea animals (from level 10) live in tanks you build on land.</p>
+    open(`<h2>Wildtide Zoo</h2>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
       <h3>Animal Album · ${s.album.length}/${Z.SPECIES.length}</h3>
-      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? 'Crossbreed' : 'Level ' + p.lvl}</span>`).join('')}</div>
-      <p class="hint">Animals stay in your Album even after you sell their habitat.</p>
+      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : 'Lv ' + p.lvl}</span>`).join('')}</div>
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
-      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas>???</span>`).join('')}</div>
-      <p class="hint">Breed two of the same animal in the Nursery: about 1 baby in 12 has a rare colour and earns +50%, and the 12th try always does (the Nursery shows the count).</p>
+      <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${k}"></canvas></span>`).join('')}</div>
+      <p class="hint">1 in 12 bred babies is rare: +50% coins.</p>
       ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects · ${s.stats.fund || 0}</h3><div class="row"><button class="act" data-wild="1">Help wild animals</button></div>` : ''}
-      <p>Your zoo saves in this browser.</p>
       <div class="row"><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
 
@@ -283,7 +286,7 @@
     if (t === 'ui:build') { bsel = []; nursery(d); }
     if (t === 'ui:decor') decorPanel(d);
     if (t === 'ui:chunk') { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); if (k) { const [cx, cy] = k.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } chunkPanel(); }
-    if (t === 'expand') toast('New land is ready! 25 more tiles to build on', 'good', 'land');
+    if (t === 'expand') toast('New land is ready', 'good', 'land');
     if (t === 'levelup') {
       pendingLvl = pendingLvl ? { lvl: d.lvl, gems: pendingLvl.gems + d.gems, unlocks: pendingLvl.unlocks.concat(d.unlocks) } : { lvl: d.lvl, gems: d.gems, unlocks: d.unlocks.slice() };
       setTimeout(flushLevel, 0);
@@ -291,16 +294,16 @@
     if (!t.startsWith('ui:') && t !== 'levelup' && sheetRefresh && !$('#sheet').hidden && !pointerInSheet && !$('#sheetBody [data-armed="1"]')) {
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
-    if (t === 'goal') toast('Goal done: ' + d.g.text + '!', 'gold');
+    if (t === 'goal') toast('✓ ' + d.g.text, 'gold');
     if (t === 'ui:hint') toast(d, 'good');
-    if (t === 'released' && d.bred) toast('All ' + Z.SP[d.sp].name + ' habitats are full: the baby went to a partner zoo (+' + fmt(d.coins) + ' coins)', 'good');
+    if (t === 'released' && d.bred) toast('No room: baby ' + Z.SP[d.sp].name + ' sent to a partner zoo · +' + fmt(d.coins), 'good');
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
-        toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up! Full coins from now on.' : n + ' babies grew up! Full coins from now on.', 'good'); }, 50);
+        toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up' : n + ' babies grew up', 'good'); }, 50);
     }
-    if (t === 'baby' && d.rare) toast('✨ Rare! A ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' moved in (a common one went to a partner zoo, +' + d.coins + ' coins)' : d.swapped ? ' moved in (a common one went to storage)' : d.placed ? ' joined its family' : ' is waiting in the Shop') + ' (+50% coins)', 'good', 'baby');
-    else if (t === 'baby') toast(d.placed ? 'A baby ' + Z.SP[d.sp].name + ' joined its family!' : 'Baby ' + Z.SP[d.sp].name + ' is waiting in the Shop to be placed', 'good', 'baby');
+    if (t === 'baby' && d.rare) toast('✨ Rare ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · a common one went to a partner zoo, +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'good', 'baby');
+    else if (t === 'baby') toast(d.placed ? 'Baby ' + Z.SP[d.sp].name + ' joined its family' : 'Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
     if (!t.startsWith('ui:')) Z.save();
   });
@@ -311,7 +314,7 @@
   $('#shopBtn').onclick = () => shop(goalTab());
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
-    toast('Collected ' + fmt(r.coins) + ' coins from ' + r.n + ' habitat' + (r.n > 1 ? 's' : ''), 'gold', 'collect');
+    toast('+' + fmt(r.coins) + ' coins', 'gold', 'collect');
     r.each.slice(0, 60).forEach(({ h, coins }, i) => { const p = Z.SP[h.sp]; setTimeout(() => R.collected({ x: h.x, y: h.y, w: p.w, h: p.h, o: h }, coins, 0), i * 40); });
   };
   $('#goals').addEventListener('click', e => {
@@ -330,15 +333,15 @@
     else if (/expand|plots of land/.test(txt)) { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); // centre on the next plot and open the expansion panel
       if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.centerOn((cx + .5) * n * T, (cy + .5) * n * T); } chunkPanel(); }
     else if (/star/.test(txt)) toast('Tap any habitat, then "Add a star"', 'good');
-    else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter on the grass to clean it', 'good'); }
+    else if (/litter/.test(txt)) { const tr = Z.S.trash[0]; if (tr) R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); toast('Tap the litter', 'good'); }
     else if (/level|different animals|every animal/.test(txt)) { shop('land'); // pulse the cheapest thing you can buy: buying gives XP
       const b = [...$('#sheetBody').querySelectorAll('[data-buy-sp]:not([disabled])')].sort((a, c) => Z.habCost(a.dataset.buySp) - Z.habCost(c.dataset.buySp))[0];
       if (b) { b.closest('.card').classList.add('pulse'); b.scrollIntoView({ block: 'nearest' }); } if (/level/.test(txt)) toast('Building and buying gives XP', 'good'); }
     else if (/album/.test(txt)) menu();
-    else if (/collect/.test(txt)) toast('Tap a habitat when a coin bubble shows above it', 'good');
+    else if (/collect/.test(txt)) toast('Tap a coin bubble to collect', 'good');
   });
   $('#menuBtn').onclick = menu;
-  $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast('Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ': decor raises it. Full appeal = +' + Math.round(Z.CFG.appealIncomeAt100 * 100) + '% coins from every animal.', 'good', 'appeal'); shop('decor'); };
+  $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast('Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); shop('decor'); };
   $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ': ' + fmt(Z.S.xp) + ' / ' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP');
 
   /* ---------- boot ---------- */
@@ -353,5 +356,5 @@
   document.addEventListener('visibilitychange', Z.save);
   hud();
   if (Z.loadFailed) setTimeout(() => toast("Your saved zoo couldn't be read. It is kept safe; this visit won't save.", 'bad'), 600);
-  if (!Z.S.habs.length && !Z.noSave) setTimeout(() => toast('Welcome! Tap Shop and build your first Bunny habitat.', 'good'), 600);
+  if (!Z.S.habs.length && !Z.noSave) setTimeout(() => toast('Welcome! Tap Shop to build your first habitat', 'good'), 600);
 })(window.Z);

@@ -244,9 +244,15 @@
         if (!own.has(cx + ',' + (cy + 1))) edges.push([P(cx * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, (cy + 1) * n * T), '#a8743f', '#6e4a2a']);
         if (!own.has((cx + 1) + ',' + cy)) edges.push([P((cx + 1) * n * T, (cy + 1) * n * T), P((cx + 1) * n * T, cy * n * T), '#8f6236', '#5c3e22']); }
       for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
-        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 6); c.lineTo(a.x, a.y + 6); c.fill(); }
-      c.strokeStyle = 'rgba(255,255,255,' + (.45 + .15 * Math.sin(t * 1.5)) + ')'; c.lineWidth = 4; c.beginPath();
-      for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 3); c.lineTo(b.x, b.y + D + 3); } c.stroke();
+        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
+        c.fillStyle = '#f2dca0'; c.beginPath(); c.moveTo(a.x, a.y + 5); c.lineTo(b.x, b.y + 5); c.lineTo(b.x, b.y + 11); c.lineTo(a.x, a.y + 11); c.fill(); // sand
+        c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.45, .72]) { c.moveTo(a.x, a.y + D * f + 4); c.lineTo(b.x, b.y + D * f + 4); } c.stroke(); // earth strata
+        c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.stroke(); }
+      c.fillStyle = 'rgba(95,212,230,.28)'; for (const [a, b] of edges) { c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.lineTo(b.x, b.y + D + 14); c.lineTo(a.x, a.y + D + 14); c.fill(); } // shallows
+      c.fillStyle = 'rgba(255,255,255,.8)';
+      if (R.cam.z < .6) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); for (const [a, b] of edges) { c.moveTo(a.x, a.y + D + 4); c.lineTo(b.x, b.y + D + 4); } c.stroke(); } // zoomed out: one line
+      else for (const [a, b] of edges) { const len = Math.hypot(b.x - a.x, b.y - a.y), k = Math.max(2, Math.round(len / (T * .5))); // scalloped foam that laps
+        for (let i = 0; i <= k; i++) { const f = i / k, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f + D + 4 + Math.sin(t * 2 + i) * 2.5; c.beginPath(); c.arc(x, y, 5 + Math.sin(t * 1.3 + i * 1.7), 0, 7); c.fill(); } }
     }
     // ground (drawn on the grid, shown as diamonds)
     ground();
@@ -258,10 +264,17 @@
     upright();
     for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved);
     ground();
-    c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.beginPath();
-    for (let y = y0; y < y1; y++) for (let x = Math.max(x0, C.oceanX); x < x1; x++) if ((x * 5 + y * 3) % 4 === 0) {
-      const cx = x * T + 32 + Math.sin(t + x + y) * 5, cy = y * T + 32; c.moveTo(cx + 10 * Math.cos(3.6), cy + 10 * Math.sin(3.6)); c.arc(cx, cy, 10, 3.6, 5.8); }
-    c.stroke();
+    { // the sea moves: drifting wave crests and blinking glints on every visible sea tile (c18 Art/Art Style: the sea was a still gradient)
+      const bk = Z.S.land && Z.S.land.key, wx0 = Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1, wx1 = Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1, wy0 = Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1, wy1 = Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1;
+      const sea = (x, y) => !Z.unlocked(x, y) && Z.chunkOf(x, y) !== bk, far = R.cam.z < .6; // zoomed out: fewer crests, no glints or swells
+      c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.42)'; c.lineWidth = 3; c.beginPath(); const gl = [];
+      for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) if (((x * 5 + y * 3) % (far ? 8 : 4) + (far ? 8 : 4)) % (far ? 8 : 4) === 0 && sea(x, y)) {
+        const ph = t * .8 + x * 1.3 + y * .7, cx = x * T + 32 + Math.sin(ph) * 7, cy = y * T + 32 + Math.cos(ph * .7) * 3; c.moveTo(cx + 11 * Math.cos(3.6), cy + 11 * Math.sin(3.6)); c.arc(cx, cy, 11, 3.6, 5.8);
+        const a = far ? 0 : Math.sin(t * 1.7 + x * y); if (a > .6) gl.push([cx + 14, cy - 6, (a - .6) * 2.2]); }
+      c.stroke(); c.strokeStyle = 'rgba(127,211,238,.35)'; c.lineWidth = 2; c.beginPath();
+      if (!far) for (let y = wy0; y < wy1; y++) for (let x = wx0; x < wx1; x++) if (((x * 7 + y * 2) % 5 + 5) % 5 === 0 && sea(x, y)) { const cx = x * T + 20 + Math.sin(t * .6 + x) * 6, cy = y * T + 44; c.moveTo(cx - 9, cy); c.quadraticCurveTo(cx, cy - 5, cx + 9, cy); }
+      c.stroke(); for (const [gx, gy, a] of gl) { c.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; c.beginPath(); c.arc(gx, gy, 2.6, 0, 7); c.fill(); }
+    }
     const n = C.chunk, signs = [];
     for (const key of [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built)
       const [cx, cy] = key.split(',').map(Number);

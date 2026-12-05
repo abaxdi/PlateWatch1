@@ -5,6 +5,26 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 18 — 2026-12-05 — 8-seat council (new: Art Style, Slop), land fixes, moving sea, less text
+- Council (8 seats, on the cycle-17 build): Econ 6 · Loop 6 · Art 6 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13
+  (c16 6.33 on 6 seats). New owner-requested seats 7 Art Style Director and 8 Slop & Clutter; playtest slop meters added.
+- Picks:
+  1. [QA #1/#2/#3, FTUE #1/#3, Advocate #2] Pan limits follow the island (a phone could drag it off screen); land timer
+     clamped when the clock moves back, rush refuses a finished plot, bars clamped; only the next plot (or the one building)
+     opens the builders, and the camera centres on it; "Finish now" only when affordable, "1 gem"; time() lost its stray space.
+  2. [Econ #1/#2] Bot keeps builders busy before wild projects (island stalled at 35/56); coin projects pay XP = 0.25 × coins
+     (21-day sweep, 2 seeds: final L25, peak d15–21 1.3–1.4M).
+  3. [Art #1, Art Style #1] Moving sea (drifting crests, swells, glints; lighter when zoomed out); coast with grass lip,
+     sand band, strata, dark base line, shallows and scalloped lapping foam.
+  4. [Slop #1/#2/#3, Art #2] One toast at a time (queue, stale ones dropped); shorter toasts ("✓ goal", "+12k coins",
+     "Baby Duck is in the Shop"); Menu rules paragraph, Album/save lines and "???" chips removed; shop subtitle only on Decor;
+     "Reward:" prefix gone.
+- Revert rules: all 20 targets; fps ≥ 30; slop meters must fall.
+- Result: 20/20. whale 174h; final L23; stuck_no_space 1 → 0; fps .4 42 → 35 (view now frames the whole island; waves ≈ 3 fps);
+  fps_z1 37 → 38. Slop: start 27 → 24 words, shop 99 → 87, panel 56 → 52, toast length 44 → 29 chars, toasts/session 3.3 → 3.2
+  (now counted as requested, not shown).
+- Reverts: none.
+
 ## Cycle 17 — 2026-12-05 — land rework from the owner's genre research (island expansion)
 - Source: the owner's mechanics report on the genre (land is the bottleneck; one expansion builds at a time on a timer;
   the island grows outward through fixed shapes; plots are sea until built). Mechanics only, no names/art/numbers copied.

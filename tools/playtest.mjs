@@ -82,7 +82,7 @@ await sp.evaluate(() => localStorage.clear()); await sctx.close();
 
 // ---------- 3. bot plays N days ----------
 await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });
-await page.evaluate(() => { window.TOASTS = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => TOASTS.push((n.textContent || '').length)))).observe(document.querySelector('#toasts'), { childList: true }); });
+await page.evaluate(() => { Z.toastLog = []; });
 await page.evaluate(d => { BOT.reset(); BOT.sched = BOT.schedule(d); }, days);
 const t0 = Date.now();
 const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.screenshot({ path: path.join(shots, name) }); };
@@ -94,7 +94,7 @@ await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); 
 await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
 const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await page.evaluate(() => { Z.R.cam.z = 1; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(300);
-const toastStat = await page.evaluate(n => ({ per: +(TOASTS.length / Math.max(1, n)).toFixed(1), avg: Math.round(TOASTS.reduce((a, b) => a + b, 0) / Math.max(1, TOASTS.length)) }), sum.sessions.length);
+const toastStat = await page.evaluate(n => { const L = Z.toastLog || []; return { per: +(L.length / Math.max(1, n)).toFixed(1), avg: Math.round(L.reduce((a, b) => a + b, 0) / Math.max(1, L.length)) }; }, sum.sessions.length);
 const fpsZ1Cold = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await page.waitForTimeout(1500); // play zoom after the one-time re-bake for the new resolution step (real zooming crosses it gradually)
 const fpsZ1 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
