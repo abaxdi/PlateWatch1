@@ -2,6 +2,12 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (cycle 29) Star prices halved (habCost × base^s) and fundXpPerCoin .10 — Econ #2
+- [med/M] (cycle 29) Late crossbreed polar bear + brown bear at L23 — Econ #3
+- [med/S] (cycle 29) Fill empty owned land with natural clusters; decor caps / decor album; mirror every 2nd rainbow — Art #2, Advocate #2
+- [med/S] (cycle 29) Nest queue up to 6 babies of one pair — Advocate #1
+- [med/S] (cycle 29) Habitat panel: merge pay + countdown line; fixed tab names; "Need N more" everywhere; album chips without "Level N" — Slop #2/#3
+- [med/S] (cycle 29) Outline + volume on lighthouse/rainbow/arch; chibi visitors — Art Style #3
 - [high/S] (cycle 26) fps_z15 17 / fps_z1 34: single big sprites cost more; cap sprite cache size or draw at lower res when zoomed in — perf
 - [med/M] (cycle 26) Week 3: flatter XP from L22, ★8 at L22, 21-day targets — Econ #3
 - [med/M] (cycle 26) "Send to reserve" instead of selling a habitat (keeps the collection) — Advocate #3

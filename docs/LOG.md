@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 29 — 2026-12-05 — council + fixes: late goals unstuck, art weight/size, shop text
+- Council (6 of 8 at commit): Econ 6 · Loop 5 · Art 6 · Advocate 6 · Art Style 6 · Slop 6 (FTUE, QA pending).
+- Picks:
+  1. [Loop #1/#2, Advocate #1] From L18 open goals are sorted by progress (no goal finished after 204h: two stalled long goals
+     held both slots); rare steps 12/18/25; every rare within 6 tries once the album is complete.
+  2. [Art #1, Art Style #1/#2] Single animals capped (max 1.9, small species ≥ .7) so they stay in their pens; one outline
+     weight (≤ 2.6px) for every animal; dark coats keep form (lighter top, softer underside); sprites baked on 3× smaller canvases.
+  3. [Slop #1, Advocate #3] Shop shows only the next level's locked animals and a "+N more" card, no "Locked" buttons, meta
+     "12 / 30s · +6 XP"; the rare countdown appears only once the Nursery exists; stale toasts are dropped.
+  4. [Econ #1] XP per level capped at 8M (week 3 kept levelling stuck at L24).
+- Result: 18/18. L5 17.6 min; whale 159 → 168h; final L24; no-progress 54 → 51%; goals now finish to 300h; rares 13 → 14;
+  fps .4 38 → 48; fps_z1 33 → 43; fps_z15 21 → 34. Slop: shop 142 → 80 words, panel 40.
+
 ## Cycle 28 — 2026-12-05 — short: rare meter on the habitat panel
 - Pick (c26 Advocate #1, part): each habitat panel shows "Rare colour: sure within N Nursery babies" (or the rare's name once
   found), so the pity counter is visible where the animal is.
