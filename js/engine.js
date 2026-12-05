@@ -27,7 +27,7 @@
   Z.totalStars = s => s.habs.reduce((n, h) => n + (h.stars || 0), 0);
   Z.appeal = s => s.decor.reduce((n, d) => n + Z.DC[d.t].appeal, 0);
   // appeal needed for the full bonus grows with the zoo (6 per habitat, at least 30)
-  Z.appealNeed = s => Math.max(30, 6 * s.habs.length);
+  Z.appealNeed = s => Math.max(30, 6 * s.habs.length + 4 * (Z.totalStars ? Z.totalStars(s) : 0)); /* c67 Econ #2: stars raise the appeal bar, so decor stays a buy */
   Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100;
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
   Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
@@ -279,8 +279,8 @@
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
     const r = n.job.r, same = n.job.a === n.job.b; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const pity = Z.S.pity || (Z.S.pity = {}), roll = same && Z.RARE[r] && Z.rand() < Z.rareChance;
-    if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3))); /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
-    if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + 1;
+    if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3) || (Z.now() - (Z.S.stats.lastRareAt || Z.now()) > 24 * 3600e3))); /* c67 Loop #1: 24h without a rare guarantees the next */ /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
+    if (rare) Z.S.stats.lastRareAt = Z.now(); if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + 1;
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (rare && !room && Z.S.habs.some(h => h.sp === r) && Z.S.habs.filter(h => h.sp === r).every(h => (h.rare || 0) >= h.n)) { // already rare: this one goes to a partner zoo for its full price
@@ -442,6 +442,7 @@
       }
       S.coins += refund;
       S.stats = Object.assign(fresh.stats, s.stats && typeof s.stats === 'object' ? s.stats : {});
+      S.stats.wildPlaced = Math.max(+S.stats.wildPlaced || 0, (Array.isArray(S.decor) ? S.decor : []).filter(d => d && Z.DC[d.t] && Z.DC[d.t].wild).length); /* c67 QA #2: old saves keep their cap */
       S.pity = S.pity && typeof S.pity === 'object' ? Object.fromEntries(Object.entries(S.pity).filter(([k, v]) => has(Z.RARE, k) && int(v) && v >= 0).map(([k, v]) => [k, Math.min(v, Z.PITY)])) : {};
       S.stats.fund = Math.max(0, Math.floor(+S.stats.fund || 0)); S.stats.fundCoins = Math.max(0, +S.stats.fundCoins || 0);
       Z.clampClocks();

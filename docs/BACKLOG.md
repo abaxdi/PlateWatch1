@@ -2,11 +2,18 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/M] (c67 Loop #3) Late goals pay a "free star" token instead of half the coins
+- [med/S] (c67 Econ #3 / c52) Land price ≥ 8% of daily income once every species is owned
+- [med/S] (c67 Art #2) Decor in front of small pens: no tall decor on the tile in front of a pen
+- [med/M] (c67 Style #1) One outline weight: animal silhouette ink not scaled with sprite size
+- [med/S] (c67 FTUE #2) Litter goal: centre on a visible piece; marker on litter
+- [med/S] (c67 Slop #2) One verb for Nursery babies ("baby" / "arrives" / "joined")
+- [med/S] (c67 Slop #3) Habitat panel: hint on its own line; no gem rush on ordinary coin timers
 - [med/S] (c64 Econ #3 / c52) Playtest adds a 21-day pass: no_progress_d15_21, final_level_d21, peak_coins_d15_21
 - DONE c65 Hippo (small ears, big muzzle, nostrils) and rhino (big horn, long snout) silhouettes
 - DONE c66 ×N badge on the animal, not the pen corner
 - DONE c65 (3rd same-kind baby overall) A first rare early: first same-kind breed of a cheap species has pity 3
-- [med/S] (c64 Advocate #3) Appeal per decor type diminishing (no 50 flower beds)
+- PART c67 (Flower Bed max 12) Appeal per decor type diminishing (no 50 flower beds)
 - [med/S] (c64 FTUE #1/#2) Phone: expand goal keeps pens in view; affordable goal on top
 - [med/S] (c64 Style #2) Shallow band lies flat (iso offset), soft outer edge
 - [med/S] (c64 Slop #1) Goal cards: no number twice ("Own 36 plots 34/36"); whale counter labelled as saving
@@ -24,7 +31,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c61 Slop #3) HUD appeal "+N%" and one tap message
 - DONE c59 WebAudio sfx (coin ding, build thunk, baby pop, level-up arpeggio) + Sound toggle; level-up confetti
 - DONE c60 Funded projects leave a counted scenery object (mangrove / turtle nest / palm cluster)
-- [high/S] (c58 Econ #1) appealNeed = 6×habs + 3×stars; 2 big late decor (Coral Fountain L20 1.5M, Grand Aviary L24 4M)
+- PART c67 (4×stars; big late decor left) appealNeed; 2 big late decor (Coral Fountain L20 1.5M, Grand Aviary L24 4M)
 - [med/S] (c58 Econ #3) Late goals pay XP share (.15–.25 of a level)
 - [med/S] (c58 Advocate #2) Hide plot goals/sign while free land fits the next species
 - [med/S] (c58 Style #3) Pen floors with an edge (height) and varied waterhole spot

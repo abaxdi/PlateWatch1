@@ -5,6 +5,24 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 67 — 2026-12-05 — council + fixes: badges over their fence, rare drought guard, star chain to 230, appeal grows with stars
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.13 (c64 6.13).
+- Checked and rejected: Advocate #1 said okapi/walrus/snow leopard earn 0. They read the data file's placeholder; computed
+  income is 110k/121k/162k per collect (Playwright).
+- Built:
+  - QA #1 (c66 regression): badges are sorted at the pen front again (drawn over their own fence/glass) and placed at the land
+    animal's feet, never below the front corner; tanks keep the corner. QA #2: old saves set the wild-scenery cap from the
+    pieces they have. QA #3: odds say "next baby" when the first-rare guarantee applies.
+  - Loop #1: no pity switch when the album completes (it dumped 11 rares in 33h); instead, 24h without a rare guarantees the
+    next. Pity: 12 small, 8 big. Loop #2: "Give a habitat 6 stars" before 7, both with bars.
+  - Econ #1: star chain continues 140/170/200/230 (gems + 100k). Econ #2: appealNeed = 6×habs + 4×stars, so decor stays a buy
+    as stars rise. Advocate #3: Flower Bed max 12 (no plaza carpet).
+  - Art #1: small starter animals fill more of their pen (floor .17 → .22). Art #3: floats stack against any live float within
+    70×60 px (the "Built!" / "+1 XP" overlap).
+  - Slop #1: a complete Album collapses to "Animal album · 39/39 ✓".
+- Result: 18/18, no errors. No-progress 25 → 22%; jobs 64 → 77; rares 24; whale 156 → 150h (seed 777: 168h); L25; unspent
+  1.20 → 1.30M; fps .4 52, fps_z1 30. Slop 22/68/44.
+
 ## Cycle 66 — 2026-12-05 — badges at the animal's feet
 - Art #3 (c52/c61/c64): the ★ strip and ×N pill are anchored at the drawn animal's feet (position kept per habitat while
   drawing) and depth-sorted with it, not at the pen's front corner on the path, so it is clear which animal they belong to.

@@ -247,8 +247,8 @@
     const s = Z.S;
     open(`<h2>Wildtide Zoo</h2>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
-      <h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
-      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>
+      ${s.album.length >= Z.SPECIES.length ? `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length} ✓</h3>` : `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>
+      <div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>`}
       <h3>Rare colours · ${(s.rares || []).length}/${Object.keys(Z.RARE).length}</h3>
       <div class="chips album">${Object.keys(Z.RARE).map(k => (s.rares || []).includes(k) ? `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} <small>${Z.count(s, k) >= 2 ? rareOdds(k) : Z.count(s, k) ? "need a pair" : "not built"}</small></button>` /* c62 Advocate #2: missing rares are visible targets */).join('')}</div>
       <p class="hint">✨ Rare colour · +50% coins</p>
@@ -294,7 +294,7 @@
 
   /* ---------- events ---------- */
   /* ---------- sound (c58 Art #1): tiny WebAudio blips, no files; off in bot runs; Menu toggle ---------- */
-  const rareOdds = sp => { const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < 12 ? 'sure in ' + k : '1 in 12' /* c64 QA #3: big species say 'sure in 6' from the start */; }; // c61 Slop #1: one wording everywhere
+  const rareOdds = sp => { if (!(Z.S.rares || []).length && (Z.S.stats.firstHunt || 0) >= 2) return 'next baby'; /* c67 QA #3 */ const n = Z.pityFor(sp), k = Math.max(1, n - ((Z.S.pity || {})[sp] || 0)); return k <= 1 ? 'next baby' : k < 12 ? 'sure in ' + k : '1 in 12' /* c64 QA #3: big species say 'sure in 6' from the start */; }; // c61 Slop #1: one wording everywhere
   Z.sfx = (() => { let ac = null, on = !/bot=1/.test(location.search) && localStorage.getItem('wt-sound') !== '0', last = 0, burst = 0;
     const ctx = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } return ac; };
     addEventListener('pointerdown', () => { if (on) { const a = ctx(); if (a && a.state === 'suspended') a.resume(); } }, { passive: true });

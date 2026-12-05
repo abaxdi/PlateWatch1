@@ -129,7 +129,7 @@ window.Z = window.Z || {};
   ];
 
   Z.DECOR = [
-    { id: 'flowers', name: 'Flower Bed', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1 },
+    { id: 'flowers', name: 'Flower Bed', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12 }, // c67 Advocate #3: no plaza carpet
     { id: 'tree', name: 'Oak Tree', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2 },
     { id: 'bench', name: 'Bench', lvl: 2, cost: 60, w: 1, h: 1, xp: 2, appeal: 2 },
     { id: 'lamp', name: 'Lamp Post', lvl: 3, cost: 90, w: 1, h: 1, xp: 3, appeal: 3 },
@@ -189,7 +189,7 @@ window.Z = window.Z || {};
     dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Lemon Shark', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
     orca: { name: 'Snow Orca', b: '#e8eef3', l: '#ffffff', a: '#9fb2c2' }, whale: { name: 'Pale Whale', b: '#a9cbe6', l: '#e6f1fa', a: '#7aa6cc' },
   };
-  Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && (Z.SP[sp].lvl >= 13 || (Z.S && Z.S.album.length >= Z.SPECIES.length)) ? 8 : Z.PITY; /* c65: 6 → 8, the hunt keeps going into week 3 */ // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
+  Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && Z.SP[sp].lvl >= 13 ? 8 : Z.PITY; /* c65: 6 → 8; c67 Loop #1: no album-complete switch (it dumped 11 rares in 33h); a 24h drought guard instead */ // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
   const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, Z.RARE[sp], { name: undefined })); // one object per species (sprite cache keys on identity)
 
   // goals: shown three at a time, in order
@@ -256,11 +256,16 @@ window.Z = window.Z || {};
     { id: 'g48a', after: 'g48', text: 'Reach 60 habitat stars', chk: s => Z.totalStars(s) >= 60, prog: s => [Z.totalStars(s), 60], r: { coins: 150000, gems: 6 } }, // c64 Loop #1: stars are the late check-in, so they keep counting
     { id: 'g48b', after: 'g48a', text: 'Reach 80 habitat stars', chk: s => Z.totalStars(s) >= 80, prog: s => [Z.totalStars(s), 80], r: { coins: 200000, gems: 8 } },
     { id: 'g48c', after: 'g48b', text: 'Reach 110 habitat stars', chk: s => Z.totalStars(s) >= 110, prog: s => [Z.totalStars(s), 110], r: { coins: 300000, gems: 12 } },
+    { id: 'g48d', after: 'g48c', text: 'Reach 140 habitat stars', chk: s => Z.totalStars(s) >= 140, prog: s => [Z.totalStars(s), 140], r: { coins: 100000, gems: 12 } }, // c67 Econ #1: week-3 star chain
+    { id: 'g48e', after: 'g48d', text: 'Reach 170 habitat stars', chk: s => Z.totalStars(s) >= 170, prog: s => [Z.totalStars(s), 170], r: { coins: 100000, gems: 15 } },
+    { id: 'g48f', after: 'g48e', text: 'Reach 200 habitat stars', chk: s => Z.totalStars(s) >= 200, prog: s => [Z.totalStars(s), 200], r: { coins: 100000, gems: 18 } },
+    { id: 'g48g', after: 'g48f', text: 'Reach 230 habitat stars', chk: s => Z.totalStars(s) >= 230, prog: s => [Z.totalStars(s), 230], r: { coins: 100000, gems: 24 } },
     { id: 'g32', lvl: 21, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },
     ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: 'Grow your ' + p.name + ' family to ×4', chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
-    { id: 'g54', lvl: 21, text: 'Give a habitat 7 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 7), r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals
+    { id: 'g54a', lvl: 19, text: 'Give a habitat 6 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 6), prog: s => [Math.min(6, Math.max(0, ...s.habs.map(h => h.stars || 0))), 6], r: { coins: 120000, gems: 6 } }, // c67 Loop #2: a step to ★7
+    { id: 'g54', lvl: 21, after: 'g54a', text: 'Give a habitat 7 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 7), prog: s => [Math.min(7, Math.max(0, ...s.habs.map(h => h.stars || 0))), 7], r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals
     { id: 'g55', lvl: 25, after: 'g54', text: 'Give a habitat 8 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 8), r: { coins: 300000, gems: 16 } },
     { id: 'g56', lvl: 27, after: 'g55', text: 'Give a habitat 9 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 9), r: { coins: 400000, gems: 24 } },
   ];
