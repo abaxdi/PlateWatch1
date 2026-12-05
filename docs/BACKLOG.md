@@ -2,10 +2,11 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 20) Perf budget: fps_z1 down to 30–33 settled. Cache the static ground pass (sea base, coast, chunk floors, paving, pen floors) into a screen canvas redrawn only when the camera or the zoo changes; draw waves/animals on top — profile
 - DONE c19: tank front rail over the animals (clip/transparency still open) — Art Style #2
-- [med/S] (cycle 18) Outlines/materials on fences, tank rails and paving (OUT stroke, highlights, grout) — Art Style #3
+- DONE c20: fence/paving materials (tank rails still plain) — Art Style #3
 - [med/S] (cycle 18) First build: one "Built! +1 XP" float; stacked floats push up — Art #3
-- [high/S] (cycle 18) Late jobs: no same kind twice; job rewards ≤ 50% of open fixed goals; no collect job from L18 — Advocate #1
+- DONE c20 (part): late jobs rotate, no collect job from L18; reward clamp still open — Advocate #1
 - [high/S] (cycle 18) Max 3 habitats per species (bridge to one-pen-per-species) — Advocate #3
 - [high/S] (cycle 18) "Help the builders" (−10% build time, free, 3× per plot) so in-between check-ins have a task — Loop #1
 - [med/S] (cycle 18) Island goals 20/30/42/56 plots + "Builders free" HUD chip + "Island N/56" — Loop #3

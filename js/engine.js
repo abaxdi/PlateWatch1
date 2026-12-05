@@ -332,7 +332,7 @@
   /* ---------- goals ---------- */
   // after the fixed list: repeatable "zoo jobs" fill the empty goal slots (no streaks, no timers, rewards scale with the zoo)
   const JOBS = [
-    { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)) }, // one or two check-ins, not 156 taps
+    { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
@@ -356,8 +356,8 @@
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (fixed.length + s.jobs.length < 3) {
         s.jobN = (s.jobN || 0) + 1;
-        const cands = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!cands.length) break;
-        const d = cands[s.jobN % cands.length];
+        const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!all.length) break;
+        const cands = all.filter(d => d.k !== s.lastJobK).length ? all.filter(d => d.k !== s.lastJobK) : all, d = cands[s.jobN % cands.length]; s.lastJobK = d.k; // never the same job twice in a row
         s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (Z.ECON.jobXp || 0)) });
       }
     }

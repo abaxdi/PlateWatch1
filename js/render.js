@@ -111,12 +111,15 @@
     }
     const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
     c.lineCap = 'round';
-    for (const [hh, lw, cc] of [[.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top]]) {
+    const fine = R.cam.z >= .6; // zoomed out: plain rails and posts (the detail is not visible and fences are drawn live)
+    for (const [hh, lw, cc] of fine ? [[.42, T * .07 + 3, '#3b2a1a'], [.85, T * .07 + 3, '#3b2a1a'], [.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top], [.42, T * .022, top]] : [[.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top]]) { // dark outline first, then wood, then a lit top edge
       c.strokeStyle = cc; c.lineWidth = lw; c.beginPath(); c.moveTo(a.x, a.y - fh * hh); c.lineTo(b.x, b.y - fh * hh); c.stroke();
     }
     for (let i = 0; i <= n; i++) {
       const k = i / n, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
-      c.fillStyle = col; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, fh + 2, 3); c.fill();
+      if (fine) { c.fillStyle = 'rgba(40,30,20,.18)'; c.beginPath(); c.ellipse(x + 2, y + 1, T * .08, T * .035, 0, 0, 7); c.fill(); } // post shadow
+      c.fillStyle = col; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, fh + 2, 3); c.fill(); if (fine) c.stroke();
+      if (fine) { c.fillStyle = ocean ? '#ffffff' : '#a8743f'; c.fillRect(x - T * .05 + 1.5, y - fh + 3, T * .03, fh - 4); } // lit left side
       c.fillStyle = top; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, T * .06, 2); c.fill();
       if (ocean) { c.fillStyle = i % 2 ? '#ff6b5a' : '#ffffff'; c.beginPath(); c.arc(x, y - fh, T * .07, 0, 7); c.fill(); }
     }
@@ -147,6 +150,19 @@
   // front glass rail of a tank, drawn after its animals so they sit inside the glass, not on top of it (c18 Art Style #2)
   function tankRail(sp, o) { // a few strokes: cheaper live than a big mostly-transparent image
     const pc = penCorners(o.x, o.y, o.w, o.h); fenceEdge(pc.left, pc.bottom, o.w, 'rail'); fenceEdge(pc.bottom, pc.right, o.h, 'rail');
+  }
+  // land pen fences baked per pen and side (back / front): drawn live they cost ~10 fps at play zoom (c20)
+  const FNC = new Map();
+  function fenceCached(o, side) {
+    const sc = Z.art.step(R.cam.z * dpr), k = o.o.id + '|' + o.w + '|' + o.h + '|' + side + '|' + sc + '|' + (R.cam.z >= .6);
+    const pl = penCorners(0, 0, o.w, o.h), mx = T * .3, top = T * .34 + T * .15, x0 = pl.left.x - mx, x1 = pl.right.x + mx, y0 = (side === 'back' ? pl.top.y : Math.min(pl.left.y, pl.right.y)) - top, y1 = (side === 'back' ? Math.max(pl.left.y, pl.right.y) : pl.bottom.y) + T * .12;
+    let e = FNC.get(k);
+    if (!e && (bakeBudget <= 0 || Z.art.over())) e = FNC.get(o.o.id + '|' + side + '|any');
+    if (!e) { bakeBudget--; Z.art.baked++; const b0 = performance.now(), cvs = document.createElement('canvas'); cvs.width = Math.ceil((x1 - x0) * sc); cvs.height = Math.ceil((y1 - y0) * sc);
+      const g = cvs.getContext('2d'); g.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc); const prev = c; c = g;
+      try { if (side === 'back') { fenceEdge(pl.left, pl.top, o.h, false); fenceEdge(pl.top, pl.right, o.w, false); } else { fenceEdge(pl.left, pl.bottom, o.w, false); fenceEdge(pl.bottom, pl.right, o.h, false); } } finally { c = prev; }
+      e = { cv: cvs, x0, y0, w: x1 - x0, h: y1 - y0 }; if (FNC.size > 400) FNC.delete(FNC.keys().next().value); FNC.set(k, e); FNC.set(o.o.id + '|' + side + '|any', e); Z.art.bakeMs += performance.now() - b0; }
+    const q = P(o.x * T, o.y * T); c.drawImage(e.cv, q.x + e.x0, q.y + e.y0, e.w, e.h);
   }
   function penCorners(x, y, w, h) {
     const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
@@ -205,8 +221,10 @@
         if (hash(gx * 13, gy * 7) < .12) { const fx = x * T + T * .3 + hash(gx, gy * 3) * T * .4, fy = y * T + T * .3 + hash(gx * 5, gy) * T * .4; for (let j = 0; j < 3; j++) { g.fillStyle = j === 1 ? '#ffd23f' : '#ffffff'; g.beginPath(); g.arc(fx + j * 5, fy + (j % 2) * 4, 2.4, 0, 7); g.fill(); } }
       }
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') {
-        const X = x * T, Y = y * T; g.fillStyle = '#e6d8b8'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); g.fillStyle = '#efe4c9';
-        for (const [a, b] of [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]]) g.fillRect(X + a, Y + b, T / 2 - 5, T / 2 - 5);
+        const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y; g.fillStyle = '#b9a47c'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); // grout
+        [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]].forEach(([a, b], i) => { const w = T / 2 - 5, hv = hash(gx * 4 + i, gy * 3 + i);
+          g.fillStyle = hv < .33 ? '#e9dcbc' : hv < .66 ? '#e1d1ab' : '#f0e6cc'; g.fillRect(X + a, Y + b, w, w); // stones in three tones
+          g.fillStyle = '#fff6e0'; g.fillRect(X + a, Y + b, w, 1.5); g.fillRect(X + a, Y + b, 1.5, w); g.fillStyle = '#c9b68e'; g.fillRect(X + a, Y + b + w - 1.5, w, 1.5); g.fillRect(X + a + w - 1.5, Y + b, 1.5, w); });
       }
       if (bld) { // builders at work: raw sand with darker patches
         for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hv = hash(cx * n + x + 7, cy * n + y + 3); g.fillStyle = Z.art.shade('#e8cf8e', (hv - .5) * .12); g.fillRect(x * T - .3, y * T - .3, T + .6, T + .6);
@@ -311,11 +329,11 @@
     const items = [];
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
-      if (!oc) items.push({ y: pc.top.y, f: () => { fenceEdge(pc.left, pc.top, o.h, oc); fenceEdge(pc.top, pc.right, o.w, oc); } });
+      if (!oc) items.push({ y: pc.top.y, f: () => fenceCached(o, 'back') });
       else items.push({ y: pc.bottom.y + 1, f: () => tankRail(sp, o) });
       const ocf = oc && 'front';
       items.push({ y: pc.bottom.y + 1, f: () => {
-        if (!oc) { fenceEdge(pc.left, pc.bottom, o.w, ocf); fenceEdge(pc.bottom, pc.right, o.h, ocf); }
+        if (!oc) fenceCached(o, 'front');
         const st = o.o.stars || 0; if (!st) return;
         const bx = pc.bottom.x, by = pc.bottom.y + 10, w = st * 13 + 12;
         c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();

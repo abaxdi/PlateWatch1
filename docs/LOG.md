@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 20 — 2026-12-05 — short cycle: fences and paving with material detail, late jobs rotate
+- Loop: three hourly scheduled tasks (:10, :30, :50) so the loop runs every ~20 min (owner request).
+- Picks (backlog): [Art Style #3] fences get a dark outline, lit top rail, post shadow and lit side; paving is grouted stone in
+  three tones with bevel light/shade (baked). Fences are now baked per pen side (drawn live, the detail cost fps_z1 31 → 24).
+  [Advocate #1] zoo jobs never repeat the same kind twice in a row; no "collect" job from L18.
+- Result: 20/20. no-progress 17%; jobs done 73 → 87; fps .4 36; fps_z1 34 → 30 (settled 30–33). Profile: JS is a small share,
+  native pixel fill dominates → next: cache the static ground layer (land, paving, coast) per camera position.
+- Reverts: live fence detail at all zooms (fps .4 28 / z1 24) → baked + plain when zoomed out.
+
 ## Cycle 19 — 2026-12-05 — short cycle (owner: shorter loop): tank glass over animals, level-3 route
 - Loop change (owner): the hourly task now builds the top 1–2 backlog items per tick; the 8-seat council runs every 3rd tick
   (the scheduler's minimum interval is 1 hour, so the loop can't fire more often).
