@@ -25,7 +25,8 @@
     }
     for (const n of nests) if (!n.job) {
       const own = Z.ownedSpecies(), pend = r => nests.filter(q => q.job && q.job.r === r).length, roomFor = sp => { const h = s.habs.find(q => q.sp === sp); return h && h.n + pend(sp) < Z.habCap(h); };
-      let pick = null;
+      let pick = null; { const jb = (s.jobs || []).find(j => j.k === 'rarebreed' && j.sp); if (jb && !Z.canBreed(jb.sp, jb.sp) && !pend(jb.sp) && Z.breedCost(jb.sp) < s.coins * .3) pick = [jb.sp, jb.sp]; } /* c82: a player taps the named job, which preselects the pair */
+      if (!pick)
       for (const h of Z.HYBRIDS.slice().sort((a, b) => (Z.count(s, a.r) + (s.inv[a.r] || 0)) - (Z.count(s, b.r) + (s.inv[b.r] || 0)))) if (Z.count(s, h.r) + (s.inv[h.r] || 0) < 2 && !Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5) { pick = [h.a, h.b]; break; } /* c38: a pair of each hybrid, then the nursery goes to rare rolls */
       if (!pick) {
         const cands = own.filter(sp => !Z.canBreed(sp, sp) && Z.breedCost(sp) < s.coins * .3 && !pend(sp))

@@ -393,8 +393,8 @@
       { const ap0 = R.apos && R.apos[o.o.id]; var bAx = ap0 ? ap0.x : pc.bottom.x, bAy = ap0 ? ap0.y + 8 : pc.bottom.y + 10; } /* c66 Art #3: badges sit at the animal's feet, not the pen corner */
       items.push({ y: pc.bottom.y + T * .5, f: () => { const ap = !oc && R.apos && R.apos[o.o.id], ax0 = ap ? ap.x : pc.bottom.x, ay0 = ap ? Math.min(ap.y + 8, pc.bottom.y + 4) : pc.bottom.y + 10; /* c67 QA #1: sorted at the front (over its own fence), placed at the land animal; tanks keep the front corner */ /* c40: depth-sorted at the gate (on top of its own pen, behind pens in front); drawing over everything covered animals */
         const st = o.o.stars || 0, cnt = o.o.n || 1, kz = Math.max(1, 1 / R.cam.z);
-        if (R.cam.z < .7) { if (cnt < 2 && !st) return; const lb = (cnt > 1 ? '×' + cnt : '') + (st ? (cnt > 1 ? ' ' : '') + '★' + st : ''); /* c79 Art #1 / Advocate #1: one compact ×N ★S pill when zoomed out, so families and stars stay visible */
-          c.font = 'bold ' + Math.round(13 * kz) + 'px Fredoka, sans-serif'; const tw = c.measureText(lb).width + 14 * kz; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.roundRect(ax0 - tw / 2, ay0 - 11 * kz, tw, 22 * kz, 11 * kz); c.fill(); c.stroke();
+        if (R.cam.z < .7) { const sc2 = R.cam.z >= .5 && cnt > 1; if (!sc2 && !st) return; const lb = (sc2 ? '×' + cnt : '') + (st ? (sc2 ? ' ' : '') + '★' + st : ''), ax0 = pc.bottom.x, ay0 = pc.bottom.y + 4 * kz; /* c82 Art #1 / Slop #1: on the path at the pen's front corner, smaller; ★ only below .5 */ /* c79 Art #1 / Advocate #1: one compact ×N ★S pill when zoomed out, so families and stars stay visible */
+          c.font = 'bold ' + Math.round(11 * kz) + 'px Fredoka, sans-serif'; const tw = c.measureText(lb).width + 12 * kz; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.roundRect(ax0 - tw / 2, ay0 - 9 * kz, tw, 18 * kz, 9 * kz); c.fill(); c.stroke();
           c.fillStyle = '#5a3a1a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lb, ax0, ay0 + kz); return; }
         const rr = (o.o.rare || 0) > 0 && R.selected === o.o; /* c58 Art #2: ✨ only on the selected pen (most pens are rare late) */ if ((cnt > 1 || rr) && R.cam.z >= .7) { const gold = rr && R.selected === o.o; /* c49: gold only on the selected rare, pills hidden when zoomed out */ const lbl = (rr ? '✨' : '') + (cnt > 1 ? '×' + cnt : ''), w2 = (rr && cnt > 1 ? 9 : 0) * kz, bx2 = ax0 + (st ? st * 6.5 + 10 : 0) + (12 + w2 / kz) * kz, by2 = ay0; c.fillStyle = gold ? '#fff4c2' : '#ffffff'; c.strokeStyle = gold ? '#d99a00' : '#5a3a1a'; c.lineWidth = (gold ? 3 : 2) * kz; c.beginPath(); c.roundRect(bx2 - 13 * kz - w2, by2 - 13 * kz, 26 * kz + w2 * 2, 26 * kz, 13 * kz); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lbl, bx2, by2 + 1); } /* c46 Advocate #1: a rare colour gets a gold ✨ badge, so it never reads as a wrong species */ /* how many animals live here; stays readable when zoomed out */
         if (!st || R.cam.z < .7) return;
@@ -425,7 +425,7 @@
         }
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy
-        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1) * (oc ? 1 : R.hcap(sp.art, P(sx0, sy0).y - (pc.top.y - T * .55), T * .62 * ANI * sz)); /* c79 Art #2: tall animals stay inside their own back fence */
+        const q = P(gx, gy), ax = q.x, ay = q.y - hop - bh - (oc ? TANK_H - (dive ? T * .12 * Math.sin((t % 8) / 2.6 * Math.PI) : 0) : 0), sizeA = T * .62 * ANI * sz * (baby ? .58 : 1) * (oc ? 1 : R.hcap((o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art /* c82 QA #1: the art actually drawn */, P(sx0, sy0).y - (pc.top.y - T * .55), T * .62 * ANI * sz)); /* c79 Art #2: tall animals stay inside their own back fence */
         (R.apos || (R.apos = {}))[o.o.id] = { x: ax, y: q.y + (oc ? -TANK_H * .3 : 0) }; if (!oc) (R.top || (R.top = {}))[o.o.id] = ay + hop + bh - sizeA * 1.45; /* c58 QA #1: rest position, so hops don't move the bubble */ /* c56: sprite top, so the coin bubble sits above the head */
         const vgx = Math.cos(ph) * mx * Math.cos(seed), vgy = Math.cos(ph * .7 + seed) * .7 * my, vx = vgx - vgy;
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = ((oc ? svx : vx) >= 0 ? 1 : -1) * ((R.flip && R.flip[o.o.id] || 0) > performance.now() ? -1 : 1);
@@ -528,6 +528,7 @@
   }
   function tap(sx, sy) {
     const w = R.toWorld(sx, sy), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
+    if (R.placing && R.placing.again && (gx < R.placing.x - 1 || gy < R.placing.y - 1 || gx > R.placing.x + R.placing.w || gy > R.placing.y + R.placing.h)) Z.emit('ui:placedone'); /* c82 FTUE #1: after a placement, a tap away ends it and is handled normally */
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });

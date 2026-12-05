@@ -306,6 +306,7 @@
       build() { tone(140, 70, .18, 'triangle', .25); }, pop() { tone(520, 1040, .09, 'sine', .16); },
       level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .16, 'triangle', .14, i * .09)); } }; })();
   Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor') Z.sfx.build(); else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
+  Z.on(t => { if (t === 'ui:placedone' && R.placing) cancelPlace(); });
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
     if (t === 'ui:build') { bsel = []; nursery(d); }

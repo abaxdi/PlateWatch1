@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 82 — 2026-12-05 — council; wild pieces grow; rare job fixes; pills off the animals
+- Council c82 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c79: 6.13).
+- Econ #1 / Loop #3 (c79): after 12 wild pieces, each project grows the least-grown piece (oldest first) one stage, up to 3. Mangroves gain small trees behind them, palm groves gain palms, and turtle nests trade eggs for hatchlings. The toast says "Mangrove grows". That is 36 more visible steps; the council says they run out around day 19–20.
+- QA #1: the height cap uses the art actually drawn (rare colours too) and measures it once with a dry bake. The first frame is the right size, with no pop when walking.
+- QA #2: the rare job's ok uses the same filter as pick. A job with no pair re-picks one once a nest frees up. The text reads "Breed a pair still missing a rare".
+- QA #3: the named rare job counts only its own pair (stats.rareTryBy). Before, any pair completed it. The bot now breeds the named pair, as a player would after tapping the job, which preselects it. Without that, the job blocked the slot (jobs_done 6).
+- FTUE #1: after "Placed ✓", a tap away from the ghost ends placement and is handled normally (bubbles and pens respond).
+- Art #1 / Slop #1: zoomed-out pills sit on the path at the pen's front corner, smaller (11 px), and show ★ only below zoom .5. They no longer cover the animals.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 49. Jobs 79→82, rares 28→30, slop 7/41/29 (unchanged).
+
 ## Cycle 81 — 2026-12-05 — black fur reads; less panel and menu text
 - Style #2 (c79): fur, patches or faces darker than luminance .26 are lifted to a charcoal at draw time (inkSafe, cached per art). The brown ink now outlines legs and faces on the gorilla, panda patches, orca and penguin.
 - Slop #2: "3rd & 4th from the Nursery" shows only until the first baby is bred.

@@ -66,7 +66,7 @@
     c.restore();
   };
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
-  const SPR = new Map(), sprIds = new WeakMap(); let sprN = 0;
+  const SPR = new Map(), sprIds = new WeakMap(), TOPU = new WeakMap(); let sprN = 0;
   const OCEAN_ART = new Set(['cetacean', 'shark', 'whale', 'seal', 'turtle']); const WL = .95; /* c41: tank waterline height (u above the feet point) */
   const step = px => px <= .6 ? .6 : px <= 1 ? 1 : px <= 1.5 ? 1.5 : 2; // resolution steps; 1.0 so play zoom blits without resampling
   // crop a canvas to its visible pixels (drawing big mostly-transparent canvases is the main frame cost)
@@ -82,7 +82,7 @@
   const CROPS = new Map(), SANY = new Map(); // SANY: latest sprite per animal+size+facing+pose at any resolution
   A.bakeMs = 0; A.baked = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
-  A.topU = art => { const id = sprIds.get(art); if (!id) return 0; const a1 = CROPS.get(id + '|1|0'), a2 = CROPS.get(id + '|-1|0'); return Math.max(a1 ? 3.5 - a1[1] : 0, a2 ? 3.5 - a2[1] : 0); }; // sprite height above the feet, in u (once measured)
+  A.topU = art => { if (TOPU.has(art)) return TOPU.get(art); const id = sprIds.get(art); let v = 0; if (id) for (const k of ['|1|0', '|-1|0', '|1|1', '|-1|1', '|1|2', '|-1|2']) { const cb = CROPS.get(id + k); if (cb) v = Math.max(v, 3.5 - cb[1] - .06); } if (!v) { /* c82 QA #1: measure once with a dry bake so the first frame is already the right size */ const u = 40, cv = document.createElement('canvas'); cv.width = u * 4.6; cv.height = u * 4; const g = cv.getContext('2d'); A.animal(g, art, u * 2.3, u * 3.5, u / art.s, 3, 1, false); const d = g.getImageData(0, 0, cv.width, cv.height).data; let y0 = -1; for (let yy = 0; yy < cv.height && y0 < 0; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { y0 = yy; break; } v = y0 < 0 ? 0 : 3.5 - y0 / u; } TOPU.set(art, v); return v; }; // sprite height above the feet, in u (once measured)
   A.animalCached = (c, art, x, y, size, dir, px, fr = 0, dry = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
     const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc + (dry ? '|d' : ''), k = base + '|' + fr;
