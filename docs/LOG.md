@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 36 — 2026-12-05 — short: three late animals
+- Pick (c34 Econ #2): okapi (L22, striped legs), walrus (L23, tank) and snow leopard (L24) with rare colours, so late levels
+  unlock animals again. Album now 39 species (36 buyable + 3 crossbreeds).
+- Result: 18/18. whale 171h; final L24; no-progress 51 → 46%; species owned 33 → 35 by day 14 (okapi, walrus); album 97%;
+  fps .4 56; fps_z1 42.
+
 ## Cycle 35 — 2026-12-05 — short: chibi visitors, seamless placeholder ground
 - Picks (c34 Art Style #1/#2, Art #3): visitors are chibi guests (big outlined head with hair cap and eyes, short body, arm
   stubs, decor-weight ink, drawn 5% larger); placeholder ground chunks use the grass tint with a 1px overlap (no seams);

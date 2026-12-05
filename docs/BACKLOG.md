@@ -3,7 +3,7 @@
 Format: [impact/effort] item — source/evidence
 
 - [high/M] (cycle 34) Stars in instalments ("Chip in"), projects as overflow — Econ #1
-- [high/M] (cycle 34) 3 late species (L22 okapi, L23 walrus tank, L24 snow leopard) — Econ #2
+- DONE c36: okapi, walrus, snow leopard (walrus tusks still to draw)
 - [med/S] (cycle 34) xpCap 4e6 with fundXpPerCoin .08 — Econ #3
 - [med/S] (cycle 34) Rare chain 8/11/14/18/22/33 with rising pay; closest-to-rare hint — Loop #2
 - [med/M] (cycle 34) Wild project tracks with themed scenery on bare plots; cut g46 — Loop #3 / Advocate #1
