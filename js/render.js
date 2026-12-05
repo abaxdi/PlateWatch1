@@ -438,7 +438,7 @@
     }
 
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
-    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : ''), q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
+    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr) }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
     for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr) }); }

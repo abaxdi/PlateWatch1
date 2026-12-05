@@ -369,10 +369,11 @@
     const s = Z.S, p = Z.FUND.find(q => q && q.id === id); if (!p) return no('Unknown project');
     if (s.lvl < Z.FUND_LVL) return no('Wild projects open at level ' + Z.FUND_LVL);
     const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
-    const xp = Z.fundXp(id);
+    const xp = Z.fundXp(id); let grew = null;
     s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
-    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], nw = s.stats.wildPlaced || 0, /* c64 QA #1: counts pieces ever placed, so a removed one stays removed */ sp = t && nw < 12 && Z.findSpot(1, 1, 'land', [{ x: 0, y: 0 }, { x: C.mapW, y: 0 }, { x: 0, y: C.mapH }, { x: C.mapW, y: C.mapH }][nw % 4]); /* c61 QA #1: at most 12, placed toward the island's corners, away from pen space; removable */ if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); s.stats.wildPlaced = nw + 1; clearTrashUnder(sp.x, sp.y, 1, 1); } } /* c60 Loop #1: each project leaves scenery on the island */
-    Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp });
+    { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], nw = s.stats.wildPlaced || 0, /* c64 QA #1: counts pieces ever placed, so a removed one stays removed */ sp = t && nw < 12 && Z.findSpot(1, 1, 'land', [{ x: 0, y: 0 }, { x: C.mapW, y: 0 }, { x: 0, y: C.mapH }, { x: C.mapW, y: C.mapH }][nw % 4]); /* c61 QA #1: at most 12, placed toward the island's corners, away from pen space; removable */ if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); s.stats.wildPlaced = nw + 1; clearTrashUnder(sp.x, sp.y, 1, 1); }
+      else if (t && nw >= 12) { const w = s.decor.filter(d => Z.DC[d.t] && Z.DC[d.t].wild && (d.g || 0) < 3).sort((a, b) => (a.g || 0) - (b.g || 0) || a.id - b.id)[0]; if (w) { w.g = (w.g || 0) + 1; grew = w; } } /* c82 Econ #1 / Loop #3: after 12 pieces, each project grows one (3 stages) */ } /* c60 Loop #1: each project leaves scenery on the island */
+    Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp, grew });
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
