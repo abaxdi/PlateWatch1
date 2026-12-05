@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 28 — 2026-12-05 — short: rare meter on the habitat panel
+- Pick (c26 Advocate #1, part): each habitat panel shows "Rare colour: sure within N Nursery babies" (or the rare's name once
+  found), so the pity counter is visible where the animal is.
+- Result: 18/18, 0 errors; other metrics unchanged from c27.
+
 ## Cycle 27 — 2026-12-05 — short: FTUE fixes from the c26 council
 - Picks: [FTUE #1] the partner zoo pays 1.3× the breeding fee, so a common baby is a small win (it was −50%) and the Nursery
   copy is true; [FTUE #2] phone toasts sit below the goal cards while a sheet or the place bar is open; [FTUE #3] the big

@@ -173,7 +173,7 @@
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${esc(p.name)} habitat</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>Pays <b>${fmt(per)}</b> / <b>${dur(p.cyc)}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ ${h.rare} rare ${esc(Z.RARE[h.sp].name)}${h.rare > 1 ? 's' : ''}: +50% coins each.</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} · +50% coins</p>` : Z.RARE[h.sp] ? `<p class="hint">Rare colour: sure within ${Z.pityFor(h.sp) - ((Z.S.pity || {})[h.sp] || 0)} Nursery babies</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       <p data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? '<b>' + time(left) + '</b>' : 'Ready!'}</p>
       <div class="row">
