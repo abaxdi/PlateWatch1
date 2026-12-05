@@ -12,9 +12,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c100 FTUE #2 / c97) Expand sign hidden until the Donkey or room is short
 - [med/S] (c100 FTUE #3) Litter marker: a small bouncing arrow; one piece only while it teaches
 - [med/S] (c100 Advocate #3) Late breeding reward: something to collect, not only coins
-- [med/S] (c100 Style #1) Grass blobs spill over the coast: clip to the island and across chunk seams
 - [med/S] (c100 Style #2) Sea animals: lower in the water, fins inside the glass
-- [med/S] (c100 Style #3) Cliff gradient restarts every chunk: one continuous gradient
 - [med/S] (c100 Slop #2 / c79) Late Shop: open on a tab with something to buy; drop the "built" card
 - [med/S] (c100 Slop #3 / c88) Star goals in one sentence shape
 - [high/S] (c97 Econ #1 / c94) From ★4 on lvl ≥ 16 species, star price ≤ .6 × a collect round

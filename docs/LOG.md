@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 101 — 2026-12-05 — clean coast, one continuous cliff
+- Style #1 (c100): grass noise blobs, tufts and wildflowers are clipped to their own chunk, so nothing spills over the cliff top onto the sea or sand lip.
+- Style #3: each cliff face is filled through a transform that maps it to a unit square, so the earth gradient runs down the face. It no longer restarts at every 5-tile chunk border (no panel steps).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 57, fps_z1 42→38, fps_z15 24 (host range, as in c96–c98). Jobs 67, rares 24, slop 7/41/25.
+- Seat scores: no council this cycle (next c103; last average 6.25).
+
 ## Cycle 100 — 2026-12-05 — council 6.25; put-in fixes and an honest progress metric; width cap for big animals
 - Council c100 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c97: 6.13). FTUE reached 7.
 - Econ #2 / Loop #1: a put-in no longer counts as session progress (c99 had counted it). With the honest definition, no-progress after day 3 is back to 8% (3% with put-ins). Putting coins in still works as a sink: the days 15–21 sweep peak is 1.71M.

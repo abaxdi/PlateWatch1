@@ -230,6 +230,7 @@
         g.fillStyle = wtr ? Z.art.shade('#52bce4', (hv - .5) * .06) : Z.art.shade('#8fd062', (hv - .5) * .09);
         g.fillRect(x * T - (x ? 0 : 3), y * T - (y ? 0 : 3), T + (x === n - 1 ? 3 : .6) + (x ? 0 : 3), T + (y === n - 1 ? 3 : .6) + (y ? 0 : 3));
       }
+      g.save(); g.beginPath(); g.rect(0, 0, n * T, n * T); g.clip(); /* c101 Style #1: blobs stay on their own chunk, never over the coast */
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { // soft noise blobs, grass tufts, the odd wildflower
         const gx = cx * n + x, gy = cy * n + y; if (Z.isWater(gx)) continue;
         for (let j = 0; j < 3; j++) { const h1 = hash(gx * 3 + j, gy * 5 + j), h2 = hash(gy * 7 + j, gx * 11 + j); g.fillStyle = j % 2 ? 'rgba(154,216,110,.55)' : 'rgba(127,193,85,.45)'; g.beginPath(); g.ellipse(x * T + h1 * T, y * T + h2 * T, T * (.22 + h1 * .2), T * (.14 + h2 * .12), 0, 0, 7); g.fill(); }
@@ -238,6 +239,7 @@
         g.stroke();
         if (hash(gx * 13, gy * 7) < .12) { const fx = x * T + T * .3 + hash(gx, gy * 3) * T * .4, fy = y * T + T * .3 + hash(gx * 5, gy) * T * .4; for (let j = 0; j < 3; j++) { g.fillStyle = j === 1 ? '#ffd23f' : '#ffffff'; g.beginPath(); g.arc(fx + j * 5, fy + (j % 2) * 4, 2.4, 0, 7); g.fill(); } }
       }
+      g.restore();
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') {
         const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y, h = T / 2, lay = hash(gx * 9 + 5, gy * 7 + 2); g.fillStyle = '#b39a70'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); // grout
         /* c79 Style (c73 #3): three stone layouts and warmer tones so long walks don't read as a grid */
@@ -335,7 +337,7 @@
         g.putImageData(im, 0, 0); R.depthM = M; }
       const z = R.cam.z, M = R.depthM; c.save(); c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, -dpr * z * R.cam.x, dpr * z * (T * .45 - R.cam.y)); /* c98: at sea level, below the cliff */ c.imageSmoothingEnabled = true; c.drawImage(R.depthCv, -M * T, -M * T, R.depthCv.width * T, R.depthCv.height * T); c.restore(); }
           upright();
-      for (const [a, b, c1, c2] of edges) { const gr = c.createLinearGradient(0, Math.min(a.y, b.y), 0, Math.max(a.y, b.y) + D); gr.addColorStop(0, c1); gr.addColorStop(1, c2); side(a, b, gr);
+      for (const [a, b, c1, c2] of edges) { c.save(); c.transform(b.x - a.x, b.y - a.y, 0, D, a.x, a.y); const gr = c.createLinearGradient(0, 0, 0, 1); gr.addColorStop(0, c1); gr.addColorStop(1, c2); c.fillStyle = gr; c.fillRect(0, 0, 1, 1.02); c.restore(); /* c101 Style #3: the gradient runs down the face, so it no longer restarts at each chunk */
         c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
         c.fillStyle = '#f2dca0'; c.beginPath(); c.moveTo(a.x, a.y + 5); c.lineTo(b.x, b.y + 5); c.lineTo(b.x, b.y + 11); c.lineTo(a.x, a.y + 11); c.fill(); // sand
         c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.45, .72]) { c.moveTo(a.x, a.y + D * f + 4); c.lineTo(b.x, b.y + D * f + 4); } c.stroke(); // earth strata
