@@ -34,7 +34,7 @@
   R.toWorld = (sx, sy) => { const i = toIso(sx, sy); return unP(i.x, i.y); };
   R.toScreen = (wx, wy) => { const p = P(wx, wy); return { x: (p.x - R.cam.x) * R.cam.z, y: (p.y - R.cam.y) * R.cam.z }; };
   // where a pen's coin bubble sits (iso px): above the pen's back corner
-  R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); const y0 = q.y - K2 * (p.w + p.h) * T / 2 - 8, top = R.top && R.top[h.id]; return { x: q.x, y: top != null ? Math.min(y0, top - 16) : y0 }; };
+  R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); const y0 = q.y - K2 * (p.w + p.h) * T / 2 - 8, top = R.top && R.top[h.id]; const ap = p.zone !== 'ocean' && R.apos && R.apos[h.id]; let y = top != null ? Math.min(y0, top - 16) : y0; if (ap) y = Math.min(y, ap.y - 40); /* c88 Art #1 (c85): clear of the ×N badge at the feet */ return { x: q.x, y }; };
 
   const floatIso = (x, y, text, color, icon, delay, big) => { const t0 = performance.now() + (delay || 0); // floats near each other stack 28px apart
     const n = R.fx.filter(f => t0 - f.t0 < 1400 && Math.abs(f.wx - x) < 70 && Math.abs(f.wy0 - y) < 60).length; /* c67 Art #3: any live float nearby pushes the next one up */
