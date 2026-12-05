@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 95 — 2026-12-05 — construction plot in iso; the Expand sign stays on screen
+- Style #2 (c94): the plot under construction is one smooth sand surface with soft low-alpha patches and raked lines (no tile checkerboard or dark stains). The crate is an A.isoBox, and the plank stack is three iso planks (top face along both grid axes, an edge face, ink).
+- FTUE #3 (c94, queued since c22): the Expand / Building sign is clamped inside the screen horizontally, and tapping the sign itself opens the plot (R.signAt hit test, reset each frame).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 44→40, fps_z15 38. Jobs 69, rares 22, slop 7/41/29. The sand alpha and plank geometry were tuned after the playtest; they are draw-only changes, checked with screenshots.
+- Seat scores: no council this cycle (next c97; last average 6.13).
+
 ## Cycle 94 — 2026-12-05 — council 6.13; star job never asks for a multi-round save; album completes in 14 days
 - Council c94 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c91: 6.25). Econ fell back: the 21-day peak is 14.7M on seed 12345 and 13.2M on seed 777, so c91's 9.5M does not reproduce on other seeds.
 - Econ #1 / Loop #1 / Advocate #2: the star job picks the best payback within half a collect round, then within one round, else the cheapest star. The goal-tier and whale picks are capped at .6 of a round. No more 3–19M named saves.

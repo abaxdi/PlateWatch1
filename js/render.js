@@ -258,8 +258,9 @@
         g.restore();
       }
       if (bld) { // builders at work: raw sand with darker patches
-        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hv = hash(cx * n + x + 7, cy * n + y + 3); g.fillStyle = Z.art.shade('#e8cf8e', (hv - .5) * .12); g.fillRect(x * T - .3, y * T - .3, T + .6, T + .6);
-          if (hv < .3) { g.fillStyle = 'rgba(150,110,60,.35)'; g.beginPath(); g.ellipse(x * T + T / 2, y * T + T / 2, T * .3, T * .2, 0, 0, 7); g.fill(); } }
+        g.fillStyle = '#e8cf8e'; g.fillRect(-.3, -.3, n * T + .6, n * T + .6); /* c95 Style #2 (c94): one smooth sand surface, no tile checkerboard or stains */
+        for (let j = 0; j < 9; j++) { const h1 = hash(cx * 13 + j, cy * 7 + j * 3), h2 = hash(cy * 11 + j * 5, cx * 3 + j); g.fillStyle = j % 3 ? 'rgba(255,244,210,.16)' : 'rgba(190,150,90,.12)'; g.beginPath(); g.ellipse(h1 * n * T, h2 * n * T, T * (.8 + h1 * .9), T * (.5 + h2 * .6), h1 * 3, 0, 7); g.fill(); }
+        g.strokeStyle = 'rgba(170,130,80,.25)'; g.lineWidth = 2; for (let j = 1; j < n; j++) { g.beginPath(); g.moveTo(T * .4, j * T + Math.sin(j) * 6); g.quadraticCurveTo(n * T / 2, j * T - 8, n * T - T * .4, j * T + Math.cos(j) * 6); g.stroke(); } // raked lines
       }
       if (!un && !bld) {
         g.fillStyle = sea ? 'rgba(10,50,90,.35)' : 'rgba(110,140,80,.38)'; g.fillRect(-3, -3, n * T + 6, n * T + 6);
@@ -373,16 +374,17 @@
     }
     // ---- upright things, back to front ----
     upright();
+    R.signAt = null;
     for (const [cx, cy] of Z.S.habs.length ? signs : []) { // no expansion signs before the first habitat
-      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = q.x, sy = q.y, can = true, bld = !!Z.S.land;
+      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70), R.cam.x + W / R.cam.z - 70) /* c95 FTUE #3: the sign stays fully on screen */, sy = q.y, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy };
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); c.fillText(bld ? time(Z.landLeft()) : fmt(info.cost) + ' coins', sx, sy - 16);
       if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
         for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = sx + dx * T, by = sy + dy * T; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
-          if (!k) { const w = 22, h = 18; c.fillStyle = '#b7804a'; c.fillRect(bx - w / 2, by - h, w, h); c.strokeRect(bx - w / 2, by - h, w, h); c.fillStyle = '#d9a36a'; c.beginPath(); c.moveTo(bx - w / 2, by - h); c.lineTo(bx - w / 2 + 6, by - h - 6); c.lineTo(bx + w / 2 + 6, by - h - 6); c.lineTo(bx + w / 2, by - h); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(bx - w / 2, by - h); c.lineTo(bx + w / 2, by); c.moveTo(bx + w / 2, by - h); c.lineTo(bx - w / 2, by); c.stroke(); }
-          else for (let p = 0; p < 3; p++) { const y = by - p * 6; c.fillStyle = p % 2 ? '#c99358' : '#b07a42'; c.beginPath(); c.roundRect(bx - 18 + p * 2, y - 6, 36, 6, 2); c.fill(); c.stroke(); } } }
+          if (!k) Z.art.isoBox(c, bx, by, 14, 16, '#d9a36a', '#b7804a', '#9a6838'); /* c95 Style #2: an iso crate */
+          else for (let p = 0; p < 3; p++) { const y = by - p * 6, ox = (p % 2 ? 4 : -2), L2 = 20, Wd = 14; /* iso planks along the grid */ const P0 = [bx + ox - L2, y - L2 * .5 + Wd * .5], P1 = [bx + ox + L2, y + L2 * .5 + Wd * .5]; c.fillStyle = p % 2 ? '#c99358' : '#b07a42'; c.beginPath(); c.moveTo(P0[0] + Wd * .8, P0[1] - Wd * .4); c.lineTo(P1[0] + Wd * .8, P1[1] - Wd * .4); c.lineTo(P1[0], P1[1]); c.lineTo(P0[0], P0[1]); c.closePath(); /* width along the other iso axis */ c.fill(); c.stroke(); c.fillStyle = '#8a5a30'; c.beginPath(); c.moveTo(P0[0], P0[1]); c.lineTo(P1[0], P1[1]); c.lineTo(P1[0], P1[1] + 5); c.lineTo(P0[0], P0[1] + 5); c.closePath(); c.fill(); c.stroke(); } } }
     }
     const items = [], ovl = []; /* c39: badges and star strips draw after every pen, never under a neighbour */
     for (const o of habs) {
@@ -539,6 +541,7 @@
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
+    if (R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95: the (clamped) sign itself opens the plot */
     // nursery heart bubble
     const ctr = o => P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T);
     const nb = Z.S.builds.find(n => { if (!n.job || Z.breedLeft(n) !== 0) return false; const q = ctr(Z.objects().find(x => x.k === 'build' && x.o === n) || n); return Math.abs(ip.x - q.x) <= 28 && ip.y >= q.y - T * 2.2 - 28 && ip.y <= q.y - T * 2.2 + 30; });

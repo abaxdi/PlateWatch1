@@ -8,10 +8,8 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c94 Loop #2 / c76) Fence or rim tint by star tier (bronze/silver/gold) + sparkle on star buy
 - [med/S] (c94 FTUE #1 / c79) Phone: goal-done toast over the Shop header
 - [med/S] (c94 FTUE #2) Litter goal centres on litter near the zoo, not trash[0] at the edge
-- [med/S] (c94 FTUE #3) Phone: clamp the Expand sign inside the viewport
 - [med/S] (c94 Advocate #3) First habitat panel: star button secondary while Add is cheaper
 - [high/M] (c94 Style #1 / c85 / c45) Land animals in 3/4 view: legs on an iso baseline, iso contact shadow
-- [med/S] (c94 Style #2) Construction plot: smooth sand, iso crate and planks
 - [med/S] (c94 Style #3 / c79) Open sea: depth falloff, wider turquoise shallows, fewer identical ticks
 - [med/S] (c94 Slop #1) Partner-zoo toasts: fold into one short line or the Nursery claim
 - [med/S] (c91 Econ #1) Mid ★6 at L23, early ★3 at L24 (22 of 40 pens are capped by day 14)
@@ -26,7 +24,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c88 Econ #2 / Loop #3 / c79 / c73) Late goals pay max(listed, .5 × a collect round); add 230/250 stars and Fund 40
 - [med/S] (c88 Econ #3) sweep.mjs prints noprog15-21 and zerospend15-21; xpCap 9e6 is safe (sweep: L25 unchanged)
 - [med/S] (c88 FTUE #2 / c85) A goal route to the shop dims the other Buy buttons
-- [med/S] (c88 FTUE #3 / c82) Expand goal on phones: keep the zoo in view
 - [med/S] (c88 Advocate #1) Rare hunt: keep the last parent pair picked after a claim; a missed roll refunds more
 - [med/S] (c88 Advocate #2 / c82) Plot goals L18–23 only when land is short
 - [med/S] (c88 Advocate #3 / c85) Appeal cap grows with level
@@ -36,7 +33,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c85 Loop #3) Report-only milestone_sessions_d10_14_pct; one rare reveal per claim tap
 - [med/S] (c85 FTUE #1) Phone: the top goal card should be doable now
 - [med/S] (c85 FTUE #2) A goal route to an unaffordable card dims the other Buy buttons
-- [med/S] (c85 FTUE #3) Phone: the Expand sign is half off-screen; clamp it or hide it under the goal cards
 - [med/S] (c85 Advocate #1) Appeal cap grows with level so decor keeps paying (re-raise)
 - [med/S] (c85 Advocate #2) A rare pen still shows a plain animal (rare only on the Nth) or a toggle
 - [high/M] (c85 Style #1 / c45) Land quads in 3/4 iso view instead of flat side profile
@@ -46,7 +42,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c82 Econ #2) After all wild pieces are at stage 3: sea-edge coral/kelp pieces (12 more, 3 stages)
 - [med/S] (c82 Econ #3) xpCap 9e6 together with L30 ★8 for mid animals (sweep: 14-day unchanged)
 - [med/S] (c82 Loop #3) g47a/g47b Fund 30/45; a named landmark every 10th project once all pieces are grown
-- [med/S] (c82 FTUE #3) Expand goal: keep pens in view, don't park the camera on the sea plot
 - [med/S] (c82 Advocate #1) Late discovery: something new to find in days 10–14
 - [med/S] (c82 Advocate #3) Plot goals L18–23 when land is unused: gate them like landDone
 - [med/S] (c82 Slop #2) Money written one way: coin icon on habitat buttons, placebar, sign, toasts, Sell; gem icon on rush buttons
