@@ -8,7 +8,6 @@ Format: [impact/effort] item — source/evidence
 - [high/S] (c85 Loop #1) Two late crossbreeds as data (Pizzly L24, Geep L26) with goals, family goals, a level gate in canBreed
 - [med/S] (c85 Loop #3) Report-only milestone_sessions_d10_14_pct; one rare reveal per claim tap
 - [med/S] (c85 Art #1) Coin bubble covers the ×N badge on short animals: offset the bubble or the badge
-- [med/S] (c85 Art #2) Six mid-grey species: shift the hues (donkey warm, wolf blue-grey, rhino brown-grey, hippo mauve, seal slate)
 - [med/M] (c85 Art #3 / Style #2 / c79) Sea animals: solid body under water, no pale wake ellipse, fins inside the glass
 - [med/S] (c85 FTUE #1) Phone: the top goal card should be doable now
 - [med/S] (c85 FTUE #2) A goal route to an unaffordable card dims the other Buy buttons
@@ -17,7 +16,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c85 Advocate #2) A rare pen still shows a plain animal (rare only on the Nth) or a toggle
 - [med/S] (c85 Advocate #3) rarebreed pick: quickest to finish (cheapest/shortest) first, not fewest tries left
 - [high/M] (c85 Style #1 / c45) Land quads in 3/4 iso view instead of flat side profile
-- [med/S] (c85 Style #3) Next-plot outline: a soft sand shoal instead of a white dashed wireframe
 - [med/S] (c85 Slop #1) New-zoo Menu: hide the empty stat row, the rare header with nothing under it, and the hint line
 - [med/S] (c85 Slop #2) Rare pen: title by species; "+50%" shows the real share
 - [med/S] (c85 Slop #3) Disabled star and Add buttons say "Need N more"

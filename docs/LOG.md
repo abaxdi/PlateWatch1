@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 86 — 2026-12-05 — six greys told apart; next plot as a sand shoal
+- Art #2 (c85): the six mid-grey species get distinct hues. Donkey warm brown-grey, elephant light blue-grey, wolf dark cool grey, rhino khaki stone, hippo mauve, seal slate blue. Rare colours are unchanged.
+- Style #3: the next buyable plot is a soft translucent sand shoal (rounded, two tones, pale rim) instead of a white dashed wireframe over the sea. It is hidden while builders work, since the plot is already sand then.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 41, fps_z15 54→44. Jobs 62, rares 29, whale_h 150, late_unspent 1.43M, slop 7/41/29 (unchanged).
+- Seat scores: no council this cycle (next c88; last average 6.13).
+
 ## Cycle 85 — 2026-12-05 — council; the star job names a pen; deep-star goals now finish; QA fixes
 - Council c85 (8 seats): Econ 6, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.13 (c82: 6.13).
 - Loop #1 (c82) + Econ #1 + Loop #2 (c85): from L19 the star job names one pen ("Give your Seal habitat ★6"). A pen an open goal needs comes first (the 3★ whale, then the ★6–★9 chain) if it costs at most one collect round. Otherwise it picks the best payback costing at most half a round. The job pays 30% of that star, and tapping it opens the pen. A sold or maxed pen re-picks, and the job drops if nothing is left.
