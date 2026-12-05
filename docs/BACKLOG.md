@@ -2,6 +2,14 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/M] (cycle 34) Stars in instalments ("Chip in"), projects as overflow — Econ #1
+- [high/M] (cycle 34) 3 late species (L22 okapi, L23 walrus tank, L24 snow leopard) — Econ #2
+- [med/S] (cycle 34) xpCap 4e6 with fundXpPerCoin .08 — Econ #3
+- [med/S] (cycle 34) Rare chain 8/11/14/18/22/33 with rising pay; closest-to-rare hint — Loop #2
+- [med/M] (cycle 34) Wild project tracks with themed scenery on bare plots; cut g46 — Loop #3 / Advocate #1
+- [med/S] (cycle 34) 2nd nest after the album is complete (same-species only) — Advocate #3
+- [high/S] (cycle 34) Chibi outlined visitors — Art Style #1
+- [med/S] (cycle 34) Flat placeholder chunks in screenshots: seamless tint, higher bake budget when idle, playtest waits for R.fell — Art #3 / Art Style #2
 - [med/S] (cycle 29) Star prices halved (habCost × base^s) and fundXpPerCoin .10 — Econ #2
 - [med/M] (cycle 29) Late crossbreed polar bear + brown bear at L23 — Econ #3
 - [med/S] (cycle 29) Fill empty owned land with natural clusters; decor caps / decor album; mirror every 2nd rainbow — Art #2, Advocate #2

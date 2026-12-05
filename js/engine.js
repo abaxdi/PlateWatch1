@@ -194,13 +194,13 @@
     if (!Z.canPlace(x, y, d.w, d.h, d.zone || 'land', o)) return no("Can't move there");
     o.x = x; o.y = y; Z.moveTick++; clearTrashUnder(x, y, d.w, d.h); Z.emit('moved', {}); return ok();
   };
-  Z.buyDecor = (t, x, y) => {
+  Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + dd.name + 's'); }
     const d = Z.DC[t]; if (!d) return no('Unknown');
     if (d.lvl > Z.S.lvl) return no('Locked');
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
     const e = pay(d.cost, d.gems); if (e) return no(e);
     const o = { id: Z.S.nextId++, t, x, y }; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
-    Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; return ok({ o });
+    Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o }); // count first, so the 3rd placement completes the job at once
   };
   Z.buyBuilding = (t, x, y) => {
     const d = Z.BD[t]; if (!d) return no('Unknown');
@@ -275,7 +275,7 @@
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (rare && !room && Z.S.habs.some(h => h.sp === r) && Z.S.habs.filter(h => h.sp === r).every(h => (h.rare || 0) >= h.n)) { // already rare: this one goes to a partner zoo for its full price
-      const c = Math.round(Z.releaseValue(r) * 1.5); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, rare: true }); // a rare pays more than a common one Z.addXp(Z.SP[r].xp); Z.checkGoals(); return ok({ r });
+      const c = Math.round(Z.releaseValue(r) * 1.5); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, rare: true }); /* a rare pays more than a common one */ Z.addXp(Z.SP[r].xp); Z.checkGoals(); return ok({ r });
     }
     if (rare && !room) { // pens full: the rare moves in and one common adult goes to storage
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
@@ -339,7 +339,7 @@
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
     { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL },
-    { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') }, // counts placements: selling decor can't undo it
+    { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') && Z.appeal(s) < Z.appealNeed(s) }, // counts placements: selling decor can't undo it
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },
   ];
   const jobGoal = j => { const d = JOBS.find(q => q.k === j.k); return { id: j.id, job: 1, text: d.text(j.n), chk: s => d.stat(s) - j.base >= j.n, prog: s => [Math.max(0, d.stat(s) - j.base), j.n], r: { coins: j.coins, gems: j.gems, xp: +j.xp > 0 ? Math.round(+j.xp) : 0 } }; };
@@ -357,10 +357,10 @@
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
   Z.activeGoals = () => {
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after)))
-      .map((g, i) => ({ g, i, f: s.lvl >= 18 && g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
+      .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : 0) : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
       .slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
-    s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s)); }); // retired kinds, and kinds that no longer apply (collect from L18), drop out
+    s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s) || d.stat(s) - j.base >= j.n); }); /* retired kinds and kinds that no longer apply drop out, but a finished job is kept until it pays */
     const capC = Math.min(Infinity, ...fixed.filter(g => g.r && g.r.coins).map(g => g.r.coins * .5));
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (fixed.length + s.jobs.length < 3) {
@@ -373,7 +373,8 @@
     return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);
   };
   Z.checkGoals = () => {
-    for (const g of Z.activeGoals()) if (g.chk(Z.S)) {
+    const s0 = Z.S, act = Z.activeGoals(), hidden = s0.lvl < 18 ? [] : Z.GOALS.filter(g => !s0.goals.includes(g.id) && (!g.lvl || s0.lvl >= g.lvl) && (!g.after || s0.goals.includes(g.after)) && !act.includes(g)); // c34: met goals pay even when not on screen
+    for (const g of act.concat(hidden)) if (g.chk(Z.S)) {
       if (g.job) { Z.S.jobs = Z.S.jobs.filter(j => j.id !== g.id); Z.S.stats.jobs = (Z.S.stats.jobs || 0) + 1; } else Z.S.goals.push(g.id);
       const r = g.r; Z.S.coins += r.coins || 0; Z.S.gems += r.gems || 0;
       if (r.xp) Z.addXp(r.xp);

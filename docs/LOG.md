@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 34 — 2026-12-05 — council (workflow, 8 seats) + fixes
+- Council: Econ 6 · Loop 5 · Art 6 · FTUE 7 · QA 6 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.00 (c29 6.00).
+- Picks:
+  1. [QA #1/#2/#3] Rare overflow paid twice (a trailing comment swallowed its return — my c30 slip; now a block comment);
+     a finished zoo job is kept until it pays even if its kind stops applying; decor placements are counted before goals check.
+  2. [Loop #1] From L18 goals that are met pay even when not on screen, and met goals sort first (orca/whale goals waited
+     ~200h; fund goals never paid). (First try paid hidden goals at every level: L2 at 0 min, L5 at 4.5 — limited to L18+.)
+  3. [Art #1, Advocate #2] At most 3 of each landmark decor (fountain, statue, arch, lighthouse, rainbow, golden elephant);
+     the decor job only while appeal is below max (the late zoo was a wall of ~24 arches and ~12 lighthouses).
+  4. [Art #2] Species size for every land animal (elephant 1.3 … wolf .75); land scale no longer follows pen width.
+  5. [FTUE #1/#2/#3] "Reach level" goal points to the cheapest star when nothing new can be bought; built animals go last in
+     the shop; crossbreed cards say "Nursery secret · hint" until bred.
+- Tried and not shipped: first star at one habitat price (starOff 0) put the whale at 150–153h (edge); fundXpPerCoin had no effect.
+- Result: 18/18. L5 16 min; whale 156 → 171h; final L23; no-progress 51%; rares 14 → 16; fps .4 48 → 55; fps_z1 45 → 43.
+
 ## Cycle 33 — 2026-12-05 — short: outlined landmark decor
 - Pick (c29 Art Style #3): flower arch gets the dark outline under its green and a lit top; lighthouse bands are clipped
   inside an outlined tower with a right-side shade, plus a gallery rail; rainbow gets one outline around its band stack and
