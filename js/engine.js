@@ -269,7 +269,7 @@
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
     const r = n.job.r, same = n.job.a === n.job.b; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const pity = Z.S.pity || (Z.S.pity = {}), roll = same && Z.RARE[r] && Z.rand() < Z.rareChance;
-    const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.PITY - 1)); // a same-species pair can make a rare colour; the 12th try without one always does
+    const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1)); // a same-species pair can make a rare colour; the 12th try without one always does
     if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + 1;
     if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
@@ -353,12 +353,13 @@
     const s = Z.S, fixed = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after))).slice(0, s.lvl >= 18 ? 2 : 3); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s)); }); // retired kinds, and kinds that no longer apply (collect from L18), drop out
+    const capC = Math.min(Infinity, ...fixed.filter(g => g.r && g.r.coins).map(g => g.r.coins * .5));
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (fixed.length + s.jobs.length < 3) {
         s.jobN = (s.jobN || 0) + 1;
         const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!all.length) break;
         const cands = all.filter(d => d.k !== s.lastJobK).length ? all.filter(d => d.k !== s.lastJobK) : all, d = cands[s.jobN % cands.length]; s.lastJobK = d.k; // never the same job twice in a row
-        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (Z.ECON.jobXp || 0)) });
+        s.jobs.push({ id: 'j' + s.jobN, k: d.k, n: d.n(s), base: d.stat(s), coins: Math.max(200, Math.min(capC, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100)), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (s.lvl >= 20 ? .03 : (Z.ECON.jobXp || 0))) }); // a quick job never pays more than half the smallest open long goal
       }
     }
     return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);

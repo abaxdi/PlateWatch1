@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 24 — 2026-12-05 — short cycle: fairer late rewards, late goal chain
+- Picks (c22 backlog): [Advocate #2] a quick zoo job pays at most half the smallest open long goal; rare colour guaranteed
+  within 6 tries for animals of level 13+ (12 before); "Find 10 rare colours" → 8 (500k). [Loop #2] late chain: "Grow your
+  island to 40 plots" and "Reach 40 habitat stars" (L18), "Fund 20 wild projects" (after 10); jobs pay 3% of a level from L20.
+- Result: 20/20. whale 171 → 177h; final L23; no-progress 15 → 17%; unspent 0.58M; fps .4 36 → 34; fps_z1 40 → 39.
+  Report-only went down: jobs done 111 → 75 (long goals now hold the slots jobs used to fill), rares 7 → 5 (one seed; breeding
+  choices shift with the goals). Slop unchanged (22/85/45; toasts 3.1, 30 chars).
+- Watch: if rares/jobs stay low next run, give the bot breed priority on species near pity and keep 1 job slot from L18.
+
 ## Cycle 23 — 2026-12-05 — short cycle: coins fly to the HUD, two swim lanes
 - Picks (c22 backlog): [Art #2] collecting sends up to 4 coins per pen (12 per burst) flying from the bubble to the coin
   pill, which bumps as they land; [Art #1] 3+ sea animals swim in two lanes (inner lane at half radius, opposite way).

@@ -2,12 +2,13 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (cycle 24) Rares 7 → 5 and jobs 111 → 75 after the late chain: bot breed priority near pity; verify on 3 seeds — playtest
 - [high/S] (cycle 22) ★8 at L23 for lvl ≥ 14 species (+1 place) as a week-3 buy; 21-day targets zerobuy_d15_21 ≤ 35, peak ≤ 2M — Econ #1
 - [med/S] (cycle 22) Land curve knee: growth 1.25 for n ≥ 16 (with ★8 only) — Econ #3
 - [high/M] (cycle 22) Pens bank up to 2 cycles for cyc ≥ 1h ("×2" bubble), collectsPerDay re-tuned — Loop #1
-- [high/S] (cycle 22) Late goal chain: own 40 plots, fund 20, reach 40 stars; jobXp .03 from L20 — Loop #2
+- DONE c24: late goal chain + jobXp .03 from L20 — Loop #2
 - [med/S] (cycle 22) "Next: baby 1h20 · plot 5h" line + welcome-back toast — Loop #3
-- [high/S] (cycle 22) Job reward ≤ 50% of the cheapest open fixed goal; PITY 6 from L13; "Find 10 rares" → 8 — Advocate #2
+- DONE c24: job reward cap, pity 6 from L13, rare goal 8 — Advocate #2
 - [med/S] (cycle 22) Funded projects place a free themed decor piece — Advocate #3
 - DONE c23: two swim lanes (size by depth still open) — Art #1
 - DONE c23: coins fly to the pill — Art #2
