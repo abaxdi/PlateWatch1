@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 31 — 2026-12-05 — short: natural fill on unused land
+- Pick (c29 Art #2 / Advocate #2): unused owned lawn (not built on, not paved) gets low natural props baked into the ground
+  layer — bushes, flower patches, rocks on ~42% of free tiles, chosen by tile hash; they vanish when something is built there.
+- Result: 18/18. fps .4 44 → 43; fps_z1 38. The late zoo no longer shows a bare lawn.
+
 ## Cycle 30 — 2026-12-05 — short: text consistency + QA fixes from the c29 council
 - Picks: [Slop #2/#3] habitat panel shows "+12 / 30s · 25s" on one line; fixed shop tabs (Animals/Sea/Decor/Build);
   "Need N more" (or "Need N gems") everywhere, locked decor shows "Level N"; album chips without "Level N"; "Rare = +50% coins";

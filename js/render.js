@@ -210,8 +210,8 @@
   function chunkGround(cx, cy, paved) {
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
-    const TM = 0;
-    let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) pv += paved(cx * n + x, cy * n + y) ? 1 : 0;
+    let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < .42 ? 2 : 0; } // 2 = unused lawn that gets a bush, flowers or a rock
+    const TM = pv.includes('2') ? Math.round(T * .7) : 0;
     const bk = cx + ',' + cy + '|' + un + bld + '|' + pv, k = cx + ',' + cy + '|' + un + bld + '|' + sc + '|' + pv;
     let cv = CGC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('c' + cx + ',' + cy);
@@ -238,6 +238,16 @@
         [[3, 3], [T / 2 + 2, 3], [3, T / 2 + 2], [T / 2 + 2, T / 2 + 2]].forEach(([a, b], i) => { const w = T / 2 - 5, hv = hash(gx * 4 + i, gy * 3 + i);
           g.fillStyle = hv < .33 ? '#e9dcbc' : hv < .66 ? '#e1d1ab' : '#f0e6cc'; g.fillRect(X + a, Y + b, w, w); // stones in three tones
           g.fillStyle = '#fff6e0'; g.fillRect(X + a, Y + b, w, 1.5); g.fillRect(X + a, Y + b, 1.5, w); g.fillStyle = '#c9b68e'; g.fillRect(X + a, Y + b + w - 1.5, w, 1.5); g.fillRect(X + a + w - 1.5, Y + b, 1.5, w); });
+      }
+      if (TM) { // natural fill on unused owned land (c31: late zoos were bare lawn); low props only, cleared when something is built there
+        g.save(); g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);
+        const spots = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '2') spots.push([x, y, hash(cx * n + x + 11, cy * n + y + 29)]);
+        spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
+        for (const [x, y, hv] of spots) { const q = P((x + .5) * T, (y + .5) * T), TT = T * (.8 + hv * .3);
+          if (hv < .45) Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0);
+          else if (hv < .75) { for (let j = 0; j < 7; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; g.fillStyle = ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4]; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill(); g.fillStyle = '#5a9e3a'; g.fillRect(fx - .8, fy + 2, 1.6, 4); } }
+          else Z.art.prop(g, 'rock', q.x, q.y, T * .5, 0); }
+        g.restore();
       }
       if (bld) { // builders at work: raw sand with darker patches
         for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hv = hash(cx * n + x + 7, cy * n + y + 3); g.fillStyle = Z.art.shade('#e8cf8e', (hv - .5) * .12); g.fillRect(x * T - .3, y * T - .3, T + .6, T + .6);
@@ -290,6 +300,7 @@
     for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
     const paved = (x, y) => { const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || x >= C.oceanX || !Z.unlocked(x, y)) return false;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
+    paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
     // ---- static ground layer, cached as one screen image until the camera or the zoo changes (c21 perf: pixel fill dominated) ----
