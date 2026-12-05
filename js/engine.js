@@ -182,12 +182,19 @@
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
-    const c = Z.upgradeCost(h), e = pay(c); if (e) return no(e);
+    const c = Math.max(0, Z.upgradeCost(h) - (h.starPaid || 0)), e = pay(c); if (e) return no(e); /* c99 Loop #1: coins already put in count */
     if (Z.spotStar() && Z.spotlight() === h.sp) Z.S.stats.spotStarDay = Z.day();
-    h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
+    h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; h.starPaid = 0; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
     Z.addXp(Math.ceil(c * Z.ECON.xpPerCoinSpent));
     Z.emit('upgraded', { hab: h }); Z.checkGoals(); return ok({ stars: h.stars });
   };
+  Z.starLeft = h => Math.max(0, Z.upgradeCost(h) - (h.starPaid || 0));
+  Z.chipIn = (hid, amt) => { /* c99 Loop #1 (c97/c91/c88): put coins toward the next star; the star lands when it is paid off */
+    const s = Z.S, h = s.habs.find(q => q.id === hid); if (!h) return no('No habitat'); if (s.lvl < 19) return no('Opens at level 19');
+    if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
+    const a = Math.floor(Math.min(amt, s.coins, Z.starLeft(h) - 1)); if (a <= 0) return no('Nothing to put in');
+    s.coins -= a; s.stats.spent = (s.stats.spent || 0) + a; h.starPaid = (h.starPaid || 0) + a; h.paid = (h.paid || 0) + a; Z.addXp(Math.ceil(a * Z.ECON.xpPerCoinSpent)); s.stats.chipIns = (s.stats.chipIns || 0) + 1;
+    Z.emit('chipin', { hab: h, coins: a }); return ok({ coins: a, left: Z.starLeft(h) }); };
   Z.sell = (kind, id) => {
     const s = Z.S, list = kind === 'hab' ? s.habs : kind === 'decor' ? s.decor : s.builds;
     const i = list.findIndex(o => o.id === id); if (i < 0) return no('Not found');
@@ -366,7 +373,7 @@
         /* c85 Econ #1: otherwise the best payback (cost per coin a day it adds), not the most stars */
         const pb = h => Z.upgradeCost(h) / Math.max(1, Z.SP[h.sp].inc * h.n * .25 * Z.collectsPerDay(Z.SP[h.sp].cyc)), c2 = cs.filter(h => Z.upgradeCost(h) <= zi * .5);
         const c3 = cs.filter(h => Z.upgradeCost(h) <= zi); return ((c2.length ? c2 : c3).sort((a, b) => pb(a) - pb(b))[0] || cs.sort((a, b) => Z.upgradeCost(a) - Z.upgradeCost(b))[0] || {}).sp; }, /* c94 Econ #1 / Loop #1: never a multi-round save; else the cheapest star */
-      stale: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); return !!j.sp && (!h || (j.hid && h.id !== j.hid) /* c88 QA #3: a rebuilt pen is a new pen */ || (h.stars || 0) >= Z.maxStars(h)); }, prog: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); if (!h || (h.stars || 0) > (j.base || 0)) return null; const c = Z.upgradeCost(h); return [Math.min(s.coins, c), c]; } /* c88 Loop #1: the card fills while you save */, pay: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); return h ? Math.round(Z.upgradeCost(h) * .3 / 1000) * 1000 : 0; } },
+      stale: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); return !!j.sp && (!h || (j.hid && h.id !== j.hid) /* c88 QA #3: a rebuilt pen is a new pen */ || (h.stars || 0) >= Z.maxStars(h)); }, prog: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); if (!h || (h.stars || 0) > (j.base || 0)) return null; const c = Z.upgradeCost(h), pd = h.starPaid || 0; return [Math.min(c, pd + s.coins), c]; } /* c88 Loop #1: the card fills while you save */, pay: (s, j) => { const h = j.sp && s.habs.find(q => q.sp === j.sp); return h ? Math.round(Z.upgradeCost(h) * .3 / 1000) * 1000 : 0; } },
     { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL && s.goals.includes('g39') }, /* c58 Slop #1: never next to 'Fund your first' (c55 had undone it) */ /* c49 Slop #1: not next to 'Fund your first wild project' */
     { k: 'rarebreed', text: (n, j) => j && j.sp && Z.SP[j.sp] ? 'Breed ' + Z.SP[j.sp].name + ' + ' + Z.SP[j.sp].name : 'Breed a pair still missing a rare', stale: (s, j) => !j.sp || (s.rares || []).includes(j.sp) || Z.count(s, j.sp) < 2 /* c85 QA #2: a sold pair re-picks */, pick: s => Object.keys(Z.RARE).filter(k => !(s.rares || []).includes(k) && Z.count(s, k) >= 2 && !s.builds.some(b => b.job && b.job.a === k && b.job.b === k) /* c79 QA #3: not a pair already in a nest */).sort((a, b) => (Z.pityFor(a) - ((s.pity || {})[a] || 0)) - (Z.pityFor(b) - ((s.pity || {})[b] || 0)) || Z.SP[a].lvl - Z.SP[b].lvl)[0], stat: (s, j) => j && j.sp ? ((s.stats.rareTryBy || {})[j.sp] || 0) : s.stats.rareTries || 0, n: () => 1, /* c82 QA #3: only the named pair counts */ /* c77 Loop #2: names the pair closest to its rare */ ok: s => s.lvl >= 18 && s.builds.some(b => b.t === 'nursery') && Object.keys(Z.RARE).some(k => !(s.rares || []).includes(k) && Z.count(s, k) >= 2 && !s.builds.some(b => b.job && b.job.a === k && b.job.b === k)) /* c82 QA #2: same filter as pick */ }, /* c52 Advocate #1: replaces 'Use Collect all' (it paid for a tap players make anyway) */
     { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') && Z.appeal(s) < Z.appealNeed(s) }, // counts placements: selling decor can't undo it

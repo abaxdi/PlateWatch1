@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 99 — 2026-12-05 — "Put in" toward the next star; the sand bank gets thickness
+- Loop #1 (c97/c91/c88): from L19 a habitat panel whose next star costs more than the wallet shows "Put in 🪙N" (90% of coins). The coins go to h.starPaid (counted in h.paid for sell refunds, and XP is given on each put-in). The star button then shows what is left, and the star lands when it is paid off. The named star job's bar counts starPaid + coins. The bot puts in toward the named star when it can't pay in full, and a put-in counts as session progress.
+- Style #3 (c97): the next-plot sand bank has a low wet-sand edge offset down (thickness), and the animated marching-ants border is now a solid soft foam line that gently breathes.
+- Checked on a phone: "Put in 1.5M" moved the coins into the star; it then shows "Need 2.4M more" (screenshot c99-b).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 54, fps_z1 38, fps_z15 23 (host range). No-progress after day 3 8→3%, jobs 69→67, rares 22→24, late_unspent 1.47M, whale_h 153, final L25. Slop 7/41/29.
+- Seat scores: no council this cycle (next c100; last average 6.13).
+
 ## Cycle 98 — 2026-12-05 — organic coast: no hard shallow bands; soft halo; water shadow under swimmers
 - Style #2 (c97): the two hard translucent bands along each straight coast edge are removed. The baked depth canvas is drawn at sea level (shifted down by the cliff height, T*.45), so a soft turquoise halo hugs the cliff base: strong within 1 tile, a lighter step at 2, then deepening offshore.
 - Style #1: every swimming sea animal gets a soft dark water shadow under its body, inside the tank clip (whale wider).

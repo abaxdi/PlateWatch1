@@ -131,6 +131,7 @@
     if (d.placeInv) { R.placing = true; close(); const p = Z.SP[d.placeInv]; R.startPlacing({ kind: 'inv', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name + ' habitat · ' + fmt(Z.penFee(p.id)) }); return showPlace(); }
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(Z.bdCost(p)) }); return showPlace(); }
+    if (d.chip) { const h = Z.S.habs.find(q => q.id === +d.chip), r = Z.chipIn(+d.chip, Math.floor(Z.S.coins * .9)); if (!r.ok) toast(r.err, 'bad'); else toast(fmt(r.left) + ' left for the next ★', 'good', 'chip'); return habPanel(h); } /* c99 Loop #1 */
     if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T, '★' + r.stars, '#ffd23f', null, 0, true); } /* c52 Slop #1: the panel already shows it */ return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
@@ -182,7 +183,7 @@
   function habPanel(h) {
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
-    const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.upgradeCost(h);
+    const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.starLeft(h); /* c99: what is left after coins put in */
     open(`<div class="hero"><canvas data-pv="sp:${p.id}"></canvas><div><h2>${h.rare ? esc(Z.RARE[h.sp].name) : esc(p.name) + (p.zone === 'ocean' ? ' tank' : ' habitat')}</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>×<b>${h.n}</b>/${cap}</span><span>+<b>${fmt(per)}</b> · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
@@ -191,7 +192,7 @@
       ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap && !(Z.S.stats.bred > 0) /* c81 Slop #2: only until the first baby */ ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${Z.animalCost(h.sp) > Z.S.coins ? 'Need ' + fmt(Z.animalCost(h.sp) - Z.S.coins) + ' more' : fmt(Z.animalCost(h.sp))}</button>` : ''}
-        ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${uc > Z.S.coins ? 'Need ' + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : fmt(uc)}</button>`}
+        ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${uc > Z.S.coins ? 'Need ' + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : fmt(uc)}</button>${uc > Z.S.coins && Z.S.lvl >= 19 && Z.S.coins >= 1000 ? `<button class="act" data-chip="${h.id}">Put in ${coinIc}${fmt(Math.floor(Z.S.coins * .9))}</button>` : ''}`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>

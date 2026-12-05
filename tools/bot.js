@@ -11,7 +11,7 @@
   B.seed = n => { let x = n >>> 0 || 1; Z.rand = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
   B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; };
 
-  const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.upgradeCost(h) : 0; }; // c85: a player saves for the named star
+  const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.starLeft(h) : 0; }; // c85: a player saves for the named star
   function act(session) {
     const s = Z.S; let did = 0;
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
@@ -98,7 +98,7 @@
           const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
         }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
-        { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), jh = jb && s.habs.find(h => h.sp === jb.sp); if (jh && (jh.stars || 0) < Z.maxStars(jh) && Z.upgradeCost(jh) <= s.coins && Z.upgradeHab(jh.id).ok /* c88 Loop #1: a player who taps the job pays in full */) { did++; session.ups = (session.ups || 0) + 1; continue; } } /* c85: a player taps the named star job */
+        { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), jh = jb && s.habs.find(h => h.sp === jb.sp); if (jh && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) <= s.coins && Z.upgradeHab(jh.id).ok /* c88 Loop #1: a player who taps the job pays in full */) { did++; session.ups = (session.ups || 0) + 1; continue; } if (jh && s.lvl >= 19 && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) > s.coins && s.coins > 2e5 && Z.chipIn(jh.id, Math.floor(s.coins * .9)).ok) { did++; session.chips = (session.chips || 0) + 1; } } /* c99: a player puts coins in toward the named star */ /* c85: a player taps the named star job */
         if (up && Z.upgradeHab(up.h.id).ok) { did++; session.ups = (session.ups || 0) + 1; if (up.h.stars === 1 || up.h.stars === 5) session.stars = (session.stars || 0) + 1; continue; }
         break;
       }
@@ -144,7 +144,7 @@
       }
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
-      const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
+      const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (ses.chips || 0) > 0 /* c99: a star chip-in fills the bar */ || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
       B.log.sessions.push({ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
