@@ -347,7 +347,7 @@
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length * 2)), ok: s => s.lvl < 18 }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
     { k: 'star', text: () => 'Add a star to any habitat', stat: s => s.stats.stars || 0, n: () => 1, ok: s => s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) },
-    { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL && (s.goals.includes('g39') || s.lvl >= 21) }, /* c55 Loop #2 */ /* c49 Slop #1: not next to 'Fund your first wild project' */
+    { k: 'fund', text: () => 'Fund a wild project', stat: s => s.stats.fund || 0, n: () => 1, ok: s => s.lvl >= Z.FUND_LVL && s.goals.includes('g39') }, /* c58 Slop #1: never next to 'Fund your first' (c55 had undone it) */ /* c49 Slop #1: not next to 'Fund your first wild project' */
     { k: 'rarebreed', text: n => 'Breed ' + n + ' pairs still missing a rare', stat: s => s.stats.rareTries || 0, n: () => 2, ok: s => s.lvl >= 18 && s.builds.some(b => b.t === 'nursery') && Object.keys(Z.RARE).some(k => !(s.rares || []).includes(k) && Z.count(s, k) >= 2) }, /* c52 Advocate #1: replaces 'Use Collect all' (it paid for a tap players make anyway) */
     { k: 'decor', text: n => 'Place ' + n + ' decor', stat: s => s.stats.decorPlaced || 0, n: () => 3, ok: s => !!Z.findSpot(1, 1, 'land') && Z.appeal(s) < Z.appealNeed(s) }, // counts placements: selling decor can't undo it
     { k: 'breed', text: n => 'Welcome ' + n + ' Nursery babies', stat: s => s.stats.bred, n: () => 2, ok: s => s.builds.some(b => b.t === 'nursery') },

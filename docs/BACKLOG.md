@@ -2,6 +2,14 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c58 Art #1) WebAudio sfx (coin ding, build thunk, baby pop, level-up arpeggio) + Sound toggle; level-up confetti
+- [high/M] (c58 Loop #1 / c45) Funded projects leave a counted scenery object (mangrove / turtle nest / palm cluster)
+- [high/S] (c58 Econ #1) appealNeed = 6×habs + 3×stars; 2 big late decor (Coral Fountain L20 1.5M, Grand Aviary L24 4M)
+- [med/S] (c58 Econ #3) Late goals pay XP share (.15–.25 of a level)
+- [med/S] (c58 Advocate #2) Hide plot goals/sign while free land fits the next species
+- [med/S] (c58 Style #3) Pen floors with an edge (height) and varied waterhole spot
+- [med/S] (c58 FTUE #2) Goal routes don't spend coins right before an expensive goal; "Need N" shows time to afford
+- [med/S] (c58 Slop #3) Star goals in one sentence shape; "Album" one case; whale "Build a Blue Whale tank"
 - DONE c56 (finding: headless raster, JS ~3 ms) fps_z1 drifted 44 (c43) → 34–38; layer test: "no decor + props" +16 fps, single decor types ±3: profile props/decor per frame, cache more
 - [med/S] (c55 Econ #2) ★6+ adds +.5 each (not +.25); star XP .15/coin from ★6
 - [med/S] (c55 Loop #3) From L18 fill the job slot with a Nursery job while a nest is free and work remains

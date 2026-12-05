@@ -5,6 +5,25 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 58 — 2026-12-05 — council + fixes: steady bubble, no thin-ink flicker, goal routes, one rare wording, shark above water
+- Council: Econ 6 · Loop 6 · Art 7 · FTUE 6 · QA 7 · Advocate 6 · Art Style 6 · Slop 6 → avg 6.25 (c55 6.13).
+- Built:
+  - QA #1: the coin bubble and its tap box use the animal's rest position (a hop moved it 14 px every idle beat).
+  - QA #2: hops draw the baked sprite too (live drawing flickered thin ink on every idle beat and collect).
+  - QA #3: a family goal at ×2+ opens a Nursery (it pulsed ★). FTUE #1: "Reach level N" only routes to pens you can still
+    buy into (it dead-ended on ×2 pens).
+  - FTUE #3: on phones with a sheet open, toasts sit below the goal cards (they covered the new goal).
+  - Slop #1: the fund job waits for "Fund your first wild project" again (c55 had undone it); full saving bars hide their
+    "10k/10k". Slop #2: rare chance "1 in 12" / "sure in N" / "next baby" (no repeated 12, no full stop); habitat "rare: sure
+    in N".
+  - Art #2: ✨ on a badge only for the selected pen (most pens are rare late). Art #3: the shark's waterline at 80% (art.wl),
+    so snout, eye and back show, not just a fin.
+  - Loop #2: in-between steps: Own 34 plots, Fund 8, Find 15 and 21 rare colours.
+- Not done (queued): sound + level-up confetti (Art #1), wild projects leave scenery (Loop #1), ★6+ +.5 and late XP rewards
+  (Econ), appeal tied to stars, outline system, pen floor height, Nursery picker.
+- Result: 18/18, no errors. No-progress 28 → 29%; zero-buy d10–14 93 → 87%; rares 27 → 26; jobs 67 → 71; unspent 1.41 →
+  1.36M; whale 156h; L25; fps .4 52, fps_z1 37. Slop 22/68/44.
+
 ## Cycle 57 — 2026-12-05 — builders' props instead of road signs; rare and project wording one way
 - Style #2: the plot under construction shows an inked wooden crate and a plank stack (lit top, outline) instead of two
   yellow ⚠ triangles.
