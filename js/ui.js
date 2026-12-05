@@ -84,11 +84,11 @@
       cards += inv.filter(([id]) => Z.SP[id].zone === shopTab).map(([id, n]) => `<div class="card new"><canvas data-pv="sp:${id}"></canvas><b>${esc(Z.SP[id].name)}</b><div class="meta">From the Nursery · ${n} waiting · free in an existing pen</div>${Z.noRoom(id) ? `<button class="go" data-release-inv="${id}">No room · release (+${fmt(Z.releaseValue(id))})</button>` : `<button class="go" data-place-inv="${id}">New pen · ${fmt(Z.penFee(id))}</button>`}</div>`).join('');
     }
     if (shopTab === 'land' || shopTab === 'ocean') {
-      cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).map(p => {
+      cards += Z.SPECIES.filter(p => p.zone === shopTab && !p.hybrid).sort((a, b) => a.lvl - b.lvl || a.cost - b.cost).map(p => {
         const lock = p.lvl > s.lvl, cost = Z.habCost(p.id), maxed = Z.pensOf(s, p.id) >= Z.MAX_PENS, poor = cost > s.coins, isNew = !lock && !seen.has(p.id) && p.lvl === s.lvl;
         return `<div class="card ${lock ? 'locked' : ''} ${isNew ? 'new' : ''}">${lock ? `<span class="lock">Level ${p.lvl}</span>` : ''}
           <canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b>
-          <div class="meta">${fmt(p.inc)} coins every ${dur(p.cyc)}<br>${p.w}×${p.h} · up to ${p.cap} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
+          <div class="meta">${fmt(p.inc)} coins every ${dur(p.cyc)}<br>${p.w}×${p.h} · +${fmt(Math.ceil(cost * Z.ECON.xpPerCoinSpent))} XP</div>
           <div class="price">${coinIc}${fmt(cost)}</div>
           <button class="act" data-buy-sp="${p.id}" ${lock || poor || maxed ? 'disabled' : ''}>${lock ? 'Locked' : maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button></div>`;
       }).join('');
