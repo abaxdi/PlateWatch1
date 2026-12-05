@@ -2,7 +2,8 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [med/S] (c68) Bot fills appeal with ~28 palms now that tree/bush/flowers are capped: give the bot a varied decor mix or cap palms with bigger late decor
+- [watch] (c69) late_unspent 1.98M (limit 2M): if it fails, late land 6% → 5% / cap 1.6M
+- DONE c69 (bot mixes decor) Bot fills appeal with ~28 palms now that tree/bush/flowers are capped: give the bot a varied decor mix or cap palms with bigger late decor
 - [med/M] (c67 Loop #3) Late goals pay a "free star" token instead of half the coins
 - DONE c68 (6%, cap 2M) Land price ≥ 8% of daily income once every species is owned
 - [med/S] (c67 Art #2) Decor in front of small pens: no tall decor on the tile in front of a pen

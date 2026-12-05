@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 69 — 2026-12-05 — the bot decorates like a player
+- Bot: decor picks are scored by appeal per tile divided by (1 + copies already placed / 5), so it mixes lion statues,
+  fountains, arches, a lighthouse and some palms instead of ~28 palms (c68 watch item).
+- Result: 18/18, no errors. No-progress 25 → 20%; rares 26 → 29; jobs 65 → 69; whale 156 → 153h (seed 777: 156h); L25;
+  unspent 1.69 → 1.98M (limit 2M; seed 777 raw peak 1.85M — late land price from c68 is the main saver; watch);
+  fps .4 60, fps_z1 35 → 55 (fewer sprites; adaptive resolution). Slop 22/68/44.
+
 ## Cycle 68 — 2026-12-05 — late land price, tree/bush caps, hint line, adaptive resolution
 - Econ #3: once every unlocked species is owned (L24+), a plot costs max(curve, min(2M, 6% of a day's income)). 8%/3M put
   late_unspent at 2.03M (limit 2M); 6%/2M gives 1.69M.

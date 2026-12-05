@@ -104,7 +104,7 @@
     if (goalTxt.includes('tree') && s.coins >= Z.DC.tree.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('tree', sp.x, sp.y).ok) did++; }
     if (goalTxt.includes('bench') && s.coins >= Z.DC.bench.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('bench', sp.x, sp.y).ok) did++; }
     // decor with spare change (keeps ~10% of wallet)
-    const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1 && (d.gems || 0) <= s.gems && !(d.max && s.decor.filter(q => q.t === d.id).length >= d.max)) /* gem decor only when the gems are there (c14: it always picked the 120-gem statue and bought nothing for 11 days) */.sort((a, b) => b.appeal / (b.w * b.h) - a.appeal / (a.w * a.h) || b.appeal / b.cost - a.appeal / a.cost)[0];
+    const dec = Z.DECOR.filter(d => d.lvl <= s.lvl && d.cost < s.coins * .1 && (d.gems || 0) <= s.gems && !(d.max && s.decor.filter(q => q.t === d.id).length >= d.max)) /* gem decor only when the gems are there (c14: it always picked the 120-gem statue and bought nothing for 11 days) */.map(d => [d, d.appeal / (d.w * d.h) / (1 + s.decor.filter(q => q.t === d.id).length / 5)]).sort((a, b) => b[1] - a[1] || b[0].appeal / b[0].cost - a[0].appeal / a[0].cost).map(x => x[0])[0]; /* c69: a player mixes decor; each copy already placed lowers its pick (no palm carpet) */
     const decJob = Z.activeGoals().some(g => g.job && /decor/.test(g.text)); // the 'Place 3 decor' zoo job
     if (dec && (Z.appeal(s) < Z.appealNeed(s) || decJob)) { const sp = Z.findSpot(dec.w, dec.h, 'land'); if (sp && Z.buyDecor(dec.id, sp.x, sp.y).ok) did++; }
     // keep the builders busy first (c18 Econ: donations ate the coins and the island stopped at 35/56)
