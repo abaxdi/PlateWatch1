@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 92 — 2026-12-05 — iso bench; sea animals stay inside the back glass
+- Style #2 (c91): the bench is drawn in iso: a seat slab with a top and front face, a backrest plank along the back edge, and four legs, all on the grid axis. It was a flat front-view board.
+- Art #1: the swim loop sits .22 tiles toward the front glass and is a little tighter (.62, was .7), so at the back of the loop the seal, dolphin and shark stay below the back rail.
+- fps watch: fps_z1 37 two runs in a row, so I ran an A/B vs c90 (9b83a28) at zoom 1. After the first sample both read 41–58 (old 49/55, 52/55; new 58/41, 54/57). It is host noise.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 57, fps_z1 37, fps_z15 34. Jobs 65, rares 29, slop 7/41/29 (unchanged).
+- Seat scores: no council this cycle (next c94; last average 6.25).
+
 ## Cycle 91 — 2026-12-05 — council 6.25; c90/c91 regressions fixed; tidier Decor and Nursery
 - Council c91 (8 seats): Econ 7, Loop 6, Art 7, FTUE 6, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c88: 6.13). Econ reached 7 for the first time: on the 21-day sweep, peak coins on days 15–21 fell 17.4M→9.5M and no-progress 43%→26%.
 - Loop #1 / Advocate #1 (c90 regression): "Complete the Animal album" opens at L26, when the Geep can be had. It no longer sits at 40/41 for days.

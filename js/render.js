@@ -420,8 +420,8 @@
         let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;
         if (oc) { // sea animals swim one loop around their tank, spaced evenly, each facing the way it swims
           const inner = nn >= 3 && i % 2 === 1, lane = inner ? Math.floor(nn / 2) : Math.ceil(nn / 3 > 0 && nn >= 3 ? nn / 2 : nn), li = nn >= 3 ? Math.floor(i / 2) : i, dirS = inner ? -1 : 1; // 3+ animals: two lanes, the inner one swims the other way
-          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), rx = (o.w * T / 2 - T * .55) * jr * .7, ry = (o.h * T / 2 - T * .55) * jr * .7; /* c64 Art #1: tighter swim loop */
-          gx = (o.x + o.w / 2) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2) * T + Math.sin(th) * ry; svx = dirS * (-rx * Math.sin(th) - ry * Math.cos(th));
+          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), rx = (o.w * T / 2 - T * .55) * jr * .62, ry = (o.h * T / 2 - T * .55) * jr * .62; /* c64 Art #1: tighter swim loop; c92 Art #1: a bit tighter */
+          gx = (o.x + o.w / 2 + .22) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2 + .22) * T + Math.sin(th) * ry; /* c92 Art #1: the loop sits toward the front glass, so the back of the loop stays below the back rail */ svx = dirS * (-rx * Math.sin(th) - ry * Math.cos(th));
         }
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
         const baby = i >= o.o.n - Z.babies(o.o), bh = baby ? Math.abs(Math.sin(t * 5 + seed)) * T * .06 : 0; // babies: small and bouncy

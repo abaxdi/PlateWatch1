@@ -554,7 +554,13 @@
       ell(c, cx, sy, rx, ry, '#7a5a3a'); ellNo(c, cx, sy + ry * .1, rx * .85, ry * .75, '#5d8f3e');
       const sc = [['#ff6b8b', '#ffffff'], ['#ffd23f', '#ff8a3d'], ['#b084f5', '#6aa8ff']][v], nb = [7, 6, 8][v];
       for (let i = 0; i < nb; i++) { const fx = cx + Math.cos(i * 2.4) * rx * .62, fy = sy - T * .04 + Math.sin(i * 2.4) * ry * .55; ell(c, fx, fy, T * .062, T * .052, sc[i % 2]); ellNo(c, fx, fy, T * .022, T * .02, '#ffe27a'); } }
-    if (id === 'bench') { ellNo(c, cx, by, T * .36, T * .08, 'rgba(0,0,0,.18)'); rr(c, cx - T * .34, by - T * .3, T * .68, T * .1, 2, '#b07a45'); rr(c, cx - T * .34, by - T * .48, T * .68, T * .12, 2, '#c58c52'); rr(c, cx - T * .3, by - T * .2, T * .06, T * .2, 1, '#555'); rr(c, cx + T * .24, by - T * .2, T * .06, T * .2, 1, '#555'); }
+    if (id === 'bench') { /* c92 Style #2: an iso bench (seat slab, backrest, legs along the grid), not a flat front-view board */
+      ellNo(c, cx, by - T * .02, T * .4, T * .12, 'rgba(0,0,0,.16)'); const dx = T * .32, dy = T * .16, ex = -T * .1, ey = T * .05, sy = by - T * .2, th = T * .05, bh = T * .22;
+      const P2 = (a, b) => [cx + a * dx + b * ex, sy + a * dy + b * ey];
+      c.strokeStyle = '#4a4a4a'; c.lineWidth = Math.max(1.5, T * .035); c.lineCap = 'round'; c.beginPath(); for (const a2 of [-.8, .8]) for (const b2 of [-1, 1]) { const [lx, ly] = P2(a2, b2); c.moveTo(lx, ly); c.lineTo(lx, ly + T * .16); } c.stroke();
+      const back = [P2(-1, -1), P2(1, -1)]; poly(c, [back[0][0], back[0][1], back[1][0], back[1][1], back[1][0], back[1][1] - bh, back[0][0], back[0][1] - bh], '#b07a45'); c.strokeStyle = 'rgba(80,45,20,.35)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(back[0][0], back[0][1] - bh * .5); c.lineTo(back[1][0], back[1][1] - bh * .5); c.stroke();
+      const f0 = P2(-1, 1), f1 = P2(1, 1); poly(c, [f0[0], f0[1], f1[0], f1[1], f1[0], f1[1] + th, f0[0], f0[1] + th], '#9a6a3c');
+      const t0 = P2(-1, -1), t1 = P2(1, -1); poly(c, [t0[0], t0[1], t1[0], t1[1], f1[0], f1[1], f0[0], f0[1]], '#d09358'); }
     if (id === 'lamp') { ellNo(c, cx, by, T * .16, T * .06, 'rgba(0,0,0,.18)'); rr(c, cx - T * .04, by - T * .8, T * .08, T * .8, 2, '#3c4650'); ell(c, cx, by - T * .85, T * .13, T * .13, '#ffe58a'); ellNo(c, cx, by - T * .85, T * .3, T * .3, 'rgba(255,230,120,' + (.12 + .05 * Math.sin(t * 2)) + ')'); }
     if (id === 'bush') { ellNo(c, cx, by, T * .34, T * .09, 'rgba(0,0,0,.18)'); const g = ['#3f8f3a', '#4a9a3e', '#367f3a'][v];
       ell(c, cx - T * .12, by - T * .22, T * .22, T * .2, A.shade(g, -.08)); ell(c, cx + T * .1, by - T * .26, T * .25, T * .23, g); ellNo(c, cx + T * .02, by - T * .38, T * .12, T * .07, A.shade(g, .22));
