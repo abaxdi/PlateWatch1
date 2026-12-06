@@ -4,10 +4,21 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
+- [high/S] (c134 Style #1 / c109 / c106) Quads stand on the ground: far legs .09u higher (iso parallelogram), shadow rx*.9 × rx*.4 centred .1u above the feet
+- [high/S] (c134 FTUE #1) Habitat panel covers the tapped pen on phones: R.showAbove moves the camera so the pen sits above the panel
+- [high/S] (c134 Econ #1) From L25 star/put-in/project XP × min(1, R25 / zooIncome) (REVERT if any 14-day target moves or day-21 level median < 28)
+- [high/S] (c134 Advocate #2 / c94 / c76) Star tier on the pen: fence post caps bronze ★3+, silver ★6+, gold at the cap; spark ring on tier change
+- [high/M] (c134 Advocate #3) Collection sets by region in the Menu; finishing a set's rares gives a landmark
+- [med/S] (c134 Econ #3 / c131 Econ #2) Wild project pieces cap 12 → 24
+- [med/S] (c134 Style #2) R.seaClip: foam and the sand-bank halo stay off owned land and the cliff
+- [med/S] (c134 Style #3) Unused lawn: fewer, clustered fillers instead of an even polka-dot of bushes and logs
+- [med/S] (c134 Art #2) Floats, pops and hearts scale with R.bubK at far zoom
+- [med/S] (c134 Art #3) Hippo: stubby legs, coat-colour flat muzzle with nostril bumps, eyes on top of the skull
+- [med/S] (c134 Slop #1 rest) Say the partner-zoo payout before the tap ("Family full · partner zoo pays N", "Breed again" / "Send"); drop the partner-zoo toast; bot calls Z.growUp
+- [med/S] (c134 Slop #2 rest) Rarebreed job text "Breed your Sheep" (and its tap route)
+- [med/S] (c134 Slop #3) Shop opens on a tab with something to buy; drop the "N built / in your album" card
+- [med/S] (c134 FTUE #3) Disabled "Need N more" shows the wait (~time at current income)
 - [low/S] (c131 Advocate #1d) From L18 a same-kind re-roll for an already-found rare takes ≥ 30 min
-- [med/S] (c131 Advocate #2) Nursery "Welcome · again" (claim + restart the same pair in one tap)
-- [med/S] (c131 Advocate #3) Album complete / every rare colour: a real celebration, not a 2 s toast
-- [med/S] (c131 Econ #2) Wild project pieces cap 12 → 24, owed pieces placed when space appears
 - [med/S] (c131 Econ #3) From L25 star cap × min(1, .6 + .05 × stars) (REVERT if stars left at d21 < 40)
 - [med/S] (c131 Loop #3) Star job works toward g34 (3-star Orca)
 - [med/S] (c131 Loop #2 rest) Report-only 4×/day bot pass (coins_d10_14_4x, whale_h_4x)

@@ -5,6 +5,20 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 134 — 2026-12-06 — council 6.25; one-tap re-breed; celebrations; late game keeps going; rare families
+- Council c134 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c131: 6.25).
+- Before the council: Nursery "Welcome · again" claims and restarts the same pair in one tap (c131 Advocate #2); the full album and every rare colour open a confetti sheet with the reward and an album button (c131 Advocate #3).
+- QA #1: "Welcome · again" shows only when the restart stays valid after the claim (same-kind pairs, or a crossbreed with room and none in storage). It claimed and then failed on first crossbreeds.
+- QA #2: every goal without a level now waits for the highest unlock level of the animals its text names (a crossbreed counts as its parents): g14 Zonkey L5, g20 Liger L8, g24 Giraffe L9, g37 Donkey L2.
+- QA #3: the c131 "goal replaces its baby toast" never fired (the baby toast was still queued); a queued baby toast is now dropped when its goal toast arrives.
+- FTUE #2: the first "Breed a baby animal" goal preselects the quickest owned pair and pulses Start breeding.
+- Loop #1 (part): g57 "Give a habitat 10 stars" (L31). Loop #2: non-hybrid breeds are capped at 2h50m (late breeds spanned two 3h check-ins). Loop #3: L32 Nursery 6, L33 ★5 for Lv 1–3, L34 ★9 for Lv 4–9, L35 ★11 for Lv 10+.
+- Advocate #1 over Loop #1: the 24-card "Own 52…144 rare-colour animals" ladder (added this cycle) is cut. After "Own 48" comes "Make a family all rare colours" → 3/6/12/24/36 families, with rising rewards; a whole rare family keeps ✨ on its pill at every zoom.
+- Econ #2: the island keeps offering plots after every species is owned (late price path, no income bonus).
+- Art #1: a rare colour gets two gold spark rings, a ✨ float and the level-up sound.
+- Slop #1 (part): no "N babies grew up" toast (the panel line says it); the rare toast reads "✨ Golden Bunny". Slop #2: family goals read "Grow your Rhino family to 2/4"; goal cards hide XP under 1% of a level.
+- Metrics (c133 → c134): 19/19 PASS. No js errors. Smoke 11/11. whale_h 168, final level 25, late_unspent 1.02M → 0.96M, no_star_no_buy 3%. Jobs 109 → 102, rares 29. fps 55 → 54, fps_z1 34 → 41, fps_z15 25 → 33. Slop 7/41/20, toasts/session 5.1 → 5.2.
+
 ## Cycle 133 — 2026-12-06 — sea animals sit in the water, seen through the glass
 - Style #2 (c131 / c122 Style #1 / c116 / c109): each swimmer is drawn lower by the submerged share of its sprite ((1 − wl) × sprite height × .8), so the baked waterline sits on the water surface instead of the whole body sitting on top of it. What dips below the front rim is drawn again, faintly (.38, .2 while diving), clipped to the two front glass faces, so a tank on land reads as an aquarium. Back headroom T*.45 → .35 so fins stay off the pen behind.
 - Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 168, no_star_no_buy 3%. fps 55, fps_z1 41 → 34, fps_z15 30 → 25 in the playtest; A/B vs c132 (09fb3e2), 2 interleaved runs: z.4 37/40 vs 35/36, z1 49/43 and 39/51 vs 37/42 and 41/40 (no regression; the playtest pass is the noisy one). Slop 7/41/20, toasts/session 5.1.
