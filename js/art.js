@@ -239,8 +239,8 @@
     } else {
       const long = a.ears === 'tall' || a.ears === 'donkey' || a.neck || a.bear;
       if (a.snout === 'wedge') { poly(c, [hx + hr * .2, hy - hr * .05, hx + hr * 1.4, hy + hr * .3, hx + hr * .2, hy + hr * .6], a.l); ellNo(c, hx + hr * 1.36, hy + hr * .27, hr * .13, hr * .1, '#2a1a12'); } /* c129 (c128 Art #1): a pointed canid muzzle */
-      else ell(c, hx + hr * (long ? .7 : .55), hy + hr * .3, hr * (long ? .55 : .45), hr * .38, a.l);
-      if (a.snout !== 'wedge') ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * (a.bear ? .2 : .13), hr * (a.bear ? .15 : .1), a.bear ? '#1d1d1d' : a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
+      else if (!a.muzzle) ell(c, hx + hr * (long ? .7 : .55), hy + hr * .3, hr * (long ? .55 : .45), hr * .38, a.l); /* c137 QA #2: the hippo has its own muzzle */
+      if (a.snout !== 'wedge' && !a.muzzle) ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * (a.bear ? .2 : .13), hr * (a.bear ? .15 : .1), a.bear ? '#1d1d1d' : a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
     }
     eye(c, hx + hr * .38, hy - hr * .15, hr * .13);
     if (!a.bear) ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
@@ -439,7 +439,7 @@
   /* -------- habitat ground fill (top of a habitat) -------- */
   const GROUND = {
     grass: ['#8fcf63', '#7cc152'], pond: ['#8fcf63', '#7cc152'], dirt: ['#d1a777', '#c09468'], snow: ['#b9d4e7', '#a5c3da'] /* c125 Style #3: cool packed snow, so white coats read by value */,
-    sand: ['#ecd29a', '#e2c385'], savanna: ['#e3c56f', '#d4b45e'], bamboo: ['#86c66a', '#74b25a'], jungle: ['#5fae5a', '#4f9a4c'],
+    sand: ['#ecd29a', '#e2c385'], savanna: ['#c2c062', '#adab52'] /* c137 Style #1: dry olive grass, so lion/giraffe/cheetah stand out from their floor */, bamboo: ['#86c66a', '#74b25a'], jungle: ['#5fae5a', '#4f9a4c'],
     water: ['#5cc4e6', '#4bb4da'], deep: ['#3a93c9', '#2f82b8'],
   }; A.GROUND = GROUND;
   A.habitat = (c, sp, x, y, w, h, T, t, seed) => {
@@ -469,7 +469,7 @@
       for (let i = 0; i < w * h * 2.5; i++) { const px = x + rnd() * W, py = y + rnd() * H, k = i % 3; ellNo(c, px, py, T * (.22 + rnd() * .22), T * (.13 + rnd() * .12), k === 0 ? A.shade(g[0], .1) : k === 1 ? A.shade(g[1] || g[0], -.08) : A.shade(g[0], -.04)); } /* c121 Style #2: soft painted patches like the lawn, not a flat mat */
       for (let i = 0; i < w * h * 4; i++) { const px = x + rnd() * W, py = y + rnd() * H;
         if (gr === 'dirt' || gr === 'sand' && i % 3) { ellNo(c, px, py, T * .06, T * .045, gr === 'dirt' ? '#b08a60' : '#d9b978'); ellNo(c, px - 1, py - 1, T * .025, T * .02, gr === 'dirt' ? '#e0c8a4' : '#f4e2b0'); }
-        else if (gr === 'savanna') { c.strokeStyle = '#c9a24a'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 3, py - 8); c.moveTo(px, py); c.lineTo(px + 3, py - 7); c.stroke(); }
+        else if (gr === 'savanna') { c.strokeStyle = '#8f8d3c'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 3, py - 8); c.moveTo(px, py); c.lineTo(px + 3, py - 7); c.stroke(); }
         else if (gr === 'snow') { if (i % 2) { ellNo(c, px + 2, py + 3, T * .14, T * .06, '#9dbcd3'); ellNo(c, px, py, T * .14, T * .06, '#eef6fb'); } } /* c125 Style #3: fewer, softer drifts on the mid-value floor */
         else { c.strokeStyle = A.shade(g[0], -.2); c.lineWidth = 2; c.beginPath(); c.moveTo(px - 4, py - 5); c.lineTo(px, py + 2); c.lineTo(px + 4, py - 6); c.stroke(); if (gr === 'jungle' && i % 2) ellNo(c, px + 6, py + 4, T * .06, T * .03, '#3f8a3c', i); }
       }
@@ -721,7 +721,7 @@
     if (kind === 'sp' || kind === 'rare') {
       const sp = Z.SP[id], art = kind === 'rare' ? Z.rareArt(id) : sp.art, sc = Math.min(1.8, Math.max(.7, 1 / sp.art.s)); // every animal fills its card, small ones included
       if (sp.zone === 'ocean') { ellNo(c, W / 2, H * .72, W * .45, H * .16, '#bfe6f5'); }
-      A.animal(c, art, W / 2 - (art.t === 'quad' ? W * .06 : 0), H * .78, H * .34 * sc, 0, 1, false);
+      A.animal(c, art, W / 2 - (art.t === 'quad' ? W * (art.muzzle ? .12 : .06) : 0), H * .78, H * .34 * sc, 0, 1, false);
     } else if (kind === 'decor') { const dd = Z.DC[id], T = Math.min(W, H) / Math.max(dd.w, dd.h) * .85; A.decor(c, id, W / 2 - dd.w * T / 2, H / 2 - dd.h * T / 2 + T * .05, T, 0, v); }
     else if (kind === 'build') { const T = Math.min(W, H) / 2 * .9; A.building(c, id, W / 2 - T, H / 2 - T * .95, T, 0); }
     else if (kind === 'chunk') { c.fillStyle = '#8fcf63'; c.fillRect(8, 8, W - 16, H - 16); }

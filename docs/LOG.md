@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 137 — 2026-12-06 — council 6.25; the sim plays at real pace; economy re-tuned; grey paths, olive savanna
+- Council c137 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c134: 6.25).
+- Before the council: floats and spark pops scale with R.bubK when zoomed out (c134 Art #2); Shop opens a tab with something to buy (goalTab skips owned animals); no "N built" filler card.
+- Loop #1 (measurement bug): the bot never called Z.growUp (Z.tick runs only in the frame loop), so every late metric was measured with babies on half pay. With growUp: final L27 (FAIL), L25 at 267h, whale 150h, late_unspent 1.98M. Sweeps (bot now grows babies): xpLate 1.25 → 1.8, xpCap 1.2e7 → 1.6e7, priceMult 2 → 2.2 gives final L25, L25 at 297h, late_unspent 1.28M. whale_h stays at 150 (the floor) whatever the price: watch it.
+- QA #1 (c135 regression): showPen could not lift a front-edge pen because clampCam allows only 2 tiles below the island; an open panel now adds its height as bottom room (R.padB, reset on close); the Menu hunt route calls showPen before returning.
+- QA #2 (c136): the hippo's generic pale snout and nose dot were still drawn over the new muzzle; skipped for muzzle animals; previews shift wide-muzzle animals left so they are not cut.
+- QA #3 (c134): the breed-goal preselect picked a pair whose rare was already found on "Find N rare colours"; rare goals now pick a species still missing its rare.
+- FTUE #1: "Build the Nursery" is blocked while unaffordable; a breed goal with no Nursery is blocked. FTUE #2: the phone's one goal card stays put until it is done or blocked (it swapped every coin cycle).
+- Art #1: the Bunny is sized by its body (half .68, capU 1.2), so it is about duck size instead of half the donkey's width. Art #2: the rhino rare is the slate "Storm Rhino" (the pale Snow Rhino matched the Glacier Bear).
+- Style #1: paths are warm-grey flagstone (stones, grout, bevel and kerb), not the sand/savanna beige; savanna floors are dry olive grass, so lion, giraffe and cheetah stand out.
+- Slop #1 (c137 regression): no empty Animals/Sea tabs once a zone is all owned (falls back to Decor); capped decor is not listed. Slop #2: no partner-zoo toast for a common baby; the dead "grew up" handler is removed.
+- Metrics (c136 → c137, real pace from here on): 19/19 PASS. No js errors. Smoke 11/11. final level 25, whale_h 168 → 150, late_unspent 0.96M → 1.28M, no_star_no_buy 3 → 0%. Jobs 102 → 117, rares 29. fps 55 → 51, fps_z1 44 → 39, fps_z15 31 → 30 (quiet host; a 26 earlier was under council load). Slop 7/41/20, toasts/session 5.2 → 4.1.
+
 ## Cycle 136 — 2026-12-06 — star tier on the fence; the hippo reads as a hippo
 - Advocate #2 (c134 / c94 / c76): a pen's fence post caps show its star tier: bronze from ★3, silver from ★6, gold at the cap (same test as the gold pill). The tier is in the fence bake key, so a star buy re-bakes it.
 - Art #3 (c134): the hippo has short stump legs (legH .32u, legW .28u) and a wide flat muzzle in the coat colour with a pale lower jaw only and nostril bumps on top (the pale disc read as a pig snout); the Pink Hippo rare is a deeper rose.

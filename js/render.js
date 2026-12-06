@@ -25,7 +25,7 @@
     const z = R.cam.z, m = 2 * T, n = C.chunk, ks = Z.S ? [...Z.S.chunks, Z.S.land && Z.S.land.key, Z.nextChunk && Z.nextChunk()].filter(Boolean) : ['0,0'];
     let l = 1e9, r = -1e9, tp = 1e9, b = -1e9;
     for (const k of ks) { const [cx, cy] = k.split(',').map(Number); for (const [a, d] of [[cx, cy], [cx + 1, cy], [cx, cy + 1], [cx + 1, cy + 1]]) { const q = P(a * n * T, d * n * T); l = Math.min(l, q.x); r = Math.max(r, q.x); tp = Math.min(tp, q.y); b = Math.max(b, q.y); } }
-    l -= m; r += m; tp -= m * 2; b += m;
+    l -= m; r += m; tp -= m * 2; b += m + (R.padB || 0) / z; // c137 QA #1: an open panel adds room below the island, so a front pen can be lifted above it
     // an island smaller than the screen is centred instead of pinned to a corner
     R.cam.x = r - l < W / z ? (l + r) / 2 - W / 2 / z : Math.min(Math.max(R.cam.x, l), r - W / z);
     R.cam.y = b - tp < H / z ? (tp + b) / 2 - H / 2 / z : Math.min(Math.max(R.cam.y, tp), b - H / z);
@@ -218,7 +218,7 @@
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
   const CGC = new Map(); const PVC = new Map();
   const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
-  R.hcap = (art, room, sz0) => { const tu = Z.art.topU(art); if (!tu || room <= 0) return 1; const k = room / (tu * sz0 * art.s); return k >= 1 ? 1 : Math.max(.72, k); }; // shrink (to 72% at most) when the sprite top would pass the back corner
+  R.hcap = (art, room, sz0) => { const tu = art.capU || Z.art.topU(art); if (!tu || room <= 0) return 1; const k = room / (tu * sz0 * art.s); return k >= 1 ? 1 : Math.max(.72, k); }; // shrink (to 72% at most) when the sprite top would pass the back corner
   function chunkGround(cx, cy, paved) {
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
@@ -252,23 +252,23 @@
       }
       g.restore();
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') {
-        const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y, h = T / 2, lay = hash(gx * 9 + 5, gy * 7 + 2); g.fillStyle = '#b39a70'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); // grout
+        const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y, h = T / 2, lay = hash(gx * 9 + 5, gy * 7 + 2); g.fillStyle = '#a49d90'; g.fillRect(X - .3, Y - .3, T + .6, T + .6); // grout (c137 Style #1: warm-grey flagstone, its own material)
         /* c79 Style (c73 #3): three stone layouts and warmer tones so long walks don't read as a grid */
         const st = lay < .45 ? [[0, 0, h, h], [h, 0, h, h], [0, h, h, h], [h, h, h, h]] : lay < .75 ? [[0, 0, T, h], [0, h, h * 1.3, h], [h * 1.3, h, T - h * 1.3, h]] : [[0, 0, T * .62, T * .62], [T * .62, 0, T * .38, T * .38], [T * .62, T * .38, T * .38, T * .62], [0, T * .62, T * .62, T * .38]];
         st.forEach(([a, b, sw, sh], i) => { const hv = hash(gx * 4 + i, gy * 3 + i), w = sw - 5, v = sh - 5, ax = X + a + 2.5, by = Y + b + 2.5;
-          g.fillStyle = hv < .33 ? '#e2c99b' : hv < .66 ? '#d6bb88' : '#e9d3a6'; g.fillRect(ax, by, w, v); // stones in three warm tones (c132 Style #1: one step darker, so pale animals out-value the path)
-          g.fillStyle = '#f6e6c4'; g.fillRect(ax, by, w, 1.5); g.fillRect(ax, by, 1.5, v); g.fillStyle = '#c4a978'; g.fillRect(ax, by + v - 1.5, w, 1.5); g.fillRect(ax + w - 1.5, by, 1.5, v);
+          g.fillStyle = hv < .33 ? '#d3cfc6' : hv < .66 ? '#c6c1b6' : '#dcd8d0'; g.fillRect(ax, by, w, v); // stones in three warm tones (c132 Style #1: one step darker, so pale animals out-value the path)
+          g.fillStyle = '#f1eee8'; g.fillRect(ax, by, w, 1.5); g.fillRect(ax, by, 1.5, v); g.fillStyle = '#aca596'; g.fillRect(ax, by + v - 1.5, w, 1.5); g.fillRect(ax + w - 1.5, by, 1.5, v);
           if (hv > .86) { g.fillStyle = 'rgba(150,120,80,.35)'; g.beginPath(); g.arc(ax + w * .6, by + v * .45, 1.6, 0, 7); g.arc(ax + w * .35, by + v * .7, 1.1, 0, 7); g.fill(); } }); // the odd speckled stone
       }
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') { // c132 (c131 Style #1): a kerb where the path meets lawn, rounded outer corners
         const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y, kw = 4, r = T * .28, L0 = !paved(gx - 1, gy), U0 = !paved(gx, gy - 1), R0 = !paved(gx + 1, gy), D0 = !paved(gx, gy + 1);
-        const side = (x1, y1, x2, y2, ox, oy, front) => { g.fillStyle = front ? '#8f7248' : '#a8895a'; g.fillRect(Math.min(x1, x2) - (ox < 0 ? 0 : ox > 0 ? kw : 0), Math.min(y1, y2) - (oy < 0 ? 0 : oy > 0 ? kw : 0), Math.abs(x2 - x1) || kw, Math.abs(y2 - y1) || kw); };
+        const side = (x1, y1, x2, y2, ox, oy, front) => { g.fillStyle = front ? '#8a8377' : '#a29b8e'; g.fillRect(Math.min(x1, x2) - (ox < 0 ? 0 : ox > 0 ? kw : 0), Math.min(y1, y2) - (oy < 0 ? 0 : oy > 0 ? kw : 0), Math.abs(x2 - x1) || kw, Math.abs(y2 - y1) || kw); };
         if (L0) side(X + kw, Y, X + kw, Y + T, 1, 0); if (U0) side(X, Y + kw, X + T, Y + kw, 0, 1); if (R0) side(X + T, Y, X + T, Y + T, 1, 0, 1); if (D0) side(X, Y + T, X + T, Y + T, 0, 1, 1);
         g.strokeStyle = 'rgba(70,48,26,.7)'; g.lineWidth = 1.6; g.beginPath(); if (L0) { g.moveTo(X + .8, Y); g.lineTo(X + .8, Y + T); } if (U0) { g.moveTo(X, Y + .8); g.lineTo(X + T, Y + .8); } if (R0) { g.moveTo(X + T - .8, Y); g.lineTo(X + T - .8, Y + T); } if (D0) { g.moveTo(X, Y + T - .8); g.lineTo(X + T, Y + T - .8); } g.stroke();
         for (const [a1, a2, cxr, cyr, sx, sy] of [[L0, U0, X + r, Y + r, X, Y], [U0, R0, X + T - r, Y + r, X + T, Y], [R0, D0, X + T - r, Y + T - r, X + T, Y + T], [D0, L0, X + r, Y + T - r, X, Y + T]]) if (a1 && a2) {
           const a0 = Math.atan2(sy - cyr, sx - cxr), st = a0 - Math.PI / 4, en = a0 + Math.PI / 4; // the quarter facing the outer corner
           g.fillStyle = Z.art.shade('#8fd062', (hash(gx, gy) - .5) * .09); g.beginPath(); g.moveTo(sx, sy); g.lineTo(cxr + Math.cos(st) * r * 1.42, cyr + Math.sin(st) * r * 1.42); g.arc(cxr, cyr, r, st, en); g.lineTo(cxr + Math.cos(en) * r * 1.42, cyr + Math.sin(en) * r * 1.42); g.closePath(); g.fill(); // back to lawn outside the round
-          g.lineWidth = kw; g.strokeStyle = sx > X && sy > Y ? '#8f7248' : '#a8895a'; g.beginPath(); g.arc(cxr, cyr, r - kw / 2, st, en); g.stroke(); g.lineWidth = 1.6; g.strokeStyle = 'rgba(70,48,26,.7)'; g.beginPath(); g.arc(cxr, cyr, r - .8, st, en); g.stroke();
+          g.lineWidth = kw; g.strokeStyle = sx > X && sy > Y ? '#8a8377' : '#a29b8e'; g.beginPath(); g.arc(cxr, cyr, r - kw / 2, st, en); g.stroke(); g.lineWidth = 1.6; g.strokeStyle = 'rgba(70,48,26,.7)'; g.beginPath(); g.arc(cxr, cyr, r - .8, st, en); g.stroke();
         }
       }
       if (TM) { // natural fill on unused owned land (c31: late zoos were bare lawn); low props only, cleared when something is built there
@@ -465,7 +465,7 @@
       if (prop2 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
       for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
-        const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
+        const half = T * .62 * ANI * sp.art.s * (sp.art.half || HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
         const nn = 1, cnt = o.o.n || 1, cols = Math.ceil(Math.sqrt(nn)), rows = Math.ceil(nn / cols), col = i % cols, row = Math.floor(i / cols);
         const iw = o.w * T - T * (oc ? .7 : 1.05), ih = o.h * T - T * (oc ? .7 : 1.05), cw = iw / cols, ch = ih / rows; // land herds keep clear of the front fences
         if (!R.maxReal) { R.maxReal = {}; for (const q of Z.SPECIES) if (q.zone !== 'ocean') { const k2 = q.w + 'x' + q.h; R.maxReal[k2] = Math.max(R.maxReal[k2] || 0, q.art.real || 1); } } const rank = oc ? 1 : Math.min(1, Math.max(o.w * o.h <= 4 ? .9 : .72 /* c84 Art #3: small starters are not dots next to the donkey */, (sp.art.real || 1) / (R.maxReal[o.w + 'x' + o.h] || 1))); /* c61 Art #1: species order inside a pen size (elephant biggest) */

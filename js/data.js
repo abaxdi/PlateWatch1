@@ -29,7 +29,7 @@ window.Z = window.Z || {};
   Z.SPECIES = [
     // ---------- land ----------
     { id: 'bunny', name: 'Bunny', zone: 'land', lvl: 1, cost: 40, w: 2, h: 2, cap: 1, herd: 4, starter: 1, cyc: 30, inc: 3, xp: 1, ground: 'grass',
-      art: { real: 0.55, t: 'hopper', b: '#d9c3a5', l: '#f6ede1', a: '#f29bb0', ears: 'long', s: 0.55 } },
+      art: { real: 0.55, t: 'hopper', b: '#d9c3a5', l: '#f6ede1', a: '#f29bb0', ears: 'long', s: 0.55, half: .68, capU: 1.2 /* c137 Art #1: sized by its body, the ears may pass the back rail */ } },
     { id: 'duck', name: 'Duck', zone: 'land', lvl: 1, cost: 90, w: 2, h: 2, cap: 1, herd: 2, starter: 1, cyc: 60, inc: 7, xp: 1, ground: 'pond',
       art: { real: 0.55, t: 'bird', b: '#f7e7b0', l: '#fff8dc', a: '#f39c12', s: 0.55, duck: 1 } },
     { id: 'donkey', name: 'Donkey', zone: 'land', lvl: 2, cost: 200, w: 2, h: 2, cap: 1, herd: 3, starter: 1, cyc: 120, inc: 14, xp: 2, ground: 'dirt',
@@ -185,7 +185,7 @@ window.Z = window.Z || {};
     goat: { name: 'Black Goat', b: '#3a3532', l: '#5a5450', a: '#d8c9a8' }, sheep: { name: 'Black Sheep', woolC: '#4a4442', b: '#5c5552', l: '#6e6763', a: '#2e2826' } /* c113 Art #2: charcoal wool, no white belly, face still readable */, fox: { name: 'Silver Fox', b: '#4a4e55', l: '#e6e8ea', a: '#2a2c30' } /* c129 (c128 Art #1): charcoal with a frosted tail tip, not the wolf's grey */,
     deer: { name: 'White Deer', b: '#f1ece2', l: '#ffffff', spots: '#d9cfbd', a: '#8a7a68' }, monkey: { name: 'Golden Monkey', b: '#d99a3a', l: '#f2c77a', a: '#8a5a1a' }, wolf: { name: 'Arctic Wolf', b: '#f2f2ee', l: '#ffffff', a: '#9aa0a6' },
     chimp: { name: 'Bonny Chimp', b: '#6a4a3a', l: '#8a6a58', face: '#f0d2b0' }, cheetah: { name: 'King Cheetah', b: '#e6b04a', spots: '#3a2210' }, camel: { name: 'White Camel', b: '#f0e6d2', l: '#fbf6ea', a: '#b8a888' },
-    rhino: { name: 'Snow Rhino', b: '#d8d8dc', l: '#efeff2', a: '#9a9aa2' }, hippo: { name: 'Pink Hippo', b: '#d98aa0', l: '#f3c4d0', a: '#a85a72' } /* c136: a deeper rose, less candy */, brownbear: { name: 'Cinnamon Bear', b: '#b8683a', l: '#e2a878', a: '#4a2a18' } /* c120 Art #1: rust, not the Polar Bear's cream */,
+    rhino: { name: 'Storm Rhino', b: '#5f7286', l: '#93a3b4', a: '#38434f' } /* c137 Art #2: slate blue, not a second pale bear */, hippo: { name: 'Pink Hippo', b: '#d98aa0', l: '#f3c4d0', a: '#a85a72' } /* c136: a deeper rose, less candy */, brownbear: { name: 'Cinnamon Bear', b: '#b8683a', l: '#e2a878', a: '#4a2a18' } /* c120 Art #1: rust, not the Polar Bear's cream */,
     orangutan: { name: 'Pale Orangutan', b: '#e8c8a4', l: '#f8e6d0', a: '#a07850' } /* c120 Art #1: pale peach, not the Golden Monkey's gold */, otter: { name: 'Golden Otter', b: '#c8a050', l: '#ecd49a', a: '#6a5020' },
     okapi: { name: 'Pale Okapi', b: '#9a7a62', l: '#c4a48a' }, walrus: { name: 'Snow Walrus', b: '#e8e2dc', l: '#ffffff', a: '#9a8a80' }, snowleopard: { name: 'Black Snow Leopard', b: '#3a3a40', l: '#5a5a60', spots: '#1a1a1e', a: '#dcdcd6' },
     gorilla: { name: 'Silver Gorilla', b: '#9a9a9e', l: '#d7d7da', a: '#4a4a50', face: '#6e6e74' },
