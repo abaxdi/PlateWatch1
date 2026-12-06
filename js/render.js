@@ -476,7 +476,7 @@
       } });
       const prop = Z.art.PROPS[sp.ground];
       if (prop && !oc) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
-      const prop3 = (o.o.stars || 0) >= 4 && Z.art.PROPS3[sp.ground]; if (prop3 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .25 : .8)) * T, (o.y + o.h * (side ? .8 : .25)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop3, q.x, q.y, T * .62, R.cam.z * dpr) }); } /* c143 (c140 Advocate #1): from ★4 a pen gets a third prop, so a star buy shows on the map */
+      const prop3 = R.cam.z >= .6 && (o.o.stars || 0) >= 4 && Z.art.PROPS3[sp.ground]; /* c143: not drawn when zoomed out (too small to read; the pennant shows the cap) */ if (prop3 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .25 : .8)) * T, (o.y + o.h * (side ? .8 : .25)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop3, q.x, q.y, T * .62, R.cam.z * dpr) }); } /* c143 (c140 Advocate #1): from ★4 a pen gets a third prop, so a star buy shows on the map */
       const prop2 = Z.art.PROPS2[sp.ground];
       if (prop2 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
       for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)

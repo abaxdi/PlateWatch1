@@ -109,7 +109,7 @@ window.Z = window.Z || {};
     { id: 'wholphin', name: 'Wholphin', zone: 'ocean', lvl: 14, cost: 36000, w: 4, h: 3, cap: 1, herd: 2, cyc: 7200, inc: 1500, xp: 30, ground: 'water', hybrid: 1,
       art: { t: 'cetacean', b: '#3e4b5a', l: '#c9d6e2', a: '#27313c', beak: 1, s: 1.15 } },
     /* c90 Loop #2 (c85/c88): two late crossbreeds so week 2 still has something new to breed and place */
-    { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, cyc0: 12600, payMul: .5, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
+    { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24 /* c143 Loop #1 tried L21: final L26 (fail), reverted */, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, cyc0: 12600, payMul: .5, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
       art: { real: 1.05, t: 'quad', b: '#c9ac80', l: '#efe1c3', a: '#3f2e20', ears: 'round', chunky: 1, bear: 1, s: 1.18 } },
     { id: 'geep', name: 'Geep', zone: 'land', lvl: 25 /* c94 Advocate #1 / Loop #3 */, cost: 80000, w: 3, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 2000, xp: 35, ground: 'grass', hybrid: 1,
       art: { real: 0.75, t: 'quad', b: '#e8dcc6', l: '#fbf6ea', a: '#6d5a44', ears: 'pointy', horns: 1, wool: 1, woolC: '#efe5d2', s: 0.8 } },
@@ -178,7 +178,7 @@ window.Z = window.Z || {};
   };
 
   // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)
-  Z.RARE = {
+  Z.RARE = { zonkey: { name: 'Cream Zonkey', b: '#e8ddc8', l: '#fbf6ea', a: '#5a4a3a', legStripes: '#8a7a68' }, liger: { name: 'White Liger', b: '#f2ece0', l: '#fffaf2', a: '#8a7a6a', stripes: '#d6cbb8' }, wholphin: { name: 'Pearl Wholphin', b: '#d8e2ea', l: '#f6f9fb', a: '#8a9aa8' }, pizzly: { name: 'Cocoa Pizzly', b: '#7a5236', l: '#c9a27a', a: '#3a2416' }, geep: { name: 'Black Geep', b: '#3e3834', l: '#5e5650', a: '#d8c9a8', woolC: '#4a4440' }, /* c143 Loop #2: the crossbreeds have rare colours too (41 in all) */
     bunny: { name: 'Golden Bunny', b: '#f0c45a', l: '#fff1c4' }, duck: { name: 'Mandarin Duck', b: '#e88a4a', l: '#fde2c8', a: '#d94a2b' },
     donkey: { name: 'Cream Donkey', b: '#e9dcc3', l: '#fbf5ea', a: '#a08a6a' }, penguin: { name: 'Royal Penguin', b: '#2b3a5c', a: '#ffcc33' },
     kangaroo: { name: 'Red Kangaroo', b: '#b44a32', l: '#e8b39b' }, zebra: { name: 'Golden Zebra', b: '#f5dc8c', l: '#fff3cf', stripes: '#7a4a1e', a: '#7a4a1e' },
