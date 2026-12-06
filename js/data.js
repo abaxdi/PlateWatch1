@@ -292,9 +292,8 @@ window.Z = window.Z || {};
     { id: 'g56', lvl: 27, after: 'g55', text: 'Give a habitat 9 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 9), r: { coins: 400000, gems: 24 } },
     { id: 'g57', lvl: 31, after: 'g56', text: 'Give a habitat 10 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 10), r: { coins: 500000, gems: 30 } } /* c134 Loop #1: ★10 opens at L31 */,
   ];
-  { /* c149 (c148 28-day run: fixed goals ran out at day 23): goal chains for week 4 — habitat stars past 220, the ★11–★13 tiers, wild projects past 20 */
-    { let prev = 'g48g'; const F = [30, 45, 60, 80, 100]; for (let k = 1; k <= 8; k++) { const n = 220 + 40 * k, id = 'g48s' + n; Z.GOALS.push({ id, after: prev, text: 'Reach ' + n + ' habitat stars', chk: s => Z.totalStars(s) >= n, prog: s => [Z.totalStars(s), n], r: { coins: 100000, gems: Math.min(30, 12 + 3 * k) } }); prev = id;
-      const f = F[k - 1]; if (f) { const fid = 'g47f' + f; Z.GOALS.push({ id: fid, after: prev, text: 'Fund ' + f + ' wild projects', chk: s => (s.stats.fund || 0) >= f, prog: s => [s.stats.fund || 0, f], r: { coins: 400000, gems: 10 } }); prev = fid; } } } /* one chain, stars and wild projects in turn, so a short job keeps its slot (two parallel chains cut jobs 314 → 214 in 28 days) */
+  { /* c149 (c148 28-day run: fixed goals ran out at day 23): goal chains for week 4 — habitat stars past 220 and the ★11–★13 tiers */
+    { let prev = 'g48g'; for (let k = 1; k <= 8; k++) { const n = 220 + 40 * k, id = 'g48s' + n; Z.GOALS.push({ id, after: prev, text: 'Reach ' + n + ' habitat stars', chk: s => Z.totalStars(s) >= n, prog: s => [Z.totalStars(s), n], r: { coins: 100000, gems: Math.min(30, 12 + 3 * k) } }); prev = id; } } /* stars only: a parallel wild-project chain cut jobs 314 → 214 in 28 days, and in one chain its steps were already met (free 400k each) */
     let prev = 'g57'; for (const [st, L] of [[11, 35], [12, 37], [13, 40]]) { const id = 'g57s' + st; Z.GOALS.push({ id, lvl: L, after: prev, text: 'Give a habitat ' + st + ' stars', chk: s => s.habs.some(h => (h.stars || 0) >= st), r: { coins: 500000, gems: 30 } }); prev = id; }
   }
   /* c145 (c143 FTUE #2): a 'Build a X habitat/tank' card shows have/price while the animal is not owned */
