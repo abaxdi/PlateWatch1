@@ -79,6 +79,13 @@ await mp.touchscreen.tap(mh.x, mh.y); await mp.waitForTimeout(600);
 check('mobile: touch-tap habitat keeps its panel open', await mp.isVisible('#sheet') && /Bunny/.test(await mp.textContent('#sheetBody')) && !(await mp.isVisible('[data-buy-sp]')));
 await mp.screenshot({ path: path.join(shots, '05b-mobile-panel.png') });
 check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+// c149 (council FTUE #1): while a plot is being built, the phone's one card moves on to a goal the player can do
+{ const mq = await mctx.newPage(); watch(mq); await mq.goto(url); await mq.waitForTimeout(500);
+  const top = await mq.evaluate(async () => { const S = Z.S; S.lvl = 4; S.coins = 900; S.land = { key: '9,9', end: Z.now() + 9e5, dur: 9e5 };
+    const ag = Z.activeGoals; Z.activeGoals = () => ['g16', 'g10'].map(id => Z.GOALS.find(g => g.id === id)); await new Promise(r => setTimeout(r, 1500));
+    const c = document.querySelector('#goals .goal'); Z.activeGoals = ag; return c ? c.textContent : 'no card'; });
+  check('mobile: a plot being built gives the top card to the Nursery (' + top.trim().slice(0, 30) + ')', /Nursery/.test(top));
+  await mq.close(); }
 
 // ---------- 2b. save safety (uses a normal page so saving is on) ----------
 const sctx = await browser.newContext({ viewport: { width: 800, height: 600 } });

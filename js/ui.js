@@ -48,7 +48,7 @@
     const t = g.text.toLowerCase(), m = t.match(/^build an? (.+?) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name.toLowerCase() === m[1]);
     { const named = Z.SPECIES.filter(p => t.includes(p.name.toLowerCase())), hy = named.find(p => p.hybrid), par = hy && Z.HYBRIDS.find(x => x.r === hy.id); if (named.some(p => p.lvl > s.lvl) || (par && [par.a, par.b].some(k => Z.SP[k].lvl > s.lvl))) return true; } // c131 Loop #1: a goal naming an animal (or a crossbreed parent) above your level
     if (sp) return !Z.count(s, sp.id) && Z.habCost(sp.id) > s.coins;
-    if (/expand/.test(t)) return !s.land && Z.chunkInfo().cost > s.coins;
+    if (/expand|plots/.test(t)) return !!s.land || Z.chunkInfo().cost > s.coins; /* c149 FTUE #1: a plot being built is not something to do now ('Own 8 plots' held the phone card for 6 min) */
     if (/^collect coins/.test(t)) return !s.habs.some(Z.habReady);
     { const bd = Z.BUILDINGS.find(q => t === 'build the ' + q.name.toLowerCase()); if (bd) return !Z.bdOwned(bd.id) && Z.bdCost(bd) > s.coins; } // c137 FTUE #1
     if (/appeal|tree|bench/.test(t) && !g.job) return !Z.DECOR.some(d => !d.wild && !d.gems && d.lvl <= s.lvl && d.cost <= s.coins && !(d.max && s.decor.filter(q => q.t === d.id).length >= d.max) && (!/tree/.test(t) || d.id === 'tree') && (!/bench/.test(t) || d.id === 'bench')); // c131 FTUE #1: decor goals need an affordable piece
