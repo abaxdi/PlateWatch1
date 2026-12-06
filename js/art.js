@@ -133,19 +133,20 @@
 
   // gorilla: hunched knuckle-walker, broad shoulders, silver saddle, dark face with a heavy brow
   A.d_ape = (c, a, u, t, mv) => {
-    const sw = mv ? Math.sin(t * 10) * u * .07 : 0, br = Math.sin(t * 2) * u * .015, face = a.face || '#55504b', far = A.shade(a.b, -.18);
+    const sw = mv ? Math.sin(t * 10) * u * .07 : 0, br = Math.sin(t * 2) * u * .015, f0 = a.face || '#55504b', face = lum(f0) - lum(a.b) < .1 ? A.shade(f0, .22) : f0 /* c120 Art #3: the face always reads lighter than the coat */, far = A.shade(a.b, -.18);
+    const limb = (pts, w, col) => { c.lineCap = 'round'; c.lineJoin = 'round'; for (const [cc, ww] of [[OUT, w + 2 * L], [col, w]]) { c.strokeStyle = cc; c.lineWidth = ww; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); } }; // a bent, inked limb
     shadow(c, u * .95, u * .26);
     rr(c, -u * .62 - sw, -u * .62, u * .3, u * .62, u * .12, far); // far leg
-    rr(c, u * .42 + sw, -u * 1.02, u * .26, u * 1.02, u * .12, far); // far arm
+    limb([[u * .52, -u * 1.0], [u * .66 + sw, -u * .52], [u * .56 + sw, -u * .08]], u * .22, far); // far arm, bent at the elbow (c120)
     ell(c, -u * .1, -u * .9 + br, u * .78, u * .58, a.b, -.22); // body
     if (a.silver) ellNo(c, -u * .28, -u * 1.12 + br, u * .42, u * .17, a.l, -.25); // silver saddle (gorilla only)
     rr(c, -u * .42 + sw, -u * .58, u * .32, u * .58, u * .12, a.b); // near leg
-    rr(c, u * .22 - sw, -u * 1.0, u * .32, u * 1.0, u * .14, a.b); // near arm
+    limb([[u * .36, -u * 1.02], [u * .54 - sw, -u * .55], [u * .4 - sw, -u * .1]], u * .27, a.b); // near arm, bent at the elbow (c120 Art #3)
     ell(c, u * .38 - sw, -u * .05, u * .2, u * .09, face); // knuckles
     ell(c, u * .68, -u * 1.36 + br, u * .36, u * .34, a.b); // head
     ell(c, u * .84, -u * 1.28 + br, u * .24, u * .22, face); // face
     rr(c, u * .62, -u * 1.5 + br, u * .42, u * .1, u * .05, A.shade(face, -.2)); // brow ridge
-    eye(c, u * .86, -u * 1.36 + br, u * .055);
+    eye(c, u * .86, -u * 1.36 + br, u * .072); /* c120: a bigger eye */
     ellNo(c, u * .98, -u * 1.22 + br, u * .035, u * .025, '#1c1612'); ellNo(c, u * .9, -u * 1.22 + br, u * .035, u * .025, '#1c1612'); // nostrils
     if (a.silver) ellNo(c, u * .52, -u * 1.62 + br, u * .12, u * .07, a.a); // crest
     if (a.ears === 'c') ell(c, u * .5, -u * 1.36 + br, u * .14, u * .16, face); // chimp/monkey: big round ears

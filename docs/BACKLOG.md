@@ -7,9 +7,7 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c119 Econ #3) Lv 20+ goals pay max(listed, .2 round) (page-tested; .5 overshoots)
 - [high/S] (c119 Loop #2 / c116) Generated "Reach N habitat stars" goals after the fixed list
 - [med/S] (c119 Loop #3) Rarebreed from L20: pairs breeding ≥ 30 min, never the same pair twice in a row
-- [med/S] (c119 Art #1) Rare bears look alike (Golden Bear vs Pizzly, Spirit Bear vs Polar Bear): distinct palettes
 - [med/S] (c119 Art #2) The elephant is no longer the biggest: height cap per species rank
-- [med/S] (c119 Art #3) Apes read as blocks: face tone and bent arms
 - [med/S] (c119 FTUE #1 / c113) Phone: only one goal card; prefer a doable one on top
 - [med/S] (c119 FTUE #2 / c94) Toasts land on the sheet on phones
 - [med/S] (c119 FTUE #3) Level-up "Open shop" opens a tab of "Need N more"

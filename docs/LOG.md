@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 120 — 2026-12-06 — apes read as apes; rare colours no longer look like other species
+- Art #3 (c119): the gorilla, chimp and orangutan get bent, inked arms (shoulder, elbow, hand) instead of straight blocks, a face always lighter than the coat, and a bigger eye.
+- Art #1: distinct rare palettes. The Polar Bear rare is the blue-grey "Glacier Bear" (was a cream-gold that matched the Pizzly). The Brown Bear rare is the rust "Cinnamon Bear" (was a cream that matched the Polar Bear). The Orangutan rare is the pale-peach "Pale Orangutan" (was the Golden Monkey's gold). Saves store rares by species, so renames are safe.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 57, fps_z1 40→37, fps_z15 31. Jobs 79, rares 24, slop 7/41/21.
+- Seat scores: no council this cycle (next c122; last average 6.25).
+
 ## Cycle 119 — 2026-12-06 — council 6.25; c118 regressions fixed; the whale goal finishes; clearer text
 - Council c119 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c116: 6.25).
 - QA #1 (c118 regression): the snow pool sat under the boulder in even-id pens. It moved to the right side (u .76, v .62), clear of both prop spots and the animal.
