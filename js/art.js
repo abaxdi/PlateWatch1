@@ -86,7 +86,7 @@
   A.bakeMs = 0; A.baked = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
   A.topU = art => { if (TOPU.has(art)) return TOPU.get(art); const id = sprIds.get(art); let v = 0; if (id) for (const k of ['|1|0', '|-1|0', '|1|1', '|-1|1', '|1|2', '|-1|2']) { const cb = CROPS.get(id + k); if (cb) v = Math.max(v, 3.5 - cb[1] - .06); } if (!v) { /* c82 QA #1: measure once with a dry bake so the first frame is already the right size */ const u = 40, cv = document.createElement('canvas'); cv.width = u * 4.6; cv.height = u * 4; const g = cv.getContext('2d'); A.animal(g, art, u * 2.3, u * 3.5, u / art.s, 3, 1, false); const d = g.getImageData(0, 0, cv.width, cv.height).data; let y0 = -1; for (let yy = 0; yy < cv.height && y0 < 0; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { y0 = yy; break; } v = y0 < 0 ? 0 : 3.5 - y0 / u; } TOPU.set(art, v); return v; }; // sprite height above the feet, in u (once measured)
-  A.animalCached = (c, art, x, y, size, dir, px, fr = 0, dry = 0) => {
+  A.animalCached = (c, art, x, y, size, dir, px, fr = 0, dry = 0, lift = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
     const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc + (dry ? '|d' : ''), k = base + '|' + fr;
     let e = SPR.get(k);
@@ -109,7 +109,7 @@
       if (sea) { const wl = wlY, ink = document.createElement('canvas'); ink.width = ol.width; ink.height = ol.height; ink.getContext('2d').drawImage(ol, 0, 0); og.save(); og.beginPath(); og.rect(0, wl, ol.width, ol.height); og.clip(); og.clearRect(0, wl, ol.width, ol.height); og.drawImage(ink, 0, 0); og.globalCompositeOperation = 'source-atop'; og.fillStyle = 'rgba(40,140,190,.26)'; /* c88 Style #1: lighter, so species colour and form survive */ og.fillRect(0, wl, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.restore(); /* c87 Style #2 / Art #3: a solid body under water, tinted by the water, ink kept */ /* c53 Style #1: faint ink and form under water, not a pale ghost */ /* no ink under water: the body shows through as a soft shape */
         og.strokeStyle = 'rgba(255,255,255,.6)'; og.lineCap = 'round'; og.lineWidth = Math.max(1.2, u * .04 * sc); for (const [rx, a0, a1] of [[1, .6, 1.15], [1, 1.95, 2.5]]) /* c87: two short ripples, not a white streak */ { og.beginPath(); og.ellipse(fx, wl, u * rx * sc, u * .16 * rx * sc, 0, a0, a1); og.stroke(); } } /* ripple arcs at the waterline, no dark blob */
       og.globalCompositeOperation = 'destination-over';
-      if (!sea && A.bakeShadow) { og.fillStyle = 'rgba(40,30,20,.28)'; og.beginPath(); og.ellipse(fx, fy, A.bakeShadow[0] * sc, A.bakeShadow[1] * .8 * sc, 0, 0, 7); og.fill(); }
+      const shB = !sea && A.bakeShadow ? [A.bakeShadow[0], A.bakeShadow[1] * .8] : null; /* c116 Art #1: the shadow is drawn live on the ground, not baked into the sprite */
       og.globalCompositeOperation = 'source-over';
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(ol, 0, 0);
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
@@ -125,8 +125,9 @@
       }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      e = { cv: out, ox: u * 2.3 - x0 / sc, oy: u * 3.5 - y0 / sc, w: cw / sc, h: ch / sc }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
+      e = { cv: out, ox: u * 2.3 - x0 / sc, oy: u * 3.5 - y0 / sc, w: cw / sc, h: ch / sc, sh: shB }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
     }
+    if (e.sh) { const k = Math.max(.55, 1 - lift / Math.max(1, size * .9)); c.fillStyle = 'rgba(40,30,20,' + (.28 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y + lift, e.sh[0] * k, e.sh[1] * k, 0, 0, 7); c.fill(); } /* stays on the ground and shrinks while the animal is in the air */
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 
