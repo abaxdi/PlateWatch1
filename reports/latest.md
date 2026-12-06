@@ -20,10 +20,11 @@ Simulated 14 days. Final level 25, 647211 coins, 78 goals done.
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 100 | 90– | PASS |
-| fps_z1 | 37 | 30– | PASS |
+| fps_z1 | 36 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
+| no_star_no_buy_d10_14_pct | 0 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 87 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.7 · jobs_done 99 · later_sessions_busy_pct 17 · album 41 · rares 26 · fixed_goals_out_h null · fps_z1_cold 34 · fps_z15 30 · slop_words_start 7 · slop_words_shop 41 · slop_words_panel 20 · toasts_per_session 4.7 · toast_avg_chars 27
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 87 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.7 · jobs_done 99 · later_sessions_busy_pct 17 · album 41 · rares 26 · fixed_goals_out_h null · fps_z1_cold 41 · fps_z15 30 · slop_words_start 7 · slop_words_shop 41 · slop_words_panel 20 · toasts_per_session 4.7 · toast_avg_chars 27
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.00h · L8: 7.05h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 36.00h · L13: 48.00h · L14: 51.00h · L15: 60.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 105.00h · L20: 129.00h · L21: 150.00h · L22: 180.00h · L23: 225.00h · L24: 270.00h · L25: 321.00h
