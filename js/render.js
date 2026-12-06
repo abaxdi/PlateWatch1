@@ -184,6 +184,7 @@
     const pd = T * .14, x0 = x * T + pd, y0 = y * T + pd, x1 = (x + w) * T - pd, y1 = (y + h) * T - pd;
     return { top: P(x0, y0), right: P(x1, y0), bottom: P(x1, y1), left: P(x0, y1) };
   }
+  R.signHit = ip => { const g = R.signAt, k = g.s || 1; return Math.abs(ip.x - g.x) <= 62 * k && ip.y >= g.y - 50 * k && ip.y <= g.y + 4 * k; };
   R.bubK = () => Math.max(1, .8 / R.cam.z); // c123 Art #2: bubbles keep a readable size when zoomed out, above the pills
   function bubbleAt(x, y, t, icon) {
     const k = R.bubK(), by = y + Math.sin(t * 4 + x) * 4 * k;
@@ -398,12 +399,12 @@
     R.signAt = null;
     const signOvl = []; /* c124: a pinned sign is drawn after the pens, so none covers it */
     for (const [cx, cy] of Z.S.habs.length ? signs : []) { // no expansion signs before the first habitat
-      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70), R.cam.x + W / R.cam.z - 70) /* c95 FTUE #3: the sign stays fully on screen */, sy = Math.max(R.cam.y + 64 / R.cam.z + 50, Math.min(q.y, R.cam.y + (H - 104) / R.cam.z - 36)) /* c119: above the bottom buttons, below the HUD */, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy, pin: Math.abs(sx - q.x) > 1 || Math.abs(sy - q.y) > 1 /* c122 QA #1: a sign pinned to the screen edge sits on top, so it wins taps */ };
-      const board = () => { c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
+      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70 / R.cam.z), R.cam.x + (W - 70) / R.cam.z) /* c95 FTUE #3: the sign stays fully on screen */, sy = Math.max(R.cam.y + (64 + 50) / R.cam.z, Math.min(q.y, R.cam.y + (H - 140) / R.cam.z)) /* c119: above the bottom buttons, below the HUD */, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy, pin: Math.abs(sx - q.x) > 1 || Math.abs(sy - q.y) > 1 /* c122 QA #1: a sign pinned to the screen edge sits on top, so it wins taps */ }; R.signAt.s = R.signAt.pin ? 1 / R.cam.z : 1; /* c125: pinned, it keeps one screen size (it filled the view when zoomed in) */
+      const sk = R.signAt.s, board = () => { c.save(); c.translate(sx, sy); c.scale(sk, sk); c.translate(-sx, -sy); c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); if (bld) c.fillText(time(Z.landLeft()), sx, sy - 16); else { const tx = fmt(info.cost), tw = c.measureText(tx).width; c.fillText(tx, sx + 9, sy - 16); c.fillStyle = '#ffd23f'; c.strokeStyle = '#a8740f'; c.lineWidth = 1.5; c.beginPath(); c.arc(sx + 9 - tw / 2 - 11, sy - 16, 7, 0, 7); c.fill(); c.stroke(); } /* c106 Slop #2: a coin, like the shop, not the word */
-        if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); } }; // progress bar
+        if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); } c.restore(); }; // progress bar
       if (R.signAt.pin) signOvl.push(board); else board();
       if (bld) { const ps = [], N = C.chunk * T; for (let k = 0; k <= 8; k++) { const e = Math.floor(k / 2) % 4, f2 = (k % 2) * .5; const wx = e === 0 ? f2 : e === 1 ? 1 : e === 2 ? 1 - f2 : 0, wy = e === 0 ? 0 : e === 1 ? f2 : e === 2 ? 1 : 1 - f2; ps.push(P((cx + wx) * N + (wx ? -6 : 6), (cy + wy) * N + (wy ? -6 : 6))); } /* c113 Style #3: a stake-and-rope fence around the building plot */
         c.strokeStyle = '#7a5530'; c.lineWidth = 2.5; c.beginPath(); for (let k = 0; k < 8; k++) { /* c121: a darker rope that reads on sand */ const a = ps[k], b = ps[k + 1]; c.moveTo(a.x, a.y - 14); c.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 - 8, b.x, b.y - 14); } c.stroke();
@@ -487,7 +488,7 @@
       else if (PL.decor) { const d = Z.DC[PL.decor], TT = T * DS; Z.art.decor(c, PL.decor, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t); }
       else if (PL.build) { const TT = T * DS; Z.art.building(c, PL.build, q.x - TT, q.y - TT * 1.6, TT, t); }
       c.globalAlpha = 1; } }); }
-    items.sort((a, b) => a.y - b.y).forEach(i => i.f()); ovl.forEach(f => f()); signOvl.forEach(f => f());
+    items.sort((a, b) => a.y - b.y).forEach(i => i.f()); ovl.forEach(f => f());
     // bubbles and timers on top
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], b = R.bubble(o.o);
@@ -499,6 +500,7 @@
       }
     }
     for (const o of objs.filter(o => o.k === 'build' && o.o.job && Z.breedLeft(o.o) === 0)) { const q = at(o); bubbleAt(q.x, q.y - T * 2.2, t, 'heart'); }
+    signOvl.forEach(f => f()); // c125: a pinned sign is above pens and bubbles
     // floating text and sparks (iso px)
     const now = performance.now();
     R.pops = R.pops.filter(p => now - p.t0 < 300);
@@ -571,7 +573,9 @@
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
     { const tr0 = Z.S.trash.find(q => q.x === gx && q.y === gy); if (tr0) { const r = Z.cleanTrash(tr0.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; } } /* c104 FTUE #1: litter under a coin bubble still takes the tap on its own tile */
     // coin bubbles float above their pen: hit-test them first (iso px)
-    const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h), k = R.bubK(); return Math.abs(ip.x - b.x) <= 28 * k && ip.y >= b.y - 28 * k && ip.y <= b.y + 30 * k; });
+    const ip = toIso(sx, sy);
+    if (R.signAt && R.signAt.pin && Z.S.habs.length && R.signHit(ip)) { Z.emit('ui:chunk', R.signAt.k); return; } // c125: drawn on top of everything, so it wins the tap
+    const bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h), k = R.bubK(); return Math.abs(ip.x - b.x) <= 28 * k && ip.y >= b.y - 28 * k && ip.y <= b.y + 30 * k; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
     // nursery heart bubble
     const ctr = o => P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T);
@@ -592,7 +596,7 @@
     const tk = Z.S.habs.filter(h => Z.SP[h.sp].zone === 'ocean' && tx >= h.x && tx < h.x + Z.SP[h.sp].w && ty >= h.y && ty < h.y + Z.SP[h.sp].h).sort((a, b) => (b.x + b.y) - (a.x + a.y))[0];
     const tko = tk && Z.objects().find(x => x.k === 'hab' && x.o === tk);
     const ot = tko && !hitObj ? tko : Z.objectAt(gx, gy), o = ot && ot.k === 'hab' && hitObj && P((ot.x + ot.w / 2) * T, (ot.y + ot.h / 2) * T).y > up.q.y ? ot : hitObj || ot;
-    if ((!o || R.signAt && R.signAt.pin) && R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit, unless pinned on top (c122) */
+    if (!o && R.signAt && Z.S.habs.length && R.signHit(ip)) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit, unless pinned on top (c122) */
     if (o && o.k === 'hab') {
       if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
       R.selected = o.o; R.bump[o.o.id] = performance.now(); /* c83 Art #2: the animal hops when its habitat is tapped */ Z.emit('ui:hab', o.o); return;

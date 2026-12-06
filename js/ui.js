@@ -268,7 +268,7 @@
     if (!$('#sheet').hidden || R.placing) return; // shown when the current sheet closes / placement ends
     const d = pendingLvl; pendingLvl = null;
     open(`<div class="levelup"><div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff6b8b', '#4fb3ff', '#6bd66b', '#b084f5'][i % 5]};animation-delay:${(i % 6) * .05}s"></i>`).join('')}</div><h2>Level up!</h2><div class="num">${d.lvl}</div><p>+${d.gems} gem${d.gems > 1 ? 's' : ''}</p>
-      ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(', ')}</b></p>` : ''}${(n => n ? `<p class="hint">Next: ${esc(n.name)} at level ${n.lvl}</p>` : '')(Z.nextUnlock())}
+      ${d.unlocks.length ? `<p>Unlocked: <b>${d.unlocks.map(esc).join(' · ')}</b></p>` : ''}${(n => n ? `<p class="hint">Next: ${esc(n.name)} at level ${n.lvl}</p>` : '')(Z.nextUnlock())}
       ${(() => { const sz = Z.SPECIES.some(p => p.lvl === d.lvl && p.zone === 'ocean') ? 'ocean' : 'land', can = Z.SPECIES.some(p => !p.hybrid && p.lvl <= d.lvl && !Z.count(Z.S, p.id) && Z.habCost(p.id) <= Z.S.coins) || Z.DECOR.some(q => q.lvl === d.lvl && !q.gems && q.cost <= Z.S.coins); return can ? `<div class="row" style="justify-content:center"><button class="act" data-go-shop="${sz}">Open shop</button><button class="ghost" data-close>Keep playing</button></div>` : `<div class="row" style="justify-content:center"><button class="act" data-close>Keep playing</button><button class="ghost" data-go-shop="${sz}">Open shop</button></div>`; })() /* c122 FTUE #3 (c119): Open shop is the main button only when something new is affordable */}</div>`);
   }
   let pointerInSheet = false;

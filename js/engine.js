@@ -93,7 +93,7 @@
       const g = C.gemsPerLevel + (s.lvl % 5 === 0 ? C.gemsEvery5 : 0);
       s.gems += g;
       const unlocks = [...Z.SPECIES.filter(p => p.lvl === s.lvl && !p.hybrid).map(p => p.name),
-        ...Z.DECOR.filter(p => p.lvl === s.lvl).map(p => p.name), ...Z.BUILDINGS.filter(p => p.lvl === s.lvl).map(p => p.name), ...(Z.LVL_EXTRA[s.lvl] || [])];
+        ...Z.DECOR.filter(p => p.lvl === s.lvl).map(p => p.name), ...Z.BUILDINGS.filter(p => p.lvl === s.lvl).map(p => p.name), ...(Z.LVL_EXTRA[s.lvl] || []).map(Z.extraText)];
       Z.emit('levelup', { lvl: s.lvl, gems: g, unlocks });
     }
   };
@@ -163,7 +163,10 @@
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
   };
-  Z.nextUnlock = () => { const L = Z.S.lvl, c = []; for (const p of [...Z.SPECIES.filter(q => !q.hybrid), ...Z.DECOR.filter(q => !q.wild && q.lvl < 90), ...Z.BUILDINGS]) if (p.lvl > L) c.push([p.lvl, p.name]); for (const [l, a] of Object.entries(Z.LVL_EXTRA)) if (+l > L) c.push([+l, a[0]]); c.sort((a, b) => a[0] - b[0]); return c[0] ? { lvl: c[0][0], name: c[0][1] } : null; };
+  Z.extraText = t => t.replace(/for Lv (\d+)(?:–(\d+)|\+) animals/, (m, a, b) => { /* c125 (c122 QA #3): name the animals, not a hidden unlock-level bracket */
+    const lo = +a, hi = b ? +b : 99, inT = p => p.lvl >= lo && p.lvl <= hi, own = [...new Set((Z.S ? Z.S.habs : []).map(h => Z.SP[h.sp]).filter(inT))], ls = own.length ? own : Z.SPECIES.filter(p => !p.hybrid && inT(p));
+    return !ls.length ? m : 'for ' + ls.slice(0, 2).map(p => p.name).join(', ') + (ls.length > 2 ? ' & ' + (ls.length - 2) + ' more' : ''); });
+  Z.nextUnlock = () => { const L = Z.S.lvl, c = []; for (const p of [...Z.SPECIES.filter(q => !q.hybrid), ...Z.DECOR.filter(q => !q.wild && q.lvl < 90), ...Z.BUILDINGS]) if (p.lvl > L) c.push([p.lvl, p.name]); for (const [l, a] of Object.entries(Z.LVL_EXTRA)) if (+l > L) c.push([+l, Z.extraText(a[0])]); c.sort((a, b) => a[0] - b[0]); return c[0] ? { lvl: c[0][0], name: c[0][1] } : null; };
   Z.collectAll = () => {
     let coins = 0, xp = 0, n = 0; const each = [];
     for (const h of Z.S.habs) if (Z.habReady(h)) { const r = Z.collect(h.id); if (r.ok) { coins += r.coins; xp += r.xp; n++; each.push({ h, coins: r.coins }); } }

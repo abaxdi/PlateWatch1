@@ -466,6 +466,10 @@
       if (sp.ground === 'snow') A.water(c, x + W * .76, y + H * .62, W * .18, H * .13, '#c8dff0', 1); /* c118: off the animal's spot; c119 QA #1: clear of both boulder spots too */
     }
     c.restore();
+    if (sp.zone !== 'ocean') { /* c125 (c122 Style #3): an inked stone kerb edges every land pen, under the fence */
+      const kw = T * .13, ki = pad + T * .12 /* just inside the fence line (.14 T) so it shows */; c.save(); c.lineJoin = 'round'; c.beginPath(); c.roundRect(x + ki, y + ki, W - ki * 2, H - ki * 2, T * .18);
+      c.strokeStyle = OUT; c.lineWidth = kw + L * 2; c.stroke(); c.strokeStyle = '#ddd2bb'; c.lineWidth = kw; c.stroke();
+      c.strokeStyle = '#b8aa8e'; c.lineWidth = Math.max(1, L * .7); c.setLineDash([Math.max(1, L * .7), T * .3]); c.lineCap = 'butt'; c.lineWidth = kw; c.stroke(); c.restore(); }
   };
   // c40 Style #2: one water material for every pool (tank floors use the same colours): bank ring, deep-to-light fill, highlight, wave squiggles
   A.water = (c, cx, cy, rx, ry, bank, ice) => {
