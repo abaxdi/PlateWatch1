@@ -206,7 +206,7 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck habitat', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Add a star to your Bunny habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), r: { coins: 120, xp: 10 } },
+    { id: 'g6', text: 'Add a 2nd Bunny to its habitat', chk: s => Z.count(s, 'bunny') >= 2, r: { coins: 120, xp: 10 } }, /* c113 FTUE #1 (c109): teach the better buy (Add +6 for 36) and the owner rule (buy 2, breed 2), not a 120-coin star */
     { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g9', text: 'Expand your island', chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },
