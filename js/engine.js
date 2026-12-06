@@ -153,12 +153,13 @@
   Z.spotBonus = h => { const s = Z.S, p = Z.SP[h.sp], one = Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)); return Math.max(one * 3, Math.round(zooIncome(s) * .25 / 100) * 100); }; // c73 Loop #2: worth a tap for any species
   Z.spotStar = (s = Z.S) => !!Z.spotlight(s) && !!(s.stats.spotPick && s.stats.spotPick.star);
   Z.spotOpen = (s = Z.S) => !!Z.spotlight(s) && (Z.spotStar(s) ? s.stats.spotStarDay !== Z.day() : s.stats.spotDay !== Z.day());
+  Z.habRounds = h => { const p = Z.SP[h.sp]; return p.cyc0 && p.cyc0 > p.cyc && Z.now() - h.last >= 2 * p.cyc * 1000 ? 2 : 1; }; // c131 Loop #2: a late pen moved to 3h (c130) pays up to 2 rounds after a long gap, so 3-4 check-ins a day keep their coins
   Z.collect = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (!Z.habReady(h)) return no('Not ready');
     const p = Z.SP[h.sp], s = Z.S;
     const spot = h.sp === Z.spotlight(s) && !Z.spotStar(s) && s.stats.spotDay !== Z.day(); if (spot) s.stats.spotDay = Z.day();
-    const coins = spot ? Z.spotBonus(h) : Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), xp = p.xp * h.n;
+    const rounds = spot ? 1 : Z.habRounds(h), coins = spot ? Z.spotBonus(h) : Math.round(p.inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h) * rounds), xp = p.xp * h.n * rounds;
     s.coins += coins; s.stats.coinsEarned += coins; s.stats.collects++; h.last = Z.now();
     Z.addXp(xp); Z.emit('collect', { hab: h, coins, xp }); Z.checkGoals();
     return ok({ coins, xp });
@@ -409,8 +410,9 @@
     s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s) || d.stat(s, j) - j.base > 0); }); /* c94 QA #2: a started job is kept even if it no longer applies */ /* retired kinds and kinds that no longer apply drop out, but a finished job is kept until it pays */
     s.jobs.forEach(j => { const d = JOBS.find(d => d.k === j.k); if (d.pick && (d.stale ? d.stale(s, j) : !j.sp || (s.rares || []).includes(j.sp)) && d.stat(s, j) - j.base < j.n) { const np = d.pick(s); if (np && (np !== j.sp || d.stale)) { /* c91 QA #3: a rebuilt pen of the same kind resets too */ j.sp = np; const hh = s.habs.find(q => q.sp === np); j.hid = hh && hh.id; j.base = d.stat(s, j); if (d.pay) j.coins = Math.max(200, d.pay(s, j)); /* c88 QA #2: the reward follows the new pen */ } else if (!np && j.sp) j.dead = 1; } }); s.jobs = s.jobs.filter(j => !j.dead); /* c85 QA #2: nothing left to name: the job drops */ /* c79/c82 QA #2: no pair or a found rare re-picks the named pair */
     const capC = Math.min(Infinity, ...fixed.filter(g => g.r && g.r.coins).map(g => g.r.coins * .5));
+    const vis = () => s.jobs.some(j => j.k === 'fund') ? fixed.filter(g => !/^Fund \d+ wild/.test(g.text)) : fixed; // c128 Econ #1: one fund card at a time (the hidden goal still pays: checkGoals checks hidden goals from L18)
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
-      while (fixed.length + s.jobs.length < 3) {
+      while (vis().length + s.jobs.length < 3) { // c131 QA #2: count the cards actually shown (a hidden Fund-N goal left a slot empty)
         s.jobN = (s.jobN || 0) + 1;
         const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!all.length) break;
         const cands = all.filter(d => d.k !== s.lastJobK).length ? all.filter(d => d.k !== s.lastJobK) : all, d = cands[s.jobN % cands.length]; s.lastJobK = d.k; // never the same job twice in a row
@@ -418,8 +420,7 @@
         { const nj = s.jobs[s.jobs.length - 1]; if (nj.sp) { const hh = s.habs.find(q => q.sp === nj.sp); nj.hid = hh && hh.id; } nj.base = d.stat(s, nj); if (d.pay && (nj.sp || !d.pick)) nj.coins = Math.max(nj.coins, d.pay(s, nj)); if (s.lvl >= 20) { const hh = nj.sp && s.habs.find(q => q.sp === nj.sp), tc = d.k === 'star' && hh ? Z.upgradeCost(hh) : d.k === 'rarebreed' && nj.sp ? Z.breedCost(nj.sp) : d.k === 'fund' ? Z.fundCost('mid') : d.k === 'decor' ? 300 : null; if (tc != null) nj.xp = Math.min(nj.xp, Math.max(50, Math.round(tc))); } } /* c116 Econ #1: late job XP never exceeds 1 XP per coin its target costs (a 40-coin bunny pair no longer pays 360k XP) */ /* c82 QA #3: base counts the named pair */
       }
     }
-    const fixed2 = s.jobs.some(j => j.k === 'fund') ? fixed.filter(g => !/^Fund \d+ wild/.test(g.text)) : fixed; // c128 Econ #1: one fund card at a time (the hidden goal still pays: checkGoals checks hidden goals from L18)
-    return fixed2.concat(s.jobs.map(jobGoal)).slice(0, 3);
+    return vis().concat(s.jobs.map(jobGoal)).slice(0, 3);
   };
   Z.checkGoals = () => {
     const s0 = Z.S, act = Z.activeGoals(), hidden = s0.lvl < 18 ? [] : Z.GOALS.filter(g => !s0.goals.includes(g.id) && (!g.lvl || s0.lvl >= g.lvl) && (!g.after || s0.goals.includes(g.after)) && !act.includes(g)); // c34: met goals pay even when not on screen

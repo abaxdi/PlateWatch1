@@ -46,6 +46,7 @@
     if (sp) return !Z.count(s, sp.id) && Z.habCost(sp.id) > s.coins;
     if (/expand/.test(t)) return !s.land && Z.chunkInfo().cost > s.coins;
     if (/^collect coins/.test(t)) return !s.habs.some(Z.habReady);
+    if (/appeal|tree|bench/.test(t) && !g.job) return !Z.DECOR.some(d => !d.wild && !d.gems && d.lvl <= s.lvl && d.cost <= s.coins && !(d.max && s.decor.filter(q => q.t === d.id).length >= d.max) && (!/tree/.test(t) || d.id === 'tree') && (!/bench/.test(t) || d.id === 'bench')); // c131 FTUE #1: decor goals need an affordable piece
     if (/^reach level/.test(t)) return !s.habs.some(h => !Z.SP[h.sp].hybrid && h.n < Z.BUY_MAX && Z.animalCost(h.sp) <= s.coins) && !Z.SPECIES.some(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id) && Z.habCost(p.id) <= s.coins);
     if (/breed|bab(y|ies)/.test(t) && !g.job) { const ns = s.builds.filter(b => b.t === 'nursery'); return ns.length > 0 && ns.every(b => b.job && Z.breedLeft(b) > 0); }
     return false;

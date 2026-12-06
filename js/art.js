@@ -306,9 +306,11 @@
     const r = Math.sin(t * 1.6) * .05;
     /* c87 Style #2: no pale wake ellipse */
     c.save(); c.rotate(r);
-    // rear flippers splayed in a V
+    const wal = a.walrus, ot = a.otter; /* c131 Art #2: seal, otter and walrus are three animals, not one sprite in three colours */
+    if (ot) poly(c, [-u * .68, -u * .3, -u * 1.2, -u * .16, -u * .68, -u * .12], a.b); // one thick tapered otter tail
+    else { // rear flippers splayed in a V
     poly(c, [-u * .7, -u * .22, -u * 1.05, -u * .5, -u * .95, -u * .2], a.a);
-    poly(c, [-u * .7, -u * .2, -u * 1.08, -u * .05, -u * .85, u * .02], a.a);
+    poly(c, [-u * .7, -u * .2, -u * 1.08, -u * .05, -u * .85, u * .02], a.a); }
     // C-curve body: low at the back, chest raised
     c.beginPath(); c.moveTo(-u * .75, -u * .2);
     c.quadraticCurveTo(-u * .5, -u * .05, u * .05, -u * .08);
@@ -318,11 +320,15 @@
     c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip(); ellNo(c, u * .2, -u * .25, u * .45, u * .2, a.l, -.4); c.restore();
     ell(c, u * .25, -u * .2, u * .22, u * .08, a.a, .7); // front flipper
-    const hx = u * .38, hy = -u * 1.0;
-    ell(c, hx, hy, u * .27, u * .24, a.b);
-    ell(c, hx + u * .2, hy + u * .07, u * .15, u * .11, a.l);
-    ellNo(c, hx + u * .3, hy + u * .01, u * .055, u * .045, '#222');
-    c.fillStyle = 'rgba(40,40,40,.55)'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(hx + u * (.17 + k * .06), hy + u * .1, u * .015, 0, 7); c.fill(); }
+    const hx = u * .38, hy = -u * 1.0, hs = wal ? 1.25 : ot ? .78 : 1;
+    if (ot) { ell(c, hx - u * .1, hy - u * .17, u * .06, u * .06, a.b); ell(c, hx + u * .09, hy - u * .19, u * .06, u * .06, a.b); } // small round otter ears
+    ell(c, hx, hy, u * .27 * hs, u * .24 * hs, a.b);
+    if (ot) { ellNo(c, hx + u * .06, hy + u * .05, u * .16, u * .11, a.l); ell(c, u * .46, -u * .58, u * .07, u * .06, a.a); ell(c, u * .36, -u * .52, u * .07, u * .06, a.a); } // pale face mask, paws at the chest
+    if (wal) { poly(c, [hx + u * .2, hy + u * .16, hx + u * .24, hy + u * .55, hx + u * .3, hy + u * .16], '#f6efdc'); poly(c, [hx + u * .33, hy + u * .15, hx + u * .38, hy + u * .52, hx + u * .43, hy + u * .14], '#f6efdc'); // inked ivory tusks
+      ell(c, hx + u * .19, hy + u * .1, u * .14, u * .11, a.l); ell(c, hx + u * .37, hy + u * .1, u * .14, u * .11, a.l); } // wide whisker pad
+    else ell(c, hx + u * .2 * hs, hy + u * .07, u * .15 * hs, u * .11 * hs, a.l);
+    ellNo(c, hx + u * (wal ? .3 : .3 * hs), hy + u * (wal ? -.02 : .01), u * .055, u * .045, '#222');
+    c.fillStyle = 'rgba(40,40,40,.55)'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(hx + u * (.17 + k * .06) * (wal ? 1.15 : hs), hy + u * .1, u * .015, 0, 7); c.fill(); }
     c.strokeStyle = 'rgba(30,30,30,.45)'; c.lineWidth = 1;
     for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .28, hy + u * .1); c.lineTo(hx + u * .55, hy + u * .08 + k * u * .07); c.stroke(); }
     eye(c, hx + u * .05, hy - u * .06, u * .065);
@@ -336,8 +342,10 @@
     ell(c, u * .35, -u * .22, u * .35, u * .12, a.l, .6 + p);
     ell(c, 0, -u * .35, u * .6, u * .32, a.a);
     ellNo(c, 0, -u * .4, u * .48, u * .24, a.b);
-    c.strokeStyle = A.shade(a.b, -.25); c.lineWidth = L;
-    [[-.25, -.42], [0, -.48], [.25, -.42], [-.12, -.3], [.12, -.3]].forEach(([sx, sy]) => { c.beginPath(); c.arc(sx * u, sy * u, u * .1, 0, 7); c.stroke(); });
+    { c.save(); c.beginPath(); c.ellipse(0, -u * .4, u * .48, u * .24, 0, 0, 7); c.clip(); c.strokeStyle = A.shade(a.b, -.28); c.lineWidth = L; c.lineJoin = 'round'; /* c131 Style #2: hexagon scutes (the 5 stroked rings read as a well-known logo) */
+      const hex = (x0, y0, r) => { c.beginPath(); for (let k = 0; k < 6; k++) { const an = k / 6 * Math.PI * 2 + Math.PI / 6; c[k ? 'lineTo' : 'moveTo'](x0 + Math.cos(an) * r, y0 + Math.sin(an) * r * .62); } c.closePath(); c.fillStyle = A.shade(a.b, .1); c.fill(); c.stroke(); };
+      for (const x0 of [-.24, 0, .24]) hex(x0 * u, -u * .42, u * .12);
+      c.beginPath(); for (const [x1, y1, x2, y2] of [[-.36, -.42, -.5, -.42], [.36, -.42, .5, -.42], [-.12, -.36, -.18, -.18], [.12, -.36, .18, -.18], [-.12, -.48, -.16, -.66], [.12, -.48, .16, -.66]]) { c.moveTo(x1 * u, y1 * u); c.lineTo(x2 * u, y2 * u); } c.stroke(); c.restore(); }
     ell(c, u * .65, -u * .35, u * .17, u * .14, a.l);
     eye(c, u * .7, -u * .38, u * .04);
   };

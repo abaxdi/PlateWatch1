@@ -493,7 +493,7 @@
     // bubbles and timers on top
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], b = R.bubble(o.o);
-      if (Z.habReady(o.o)) bubbleAt(b.x, b.y, t, 'coin');
+      if (Z.habReady(o.o)) { bubbleAt(b.x, b.y, t, 'coin'); if (Z.habRounds(o.o) > 1) { const k = R.bubK(), by = b.y + Math.sin(t * 4 + b.x) * 4 * k; c.save(); c.translate(b.x, by + 26); c.scale(k, k); c.translate(0, -26); c.font = 'bold 12px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = '#5a3a1a'; c.strokeText('×2', 17, -17); c.fillStyle = '#ffd23f'; c.fillText('×2', 17, -17); c.restore(); } } /* c131: a double round shows ×2 on its bubble */
       else if (R.selected === o.o) {
         const p = 1 - Z.habLeft(o.o) / (sp.cyc * 1000);
         c.fillStyle = '#fff8e6'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.beginPath(); c.roundRect(b.x - 30, b.y - 7, 60, 14, 7); c.fill(); c.stroke(); /* c71 Art #3: a light pill, readable at 0% */
@@ -552,7 +552,7 @@
       if (R.placing) R.placing.grab = false;
       if (pts.size === 0) drag = null;
     };
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('touchend', e => e.preventDefault(), { passive: false }); // c131 QA #1: no follow-up click lands on a panel button that just opened under the finger (it spent coins/gems)
     cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, R.cam.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
     cv.addEventListener('pointerdown', e => { // start dragging the ghost if pressing on it
       const P = R.placing; if (!P || P.x == null) return;
