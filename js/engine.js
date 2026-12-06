@@ -222,7 +222,8 @@
   };
   Z.plural = w => /(sheep|deer|fish)$/i.test(w) ? w : /wolf$/i.test(w) ? w.slice(0, -1) + 'ves' : /(sh|ch|x|s)$/i.test(w) ? w + 'es' : /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : w + 's'; /* c116 QA #3: Wolves; irregulars first */ /* c113 Slop #1: Foxes, Bunnies, Sheep */
   Z.statueOpen = sp => Z.S.habs.some(h => h.sp === sp && (h.n || 0) >= 4 && (h.rare || 0) >= h.n); /* c151: the family is all rare colours */
-  Z.decorCost = d => d.gstat ? Math.max(10000, Math.round(zooIncome(Z.S) / 1000) * 1000) : d.cost; /* c151: a gold statue costs one full collect round */
+  Z.zooIncome = s => zooIncome(s || Z.S); /* c151: one full collect round (tools measure late coins in rounds) */
+  Z.decorCost = d => d.gstat ? Math.max(10000, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) : d.cost; /* c151: a gold statue costs a quarter of a collect round (a full round was never in hand: stars take it first) */
   Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + Z.plural(dd.name)); }
     const d = Z.DC[t]; if (!d) return no('Unknown');
     if (d.lvl > Z.S.lvl && !(d.gstat && Z.statueOpen(d.gstat))) return no('Locked');
