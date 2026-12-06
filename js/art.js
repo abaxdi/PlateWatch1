@@ -451,6 +451,7 @@
       // lit patch top-left, then ground-specific texture, a worn gate patch, and a dark rim under the fence (all baked)
       const lg = c.createRadialGradient(x + W * .3, y + H * .3, 0, x + W * .3, y + H * .3, Math.max(W, H) * .6); lg.addColorStop(0, A.shade(g[0], .12)); lg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = lg; c.fillRect(x, y, W, H);
       const gr = sp.ground;
+      for (let i = 0; i < w * h * 2.5; i++) { const px = x + rnd() * W, py = y + rnd() * H, k = i % 3; ellNo(c, px, py, T * (.22 + rnd() * .22), T * (.13 + rnd() * .12), k === 0 ? A.shade(g[0], .1) : k === 1 ? A.shade(g[1] || g[0], -.08) : A.shade(g[0], -.04)); } /* c121 Style #2: soft painted patches like the lawn, not a flat mat */
       for (let i = 0; i < w * h * 4; i++) { const px = x + rnd() * W, py = y + rnd() * H;
         if (gr === 'dirt' || gr === 'sand' && i % 3) { ellNo(c, px, py, T * .06, T * .045, gr === 'dirt' ? '#b08a60' : '#d9b978'); ellNo(c, px - 1, py - 1, T * .025, T * .02, gr === 'dirt' ? '#e0c8a4' : '#f4e2b0'); }
         else if (gr === 'savanna') { c.strokeStyle = '#c9a24a'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 3, py - 8); c.moveTo(px, py); c.lineTo(px + 3, py - 7); c.stroke(); }

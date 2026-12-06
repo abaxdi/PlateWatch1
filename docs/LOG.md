@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 121 — 2026-12-06 — painted pen floors; mounds with height; visible rope
+- Style #2 (c119): land pen floors get soft painted patches (lighter, darker and mid tones of the ground colour) under the ground tufts, like the island lawn, instead of a flat felt mat.
+- Style #3: building-plot mounds have a shaded side, a lit top and a highlight (they were flat "pancakes"), and the plot rope is a darker brown so it reads on sand.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 58, fps_z1 37→41, fps_z15 35. Jobs 79, rares 24, slop 7/41/21.
+- Seat scores: no council this cycle (next c122; last average 6.25).
+
 ## Cycle 120 — 2026-12-06 — apes read as apes; rare colours no longer look like other species
 - Art #3 (c119): the gorilla, chimp and orangutan get bent, inked arms (shoulder, elbow, hand) instead of straight blocks, a face always lighter than the coat, and a bigger eye.
 - Art #1: distinct rare palettes. The Polar Bear rare is the blue-grey "Glacier Bear" (was a cream-gold that matched the Pizzly). The Brown Bear rare is the rust "Cinnamon Bear" (was a cream that matched the Polar Bear). The Orangutan rare is the pale-peach "Pale Orangutan" (was the Golden Monkey's gold). Saves store rares by species, so renames are safe.
