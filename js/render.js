@@ -126,9 +126,19 @@
       for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#7fa6b8'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2.6; c.beginPath(); c.roundRect(x - T * .055, y - y0 - gh, T * .11, gh + (front ? y0 : 0), 2); c.fill(); c.stroke(); c.fillStyle = '#c4dbe5'; c.fillRect(x - T * .055 + 2, y - y0 - gh + 2, T * .03, gh + (front ? y0 : 0) - 4); }
       return;
     }
-    const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
+    const FM = FMAT[FGROUND] || FMAT.dirt; // c140 (c137 Style #2): the fence material follows the pen's ground
+    const fh = T * .34, col = ocean ? '#e8e2d6' : FM.col, top = ocean ? '#ffffff' : FM.top;
     c.lineCap = 'round';
-    const fine = R.cam.z >= .6; // zoomed out: plain rails and posts (the detail is not visible and fences are drawn live)
+    const fine = R.cam.z >= .6;
+    if (!ocean && FM.picket) { // white picket: two thin rails and pointed boards
+      for (const [hh, lw, cc] of fine ? [[.3, T * .05 + 3, '#3b2a1a'], [.7, T * .05 + 3, '#3b2a1a'], [.3, T * .05, col], [.7, T * .05, col]] : [[.3, T * .05, col], [.7, T * .05, col]]) { c.strokeStyle = cc; c.lineWidth = lw; c.beginPath(); c.moveTo(a.x, a.y - fh * hh); c.lineTo(b.x, b.y - fh * hh); c.stroke(); }
+      const len = Math.hypot(b.x - a.x, b.y - a.y), m = Math.max(2, Math.round(len / (T * .2))), bw = T * .07;
+      for (let i = 0; i <= m; i++) { const k = i / m, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k, h = fh * (i % 2 ? .95 : 1.05);
+        c.fillStyle = col; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - bw / 2, y + 1); c.lineTo(x - bw / 2, y - h + bw * .6); c.lineTo(x, y - h); c.lineTo(x + bw / 2, y - h + bw * .6); c.lineTo(x + bw / 2, y + 1); c.closePath(); c.fill(); if (fine) c.stroke();
+        if (fine) { c.fillStyle = FM.shade; c.fillRect(x + bw * .1, y - h + bw * .8, bw * .38, h - bw); } }
+      if (FCAP) for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = FCAP; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .065, y - fh * 1.05 - T * .05, T * .13, T * .07, 3); c.fill(); c.stroke(); }
+      return;
+    } // zoomed out: plain rails and posts (the detail is not visible and fences are drawn live)
     for (const [hh, lw, cc] of fine ? [[.42, T * .07 + 3, '#3b2a1a'], [.85, T * .07 + 3, '#3b2a1a'], [.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top], [.42, T * .022, top]] : [[.42, T * .07, col], [.85, T * .07, col], [.85, T * .028, top]]) { // dark outline first, then wood, then a lit top edge
       c.strokeStyle = cc; c.lineWidth = lw; c.beginPath(); c.moveTo(a.x, a.y - fh * hh); c.lineTo(b.x, b.y - fh * hh); c.stroke();
     }
@@ -136,7 +146,7 @@
       const k = i / n, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
       if (fine) { c.fillStyle = 'rgba(40,30,20,.18)'; c.beginPath(); c.ellipse(x + 2, y + 1, T * .08, T * .035, 0, 0, 7); c.fill(); } // post shadow
       c.fillStyle = col; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, fh + 2, 3); c.fill(); if (fine) c.stroke();
-      if (fine) { c.fillStyle = ocean ? '#ffffff' : '#a8743f'; c.fillRect(x - T * .05 + 1.5, y - fh + 3, T * .03, fh - 4); } // lit left side
+      if (fine) { c.fillStyle = ocean ? '#ffffff' : top; c.fillRect(x - T * .05 + 1.5, y - fh + 3, T * .03, fh - 4); } // lit left side
       c.fillStyle = top; c.beginPath(); c.roundRect(x - T * .05, y - fh, T * .1, T * .06, 2); c.fill();
       if (FCAP && !ocean) { c.fillStyle = FCAP; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .065, y - fh - T * .03, T * .13, T * .07, 3); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(x - T * .045, y - fh - T * .015, T * .04, T * .015); } // the tier cap
       if (ocean) { c.fillStyle = i % 2 ? '#ff6b5a' : '#ffffff'; c.beginPath(); c.arc(x, y - fh, T * .07, 0, 7); c.fill(); }
@@ -171,6 +181,7 @@
   }
   // land pen fences baked per pen and side (back / front): drawn live they cost ~10 fps at play zoom (c20)
   const FNC = new Map();
+  let FGROUND = null; const FMAT = { grass: { picket: 1, col: '#f4efe6', top: '#ffffff', shade: '#cfc6b8' }, pond: { picket: 1, col: '#f4efe6', top: '#ffffff', shade: '#cfc6b8' }, dirt: { col: '#8a5a2e', top: '#c08a52' }, savanna: { col: '#9a6a3a', top: '#c99a62' }, sand: { col: '#a37547', top: '#d1a874' }, jungle: { col: '#a8a24a', top: '#d6cf72' }, bamboo: { col: '#a8a24a', top: '#d6cf72' }, snow: { col: '#c2ae90', top: '#efe4d2' } }; /* c140: picket for grass and pond, logs for savanna/sand, bamboo for jungle, pale birch for snow (grey read as a tank rail) */
   let FCAP = null; // c136 (c134 Advocate #2): star tier on the fence post caps: bronze ★3+, silver ★6+, gold at the cap
   const capTier = h => { const st = h.stars || 0, mx = Z.maxStars(h); return st > 0 && st >= mx ? '#ffd23f' : st >= 6 ? '#dfe6ee' : st >= 3 ? '#f4a24e' : null; };
   function fenceCached(o, side, xr) {
@@ -180,7 +191,7 @@
     if (!e && (bakeBudget <= 0 || Z.art.over())) e = FNC.get(o.o.id + '|' + side + '|any');
     if (!e) { bakeBudget--; Z.art.baked++; const b0 = performance.now(), cvs = document.createElement('canvas'); cvs.width = Math.ceil((x1 - x0) * sc); cvs.height = Math.ceil((y1 - y0) * sc);
       const g = cvs.getContext('2d'); g.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc); const prev = c; c = g;
-      FCAP = ct; try { if (side === 'back') { fenceEdge(pl.left, pl.top, o.h, false); fenceEdge(pl.top, pl.right, o.w, false); } else { fenceEdge(pl.left, pl.bottom, o.w, false); fenceEdge(pl.bottom, pl.right, o.h, false); } } finally { c = prev; FCAP = null; }
+      FCAP = ct; FGROUND = Z.SP[o.o.sp] && Z.SP[o.o.sp].ground; try { if (side === 'back') { fenceEdge(pl.left, pl.top, o.h, false); fenceEdge(pl.top, pl.right, o.w, false); } else { fenceEdge(pl.left, pl.bottom, o.w, false); fenceEdge(pl.bottom, pl.right, o.h, false); } } finally { c = prev; FCAP = null; FGROUND = null; }
       e = { cv: cvs, x0, y0, w: x1 - x0, h: y1 - y0, sc }; if (FNC.size > 400) FNC.delete(FNC.keys().next().value); FNC.set(k, e); FNC.set(o.o.id + '|' + side + '|any', e); Z.art.bakeMs += performance.now() - b0; }
     const q = P(o.x * T, o.y * T);
     if (!xr) return c.drawImage(e.cv, q.x + e.x0, q.y + e.y0, e.w, e.h);
