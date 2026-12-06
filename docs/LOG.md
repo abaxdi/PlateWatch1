@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 148 — 2026-12-06 — week-4 pacing: slower levels after the last animal, three more star tiers
+- Big item (c146 Econ #2 / Loop #2): XP was capped flat at 16M from L23, so with more stars and pens the levels sped up after L33 (L34–L44 in 6 days, nothing new in them). Now each level past L33 needs ×1.2 the last (L34 19M, L37 33M, L40 57M). New star tiers keep coins useful: ★12 for Lv 10+ animals at L37, ★10 for Lv 4–9 at L39, ★13 at L40 (load clamp to ★13; shown on level-up).
+- 28-day run (c147 → c148, reports/d28.md): final level 44 → 40; levels past L33 every 9–18h → 12–30h; late_unspent 3.72M → 2.85M; album 100%, rares 45/45, Red Panda still day 21.3; no-progress sessions 1%. Fixed goals run out at 552h (day 23): next.
+- Metrics 14 days (c147 → c148): 19/19 PASS, unchanged (all changes are past L33). No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.51M. fps 54 → 31 (run right after a container restart; warm fps9 z1 43–50, z.4 37). Slop 30/68/58.
+- Seat scores: no council this cycle (next c149; last average 6.25).
+
 ## Cycle 147 — 2026-12-06 — four late animals (Sea Lion, Beluga, Bison, Red Panda)
 - Big item (c140 Loop #1 / c146 Econ, Loop, Advocate): four week-3 animals on the Okapi template (2h30m pens, slow first round, .75 pay): Sea Lion L27 (400k, tank), Beluga L29 (480k, deep tank), Bison L31 (560k), Red Panda L33 (650k). Each has a rare colour (Golden Sea Lion, Blush Beluga, White Bison, Shadow Red Panda) and a "family 4" goal; build goals with level gates come from the generic loop.
 - Own shapes, not recolours: the sea lion holds its head up on a neck, plants its front flippers and has an ear flap; the beluga has a round melon forehead, short beak and a back ridge instead of a fin; the bison has a big shaggy shoulder hump, low head, hooked horns and a chin beard; the red panda has white ears and brow spots, tear marks, dark legs and a ringed tail.

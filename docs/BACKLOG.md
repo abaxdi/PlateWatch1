@@ -4,9 +4,9 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/M] (c146 Econ #2 / c143 Econ #1) Week-3 XP pacing: from L25 xpNeed ×(1 + .15(L−24)) together with reserve stars (+★1 cap per 12 funds after the 48th); check with a 28-day run (L27–L33 animals must stay reachable)
+- [high/M] (c148, 28-day run) Fixed goals run out at day 23 (fixed_goals_out_h 552): generated late goals (Reach N stars every +30, ★12/★13 on a named animal, wild project stages)
+- [med/S] (c148) 28-day late_unspent 2.85M: reserve stars from wild projects (+★1 cap per 12 funds after the 48th)
 - [med/S] (c146 Econ #3) Lv 22+ animals: second habitat round costs ×2 (coin sink before the new late animals)
-- [med/S] (c146 Loop #2) Star tiers past L35 (★12 at L38, ★13 at L41)
 - [med/S] (c146 Loop) Late nursery feedback: a claimed late baby shows on the pen with a pop and a count-up of the ×N badge
 - [med/S] (c146 Loop) Collect-all also welcomes ready babies
 - [med/S] (c146 Art #2) Coin count-up on the HUD after a collect
