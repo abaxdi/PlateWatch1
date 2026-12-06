@@ -4,7 +4,18 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [med/M] (c128 Art #1, rest) Camel neck (leaning forward, long snout, small round ears); deer Y-antlers drawn after the head; goat/geep horns visible
+- [high/S] (c131 Advocate #1) Rare-animal chain (g44a–d): picker keeps species with rare < n, goal tap preselects a pair, panel shows "✨ 1/4 rare · sure in N", found-rare re-rolls take ≥ 30 min from L18
+- [high/S] (c131 Style #1) Path kerbs: kerb strip and ink on lawn-facing sides, rounded outer corners, stones one step darker; neighbour ring in the cache key
+- [high/M] (c131 Style #2 / c122 Style #1) Sea animals: shift down by the submerged part; second pass seen through the front glass; back headroom .3T
+- [med/S] (c131 Advocate #2) Nursery "Welcome · again" (claim + restart the same pair in one tap)
+- [med/S] (c131 Advocate #3) Album complete / every rare colour: a real celebration, not a 2 s toast
+- [med/S] (c131 Econ #2) Wild project pieces cap 12 → 24, owed pieces placed when space appears
+- [med/S] (c131 Econ #3) From L25 star cap × min(1, .6 + .05 × stars) (REVERT if stars left at d21 < 40)
+- [med/S] (c131 Loop #3) Star job works toward g34 (3-star Orca)
+- [med/S] (c131 Loop #2 rest) Report-only 4×/day bot pass (coins_d10_14_4x, whale_h_4x)
+- [med/S] (c131 FTUE #2) Blocked coin goals show have/price on the card; when all are blocked show the nearest
+- [med/S] (c131 Slop #2) "Need N more" → greyed Buy on shop cards; Add/Expand buttons use have/price
+- [low/S] (c131 Slop #1 rest) slop meter counts visible text nodes (start screen is 33 words, meter says 7)
 - [med/S] (c128 Loop #2) Rarebreed card asks ×min(3, tries left) of its pair; bot may use several nests
 - [med/S] (c128 Advocate #2) Rare pity 6 for species breeding < 30 min (REVERT if rares_d14 > 33)
 - [med/S] (c128 Advocate #3) g48d–g48g pay a free star (+★1) instead of 100k

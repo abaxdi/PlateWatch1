@@ -36,10 +36,14 @@
     const gs = first > 0 ? [gs0[first], ...gs0.filter((g, i) => i !== first)] : gs0, key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '') + '|' + bl.join('');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
-      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => n > 1 && c < n ? ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>` : '')(g.prog(Z.S)) : ''}<small>${[g.r.coins ? '+' + coinIc + fmt(g.r.coins) : '', g.r.gems ? '+' + gemIc + g.r.gems : '' /* c76 Slop #2: icons like the HUD */, g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : ''); paintIcons && paintIcons($('#goals'));
+      $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${goalText(g)}<small>${[g.r.coins ? '+' + coinIc + fmt(g.r.coins) : '', g.r.gems ? '+' + gemIc + g.r.gems : '' /* c76 Slop #2: icons like the HUD */, g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : ''); paintIcons && paintIcons($('#goals'));
     }
   }
 
+  function goalText(g) { // c131 Slop #1: progress sits where the target number is ('Reach 172/200 habitat stars'), not after it again
+    const t = esc(g.text); if (!g.prog) return t; const [c, n] = g.prog(Z.S); if (!(n > 1 && c < n)) return t;
+    const gp = `<b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`, re = new RegExp('(^| )' + n + '(?= |$)'); return re.test(t) ? t.replace(re, '$1' + gp) : t + ' ' + gp;
+  }
   function goalBlocked(g, s) { // c129: a goal the player can't act on right now
     const t = g.text.toLowerCase(), m = t.match(/^build an? (.+?) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name.toLowerCase() === m[1]);
     { const named = Z.SPECIES.filter(p => t.includes(p.name.toLowerCase())), hy = named.find(p => p.hybrid), par = hy && Z.HYBRIDS.find(x => x.r === hy.id); if (named.some(p => p.lvl > s.lvl) || (par && [par.a, par.b].some(k => Z.SP[k].lvl > s.lvl))) return true; } // c131 Loop #1: a goal naming an animal (or a crossbreed parent) above your level
@@ -59,6 +63,7 @@
     for (let i = q.length - 1; i >= 0; i--) if (q[i].msg === msg || (key && q[i].key === key)) q.splice(i, 1);
     const shown = toast.cur;
     if (cls === 'bad' || (shown && ((key && shown.key === key) || shown.msg === msg))) { q.unshift({ msg, cls, key, at: now }); return toastNext(); } // errors and same-kind updates show at once
+    if (msg.startsWith('✓ ') && shown && shown.key === 'baby' && / joined its family$/.test(shown.msg) && now - shown.at < 400) { q.unshift({ msg, cls, key, at: now }); return toastNext(); } // c131 Slop #3: the goal a claim finished replaces its 'joined its family' toast (the pen hop and ×N show the baby)
     q.push({ msg, cls, key, at: now });
     if (!toast.busy) { toast.busy = true; clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 0); } else /* c45: wait one tick so a burst is summarised, not shown oldest-first */ if (shown && now - shown.at > 700) { clearTimeout(toast.tm); toast.tm = setTimeout(toastNext, 500); } // something waits: cut the visible one short
   }

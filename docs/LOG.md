@@ -5,6 +5,20 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 131 — 2026-12-06 — council 6.25; no ghost taps on phones; goals wait for their animal; three distinct sea mammals
+- Council c131 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c128: 6.25).
+- Before the council (c128 Art #1 rest): the camel has a short forward neck, small ears and long legs; the deer has inked Y-antlers; goat and giraffe horns are drawn after the head, so they show.
+- QA #1 (bug since c127): on phones the click that follows a pen tap landed on a panel button that had just opened under the finger (it bought a star, put in every coin, added an animal or spent gems). touchend on the canvas is now cancelled; the QA repro (3 cases) opens the panel and spends nothing.
+- QA #2 (c128 regression): from L25 a goal slot stayed empty while the fund job was up; the job fill now counts the cards actually shown.
+- Loop #1: goals g15/g17/g18/g19/g26/g29 wait for their animal's level ("Crossbreed a Wholphin" showed at L13, needs the Orca at L18); the phone card also skips goals naming an animal or crossbreed parent above your level.
+- Loop #2 (c130 follow-up): a late pen moved to 3h pays 2 rounds when 2+ timers have passed (×2 on its bubble), giving back what 3–4 check-ins a day lost.
+- Econ #1: from L25 a zoo job pays .015 of a level (was .03), so week 3 no longer outruns the unlock list.
+- FTUE #1: on phones a decor/appeal goal counts as blocked when no piece is affordable.
+- Art #1: the kangaroo has a big haunch, a long flat hind foot, tall narrow ears and a longer muzzle. Art #2: the walrus has ivory tusks, a wide whisker pad and a bigger head; the otter has a small round head with ears, a pale face mask, paws at the chest and one thick tail. Art #3: the shark swims mid-tank with its belly under the water tint.
+- Style #2 (part): the turtle shell has hexagon scutes (5 stroked rings read as a well-known logo).
+- Slop #1: goal progress sits where the target is ("Reach 25/32 habitat stars", "Find 3/6 rare colours"). Slop #3: a goal finished by a baby claim replaces its "joined its family" toast.
+- Metrics (c130 → c131): 19/19 PASS. No js errors. Smoke 11/11. whale_h 156 → 168, final level 25, late_unspent 0.86M → 1.02M, no_star_no_buy 0 → 3%. Jobs 99 → 109, rares 26 → 29. fps 56, fps_z1 37 → 33, fps_z15 30 → 26 (run-to-run range; c129 A/B showed no regression at play zoom). Slop 7/41/20, toasts/session 4.7 → 5.1.
+
 ## Cycle 130 — 2026-12-06 — late pens on the 3h rhythm: every check-in can buy a star
 - Loop #1 / Advocate #1 (c128; queued since c106/c116/c122/c125): brown bear, orangutan, orca, pizzly (3.5–4h), whale, okapi, walrus (6h) and snow leopard (7h) now run 3h timers. payMul (.5 / .75 / .58) keeps their real coins per day for a 3h check-in player; breeding and growing keep the old cycle (cyc0). The star cap from L19 rises .4 → .55 of a collect round, because a round is ~35% smaller.
 - Loop #3: new target no_star_no_buy_d10_14_pct ≤ 15 (check-ins from day 9 with no star bought and no buy).
