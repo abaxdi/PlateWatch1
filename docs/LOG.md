@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 110 — 2026-12-06 — "Painted Clay" prototype (proto.html; not in the game yet)
+- The owner asked for the boldest art direction. Prototype: js/clay.js renders animals as rigs of 3D ellipsoids, ray-cast per pixel through a 2:1 isometric camera. One top-left light, cut into three cel tones (warm highlight, base, cool grey-blue shadow), a warm rim on the far edge, and an edge-detected ink outline (thick outside, thin where parts overlap). Eye glints come from the light side.
+- proto.html shows the bunny, lion and elephant: the current sprite next to the clay rig in four iso facings. Legs stand on the iso ground and the animals can face all 4 diagonals, which fixes the long-standing "flat side profile" issue (c45/c85/c94/c109 Style #1).
+- Fixed during the cycle: an inverted up vector (upside-down render), shadows swinging through red (pig-pink bunny), pointed legs (now column + foot), a tiny lion mane.
+- Game untouched: index.html does not load clay.js, so there is no playtest change. Next: faces (bigger eyes, muzzle details), then a switch that bakes clay sprites into the existing sprite cache, if the owner likes it.
+
 ## Cycle 109 — 2026-12-06 — council 6.25; cel bands on dark coats; one underwater tint; smiles; ×N at every zoom
 - Council c109 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c106: 6.25). It judged the new cel look and found gaps, now fixed:
 - QA #2: dark coats (penguin, gorilla, chimp, okapi, orca, wholphin, dark stripes and patches) get the three hard cel bands too (highlight +.4, mild shadow). They used to keep the old soft blur.
