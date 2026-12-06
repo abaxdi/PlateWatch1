@@ -27,8 +27,8 @@
     $('#gems').textContent = s.gems; $('#lvl').textContent = s.lvl;
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
-    { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; if (sp && b.dataset.sp !== sp) { b.dataset.sp = sp; b.textContent = '☀ Today: ' + Z.SP[sp].name + (Z.spotStar() ? ' · star −20%' : ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp)))); /* c105 Slop #3: a sun for today's bonus animal, not a star */ } } // c72: today's Spotlight
-    { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : Z.appeal(s) >= Z.appealNeed(s) ? '+' + pc + '% max' : '+' + pc + '%'; } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
+    { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; const ph = innerWidth < 600, key = sp + (ph ? '|p' : ''); if (sp && b.dataset.sp !== key) { b.dataset.sp = key; b.textContent = ph ? '☀ ' + Z.SP[sp].name /* c127 (c125 FTUE #2): short on phones, off the goal card */ : '☀ Today: ' + Z.SP[sp].name + (Z.spotStar() ? ' · star −20%' : ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp)))); /* c105 Slop #3: a sun for today's bonus animal, not a star */ } } // c72: today's Spotlight
+    { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : Z.appeal(s) >= Z.appealNeed(s) && innerWidth >= 600 ? '+' + pc + '% max' : '+' + pc + '%'; /* c127: no ' max' on phones, so the HUD stays one row */ } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
@@ -67,6 +67,7 @@
   function open(html, refresh) {
     openedAt = performance.now();
     $('.panel').classList.toggle('shop', html.startsWith('<h2>Shop</h2>')); /* c64 FTUE #3 */
+    $('#sheet').classList.toggle('hab', html.startsWith('<div class="hero">')); /* c127 (c125 Art #2): the world stays bright behind a habitat panel, so its feedback shows */
     $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; paintIcons($('#sheetBody')); sheetRefresh = refresh || null;
   }
   function markSeen() { if (shopOpen) Z.SPECIES.forEach(p => { if (p.lvl <= Z.S.lvl) seen.add(p.id); }); shopOpen = false; }
@@ -134,7 +135,7 @@
     if (d.allpairs) { nursery.all = 1; return sheetRefresh && sheetRefresh(); }
     if (d.moreHab) { const sb = b.parentNode.querySelector('[data-sell]'); if (sb) { sb.hidden = false; b.hidden = true; } return; } /* c122 Advocate #3: Sell is one tap further */
     if (d.chip) { const h = Z.S.habs.find(q => q.id === +d.chip), r = Z.chipIn(+d.chip, Math.floor(Math.min(Z.S.coins, Z.starLeft(h)))); /* c125 (c122 Slop #1): puts in what the button says, so 'Need N more' and the toast agree */ if (!r.ok) toast(r.err, 'bad'); else toast('Next ★: ' + fmt(r.left) + ' coins left', 'good', 'chip'); /* toasts are plain text */ return habPanel(h); } /* c99 Loop #1 */
-    if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T, '★' + r.stars, '#ffd23f', null, 0, true); } /* c52 Slop #1: the panel already shows it */ return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
+    if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T, '★' + r.stars, '#ffd23f', null, 0, true); const now = performance.now(), cq = R.iso((h.x + p.w / 2) * T, (h.y + p.h / 2) * T), rx = (p.w + p.h) * T * .3, ry = (p.w + p.h) * T * .15; for (let k = 0; k < 8; k++) R.pops.push({ x: cq.x + Math.cos(k / 8 * Math.PI * 2) * rx, y: cq.y + Math.sin(k / 8 * Math.PI * 2) * ry, t0: now + k * 35 }); /* c127 (c125 Art #2): a ring of sparks around the pen on a star buy */ } /* c52 Slop #1: the panel already shows it */ return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.rushHab) { const r = Z.rushHab(+d.rushHab); if (!r.ok) toast(r.err, 'bad'); return close(); }
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }

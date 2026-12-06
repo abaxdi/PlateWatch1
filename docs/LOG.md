@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 127 — 2026-12-06 — phone HUD clear of the goal card; bright world and a spark ring on star buys
+- FTUE #2 (c125): on phones the Spotlight chip reads "☀ Sea Otter" (the detail is in the panel it opens), is capped at 40vw − 36px, and the HUD no longer wraps (appeal shows "+50%", no " max"). At 390 and 360 px the chip (x 266/236) no longer overlaps the goal card (right edge 244/226), and a tap on the card's corner hits the card.
+- Art #2 (c125): the habitat panel has no grey scrim, so the pen glow, floats and sparks stay bright behind it; a star buy adds a ring of 8 sparks around the pen.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. whale_h 168, final level 25, late_unspent 0.63M. fps 58→54, fps_z1 33→35, fps_z15 25→32. Jobs 74, rares 26. Slop 7/41/21, toasts/session 4.7.
+- Watch: fps_z1 has read 41/33/35 since the c125 per-tile back fences (37–45 before); A/B it if it stays ≤ 35.
+- Seat scores: no council this cycle (next c128; last average 6.25).
+
 ## Cycle 126 — 2026-12-06 — Menu keeps found rares; animals keep their size order
 - Advocate #3 (c122): the Menu keeps a full Animal album (folded under its ✓ header) and found rare colours (missing ones listed first, found ones folded under "Found · N" once there are 12+).
 - Art #2 (c119): the height cap that fits tall animals in their pen now scales by real size (floor .75). Elephant 116 > rhino/hippo 103 > bears 94; 3×3 animals no longer all tie at 92; bunny and duck 51 against the donkey's 68.
