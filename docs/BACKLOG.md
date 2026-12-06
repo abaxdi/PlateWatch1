@@ -4,13 +4,20 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
+- [high/S] (c143 Advocate #1) Twins: a same-kind breed with 2+ free places adds 2 babies (REVERT if level10_h < 6, final_level > 25, whale_h < 150)
+- [high/M] (c143 Advocate #2 / c137) A coin project turns a whole bare owned plot wild (marsh/mangroves, turtle beach, palm valley); Sea reserve adds buoys/boats
+- [high/M] (c143 Econ #1) From L25 xpNeed ×(1 + .15(L−24)) together with +★1 cap per 12 projects after the 48th; then Okapi to L21 (Econ #2); one late tank animal at L27 (Econ #3)
+- [high/S] (c143 Style #1 / c134) Unused lawn by 3×3 cells: groves, meadows, open lawn (not an even scatter)
+- [med/S] (c143 Style #3 / c128) Sand bank: smooth 72-step outline, extruded side, texture
+- [med/S] (c143 FTUE #2 / c140) "Build a X habitat" cards show have/price; a coin-blocked Build/Expand stays the phone's top card; "Reach level" route does not spend those coins
+- [med/S] (c143 QA #3) Placement ghost draws the ground's fence material, not the old brown fence
+- [med/S] (c143 Art #3 rest) ★4 prop for tanks (beach ball at the back corner)
+- [med/S] (watch) late_unspent 1.80M after crossbreed rares (limit 2M)
 - [med/S] (c140 Advocate #2b) Drop baby half pay (check final_level / whale_h)
 - [high/M] (c140 Loop #1) Four late animals (L26 Sea Lion, L28 Beluga, L30 Bison, L32 Red Panda) on the Okapi template; g30/g44 keep today's sets, new complete-album/every-rare goals at L32
 - [high/M] (c140 Econ #1) Reserve stars from wild projects after fund 48 (+★1 cap per 16 funds) and xpNeed ×(1 + .25(L−24)) from L25, together (REVERT if any 14-day target moves)
-- [high/M] (c140 Advocate #1) Star tiers add props to the pen (★4 third prop, ★7 trough + flowers, cap pennant)
 - [med/S] (c140 Advocate #3 / c128) Missing rares of fast breeders: lower pity (found rares are now easier than missing ones)
 - [med/S] (c140 FTUE #1 rest) "Reach level" route does not spend coins a visible Build/Expand goal needs ("Saving for Penguin · 491/720")
-- [med/S] (c140 Slop #2) Shorter goal texts ("Grow Orangutans to 2/4", "Seal tank ★7", "Breed Blue Whales · ✨ 1/4") with matching tap routes
 - [med/S] (c140 Econ #3) Late star goals pay +★1 instead of coins
 - [high/M] (c137 Advocate #1) Wild projects turn a bare owned plot into a baked wild scene in 3 stages (mangroves, turtle beach, palm valley)
 - [high/S] (c137 Econ #1 / c134) From L25 star/put-in/project XP × min(1, R25 / zooIncome); fundXpPerCoin .12 → .10; wild piece cap 12 → 24

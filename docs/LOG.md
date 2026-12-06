@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 143 — 2026-12-06 — council 6.25; stars show on the pen; crossbreed rares; feedback when the target is off-screen; shorter cards
+- Council c143 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c140: 6.25).
+- Before the council (c140 Advocate #1): from ★4 a land pen gets a third prop (not drawn below z .6), a maxed pen flies a gold pennant on its back corner post.
+- Loop #2: the 5 crossbreeds have rare colours (Cream Zonkey, White Liger, Pearl Wholphin, Cocoa Pizzly, Black Geep): 41 rare colours, so discovery runs past day 15. Loop #1 (Pizzly at L21) tried: final L26 (fail), reverted. Loop #3: the rare-hunt job names today's Spotlight species first when its rare is missing (its tries count double).
+- QA #1: a claim whose pen is off-screen keeps the Nursery open with a "Baby X ×N" toast (the sheet closed and gave no feedback); a plot that finishes off-screen or at load is a toast, and a finished plot plays the build sound and floats gold.
+- QA #2: the camera lift before a panel is saved once (a second pen tap overwrote it) and restored only at the same zoom; a zoom counts as moving the view.
+- FTUE #1: the "Collect coins" goal centres the ready pen (its bubble was half off a phone screen).
+- Art #1 / Style #2: the ★4 props are a proper inked iso hay bale on a pallet (the flat rack read as a sign), an ice floe with a fish for snow and lily pads for ponds (no more duplicates of a pen's own prop), drawn a bit larger. Art #2: tanks dive again (each tank every 16 s, staggered; the dive had been dead since one animal per habitat). Floats ("×N", "New plot!") are gold.
+- Slop #1: shorter goal cards: "Snow Leopard ★6", "Snow Leopard family 2/4", "Blue Whale tank to 1/3 stars", "Album: 22/28 animals", "Collect coins 0/2", "Welcome 0/2 babies". Slop #2: collect XP floats are formatted ("+6.2k XP") and shown only when they are ≥ .5% of the level.
+- Metrics (c142 → c143): 19/19 PASS. No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.18M → 1.80M (crossbreed rares; limit 2M, watch), no_star_no_buy 0%. Jobs 121 → 116, rares 32 → 28 (now of 41). fps 56 → 55, fps_z1 41 → 44, fps_z15 41 → 28. Slop 7/41/20, toasts/session 2.9.
+
 ## Cycle 142 — 2026-12-06 — babies sit inside the Nursery yard; sea babies in a tub; no extra trees
 - Style #2 (c140): the Nursery's front fences are baked separately and drawn after the sleeping baby, so the baby sits inside the yard (it was drawn over the front rails); the baby lies on open straw in front of the shelter, and a sea baby rests in a small wooden tub of water (its waterline shows) instead of on dry straw.
 - FTUE #2 (c140): after a tree/bench goal placement, "Another" is offered only while a goal still wants that same piece (an open bench goal kept offering more Oak Trees, which spent the Expand/Donkey coins).

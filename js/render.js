@@ -42,7 +42,7 @@
   R.float = (wx, wy, text, color, icon, delay, big) => { const p = P(wx, wy); floatIso(p.x, p.y - 30, text, color, icon, delay, big); };
   // collect feedback: animals hop, the coin bubble pops into sparks
   R.collected = (o, coins, xp) => { const b = R.bubble(o.o); R.bump[o.o.id] = performance.now(); R.pops.push({ x: b.x, y: b.y, t0: performance.now() });
-    floatIso(b.x, b.y - 22, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp) floatIso(b.x, b.y - 50, '+' + xp + ' XP', '#7fe3ff', null, 220); /* c89 Art #3: rewards start above the timer pill */
+    floatIso(b.x, b.y - 22, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp && xp >= Z.xpNeed(Z.S.lvl) * .005) floatIso(b.x, b.y - 50, '+' + fmt(xp) + ' XP', '#7fe3ff', null, 220); /* c143 Slop #2: formatted, and only when it is a visible share of the level */ /* c89 Art #3: rewards start above the timer pill */
     R.flyCoins((b.x - R.cam.x) * R.cam.z, (b.y - R.cam.y) * R.cam.z, coins > 0 ? 4 : 0); };
   // collect payoff: a few coins fly from the bubble to the coin pill, which bumps when they land (c22 Art #2). Capped per burst.
   R.flyCoins = (sx, sy, n) => { const pill = document.getElementById('coinPill'); if (!pill || !n) return; const now = performance.now();
