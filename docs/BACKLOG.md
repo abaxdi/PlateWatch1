@@ -7,8 +7,7 @@ Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap
 - [high/S] (c143 Advocate #1) Twins: a same-kind breed with 2+ free places adds 2 babies (REVERT if level10_h < 6, final_level > 25, whale_h < 150)
 - [high/M] (c143 Advocate #2 / c137) A coin project turns a whole bare owned plot wild (marsh/mangroves, turtle beach, palm valley); Sea reserve adds buoys/boats
 - [high/M] (c143 Econ #1) From L25 xpNeed ×(1 + .15(L−24)) together with +★1 cap per 12 projects after the 48th; then Okapi to L21 (Econ #2); one late tank animal at L27 (Econ #3)
-- [med/S] (c143 Style #3 / c128) Sand bank: smooth 72-step outline, extruded side, texture
-- [med/S] (c143 FTUE #2 / c140) "Build a X habitat" cards show have/price; a coin-blocked Build/Expand stays the phone's top card; "Reach level" route does not spend those coins
+- [med/S] (c143 FTUE #2 / c140, rest) a coin-blocked Build/Expand stays the phone's top card; "Reach level" route does not spend those coins
 - [med/S] (c143 Art #3 rest) ★4 prop for tanks (beach ball at the back corner)
 - [med/S] (watch) late_unspent 1.80M after crossbreed rares (limit 2M)
 - [med/S] (c140 Advocate #2b) Drop baby half pay (check final_level / whale_h)

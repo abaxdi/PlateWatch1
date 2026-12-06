@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 145 — 2026-12-06 — a real sand bank on screen one; build cards show have/price
+- Style #3 (c143 / c128): the sand bank of the next plot has a smooth 72-step outline (28 facets showed), an extruded wet-sand side about .25T thick inked at the foot like the island cliff, a wet band inside its edge, shells and pebbles, and two tufts of beach grass.
+- FTUE #2 (c143, part a): every "Build a X habitat/tank" card shows have/price while the animal is not owned ("Build a Penguin habitat 81/720"), like the Expand card.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. L2 0.58 min, L5 16 min, L10 24h, whale_h 177, final level 25, late_unspent 1.80M. fps 51, fps_z1 36, fps_z15 27. Slop 7/41/20, toasts/session 2.9.
+- Seat scores: no council this cycle (next c146; last average 6.25).
+
 ## Cycle 144 — 2026-12-06 — the lawn has groves and meadows; the ghost shows the real fence
 - Style #1 (c143 / c134 / c45): unused lawn is decided per 3×3-tile cell instead of per tile: a grove cell (25%) is dense with overlapping bushes and a tree on its centre tile, a meadow cell (20%) has flower clumps of 12 dots, an open cell has only the odd tuft or rock (no logs, which read as litter). Same baked path, fewer fillers overall.
 - QA #3 (c143): the placement ghost draws the fence the pen will get (white picket on grass, bamboo on jungle…), not the old brown fence.
