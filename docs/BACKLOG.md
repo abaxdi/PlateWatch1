@@ -4,15 +4,12 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c128 Loop #1 / Advocate #1 / c125 Loop #3 / c122 / c116) 8 late species on 3h timers: cyc 10800 + payMul (6h .75, 7h .58, 3.5–4h .5), breed/grow keep cyc0, star cap .4 → .55 round (Loop page test: dead check-ins d10–14 13/30 → 1/30; REVERT if final_level > 25, whale_h < 150, rares median < 25)
-- [med/S] (c128 Loop #3) Add target no_star_no_buy_d10_14_pct ≤ 15 (40% now) together with the item above
 - [med/M] (c128 Art #1, rest) Camel neck (leaning forward, long snout, small round ears); deer Y-antlers drawn after the head; goat/geep horns visible
 - [med/S] (c128 Loop #2) Rarebreed card asks ×min(3, tries left) of its pair; bot may use several nests
 - [med/S] (c128 Advocate #2) Rare pity 6 for species breeding < 30 min (REVERT if rares_d14 > 33)
 - [med/S] (c128 Advocate #3) g48d–g48g pay a free star (+★1) instead of 100k
 - [med/S] (c128 Art #2) Waiting guests stand still, wait next to pens, look at them, cheer now and then
 - [med/S] (c128 Style #3) Sand bank: smooth outline, thicker side with pebbles, wet band, shells, beach grass, a log
-- [med/S] (c125 Loop #3 / c122) cyc 10800 for brownbear, orangutan, orca, pizzly with payMul .5 (watch rares over 3 seeds)
 - [med/S] (c125 Advocate #3) Nursery keeps the same pair after a claim while its rare is missing; per-baby "sure in N" toast
 - [med/S] (c125 Slop #1) A star job and the star-tier goal it serves show as two cards: hide the goal while the job is up
 - [med/S] (c125 Slop #2) Partner-zoo toast → coin float over the Nursery; rare toast without "+N"
@@ -27,7 +24,6 @@ Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap
 - [med/S] (c119 FTUE #1 / c113) Phone: only one goal card; prefer a doable one on top
 - [med/S] (c119 FTUE #2 / c94) Toasts land on the sheet on phones
 - [med/S] (c119 Slop #2) Partner-zoo toast is the most common toast: fold into the Nursery claim line
-- [high/S] (c116 Loop #2 / c113 / c109) Late cycles fit the 3h rhythm with a payMul
 - [med/S] (c116 Loop #3) Late reward inversion: fund job flat 50k (capC)
 - [med/S] (c116 Art #3 / Style #1 / c109) Sea animals sit higher than the water: the waterline lower on the sprite, fins under the glass
 - [med/S] (c116 FTUE #2) Expand goal on phones hides the zoo while short of coins

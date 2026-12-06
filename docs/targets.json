@@ -76,5 +76,9 @@
  "zero_spend_d10_14_pct": {
   "max": 40,
   "why": "cycle 25 (owner: one animal per habitat, one habitat per species): animal buys are now rare, big events, so week-2 check-ins are judged on any spend (animal, star, land, decor, project); late_unspent_coins still catches hoarding. Old buy metrics stay report-only."
+ },
+ "no_star_no_buy_d10_14_pct": {
+  "max": 15,
+  "why": "cycle 130 (c128 Loop #3): share of day 10-14 check-ins with no star bought and no buy. It read 43% while 8 late species ran on 3.5-7h timers against the 3h check-in rhythm (every other check-in could not afford a star); 0% after the c130 3h timers. Guards that rhythm."
  }
 }

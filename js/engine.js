@@ -137,7 +137,7 @@
     Z.emit('added', { hab: h }); Z.checkGoals(); return ok();
   };
   // babies: a bred animal arrives small and grows up; until then it earns half (fits one or two 3h check-ins)
-  Z.growSec = sp => Math.min(10800, Math.max(600, Z.SP[sp].cyc * 2));
+  Z.growSec = sp => Math.min(10800, Math.max(600, (Z.SP[sp].cyc0 || Z.SP[sp].cyc) * 2)); /* c130: breeding and growing keep the old cycle */
   Z.babies = h => (h.kids || []).length;
   Z.effN = h => h.n - .5 * Z.babies(h) + .5 * Math.min(h.rare || 0, h.n); // babies earn half, rare colours +50%
   Z.growLeft = h => (h.kids || []).length ? Math.max(0, Math.min(...h.kids) + Z.growSec(h.sp) * 1000 - Z.now()) : 0;
@@ -183,7 +183,7 @@
   Z.habCapOld = h => { const c = Z.SP[h.sp].cap, b = Z.ECON.capMin1 ? Math.max(1, Math.floor(c / 3)) : Math.floor(c / 3); const s = h.stars || 0; return c + (s >= 2 ? b : 0) + (s >= 4 ? b : 0) + (Z.ECON.capLate && s >= 6 ? b : 0) + (Z.ECON.capLate && s >= 7 ? b : 0); }; // late stars add room again, so week 2 has animals to buy
   Z.spotDisc = h => (Z.S && Z.S.stats.spotPick && Z.S.stats.spotPick.star && Z.S.stats.spotPick.d === Z.day() && Z.S.stats.spotPick.sp === h.sp && Z.S.stats.spotStarDay !== Z.day() ? .8 : 1);
   const upRaw = h => (Z.habCost(h.sp) * (Z.SP[h.sp].lvl >= 21 ? .85 : 1) /* c50 Econ #3: late species' stars pay back like mid ones */ * (k => Math.pow(Z.SP[h.sp].lvl >= 16 ? (Z.ECON.starBaseTop || 2) : 2, Math.min(k, 5 + (Z.ECON.starOff ?? 1))) * Math.pow(1.4, Math.max(0, k - 5 - (Z.ECON.starOff ?? 1))))((h.stars || 0) + (Z.ECON.starOff ?? 1)));
-  Z.upgradeCost = h => { let c = upRaw(h); if (Z.S && Z.S.habs.length) { const zi = zooIncome(Z.S); if ((h.stars || 0) >= 4 || (Z.SP[h.sp].lvl >= 19 && Z.S.lvl >= 24) || Z.S.lvl >= 19 /* c125 QA #1: from L19 every star is capped, so no ladder inverts (c122 left L19–23 open) */) c = Math.min(c, Math.max(1000, Math.round(.4 * zi / 1000) * 1000)); /* c106 QA #1 / c122 Econ #1: one cap, so prices never drop as stars rise */ } return Math.round(Z.spotDisc(h) * c); }; /* c103 Econ #1: from ★5 a star costs at most .4 of a collect round (council test: d15-21 no-progress 26%→7%) */ /* c61 Econ #1: above ★5 each star costs ×1.4, so ★8/★9 are reachable */ // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
+  Z.upgradeCost = h => { let c = upRaw(h); if (Z.S && Z.S.habs.length) { const zi = zooIncome(Z.S); if ((h.stars || 0) >= 4 || (Z.SP[h.sp].lvl >= 19 && Z.S.lvl >= 24) || Z.S.lvl >= 19 /* c125 QA #1: from L19 every star is capped, so no ladder inverts (c122 left L19–23 open) */) c = Math.min(c, Math.max(1000, Math.round(.55 * zi / 1000) * 1000)); /* c130 (c128 Loop #1): .4 → .55, a collect round is ~35% smaller with late pens on 3h */ /* c106 QA #1 / c122 Econ #1: one cap, so prices never drop as stars rise */ } return Math.round(Z.spotDisc(h) * c); }; /* c103 Econ #1: from ★5 a star costs at most .4 of a collect round (council test: d15-21 no-progress 26%→7%) */ /* c61 Econ #1: above ★5 each star costs ×1.4, so ★8/★9 are reachable */ // starOff 0: the first star costs one habitat price (c29 Econ #2) // top animals' stars grow slower so they stay reachable
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
@@ -269,7 +269,7 @@
     return hy ? hy.r : null;
   };
   Z.breedCost = r => Math.round(Z.SP[r].cost * (Z.SP[r].herd || 1) * 0.25);
-  Z.breedTime = r => Math.round(Math.max(120, Z.SP[r].cyc * 0.6) * (Z.SP[r].hybrid ? 2 : 1));
+  Z.breedTime = r => Math.round(Math.max(120, (Z.SP[r].cyc0 || Z.SP[r].cyc) * 0.6) * (Z.SP[r].hybrid ? 2 : 1));
   Z.canBreed = (a, b) => {
     if (!a || !b) return 'Pick two parents';
     const r = Z.breedResult(a, b); if (!r) return 'These two cannot have a baby together';

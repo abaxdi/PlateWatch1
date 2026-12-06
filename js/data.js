@@ -76,20 +76,20 @@ window.Z = window.Z || {};
       art: { real: 1.15, t: 'quad', b: '#a89d88', l: '#cbc2b0', a: '#6d6452', ears: 'round', horns: 1, horn: 'nose', chunky: 1, s: 1.2 } },
     { id: 'hippo', name: 'Hippo', zone: 'land', lvl: 17, cost: 28000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, inc: 1100, xp: 23, ground: 'pond',
       art: { real: 1.15, t: 'quad', b: '#9a7c93', l: '#e4adbd', a: '#5f4a5b', ears: 'round', chunky: 1, muzzle: 1, s: 1.2 } },
-    { id: 'brownbear', name: 'Brown Bear', zone: 'land', lvl: 19, cost: 34000, w: 4, h: 4, cap: 1, herd: 3, cyc: 12600, inc: 1300, xp: 25, ground: 'grass',
+    { id: 'brownbear', name: 'Brown Bear', zone: 'land', lvl: 19, cost: 34000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, cyc0: 12600, payMul: .5, inc: 1300, xp: 25, ground: 'grass',
       art: { real: 1.05, t: 'quad', b: '#7a4f2e', l: '#a8764c', a: '#2b1c12', ears: 'round', chunky: 1, bear: 1, s: 1.15 } },
-    { id: 'orangutan', name: 'Orangutan', zone: 'land', lvl: 20, cost: 42000, w: 3, h: 3, cap: 1, herd: 3, cyc: 14400, inc: 1500, xp: 27, ground: 'jungle',
+    { id: 'orangutan', name: 'Orangutan', zone: 'land', lvl: 20, cost: 42000, w: 3, h: 3, cap: 1, herd: 3, cyc: 10800, cyc0: 14400, payMul: .5, inc: 1500, xp: 27, ground: 'jungle',
       art: { real: 0.8, t: 'ape', b: '#c0642a', l: '#e08c4a', a: '#7a3a14', face: '#8a6a52', s: 1.0 } },
-    { id: 'okapi', name: 'Okapi', zone: 'land', lvl: 22, cost: 220000, w: 3, h: 3, cap: 1, herd: 2, cyc: 21600, inc: 0, xp: 0, ground: 'jungle',
+    { id: 'okapi', name: 'Okapi', zone: 'land', lvl: 22, cost: 220000, w: 3, h: 3, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'jungle',
       art: { real: 1.0, t: 'quad', b: '#5a3424', l: '#8a5a40', a: '#2a1810', ears: 'tall', legStripes: '#f4efe6', s: 1.0 } },
-    { id: 'snowleopard', name: 'Snow Leopard', zone: 'land', lvl: 24, cost: 320000, w: 3, h: 3, cap: 1, herd: 2, cyc: 25200, inc: 0, xp: 0, ground: 'snow',
+    { id: 'snowleopard', name: 'Snow Leopard', zone: 'land', lvl: 24, cost: 320000, w: 3, h: 3, cap: 1, herd: 2, cyc: 10800, cyc0: 25200, payMul: .58, inc: 0, xp: 0, ground: 'snow',
       art: { real: .85, t: 'quad', b: '#dcdcd6', l: '#f6f6f2', a: '#3a3a3e', ears: 'round', spots: '#4a4a50', ros: 1, tail: 'long', s: 0.9 } },
     // ---------- sea animals (tanks on land; zone 'ocean' = Aquarium shop tab + tank art) ----------
     { id: 'seal', name: 'Seal', zone: 'ocean', lvl: 10, cost: 6000, w: 3, h: 3, cap: 1, herd: 3, cyc: 3600, inc: 380, xp: 12, ground: 'water',
       art: { t: 'seal', b: '#6e8296', l: '#bccad6', a: '#36475a', s: 0.9 } },
     { id: 'otter', name: 'Sea Otter', zone: 'ocean', lvl: 11, cost: 9000, w: 3, h: 3, cap: 1, herd: 3, cyc: 4500, inc: 470, xp: 14, ground: 'water',
       art: { t: 'seal', b: '#7a5a3e', l: '#c9a985', a: '#3a2818', s: 0.75 } },
-    { id: 'walrus', name: 'Walrus', zone: 'ocean', lvl: 23, cost: 260000, w: 4, h: 3, cap: 1, herd: 2, cyc: 21600, inc: 0, xp: 0, ground: 'deep',
+    { id: 'walrus', name: 'Walrus', zone: 'ocean', lvl: 23, cost: 260000, w: 4, h: 3, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'deep',
       art: { t: 'seal', b: '#a07a62', l: '#c9a48a', a: '#5a3e2e', s: 1.15 } },
     { id: 'turtle', name: 'Sea Turtle', zone: 'ocean', lvl: 12, cost: 11000, w: 3, h: 3, cap: 1, herd: 3, cyc: 5400, inc: 560, xp: 16, ground: 'water',
       art: { t: 'turtle', b: '#6aa84f', l: '#a8d08d', a: '#7b5a2b', s: 0.95 } },
@@ -97,9 +97,9 @@ window.Z = window.Z || {};
       art: { t: 'cetacean', b: '#5fb8e8', l: '#e3f4fc', a: '#3f93c4', beak: 1, s: 1.0 } },
     { id: 'shark', name: 'Shark', zone: 'ocean', lvl: 16, cost: 30000, w: 4, h: 3, cap: 1, herd: 2, cyc: 10800, inc: 1200, xp: 26, ground: 'deep',
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .8 /* c58: snout, eye and back above the water */} },
-    { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 14400, inc: 1800, xp: 32, ground: 'deep',
+    { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 14400, payMul: .5, inc: 1800, xp: 32, ground: 'deep',
       art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
-    { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 21, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 21600, inc: 3000, xp: 45, ground: 'deep',
+    { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 21, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 3000, xp: 45, ground: 'deep',
       art: { t: 'whale', b: '#4f78a8', l: '#c3d6ea', a: '#3d6491', s: 1.7 } },
     // ---------- hybrids (breeding only) ----------
     { id: 'zonkey', name: 'Zonkey', zone: 'land', lvl: 5, cost: 1600, w: 3, h: 3, cap: 1, herd: 3, cyc: 1800, inc: 220, xp: 8, ground: 'savanna', hybrid: 1,
@@ -109,7 +109,7 @@ window.Z = window.Z || {};
     { id: 'wholphin', name: 'Wholphin', zone: 'ocean', lvl: 14, cost: 36000, w: 4, h: 3, cap: 1, herd: 2, cyc: 7200, inc: 1500, xp: 30, ground: 'water', hybrid: 1,
       art: { t: 'cetacean', b: '#3e4b5a', l: '#c9d6e2', a: '#27313c', beak: 1, s: 1.15 } },
     /* c90 Loop #2 (c85/c88): two late crossbreeds so week 2 still has something new to breed and place */
-    { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 12600, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
+    { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, cyc0: 12600, payMul: .5, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
       art: { real: 1.05, t: 'quad', b: '#c9ac80', l: '#efe1c3', a: '#3f2e20', ears: 'round', chunky: 1, bear: 1, s: 1.18 } },
     { id: 'geep', name: 'Geep', zone: 'land', lvl: 25 /* c94 Advocate #1 / Loop #3 */, cost: 80000, w: 3, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 2000, xp: 35, ground: 'grass', hybrid: 1,
       art: { real: 0.75, t: 'quad', b: '#e8dcc6', l: '#fbf6ea', a: '#6d5a44', ears: 'pointy', horns: 1, wool: 1, woolC: '#efe5d2', s: 0.8 } },
@@ -122,7 +122,7 @@ window.Z = window.Z || {};
   Z.applyEcon = () => Z.SPECIES.forEach(s => {
     const E = Z.ECON, early = Math.min(s.lvl, E.roiSplitLvl) - 1, late = Math.max(0, s.lvl - E.roiSplitLvl);
     const roi = E.roiBase * Math.pow(E.roiDecay, early) * Math.pow(E.roiDecayLate, late) * (s.hybrid ? E.hybridRoi : 1);
-    s.inc = Math.max(1, Math.round(s.cost * (s.herd || 1) * Z.penScale(s) * roi * (E.perAnimal || .5) / Z.collectsPerDay(s.cyc))); // per animal: 2 animals earn what one habitat earned in c25–36, 4 earn double // one animal per habitat: it earns what a full pen of the species used to (herd = old pen size)
+    s.inc = Math.max(1, Math.round(s.cost * (s.herd || 1) * Z.penScale(s) * roi * (E.perAnimal || .5) / Z.collectsPerDay(s.cyc) * (s.payMul || 1))); /* c130 (c128 Loop #1): late pens on the 3h check-in rhythm; payMul keeps their real coins per day */ // per animal: 2 animals earn what one habitat earned in c25–36, 4 earn double // one animal per habitat: it earns what a full pen of the species used to (herd = old pen size)
     s.xp = Math.max(1, Math.round(s.inc * E.xpPerCoinCollect));
   });
   Z.applyEcon();

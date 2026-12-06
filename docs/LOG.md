@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 130 — 2026-12-06 — late pens on the 3h rhythm: every check-in can buy a star
+- Loop #1 / Advocate #1 (c128; queued since c106/c116/c122/c125): brown bear, orangutan, orca, pizzly (3.5–4h), whale, okapi, walrus (6h) and snow leopard (7h) now run 3h timers. payMul (.5 / .75 / .58) keeps their real coins per day for a 3h check-in player; breeding and growing keep the old cycle (cyc0). The star cap from L19 rises .4 → .55 of a collect round, because a round is ~35% smaller.
+- Loop #3: new target no_star_no_buy_d10_14_pct ≤ 15 (check-ins from day 9 with no star bought and no buy).
+- Metrics (c129 → c130): 18/18 PASS (19 with the new target). no_star_no_buy_d10_14 43% → 0%. whale_h 168 → 156 (floor 150). final level 25. late_unspent 0.34M → 0.86M. Jobs 68 → 99, rares 31 → 26 (Loop revert rule: median over 3 seeds < 25; its page test gave 28/30/22). sessions_without_progress 3 → 2%. fps 56, fps_z1 37 (a first run read 29 right after a container restart; warm z1 41–58 in 3 fps9 runs), fps_z15 30. Slop 7/41/20, toasts/session 4.7.
+- Seat scores: no council this cycle (next c131; last average 6.25).
+
 ## Cycle 129 — 2026-12-06 — phone goal card you can act on; fox and wolf read as canids
 - FTUE #1 (c128 / c125 / c119): on phones (one card shown) the top card is the first goal you can act on now. Blocked = an unowned species you can't afford, an expand you can't pay, "Reach level" with nothing to buy, "Collect coins" with no pen ready, a breed goal with every nest busy. Display only: engine, bot and pacing untouched. Checked at 390 px: with 50 coins and no pen the card is "Plant 2 trees" (was "Build a Bunny habitat", which needs 50+).
 - Art #1 (c128, part): fox and wolf get a bushy brush tail (fox: white tip; wolf: dark tip) and a pointed wedge muzzle with a nose at the tip; the Silver Fox rare is charcoal (#4a4e55) with a frosted tail tip, so it no longer matches the wolf. Camel neck and deer antlers stay in the backlog.
