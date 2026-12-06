@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 133 — 2026-12-06 — sea animals sit in the water, seen through the glass
+- Style #2 (c131 / c122 Style #1 / c116 / c109): each swimmer is drawn lower by the submerged share of its sprite ((1 − wl) × sprite height × .8), so the baked waterline sits on the water surface instead of the whole body sitting on top of it. What dips below the front rim is drawn again, faintly (.38, .2 while diving), clipped to the two front glass faces, so a tank on land reads as an aquarium. Back headroom T*.45 → .35 so fins stay off the pen behind.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 168, no_star_no_buy 3%. fps 55, fps_z1 41 → 34, fps_z15 30 → 25 in the playtest; A/B vs c132 (09fb3e2), 2 interleaved runs: z.4 37/40 vs 35/36, z1 49/43 and 39/51 vs 37/42 and 41/40 (no regression; the playtest pass is the noisy one). Slop 7/41/20, toasts/session 5.1.
+- Seat scores: no council this cycle (next c134; last average 6.25).
+
 ## Cycle 132 — 2026-12-06 — kerbed paths with round corners; the rare-animal chain has a route
 - Style #1 (c131): where a path meets lawn it gets a kerb (4 px strip, darker on the two front sides) with an ink line, and outer corners are cut round (r .28 T) back to lawn with the kerb running round them; path stones are one step darker so pale animals out-value the path. The chunk bake key includes the neighbour ring, so a pen built next door re-bakes the edge.
 - Perf: the per-chunk paving signature (pv) and the new neighbour ring are cached by state version (Z.ver) instead of ~140 paved() calls per chunk every frame. A/B vs c131 (b47e099), 2 interleaved runs: before the cache z.4 29/24 vs 33/37 and z1 40/32, 42/39 vs 49/45, 41/47 (a regression); after it z.4 40/35 vs 38/41 and z1 47/42, 44/55 vs 45/41, 49/47.

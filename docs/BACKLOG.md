@@ -5,7 +5,6 @@ Format: [impact/effort] item — source/evidence
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
 - [low/S] (c131 Advocate #1d) From L18 a same-kind re-roll for an already-found rare takes ≥ 30 min
-- [high/M] (c131 Style #2 / c122 Style #1) Sea animals: shift down by the submerged part; second pass seen through the front glass; back headroom .3T
 - [med/S] (c131 Advocate #2) Nursery "Welcome · again" (claim + restart the same pair in one tap)
 - [med/S] (c131 Advocate #3) Album complete / every rare colour: a real celebration, not a 2 s toast
 - [med/S] (c131 Econ #2) Wild project pieces cap 12 → 24, owed pieces placed when space appears
