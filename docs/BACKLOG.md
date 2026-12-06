@@ -4,11 +4,16 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c125 Loop #1) After g44: "Own 39/42/45/48 rare-colour animals" chain (page-tested: 14-day report unchanged)
-- [med/S] (c125 Econ #2) Fund job pays .3 of a small project; bot taps it (REVERT if no-progress >5%)
+- [high/S] (c128 Loop #1 / Advocate #1 / c125 Loop #3 / c122 / c116) 8 late species on 3h timers: cyc 10800 + payMul (6h .75, 7h .58, 3.5–4h .5), breed/grow keep cyc0, star cap .4 → .55 round (Loop page test: dead check-ins d10–14 13/30 → 1/30; REVERT if final_level > 25, whale_h < 150, rares median < 25)
+- [med/S] (c128 Loop #3) Add target no_star_no_buy_d10_14_pct ≤ 15 (40% now) together with the item above
+- [high/S] (c128 FTUE #1 / c125 / c119) Phones: top goal card is a doable one (display-only sort; blocked = unaffordable species, unpaid expand, no buy for "Reach level", busy nests)
+- [high/M] (c128 Art #1) Fox/wolf brush tail and wedge snout; charcoal Silver Fox; camel neck; deer antlers drawn after the head
+- [med/S] (c128 Loop #2) Rarebreed card asks ×min(3, tries left) of its pair; bot may use several nests
+- [med/S] (c128 Advocate #2) Rare pity 6 for species breeding < 30 min (REVERT if rares_d14 > 33)
+- [med/S] (c128 Advocate #3) g48d–g48g pay a free star (+★1) instead of 100k
+- [med/S] (c128 Art #2) Waiting guests stand still, wait next to pens, look at them, cheer now and then
+- [med/S] (c128 Style #3) Sand bank: smooth outline, thicker side with pebbles, wet band, shells, beach grass, a log
 - [med/S] (c125 Loop #3 / c122) cyc 10800 for brownbear, orangutan, orca, pizzly with payMul .5 (watch rares over 3 seeds)
-- [high/M] (c125 Style #2) Tanks: TANK_H .6T, thin stone foot, shaded SE glass face, second glint
-- [high/S] (c125 FTUE #1 / c119) Phones: top goal card is a doable one (display-only sort)
 - [med/S] (c125 Advocate #3) Nursery keeps the same pair after a claim while its rare is missing; per-baby "sure in N" toast
 - [med/S] (c125 Slop #1) A star job and the star-tier goal it serves show as two cards: hide the goal while the job is up
 - [med/S] (c125 Slop #2) Partner-zoo toast → coin float over the Nursery; rare toast without "+N"

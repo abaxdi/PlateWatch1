@@ -5,6 +5,20 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 128 — 2026-12-06 — council 6.25; tap-through panel; one pill per pen; tall glass tanks; fund job pays; one star button
+- Council c128 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c125: 6.25).
+- Before the council: tanks stand taller (TANK_H .4 → .6 T, thin stone foot, shaded SE glass face, a second glint) (c125 Style #2); "Own 39/42/45/48 rare-colour animals" chain after g44 (c125 Loop #1).
+- QA #1 / FTUE #3 (c127 regression): the invisible habitat-panel scrim swallowed the first tap. The habitat sheet now lets taps through (a bubble collects, a pen opens its panel, empty ground closes); only habitat panels get this, not decor.
+- QA #2 (c125 regression): the fund job is hidden only while a Fund-N card is on screen (it was hidden at L20–24 whenever any Fund-N goal was open).
+- QA #3 (c125 regression): the back fence is 2 edge items per pen, not one per tile (per-tile cost ~36% more per frame). fps_z1 back to 37 on a quiet host.
+- Econ #1: from L25 the fund job rotates in and pays .3 of a mid project; its Fund-N goal card hides while the job is up; the bot funds it right after collecting. Econ #3: ★8 for Lv 4–9 at L30 (was 34), ★10 for Lv 10+ at L31 (was 32). Econ #2: five tested-failed econ items recorded at the top of BACKLOG.
+- FTUE #2: "Expand your island" is done when you pay (checkGoals after landstart).
+- Art #3: one merged "×N ★S" pill per pen at every zoom (gold when maxed, put-in bar under it, ✨ on the selected rare); the separate ★ pill and ×N circle are gone.
+- Style #1: no boulder prop floating on tank water. Style #2: guests have a fringe above the eyes, eye glints, a smile, cheeks and a skin highlight.
+- Slop #1: one star button. Short of coins it shows the goal card's "897k/2.2M" and puts coins in (the separate Put in button and "Need N more · N in" are gone). Slop #2: Move joins Sell behind "…". Slop #3: "+50%" at every width, "Build a Blue Whale tank", lowercase "album", "Nursery busy", "Level 21 · 912k/3.1M XP".
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. whale_h 168, final level 25, late_unspent 0.63M → 0.34M. fps 59, fps_z1 36→37, fps_z15 32. Jobs 74→68, rares 26→31. Slop 7/41/21 → 7/41/20, toasts/session 4.6.
+- Not done, next: Loop #1 / Advocate #1 (8 late species on 3h timers with payMul, star cap .55 round; page-tested by Loop), Loop #2 (rarebreed card ×3), Loop #3 (no_star_no_buy_d10_14 target), Art #1 (fox/wolf/camel/deer silhouettes), Art #2 (guests react), Style #3 (sand bank), Advocate #2 (pity 6 for fast breeders), Advocate #3 (late star goals pay a free star). FTUE #1 (phone goal sort) still open.
+
 ## Cycle 127 — 2026-12-06 — phone HUD clear of the goal card; bright world and a spark ring on star buys
 - FTUE #2 (c125): on phones the Spotlight chip reads "☀ Sea Otter" (the detail is in the panel it opens), is capped at 40vw − 36px, and the HUD no longer wraps (appeal shows "+50%", no " max"). At 390 and 360 px the chip (x 266/236) no longer overlaps the goal card (right edge 244/226), and a tap on the card's corner hits the card.
 - Art #2 (c125): the habitat panel has no grey scrim, so the pen glow, floats and sparks stay bright behind it; a star buy adds a ring of 8 sparks around the pen.

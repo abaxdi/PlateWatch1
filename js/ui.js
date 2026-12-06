@@ -28,7 +28,7 @@
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
     { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; const ph = innerWidth < 600, key = sp + (ph ? '|p' : ''); if (sp && b.dataset.sp !== key) { b.dataset.sp = key; b.textContent = ph ? '☀ ' + Z.SP[sp].name /* c127 (c125 FTUE #2): short on phones, off the goal card */ : '☀ Today: ' + Z.SP[sp].name + (Z.spotStar() ? ' · star −20%' : ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp)))); /* c105 Slop #3: a sun for today's bonus animal, not a star */ } } // c72: today's Spotlight
-    { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : Z.appeal(s) >= Z.appealNeed(s) && innerWidth >= 600 ? '+' + pc + '% max' : '+' + pc + '%'; /* c127: no ' max' on phones, so the HUD stays one row */ } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
+    { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : '+' + pc + '%'; /* c128 Slop #3: one wording at every width (the toast says 'Appeal full') */ } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
@@ -100,7 +100,7 @@
           ${lock ? '' : `<button class="act" data-buy-sp="${p.id}" ${poor || maxed ? 'disabled' : ''}>${maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
       }).join('');
       if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
-      if (built) cards += `<div class="card more" data-menu="1"><b>${built} built</b><div class="meta">in your Album</div></div>`;
+      if (built) cards += `<div class="card more" data-menu="1"><b>${built} built</b><div class="meta">in your album</div></div>`;
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length && s.builds.some(b => b.t === 'nursery')) cards += hy.filter(p => Z.pensOf(s, p.id) < Z.MAX_PENS && p.lvl <= s.lvl + 2 /* c91 QA #2 / Slop #2: late crossbreeds only near their level */).map(/* c48 Slop #2: crossbreed teasers only once there is a Nursery */p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : esc(h.hint)}</div></div>`; }).join('');
     }
@@ -125,7 +125,7 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); else if (r.grew) { toast(Z.DC[r.grew.t].name + ' grows'); } return wildPanel(); }
     if (d.menu) return menu();
-    if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (Z.count(Z.S, d.hunt) < 2) { const own = Z.S.habs.find(h => h.sp === d.hunt); if (own) { R.selected = own; return habPanel(own); } const p = Z.SP[d.hunt]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + d.hunt + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; } /* c64 QA #2: build or fill first */ if (!n) return toast('Nests busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
+    if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (Z.count(Z.S, d.hunt) < 2) { const own = Z.S.habs.find(h => h.sp === d.hunt); if (own) { R.selected = own; return habPanel(own); } const p = Z.SP[d.hunt]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + d.hunt + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; } /* c64 QA #2: build or fill first */ if (!n) return toast('Nursery busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
     if (d.sound) { Z.sfx.set(!Z.sfx.on); return menu(); }
     if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
     if (d.wild) return wildPanel();
@@ -133,7 +133,7 @@
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(Z.bdCost(p)) }); return showPlace(); }
     if (d.allpairs) { nursery.all = 1; return sheetRefresh && sheetRefresh(); }
-    if (d.moreHab) { const sb = b.parentNode.querySelector('[data-sell]'); if (sb) { sb.hidden = false; b.hidden = true; } return; } /* c122 Advocate #3: Sell is one tap further */
+    if (d.moreHab) { for (const q of b.parentNode.querySelectorAll('[data-sell],[data-move]')) q.hidden = false; b.hidden = true; return; } /* c122 Advocate #3: Sell is one tap further */
     if (d.chip) { const h = Z.S.habs.find(q => q.id === +d.chip), r = Z.chipIn(+d.chip, Math.floor(Math.min(Z.S.coins, Z.starLeft(h)))); /* c125 (c122 Slop #1): puts in what the button says, so 'Need N more' and the toast agree */ if (!r.ok) toast(r.err, 'bad'); else toast('Next ★: ' + fmt(r.left) + ' coins left', 'good', 'chip'); /* toasts are plain text */ return habPanel(h); } /* c99 Loop #1 */
     if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T, '★' + r.stars, '#ffd23f', null, 0, true); const now = performance.now(), cq = R.iso((h.x + p.w / 2) * T, (h.y + p.h / 2) * T), rx = (p.w + p.h) * T * .3, ry = (p.w + p.h) * T * .15; for (let k = 0; k < 8; k++) R.pops.push({ x: cq.x + Math.cos(k / 8 * Math.PI * 2) * rx, y: cq.y + Math.sin(k / 8 * Math.PI * 2) * ry, t0: now + k * 35 }); /* c127 (c125 Art #2): a ring of sparks around the pen on a star buy */ } /* c52 Slop #1: the panel already shows it */ return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
@@ -195,10 +195,10 @@
       ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap && !(Z.S.stats.bred > 0) /* c81 Slop #2: only until the first baby */ ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="${starGoal && !maxed ? 'ghost' : 'act'}" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} +${fmt(Math.round(p.inc * Z.incomeMult(Z.S) * Z.starMult(h)))} · ${Z.animalCost(h.sp) > Z.S.coins ? 'Need ' + coinIc + fmt(Z.animalCost(h.sp) - Z.S.coins) + ' more' : coinIc + fmt(Z.animalCost(h.sp))}</button>` : ''}
-        ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX && !starGoal ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ Upgrade +${fmt(Math.max(1, Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * .25)))} · ${uc > Z.S.coins ? /* c122 Advocate #2: not read as '+2 stars' */ 'Need ' + coinIc + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : coinIc + fmt(uc)}${h.starPaid ? ' · ' + fmt(h.starPaid) + ' in' : '' /* c100 Slop #1: what is already put in */}</button>${uc > Z.S.coins && Z.S.lvl >= 19 && Z.S.coins >= Math.max(1000, uc * .05) /* c100: not for a sliver */ ? `<button class="act" data-chip="${h.id}">Put in ${coinIc}${fmt(Math.floor(Z.S.coins))}</button>` : ''}`}
+        ${maxed ? '' : (() => { const c0 = Z.upgradeCost(h), poor = uc > Z.S.coins, chip = poor && Z.S.lvl >= 19 && Z.S.coins >= Math.max(1000, uc * .05) /* c100: not for a sliver */; /* c128 Slop #1: one star button; when it can't be bought it shows the goal card's 'have/price' and puts coins in (was 2 buttons and 3 numbers) */
+          return `<button class="${!p.hybrid && h.n < Z.BUY_MAX && !starGoal ? 'ghost' : 'act'}" ${chip ? `data-chip="${h.id}"` : `data-upgrade="${h.id}"`} ${poor && !chip ? 'disabled' : ''}>★ Upgrade +${fmt(Math.max(1, Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * .25)))} · ${coinIc}${poor ? fmt(Math.min(c0, (h.starPaid || 0) + Z.S.coins)) + '/' + fmt(c0) : fmt(uc)}</button>`; })() /* c122 Advocate #2: not read as '+2 stars' */}
         ${left > 600000 && Z.S.gems >= Z.rushCost(left) /* c113 Slop #2 */ ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
-        <button class="ghost" data-move="hab:${h.id}">Move</button>
-        <button class="ghost" data-more-hab="1" aria-label="More">…</button><button class="ghost" data-sell="hab:${h.id}" hidden>Sell</button>
+        <button class="ghost" data-more-hab="1" aria-label="More">…</button><button class="ghost" data-move="hab:${h.id}" hidden>Move</button><button class="ghost" data-sell="hab:${h.id}" hidden>Sell</button> <!-- c128 Slop #2: Move and Sell behind … -->
       </div>
       `, () => habPanel(h));
   }
@@ -381,7 +381,7 @@
   $('#menuBtn').onclick = menu;
   $('#spotBtn').onclick = () => { const sp = Z.spotlight(), h = sp && Z.S.habs.find(q => q.sp === sp); if (!h) return; const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); if (Z.spotStar()) habPanel(h); };
   $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast(Z.appeal(s) >= need ? 'Appeal full · +50% coins' : 'Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); /* c64 Slop #2 */ shop('decor'); };
-  $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ': ' + fmt(Z.S.xp) + ' / ' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP');
+  $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ' · ' + fmt(Z.S.xp) + '/' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP'); /* c128 Slop #3: same 'have/need' shape as goal cards */
 
   /* ---------- boot ---------- */
   if (!Z.noSave) Z.load();
