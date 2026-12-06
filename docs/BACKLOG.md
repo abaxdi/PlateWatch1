@@ -2,8 +2,19 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c122 Econ #3) xpLate 1.05 plus a late XP cap that grows 1.08^(L−25) (xpLate 1.0 failed twice: final level 26)
+- [high/M] (c122 Loop #1) 3h collect shares for habitats with cyc > 3h from L21
+- [med/S] (c122 Art #1) Far zoom: tank pills sit on the neighbour pen; anchor at the tank's own front rim
+- [med/S] (c122 Art #2) Coin bubbles get lost among pills at far zoom: bubble above pill, bigger
+- [med/S] (c122 Art #3) Duck drawn as big as the donkey: size by species rank
+- [med/S] (c122 FTUE #2) "Reach level 4" shows while L3 goals are still open
+- [med/S] (c122 QA #3) LVL_EXTRA "Lv 10+" texts name levels the player can't see yet
+- [med/S] (c122 Advocate #3) Menu hides found rares and the album: add an Album entry
+- [med/M] (c122 Style #1) Sea animals look like stickers on the water
+- [med/S] (c122 Style #3) Pens have no kerb: add an inked stone kerb under the fence
+- [med/S] (c122 Slop #1) The star button cost and "Put in" amounts disagree
+- [low/S] (c122 Slop #2) Tiny XP numbers on goal cards
 - [high/S] (c119 Econ #1 / c116) Land keeps growing after landDone: +1% income per extra plot (page-tested: 14-day targets untouched)
-- [med/S] (c119 Econ #2 / c116) priceMult 2 for Lv 19+ habitats (sweep: whale 168h, peak 2.24M → watch late_unspent); fallback xpBase 116
 - [med/S] (c119 Econ #3) Lv 20+ goals pay max(listed, .2 round) (page-tested; .5 overshoots)
 - [high/S] (c119 Loop #2 / c116) Generated "Reach N habitat stars" goals after the fixed list
 - [med/S] (c119 Loop #3) Rarebreed from L20: pairs breeding ≥ 30 min, never the same pair twice in a row
@@ -11,7 +22,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c119 FTUE #1 / c113) Phone: only one goal card; prefer a doable one on top
 - [med/S] (c119 FTUE #2 / c94) Toasts land on the sheet on phones
 - [med/S] (c119 FTUE #3) Level-up "Open shop" opens a tab of "Need N more"
-- [med/S] (c119 QA #2) See-through box uses a fixed sprite height; use A.topU per species
 - [med/S] (c119 Advocate #2 / c94) Star tier visible on the pen (fence or rim tint)
 - [med/S] (c119 Advocate #3) Hide habitat Sell behind a "…" (one pen per species)
 - [med/S] (c119 Slop #2) Partner-zoo toast is the most common toast: fold into the Nursery claim line

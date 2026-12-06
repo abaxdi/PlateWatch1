@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 122 — 2026-12-06 — council 6.25; one star price cap; Lv 19+ habitats cost 2×; star lesson has one gold button
+- Council c122 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c119: 6.25).
+- Econ #1: one star cap (.4 of a collect round) for ★5 and for the early stars of Lv 19+ animals from L24. The 1-round branch is gone, so a price never drops as stars rise.
+- Econ #2: priceMult 1→2. Lv 19+ habitats are a save-up (paired with #1 as the council asked).
+- QA #2 (c120 regression): the ape face is lightened only when face and coat are too close in tone (either way), so the Silver Gorilla face no longer matches its coat.
+- QA #1: a sign pinned to the screen edge is drawn on top, so it now wins taps over the pen under it (unpinned signs still lose to pens).
+- FTUE #3: during a "star" goal for that animal the ★ Upgrade button is gold and Add is the ghost (was a grey ★ next to a gold Add).
+- Advocate #2: the star button reads "★ Upgrade +N" (it read as "+N stars").
+- Also from this cycle's earlier commits: the see-through box uses each species' own height (A.topU); level-up "Open shop" is gold only when something new is affordable; habitat Sell sits behind a "…" button.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. whale_h 168, final level 25, late_unspent 0.87M. fps 58, fps_z1 41→40, fps_z15 34. Jobs 79→88, rares 24→36, slop 7/41/21.
+
 ## Cycle 121 — 2026-12-06 — painted pen floors; mounds with height; visible rope
 - Style #2 (c119): land pen floors get soft painted patches (lighter, darker and mid tones of the ground colour) under the ground tufts, like the island lawn, instead of a flat felt mat.
 - Style #3: building-plot mounds have a shaded side, a lit top and a highlight (they were flat "pancakes"), and the plot rope is a darker brown so it reads on sand.

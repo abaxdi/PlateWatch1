@@ -394,7 +394,7 @@
     upright();
     R.signAt = null;
     for (const [cx, cy] of Z.S.habs.length ? signs : []) { // no expansion signs before the first habitat
-      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70), R.cam.x + W / R.cam.z - 70) /* c95 FTUE #3: the sign stays fully on screen */, sy = Math.max(R.cam.y + 64 / R.cam.z + 50, Math.min(q.y, R.cam.y + (H - 104) / R.cam.z - 36)) /* c119: above the bottom buttons, below the HUD */, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy };
+      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70), R.cam.x + W / R.cam.z - 70) /* c95 FTUE #3: the sign stays fully on screen */, sy = Math.max(R.cam.y + 64 / R.cam.z + 50, Math.min(q.y, R.cam.y + (H - 104) / R.cam.z - 36)) /* c119: above the bottom buttons, below the HUD */, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy, pin: Math.abs(sx - q.x) > 1 || Math.abs(sy - q.y) > 1 /* c122 QA #1: a sign pinned to the screen edge sits on top, so it wins taps */ };
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -586,13 +586,13 @@
     const tk = Z.S.habs.filter(h => Z.SP[h.sp].zone === 'ocean' && tx >= h.x && tx < h.x + Z.SP[h.sp].w && ty >= h.y && ty < h.y + Z.SP[h.sp].h).sort((a, b) => (b.x + b.y) - (a.x + a.y))[0];
     const tko = tk && Z.objects().find(x => x.k === 'hab' && x.o === tk);
     const ot = tko && !hitObj ? tko : Z.objectAt(gx, gy), o = ot && ot.k === 'hab' && hitObj && P((ot.x + ot.w / 2) * T, (ot.y + ot.h / 2) * T).y > up.q.y ? ot : hitObj || ot;
+    if ((!o || R.signAt && R.signAt.pin) && R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit, unless pinned on top (c122) */
     if (o && o.k === 'hab') {
       if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
       R.selected = o.o; R.bump[o.o.id] = performance.now(); /* c83 Art #2: the animal hops when its habitat is tapped */ Z.emit('ui:hab', o.o); return;
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }
     if (o && o.k === 'decor') { R.dbump = { id: o.o.id, t0: performance.now() }; Z.emit('ui:decor', o.o); return; } /* c104 Art #3: tapped decor bounces */
-    if (!o && R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit */
     if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy) && [Z.S.land && Z.S.land.key, Z.nextChunk()].includes(Z.chunkOf(gx, gy))) { Z.emit(Z.S.habs.length ? 'ui:chunk' : 'ui:hint', Z.S.habs.length ? Z.chunkOf(gx, gy) : 'Build your first habitat first: tap Shop'); return; } // only the next plot (or the one being built) opens the builders: other sea is just sea
     R.selected = null;
   }

@@ -133,7 +133,7 @@
 
   // gorilla: hunched knuckle-walker, broad shoulders, silver saddle, dark face with a heavy brow
   A.d_ape = (c, a, u, t, mv) => {
-    const sw = mv ? Math.sin(t * 10) * u * .07 : 0, br = Math.sin(t * 2) * u * .015, f0 = a.face || '#55504b', face = lum(f0) - lum(a.b) < .1 ? A.shade(f0, .22) : f0 /* c120 Art #3: the face always reads lighter than the coat */, far = A.shade(a.b, -.18);
+    const sw = mv ? Math.sin(t * 10) * u * .07 : 0, br = Math.sin(t * 2) * u * .015, f0 = a.face || '#55504b', face = Math.abs(lum(f0) - lum(a.b)) < .1 ? A.shade(f0, .22) : f0 /* c122 QA #2: only when face and coat are too close */ /* c120 Art #3: the face always reads lighter than the coat */, far = A.shade(a.b, -.18);
     const limb = (pts, w, col) => { c.lineCap = 'round'; c.lineJoin = 'round'; for (const [cc, ww] of [[OUT, w + 2 * L], [col, w]]) { c.strokeStyle = cc; c.lineWidth = ww; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); } }; // a bent, inked limb
     shadow(c, u * .95, u * .26);
     rr(c, -u * .62 - sw, -u * .62, u * .3, u * .62, u * .12, far); // far leg
