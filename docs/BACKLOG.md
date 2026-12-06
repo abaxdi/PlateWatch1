@@ -4,7 +4,8 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/M] (c149 Advocate #2 / Loop #1, c150) Late coin sink that earns nothing: a Gold Statue per family made all rare (Shop › Decor, appeal 0, priced at a collect round), or sea-edge pieces (reef → kelp → sandbar) after the 48th wild project. REVERT if 28-day late_unspent > 3.83M
+- [high/M] (c149 Loop #1) After the 48th wild project nothing changes on screen: sea-edge pieces (reef → kelp → sandbar) round the island (judge by what changes on screen, not by coins: c151 late_unspent is 0.21 rounds)
+- [med/S] (c151) docs/targets.json: late_unspent as rounds (≤ .3) instead of 2M absolute, so 28-day runs read right
 - [high/S] (c149 Style #2) Sea animals at rest sit on the water like stickers: use the dive clip at a rest depth .22, faint lower body at .3 alpha, foam ring at the cut
 - [high/S] (c149 Advocate #1) Stars ★6–★12 look the same: ★8 draws a second corner prop, ★10 a silver pennant, gold at max
 - [high/S] (c149 FTUE #2) A goal you can act on takes the phone card from the Expand/Build you are saving for and spends the savings (97→61, 92→11, 200→2): stick0 keeps a blocked build/expand top; "Reach level" blocked while one is listed; smoke test

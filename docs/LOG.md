@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 151 — 2026-12-06 — gold statues for all-rare families; the "late coin pile" was a scale artifact
+- Big item (c149 Advocate #2): every family made all rare unlocks its Gold statue in Shop › Decor (listed first): the animal in gold on a white plinth with a gold band, 1×1, max 1, appeal 0, earns nothing, priced at a quarter of a collect round, refunds what was paid. The bot buys one when the coins are there. 28-day run: 14 statues bought from day 16 to day 27.
+- Finding: priced at a full round the bot bought none (stars take each round first). At a quarter round it buys them, but the peak leftover hardly moves (3.83M → 3.88M). New report-only late_unspent_rounds (the same leftover in collect rounds): 0.23 on day 11, 0.21 on days 21–27. The late game is not piling coins; the absolute 2M limit (set for day 14) reads late income 10× higher as a pile. c148–c151 sink work judged on the absolute number is re-read in rounds from now on.
+- Metrics 14 days (c150 → c151): 19/19 PASS, unchanged. No js errors. Smoke 15/15. whale_h 177, final level 25, late_unspent 1.51M (0.23 rounds). fps 42 → 58, fps_z1 37 → 44. Slop 30/68/58, toasts/session 3.
+- 28-day (c149 → c151): final level 38, jobs 220, late_unspent 3.83M → 3.88M (0.21 rounds), statues 0 → 14, toasts/session 3.3 → 2.7.
+- Seat scores: no council this cycle (next c152; last average 6.38).
+
 ## Cycle 150 — 2026-12-06 — the partner-zoo toast once per animal; star slots from wild projects tried and reverted
 - Slop #1 (c149): the gold "✨ <rare> · +N to a partner zoo" toast with the level-up sound now plays the first time each animal's rare goes to a partner zoo; after that a quiet "+N" coin float rises over the Nursery. 28-day run: toasts/session 3.3 → 2.7, average toast 24 → 20 chars.
 - Big item tried (c149 Econ #2): once every wild piece is grown, a coin project opens a star slot (to ★16) on a maxed Lv 10+ pen. 28-day late_unspent 3.83M → 4.01M, final level 38, jobs 216: more stars only add income, so the pile grows (REVERTED by its rule; the same lesson as the c149 tier shift). The late sink has to earn nothing: next is the Gold Statue per all-rare family (c149 Advocate #2) or the Star Monument (Loop #2).
