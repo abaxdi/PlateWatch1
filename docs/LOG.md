@@ -14,7 +14,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Loop #3 / Econ #3: Nursery 5 moves to L26 and early animals' ★4 to L28, so week-3 level-ups unlock something.
 - Before the council: a small smile on land quads (except trunk and muzzle species).
 - Tried and reverted: gating "Add a star to your Bunny habitat" to L4 (FTUE #1). The early XP reshuffle gave final_level 26 (FAIL). It needs a different fix.
-- Metrics: 18/18 targets PASS on the second run. No js errors. Smoke tests 11/11. Jobs 85→87, rares 25→26, whale_h 150 (bound), final L25. Slop 7/41/21.
+- Metrics: 18/18 targets PASS on the second run. No js errors. Smoke tests 11/11. Jobs 85, rares 25, fps_z1 38, late_unspent 1.52M, whale_h 150 (bound), final L25. Slop 7/41/21.
 
 ## Cycle 108 — 2026-12-06 — Tap Zoo-style step 2: sea animals cel-shaded, varied line weight, brows
 - Sea animal bodies (seal, dolphin and orca, shark, whale) now go through vol(), so they get the same three cel bands (highlight on the back, shadow underneath) as land animals. Before, they were flat fills.
