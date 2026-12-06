@@ -237,6 +237,7 @@
     }
     eye(c, hx + hr * .38, hy - hr * .15, hr * .13);
     if (!a.bear) ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
+    if (!a.trunk && !a.muzzle) { const nx = hx + hr * (a.ears === 'donkey' || a.horn === 'nose' ? 1.05 : .9), ny = hy + hr * .32; c.save(); c.strokeStyle = 'rgba(38,26,20,.75)'; c.lineWidth = Math.max(.9, hr * .06); c.lineCap = 'round'; c.beginPath(); c.moveTo(nx - hr * .22, ny - hr * .02); c.quadraticCurveTo(nx - hr * .08, ny + hr * .12, nx + hr * .04, ny + hr * .01); c.stroke(); c.restore(); } /* c109: a small smile (Tap Zoo-like friendly faces) */
     c.restore();
   };
 
