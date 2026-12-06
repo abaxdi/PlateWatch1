@@ -4,8 +4,6 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c137 Loop #2) After every rare is found, keep the rarebreed job: family with fewest commons left (n ≥ 2, breed ≥ 30 min), "Breed Tiger + Tiger · ✨ 3/4"; pickChainPair and the bot use the same order
-- [high/S] (c137 Advocate #2) Rare-family chain ends at 12 families; found-rare same-kind babies use pity 3; drop g44a–d and g45f24/36
 - [high/M] (c137 Advocate #1) Wild projects turn a bare owned plot into a baked wild scene in 3 stages (mangroves, turtle beach, palm valley)
 - [high/S] (c137 Econ #1 / c134) From L25 star/put-in/project XP × min(1, R25 / zooIncome); fundXpPerCoin .12 → .10; wild piece cap 12 → 24
 - [med/S] (c137 Loop #3) Generated "Reach N habitat stars" every +30 after g48g, reward a free ★ (no coins)

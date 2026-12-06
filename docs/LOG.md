@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 139 — 2026-12-06 — rare families after every rare colour: a job, a short chain, a fair pity
+- Loop #2 (c137): once every rare colour is found, the rare-breed job stays: it names the family with the fewest common animals left (pairs that breed ≥ 30 min first, ties to the longer breed) as "Breed Blue Whale + Blue Whale · ✨ 1/4", and ends when that family is all rare. Same-kind tries of a found rare now count for the job (rareTries still counts missing rares only).
+- Advocate #2 (c137): "Own 39/42/45/48 rare-colour animals" and the 24/36-family steps are gone; after "Find every rare colour" comes "Make a family all rare colours" → 3 → 6 → 12 families. A found rare's pity is 3 (was 8–12), so a whole rare family is a few days, not ~700 babies.
+- Metrics: 19/19 PASS (one run read fps_z1 26 right after a container restart; warm fps9 z1 40–53; the re-run read 41). No js errors. Smoke 11/11. whale_h 183, final level 25, late_unspent 1.19M, no_star_no_buy 3%, no progress after day 3 0%. Jobs 120, rares 28 (the chain starts after g44, past day 14). fps 49, fps_z1 41, fps_z15 33. Slop 7/41/20, toasts/session 4.1.
+- Seat scores: no council this cycle (next c140; last average 6.25).
+
 ## Cycle 138 — 2026-12-06 — the whale is off the floor; level goals say XP
 - whale_h (c137 watch item): at real pace the first whale was income-gated two check-ins after its unlock (L21 at 135h, 2.64M tank, ~1.3M saved per check-in) and landed on the 150h floor; whale base cost 200k/240k only moved it to 153h. The whale now unlocks at L22 (g22 and g32 follow): first whale 150 → 183h, final level 25.
 - FTUE #3 (c137): "Reach level N" cards read "72/202 XP".
