@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [owner] (c110) Painted Clay prototype: owner to judge proto.html; then faces, then bake into the sprite cache species by species behind a switch
+- [owner rule] (c111b) No 3D. Art stays 2D, cel-shaded cartoon (Tap Zoo family), drawn in code
 - [med/S] (c109 Econ #1) Star price also capped at 30× the star's own daily gain (council-tested: L25, whale 150/156, peak 1.35M)
 - [high/S] (c109 Econ #2 / c106) Lighthouse as the late landmark: priced 1 round from L24, +5% income each (max 3)
 - [high/S] (c109 Loop #1) Late cycles fit the 3h check-in rhythm (3.5/4h → 3h, 7h → 6h; collectsPerDay by slots)

@@ -5,6 +5,9 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 111b — 2026-12-06 — owner: no 3D; clay prototype removed
+- The owner rejected the 3D "Painted Clay" direction ("no 3D"). proto.html and js/clay.js are deleted; the game never loaded them. Art stays 2D: code-drawn cel-shaded cartoon in the Tap Zoo family (c107b–c109 work).
+
 ## Cycle 111 — 2026-12-06 — clay prototype faces
 - proto.html / js/clay.js only (game untouched, waiting for the owner's verdict on the direction):
   - eyes about 1.5× larger with glints;
