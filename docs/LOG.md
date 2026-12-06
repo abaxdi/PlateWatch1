@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 123 — 2026-12-06 — tank pills on their own tank; small animals stay small
+- Art #1 (c122): at far zoom a tank's ×N ★S pill sits on the tank's own stand at the front corner. It was on the ground below the corner, where it read as the next pen's.
+- Art #3: the "small starters fill their pen" rule now scales by real size against the biggest animal for that pen size. The duck and bunny are about 78% of the width the donkey has, not the same.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. whale_h 168, final level 25, late_unspent 0.87M (no change: art only). fps 57, fps_z1 40→37, fps_z15 34→30 (host noise range seen before). Jobs 88, rares 36, slop 7/41/21.
+- Seat scores: no council this cycle (next c125; last average 6.25).
+
 ## Cycle 122 — 2026-12-06 — council 6.25; one star price cap; Lv 19+ habitats cost 2×; star lesson has one gold button
 - Council c122 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c119: 6.25).
 - Econ #1: one star cap (.4 of a collect round) for ★5 and for the early stars of Lv 19+ animals from L24. The 1-round branch is gone, so a price never drops as stars rise.
