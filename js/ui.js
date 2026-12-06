@@ -67,7 +67,7 @@
   function open(html, refresh) {
     openedAt = performance.now();
     $('.panel').classList.toggle('shop', html.startsWith('<h2>Shop</h2>')); /* c64 FTUE #3 */
-    $('#sheet').classList.toggle('hab', html.startsWith('<div class="hero">')); /* c127 (c125 Art #2): the world stays bright behind a habitat panel, so its feedback shows */
+    $('#sheet').classList.toggle('hab', /^<div class="hero"><canvas data-pv="(sp|rare):/.test(html)); /* c128 QA #1: habitat panels only, not decor */ /* c127 (c125 Art #2): the world stays bright behind a habitat panel, so its feedback shows */
     $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; paintIcons($('#sheetBody')); sheetRefresh = refresh || null;
   }
   function markSeen() { if (shopOpen) Z.SPECIES.forEach(p => { if (p.lvl <= Z.S.lvl) seen.add(p.id); }); shopOpen = false; }

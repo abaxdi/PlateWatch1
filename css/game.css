@@ -159,4 +159,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 
 /* c127 (c125 FTUE #2): on phones the HUD stays one row and the Spotlight chip stays clear of the goal card */
 @media (max-width: 600px) { #hud { flex-wrap: nowrap; } .spot { max-width: calc(40vw - 36px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-#sheet.hab .scrim { background: transparent; } #sheet.hab .panel { box-shadow: 0 -8px 24px rgba(40,30,20,.2); } /* c127 (c125 Art #2) */
+#sheet.hab { pointer-events: none; } #sheet.hab .panel { pointer-events: auto; } /* c128 QA #1: taps reach the world (a bubble collects, a pen opens its panel, empty ground closes) */ #sheet.hab .scrim { background: transparent; } #sheet.hab .panel { box-shadow: 0 -8px 24px rgba(40,30,20,.2); } /* c127 (c125 Art #2) */
