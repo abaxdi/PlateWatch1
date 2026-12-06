@@ -22,7 +22,7 @@ window.Z = window.Z || {};
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly'], 25: ['★8', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 27: ['★9'], 26: ['★6 for mid animals'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'] } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
+  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly'], 25: ['★8', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 27: ['★9'], 26: ['★6 for mid animals'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'], 30: ['Nursery 5'], 32: ['★10'], 34: ['★8 for mid animals'], 36: ['More stars for early animals'] /* c103 Loop #3 (c100): late levels still unlock something */ } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
   Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
@@ -155,7 +155,7 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000]] /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000], [30, 6000000]] /* c103: Nursery 5 at L30 */ /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
   ];
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;
