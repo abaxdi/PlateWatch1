@@ -2,9 +2,8 @@
 
 Format: [impact/effort] item — source/evidence
 
-Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
+Tested-failed, do not retry: twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c143 Advocate #1) Twins: a same-kind breed with 2+ free places adds 2 babies (REVERT if level10_h < 6, final_level > 25, whale_h < 150)
 - [high/M] (c143 Advocate #2 / c137) A coin project turns a whole bare owned plot wild (marsh/mangroves, turtle beach, palm valley); Sea reserve adds buoys/boats
 - [high/M] (c143 Econ #1) From L25 xpNeed ×(1 + .15(L−24)) together with +★1 cap per 12 projects after the 48th; then Okapi to L21 (Econ #2); one late tank animal at L27 (Econ #3)
 - [med/S] (c143 FTUE #2 / c140, rest) a coin-blocked Build/Expand stays the phone's top card; "Reach level" route does not spend those coins
