@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 138 — 2026-12-06 — the whale is off the floor; level goals say XP
+- whale_h (c137 watch item): at real pace the first whale was income-gated two check-ins after its unlock (L21 at 135h, 2.64M tank, ~1.3M saved per check-in) and landed on the 150h floor; whale base cost 200k/240k only moved it to 153h. The whale now unlocks at L22 (g22 and g32 follow): first whale 150 → 183h, final level 25.
+- FTUE #3 (c137): "Reach level N" cards read "72/202 XP".
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 150 → 183, final level 25, late_unspent 1.28M → 1.19M, no_star_no_buy 0 → 3%, g32 (3-star whale) 204h. Jobs 117 → 120, rares 29 → 28. fps 51 → 46, fps_z1 39 → 35, fps_z15 30. Slop 7/41/20, toasts/session 4.1.
+- Seat scores: no council this cycle (next c140; last average 6.25).
+
 ## Cycle 137 — 2026-12-06 — council 6.25; the sim plays at real pace; economy re-tuned; grey paths, olive savanna
 - Council c137 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c134: 6.25).
 - Before the council: floats and spark pops scale with R.bubK when zoomed out (c134 Art #2); Shop opens a tab with something to buy (goalTab skips owned animals); no "N built" filler card.

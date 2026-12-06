@@ -99,7 +99,7 @@ window.Z = window.Z || {};
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .62 /* c131 Art #3: belly under the water tint like the other sea animals (was .8) */} },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 14400, payMul: .5, inc: 1800, xp: 32, ground: 'deep',
       art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
-    { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 21, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 3000, xp: 45, ground: 'deep',
+    { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 22 /* c138: was 21; at real pace the first whale landed on the 150h floor whatever its price (income-gated two check-ins after unlock); L22 puts it at ~183h */, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 3000, xp: 45, ground: 'deep',
       art: { t: 'whale', b: '#4f78a8', l: '#c3d6ea', a: '#3d6491', s: 1.7 } },
     // ---------- hybrids (breeding only) ----------
     { id: 'zonkey', name: 'Zonkey', zone: 'land', lvl: 5, cost: 1600, w: 3, h: 3, cap: 1, herd: 3, cyc: 1800, inc: 220, xp: 8, ground: 'savanna', hybrid: 1,
@@ -234,7 +234,7 @@ window.Z = window.Z || {};
     { id: 'g26', lvl: 13 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
     { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
     { id: 'g28', lvl: 16, text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
-    { id: 'g22', lvl: 21, /* c49 QA #1: the whale unlocks at 21 */ text: 'Build a Blue Whale tank', chk: s => Z.count(s, 'whale') >= 1, prog: s => [Math.min(s.coins, Z.habCost('whale')), Z.habCost('whale')], /* c46: saving shows */ r: { coins: 40000, gems: 10 } },
+    { id: 'g22', lvl: 22, /* c49 QA #1: the whale unlocks at 21; c138: 22 */ text: 'Build a Blue Whale tank', chk: s => Z.count(s, 'whale') >= 1, prog: s => [Math.min(s.coins, Z.habCost('whale')), Z.habCost('whale')], /* c46: saving shows */ r: { coins: 40000, gems: 10 } },
     { id: 'g29', lvl: 18 /* c131 Loop #1: not before the animal unlocks */, text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
     { id: 'g29p', lvl: 24, text: 'Crossbreed a Pizzly', chk: s => Z.count(s, 'pizzly') + (s.inv.pizzly || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g29g', lvl: 25, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
@@ -278,7 +278,7 @@ window.Z = window.Z || {};
     { id: 'g48e', after: 'g48d', text: 'Reach 170 habitat stars', chk: s => Z.totalStars(s) >= 170, prog: s => [Z.totalStars(s), 170], r: { coins: 100000, gems: 15 } },
     { id: 'g48f', after: 'g48e', /* c103 Advocate #2: filler steps cut */ text: 'Reach 200 habitat stars', chk: s => Z.totalStars(s) >= 200, prog: s => [Z.totalStars(s), 200], r: { coins: 100000, gems: 18 } },
     { id: 'g48g', after: 'g48f', text: 'Reach 220 habitat stars', chk: s => Z.totalStars(s) >= 220, prog: s => [Z.totalStars(s), 220], r: { coins: 100000, gems: 24 } },
-    { id: 'g32', lvl: 21, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
+    { id: 'g32', lvl: 22, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },
     ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale', 'pizzly', 'geep'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: 'Grow your ' + p.name + ' family to 4', /* c134 Slop #2: reads 'to 2/4' on the card */ chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery

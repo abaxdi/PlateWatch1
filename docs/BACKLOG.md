@@ -4,7 +4,6 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c137 whale_h at the floor) whale_h 150 at real pace; find what gates the first whale (not price) before it drops below 150
 - [high/S] (c137 Loop #2) After every rare is found, keep the rarebreed job: family with fewest commons left (n ≥ 2, breed ≥ 30 min), "Breed Tiger + Tiger · ✨ 3/4"; pickChainPair and the bot use the same order
 - [high/S] (c137 Advocate #2) Rare-family chain ends at 12 families; found-rare same-kind babies use pity 3; drop g44a–d and g45f24/36
 - [high/M] (c137 Advocate #1) Wild projects turn a bare owned plot into a baked wild scene in 3 stages (mangroves, turtle beach, palm valley)
@@ -12,7 +11,6 @@ Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap
 - [med/S] (c137 Loop #3) Generated "Reach N habitat stars" every +30 after g48g, reward a free ★ (no coins)
 - [med/M] (c137 Style #2) Fence material by ground (picket for grass/pond, logs for jungle, stone for snow…)
 - [med/S] (c137 Art #3) Guests leave a newly built pen's tiles; guests fade in and out
-- [med/S] (c137 FTUE #3) "Reach level N" card shows the XP as "XP 72/202"
 - [high/S] (c134 Econ #1) From L25 star/put-in/project XP × min(1, R25 / zooIncome) (REVERT if any 14-day target moves or day-21 level median < 28)
 - [high/M] (c134 Advocate #3) Collection sets by region in the Menu; finishing a set's rares gives a landmark
 - [med/S] (c134 Econ #3 / c131 Econ #2) Wild project pieces cap 12 → 24

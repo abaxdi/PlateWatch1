@@ -42,7 +42,7 @@
 
   function goalText(g) { // c131 Slop #1: progress sits where the target number is ('Reach 172/200 habitat stars'), not after it again
     const t = esc(g.text); if (!g.prog) return t; const [c, n] = g.prog(Z.S); if (!(n > 1 && c < n)) return t;
-    const gp = `<b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>`, re = new RegExp('(^| )' + n + '(?= |$)'); return re.test(t) ? t.replace(re, '$1' + gp) : t + ' ' + gp;
+    const gp = `<b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}${/^reach level/i.test(g.text) ? ' XP' : ''}</b>` /* c138 (c137 FTUE #3): a level goal's numbers are XP */, re = new RegExp('(^| )' + n + '(?= |$)'); return re.test(t) ? t.replace(re, '$1' + gp) : t + ' ' + gp;
   }
   function goalBlocked(g, s) { // c129: a goal the player can't act on right now
     const t = g.text.toLowerCase(), m = t.match(/^build an? (.+?) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name.toLowerCase() === m[1]);
