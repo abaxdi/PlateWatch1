@@ -309,7 +309,7 @@
       level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .16, 'triangle', .14, i * .09)); } }; })();
   Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor' || t === 'upgraded') Z.sfx.build(); /* c106 Art #2: a star buy has a sound */ else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
   Z.on(t => { if (t === 'ui:placedone' && R.placing) cancelPlace(); });
-  Z.on((t, d) => { if (t === 'upgraded' && d.hab) R.bump[d.hab.id] = performance.now(); }); /* c106 Art #2: and the animal hops */
+  Z.on((t, d) => { const h = d && (d.hab || (d.h && d.h.id != null ? d.h : null)); if ((t === 'upgraded' || t === 'added' || t === 'baby') && h && h.id != null) R.bump[h.id] = performance.now(); }); /* c106 Art #2 / c116 Art #1: a star, an added animal or a baby joining makes the animal hop */
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
     if (t === 'ui:build') { bsel = []; nursery(d); }
@@ -323,7 +323,7 @@
     if (!t.startsWith('ui:') && t !== 'levelup' && sheetRefresh && !$('#sheet').hidden && !pointerInSheet && !$('#sheetBody [data-armed="1"]')) {
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
-    if (t === 'goal') toast('✓ ' + (d.g.text.length > 24 && d.g.r && d.g.r.coins ? 'Goal done · +' + fmt(d.g.r.coins) : d.g.text), 'gold'); /* c116 Slop #3 (c113): long goal texts aren't repeated in the toast */
+    if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
     if (t === 'released' && d.bred) { const now = performance.now(), rs = toast.rel && now - toast.rel.t < 4000 ? toast.rel : (toast.rel = { c: 0, n: 0 }); rs.c += d.coins || 0; rs.n++; rs.t = now; toast('+' + fmt(rs.c) + ' · ' + (rs.n > 1 ? rs.n + ' babies' : (d.rare ? '✨ ' : '') + Z.SP[d.sp].name) + ' to a partner zoo', 'good', 'release'); } /* c100 QA #2: a collapsed burst shows its total */ /* c97 Slop #1 (c94): shorter, and a burst collapses into one */
     if (t === 'grown') { // several pens growing up in the same tick share one toast
@@ -355,7 +355,7 @@
     if (sp && sp.hybrid && /family/.test(txt)) { const hy = Z.HYBRIDS.find(q => q.r === sp.id), ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n && hy) { bsel = [hy.a, hy.b]; nursery(n); return; } } /* c94 QA #1: a crossbreed family grows in the Nursery */
     const room = sp && Z.S.habs.find(h => h.sp === sp.id && h.n < Z.habCap(h));
     const own = sp && (/\bstar|★/.test(txt) ? Z.S.habs.find(h => h.sp === sp.id) : (/\bhave|add\b/.test(txt) || Z.pensOf(Z.S, sp.id) >= Z.MAX_PENS) && room);
-    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } if (/family/.test(txt) && own.n >= Z.BUY_MAX) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) { bsel = []; nursery(n); return; } } habPanel(own); const b = (/family|\badd\b/.test(txt) && $('#sheetBody [data-add]')) || $('#sheetBody [data-upgrade]'); /* c113: an Add goal pulses Add */ if (b) b.classList.add('pulse'); } /* c58 QA #3: ×2+ families grow in the Nursery */
+    if (own) { R.selected = own; { const ps = Z.SP[own.sp]; R.centerOn((own.x + ps.w / 2) * T, (own.y + ps.h / 2) * T); } if (/family/.test(txt) && own.n >= Z.BUY_MAX) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) { bsel = []; nursery(n); return; } } habPanel(own); const b = (!/star|★/.test(txt) && /family|\badd\b/.test(txt) && $('#sheetBody [data-add]')) || $('#sheetBody [data-upgrade]'); /* c113: an Add goal pulses Add; c116 FTUE #1: a star goal pulses the star */ if (b) b.classList.add('pulse'); } /* c58 QA #3: ×2+ families grow in the Nursery */
     else if (sp) { shop(sp.zone); const c = $('#sheetBody [data-buy-sp="' + sp.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } }
     else if (/tree|bench|decor|appeal/.test(txt)) { shop('decor'); const c = $('#sheetBody [data-buy-decor="' + (/bench/.test(txt) ? 'bench' : 'tree') + '"]'); if (c && /tree|bench/.test(txt)) c.closest('.card').classList.add('pulse'); }
     else if (/breed|crossbreed|bab(y|ies)|rare/.test(txt)) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0], jp = (Z.S.jobs.find(j => j.id === g.id) || {}).sp; if (n) { bsel = jp && Z.count(Z.S, jp) >= 2 ? [jp, jp] : []; nursery(n); } /* c77: a named pair is preselected */ else shop('build'); }

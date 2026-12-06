@@ -216,7 +216,7 @@
     if (!Z.canPlace(x, y, d.w, d.h, d.zone || 'land', o)) return no("Can't move there");
     o.x = x; o.y = y; Z.moveTick++; clearTrashUnder(x, y, d.w, d.h); Z.emit('moved', {}); return ok();
   };
-  Z.plural = w => /(sh|ch|x|s)$/i.test(w) ? w + 'es' : /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : /(sheep|deer|fish)$/i.test(w) ? w : w + 's'; /* c113 Slop #1: Foxes, Bunnies, Sheep */
+  Z.plural = w => /(sheep|deer|fish)$/i.test(w) ? w : /wolf$/i.test(w) ? w.slice(0, -1) + 'ves' : /(sh|ch|x|s)$/i.test(w) ? w + 'es' : /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : w + 's'; /* c116 QA #3: Wolves; irregulars first */ /* c113 Slop #1: Foxes, Bunnies, Sheep */
   Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + Z.plural(dd.name)); }
     const d = Z.DC[t]; if (!d) return no('Unknown');
     if (d.lvl > Z.S.lvl) return no('Locked');
@@ -312,7 +312,7 @@
         let rel = 0; if (Z.noRoom(r)) { rel = Z.releaseValue(r); Z.S.coins += rel; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
         Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
     }
-    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare }); }
+    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare, hab: room }); }
     else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil(Z.breedCost(r) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
     Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r });
@@ -411,7 +411,7 @@
         const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!all.length) break;
         const cands = all.filter(d => d.k !== s.lastJobK).length ? all.filter(d => d.k !== s.lastJobK) : all, d = cands[s.jobN % cands.length]; s.lastJobK = d.k; // never the same job twice in a row
         s.jobs.push({ id: 'j' + s.jobN, k: d.k, sp: d.pick ? d.pick(s) : undefined, n: d.n(s), base: 0, coins: Math.max(200, Math.min(capC, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100)), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (s.lvl >= 20 ? .03 : (Z.ECON.jobXp || 0))) }); // a quick job never pays more than half the smallest open long goal
-        { const nj = s.jobs[s.jobs.length - 1]; if (nj.sp) { const hh = s.habs.find(q => q.sp === nj.sp); nj.hid = hh && hh.id; } nj.base = d.stat(s, nj); if (d.pay && nj.sp) nj.coins = Math.max(nj.coins, d.pay(s, nj)); } /* c82 QA #3: base counts the named pair */
+        { const nj = s.jobs[s.jobs.length - 1]; if (nj.sp) { const hh = s.habs.find(q => q.sp === nj.sp); nj.hid = hh && hh.id; } nj.base = d.stat(s, nj); if (d.pay && nj.sp) nj.coins = Math.max(nj.coins, d.pay(s, nj)); if (s.lvl >= 20) { const hh = nj.sp && s.habs.find(q => q.sp === nj.sp), tc = d.k === 'star' && hh ? Z.upgradeCost(hh) : d.k === 'rarebreed' && nj.sp ? Z.breedCost(nj.sp) : d.k === 'fund' ? Z.fundCost('small') : d.k === 'decor' ? 300 : null; if (tc != null) nj.xp = Math.min(nj.xp, Math.max(50, Math.round(tc))); } } /* c116 Econ #1: late job XP never exceeds 1 XP per coin its target costs (a 40-coin bunny pair no longer pays 360k XP) */ /* c82 QA #3: base counts the named pair */
       }
     }
     return fixed.concat(s.jobs.map(jobGoal)).slice(0, 3);

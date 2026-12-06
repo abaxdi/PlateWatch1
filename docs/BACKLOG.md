@@ -2,23 +2,33 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c116 Econ #2) priceMult 2 together with the job XP cap (council: whale 156–168h, final L24): unlocks early-pacing fixes
+- [med/S] (c116 Econ #3) No landDone stop: each extra plot +1% income, priced min(2M, 6% of a day)
+- [high/S] (c116 Loop #1) Endless goal chains after the fixed list (stars +20, funds +5, "Own N rare-colour animals")
+- [high/S] (c116 Loop #2 / c113 / c109) Late cycles fit the 3h rhythm with a payMul
+- [med/S] (c116 Loop #3) Late reward inversion: fund job flat 50k (capC)
+- [med/S] (c116 Art #3 / Style #1 / c109) Sea animals sit higher than the water: the waterline lower on the sprite, fins under the glass
+- [med/S] (c116 FTUE #2) Expand goal on phones hides the zoo while short of coins
+- [med/S] (c116 FTUE #3) The "Reach level N" route opens an unaffordable Add; route to something affordable
+- [med/S] (c116 Advocate #1 / c113) Rare pen panel draws the rare art; the Menu keeps found rares
+- [med/S] (c116 Advocate #2) Late nursery chores: "Breed again" keeps the last pair
+- [med/S] (c116 Advocate #3) Gem rush button styled as secondary everywhere
+- [med/S] (c116 Style #2) A chunkier island edge: deeper cliff, sand at the waterline
+- [med/S] (c116 Style #3) Pools off the animal's home spot
+- [med/S] (c116 Slop #2) The plot countdown is said three ways; the finish is said twice
+- [med/S] (c116 Slop #3) Star save numbers: the goal card and the panel agree
 - [high/S] (c113 FTUE #1 / c109) "Add a 2nd Bunny" first goal: needs a pacing offset (whale 147h when tried); maybe whale lvl +1 together
 - [high/M] (c113 Econ #1 / c109) Lighthouse as the late landmark (chip-in, +5% income each; council page-test: L25 kept, whale 150/156)
 - [med/S] (c113 Econ #2) Top-tier ★10/11/12 at L28/30/32 (council-tested: days 22–28 no-progress 10→5%)
 - [med/S] (c113 Econ #3 / Loop #2) After all rares: rarebreed targets pens with rare < n; "Own N rare-colour animals" goals; panel "✨ 2/4 rare"
-- [high/S] (c113 Loop #1 / c109) Late cycles fit the 3h check-in rhythm with a payMul (coins per day unchanged)
 - [med/S] (c113 Loop #3 / c109) Late job coins scale with a round (capC)
-- [med/S] (c113 Art #1) Contact shadow stays on the ground during hops
-- [med/S] (c113 Art #3) Far-zoom pills cover small animals: offset below the feet
 - [med/S] (c113 FTUE #2) First-breed goal preselects a pair
 - [med/S] (c113 FTUE #3) First 30 s: show the countdown pill on a new pen
 - [med/S] (c113 Advocate #2) Menu keeps the completed album and found rares viewable
 - [med/S] (c113 Advocate #3) Decor caps block planting late: raise the small-decor caps when land is free
-- [med/S] (c113 Slop #3) Goal-done toasts: shorter ("✓ Done · +120")
 - [owner rule] (c111b) No 3D. Art stays 2D, cel-shaded cartoon (Tap Zoo family), drawn in code
 - [med/S] (c109 Econ #1) Star price also capped at 30× the star's own daily gain (council-tested: L25, whale 150/156, peak 1.35M)
 - [high/S] (c109 Econ #2 / c106) Lighthouse as the late landmark: priced 1 round from L24, +5% income each (max 3)
-- [high/S] (c109 Loop #1) Late cycles fit the 3h check-in rhythm (3.5/4h → 3h, 7h → 6h; collectsPerDay by slots)
 - [high/S] (c109 Loop #2 / c106 / c79) Late goal and job coins scale with a round (lateC helper)
 - [med/S] (c109 FTUE #2 / c91) Phone Expand goal: keep the zoo in view, pulse the Expand button
 - [med/S] (c109 FTUE #3) 12px placement hint and lock tag → 13px

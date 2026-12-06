@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 116 — 2026-12-06 — council 6.25; ground shadows; fixes to c113/c116 work; job XP tied to cost
+- Council c116 (8 seats, "no 3D" rule): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c113: 6.25).
+- Art (c113 #1): an animal's contact shadow is drawn live on the ground (no longer baked into the sprite), so it stays put and shrinks while the animal hops.
+- Art #3 (c113): far-zoom pills sit just below the animal's feet, off small animals.
+- Art #1 (c116): adding an animal or a baby joining its family makes the animal hop (stars already did).
+- FTUE #1 (c113 regression): "Add a star to your Bunny habitat" pulses the ★ button again (the add regex had matched it).
+- QA #1 / Art #2: the Black Sheep's wool tufts follow its charcoal wool, with no white blots. QA #3: "Wolves", with irregular plurals checked first.
+- QA #2: tall decor fades only when it really covers a quarter of the animal's screen box (it used to fade in the wrong cases).
+- Slop #1 (c116 WIP regression): goal-done toasts are back to one shape ("✓ <goal>"); the short "Goal done · +N" form dropped rewards.
+- Econ #1: from L20 a job's XP is at most 1 XP per coin its target costs (named star price, breed fee, small project, 300 for decor), so a 40-coin Bunny pair no longer pays the same 360k XP as a whale star. This makes pacing less fragile.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 39→44, fps_z15 38. Jobs 85→81, rares 25→26, no-progress after day 3 2→0%, late_unspent 1.52M→1.03M, whale_h 150, final L25. Slop 7/41/21, toast_avg_chars 27.
+
 ## Cycle 115 — 2026-12-06 — the next plot is an inked, cel-shaded sand bank; rare reveals stay on screen
 - Style #3 (c113/c109/c106): the next-plot sand bank has the island's look: an ink outline, a cel shadow crescent on the lower edge, a highlight on top, the thickness edge, and the foam line just outside the sand.
 - Advocate #1: a rare-colour reveal toast is gold and has its own key, so a common baby claimed right after no longer replaces it.

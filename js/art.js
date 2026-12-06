@@ -177,7 +177,7 @@
     if (a.hump) ell(c, -u * .08, by - u * .4 * ch, u * .42, u * .36, a.b); // camel hump, above the back line
     // body
     ell(c, 0, by, u * .88, u * .45 * ch, a.b);
-    if (a.wool) { const pts = []; for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2, r = 1 + (k % 2 ? .09 : -.02); pts.push(Math.cos(an) * u * .95 * r, by + Math.sin(an) * u * .55 * ch * r); } poly(c, pts, a.woolC || '#fbf8ef'); [[-.4, -.1], [.1, -.2], [.45, 0], [-.1, .12]].forEach(([wx, wy]) => ellNo(c, wx * u, by + wy * u, u * .13, u * .1, '#ffffff')); } // fluffy wool coat
+    if (a.wool) { const pts = []; for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2, r = 1 + (k % 2 ? .09 : -.02); pts.push(Math.cos(an) * u * .95 * r, by + Math.sin(an) * u * .55 * ch * r); } poly(c, pts, a.woolC || '#fbf8ef'); [[-.4, -.1], [.1, -.2], [.45, 0], [-.1, .12]].forEach(([wx, wy]) => ellNo(c, wx * u, by + wy * u, u * .13, u * .1, A.shade(a.woolC || '#fbf8ef', .12))); } // fluffy wool coat; c116 QA #1: tufts follow the wool colour (no white blots on the Black Sheep)
     ellNo(c, u * .05, by + u * .2 * ch, u * .6, u * .2 * ch, a.l);
     if (a.panda) { c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip(); c.fillStyle = a.a; c.beginPath(); c.ellipse(u * .32, by - u * .05, u * .26, u * .62, -.35, 0, 7); c.fill(); c.restore(); } /* c83 Style #1: a soft shoulder band that follows the body, not a screen-aligned bar */
     if (a.stripes) {
