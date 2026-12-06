@@ -391,7 +391,7 @@
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); c.fillText(bld ? time(Z.landLeft()) : fmt(info.cost) + ' coins', sx, sy - 16);
+      c.fillText(bld ? (Z.landLeft() > 0 ? 'Building…' : 'Ready!') : 'Expand', sx, sy - 35); if (bld) c.fillText(time(Z.landLeft()), sx, sy - 16); else { const tx = fmt(info.cost), tw = c.measureText(tx).width; c.fillText(tx, sx + 9, sy - 16); c.fillStyle = '#ffd23f'; c.strokeStyle = '#a8740f'; c.lineWidth = 1.5; c.beginPath(); c.arc(sx + 9 - tw / 2 - 11, sy - 16, 7, 0, 7); c.fill(); c.stroke(); } /* c106 Slop #2: a coin, like the shop, not the word */
       if (bld) { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
         for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = q.x + dx * T, by = sy + dy * T; /* c97 QA #1: props stay on the plot */ c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
           if (!k) Z.art.isoBox(c, bx, by, 14, 16, '#d9a36a', '#b7804a', '#9a6838'); /* c95 Style #2: an iso crate */

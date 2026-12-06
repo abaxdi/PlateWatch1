@@ -184,7 +184,7 @@
   Z.upgradeHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if ((h.stars || 0) >= Z.maxStars(h)) return no('This habitat has all its stars');
-    const full = Z.upgradeCost(h), over = Math.max(0, (h.starPaid || 0) - full), c = Math.max(0, full - (h.starPaid || 0)), e = pay(c); if (e) return no(e); /* c99 Loop #1: coins already put in count */ if (over) { Z.S.coins += over; h.paid = Math.max(0, (h.paid || 0) - over); } /* c100 QA #1: a later discount refunds what was put in above the price */
+    const full = Z.upgradeCost(h), over = Math.max(0, (h.starPaid || 0) - full), c = Math.max(0, full - (h.starPaid || 0)), e = pay(c); if (e) return no(e); /* c99 Loop #1: coins already put in count */ if (over) { Z.S.coins += over; h.paid = Math.max(0, (h.paid || 0) - over); Z.S.stats.spent = Math.max(0, (Z.S.stats.spent || 0) - over); Z.S.xp = Math.max(0, Z.S.xp - Math.floor(over * Z.ECON.xpPerCoinSpent)); } /* c106 QA #3 (c103): the refund takes back its XP and spend */ /* c100 QA #1: a later discount refunds what was put in above the price */
     if (Z.spotStar() && Z.spotlight() === h.sp) Z.S.stats.spotStarDay = Z.day();
     h.stars = (h.stars || 0) + 1; h.paid = (h.paid || 0) + c; h.starPaid = 0; Z.S.stats.stars = (Z.S.stats.stars || 0) + 1;
     Z.addXp(Math.ceil(c * Z.ECON.xpPerCoinSpent));
