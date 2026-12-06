@@ -4,13 +4,12 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
+- [med/S] (c140 Advocate #2b) Drop baby half pay (check final_level / whale_h)
 - [high/M] (c140 Loop #1) Four late animals (L26 Sea Lion, L28 Beluga, L30 Bison, L32 Red Panda) on the Okapi template; g30/g44 keep today's sets, new complete-album/every-rare goals at L32
 - [high/M] (c140 Econ #1) Reserve stars from wild projects after fund 48 (+★1 cap per 16 funds) and xpNeed ×(1 + .25(L−24)) from L25, together (REVERT if any 14-day target moves)
 - [high/M] (c140 Advocate #1) Star tiers add props to the pen (★4 third prop, ★7 trough + flowers, cap pennant)
-- [high/S] (c140 Advocate #2) Baby hops from the Nursery to its pen on Welcome; drop baby half pay
 - [med/S] (c140 Advocate #3 / c128) Missing rares of fast breeders: lower pity (found rares are now easier than missing ones)
 - [med/S] (c140 Style #2) Nursery baby drawn under the yard's front fence; sea babies in a small tub
-- [med/S] (c140 Style #3) Common Dolphin too close to its water colour
 - [med/S] (c140 FTUE #1 rest) "Reach level" route does not spend coins a visible Build/Expand goal needs ("Saving for Penguin · 491/720")
 - [med/S] (c140 FTUE #2) Tree placement keeps offering "Another" after the tree goal is done
 - [med/S] (c140 Slop #2) Shorter goal texts ("Grow Orangutans to 2/4", "Seal tank ★7", "Breed Blue Whales · ✨ 1/4") with matching tap routes

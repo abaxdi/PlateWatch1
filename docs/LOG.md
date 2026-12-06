@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 141 — 2026-12-06 — you see the baby go home; the dolphin is not the water
+- Advocate #2 (c140, part a): on "Welcome" or "Welcome · again" a placed baby (rare or not) hops in three arcs from the Nursery to its pen (~0.9 s, baked sprite at half size); its pen then does its hop. The Nursery sheet steps aside after the claim so the hop is seen. Baby half pay (part b) not changed: it would move final_level.
+- Style #3 (c140): the common Dolphin is blue-grey (#8a9bb0) with a pale belly instead of the tank's own blue.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.18M. fps 55 → 56, fps_z1 36 → 40, fps_z15 31 → 32. Slop 7/41/20, toasts/session 2.9.
+- Seat scores: no council this cycle (next c143; last average 6.25).
+
 ## Cycle 140 — 2026-12-06 — council 6.25; biome fences; four regressions fixed; fewer toasts; fair late pay
 - Council c140 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c137: 6.25).
 - Before the council: guests leave a newly built pen, fade in/out and stand still while waiting (c137 Art #3); fence material by ground: white picket on grass/pond, logs on savanna/sand, bamboo on jungle, birch on snow (c137 Style #2; A/B no fps change).

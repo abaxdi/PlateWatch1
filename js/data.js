@@ -94,7 +94,7 @@ window.Z = window.Z || {};
     { id: 'turtle', name: 'Sea Turtle', zone: 'ocean', lvl: 12, cost: 11000, w: 3, h: 3, cap: 1, herd: 3, cyc: 5400, inc: 560, xp: 16, ground: 'water',
       art: { t: 'turtle', b: '#6aa84f', l: '#a8d08d', a: '#7b5a2b', s: 0.95 } },
     { id: 'dolphin', name: 'Dolphin', zone: 'ocean', lvl: 14, cost: 18000, w: 4, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 820, xp: 20, ground: 'water',
-      art: { t: 'cetacean', b: '#5fb8e8', l: '#e3f4fc', a: '#3f93c4', beak: 1, s: 1.0 } },
+      art: { t: 'cetacean', b: '#8a9bb0', l: '#eef2f6', a: '#5d6e83', beak: 1, s: 1.0 /* c141 (c140 Style #3): dolphin grey, not the tank's own blue */ } },
     { id: 'shark', name: 'Shark', zone: 'ocean', lvl: 16, cost: 30000, w: 4, h: 3, cap: 1, herd: 2, cyc: 10800, inc: 1200, xp: 26, ground: 'deep',
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .62 /* c131 Art #3: belly under the water tint like the other sea animals (was .8) */} },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 14400, payMul: .6 /* c140 Econ #2: was .5; a newer animal no longer earns less than an older one */, inc: 1800, xp: 32, ground: 'deep',

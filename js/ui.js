@@ -167,8 +167,9 @@
     if (d.pick) { breedPick(d.pick); return; }
     if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else bsel = []; return sheetRefresh && sheetRefresh(); }
     if (d.rushBreed) { const r = Z.rushBreed(+d.rushBreed); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
-    if (d.claim) { const r = Z.claimBaby(+d.claim); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
-    if (d.again) { const n = Z.S.builds.find(q => q.id === +d.again), j = n && n.job && { a: n.job.a, b: n.job.b }, r = Z.claimBaby(+d.again); if (!r.ok) { toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); } if (j) { const r2 = Z.startBreed(+d.again, j.a, j.b); if (!r2.ok) toast(r2.err, 'bad'); } return sheetRefresh && sheetRefresh(); } // c134: claim + the same pair again
+    if (d.claim || d.again) { const n0 = Z.S.builds.find(q => q.id === +(d.claim || d.again)); R.claimFrom = n0 ? { x: (n0.x + 1) * T, y: (n0.y + 1) * T, sp: n0.job && n0.job.r, t: performance.now() } : null; } /* c141: where the baby hops from */
+    if (d.claim) { const r = Z.claimBaby(+d.claim); if (!r.ok) toast(r.err, 'bad'); if (r.ok && R.hops && R.hops.some(h => performance.now() - h.t0 < 100)) return close(); /* c141: the sheet steps aside so the baby's hop to its pen is seen */ return sheetRefresh && sheetRefresh(); }
+    if (d.again) { const n = Z.S.builds.find(q => q.id === +d.again), j = n && n.job && { a: n.job.a, b: n.job.b }, r = Z.claimBaby(+d.again); if (!r.ok) { toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); } if (j) { const r2 = Z.startBreed(+d.again, j.a, j.b); if (!r2.ok) toast(r2.err, 'bad'); } if (R.hops && R.hops.some(h => performance.now() - h.t0 < 100)) return close(); return sheetRefresh && sheetRefresh(); } // c134: claim + the same pair again
     if (d.reset) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again: erase everything'; return; } Z.reset(); R.visitors = []; close(); toast('New zoo started', 'good'); return; }
     if (d.goShop) { return shop(d.goShop); }
   });
@@ -365,6 +366,7 @@
     if (t === 'ui:hint') toast(d, 'good');
     /* c137 Slop #2: no toast for a common baby sent to a partner zoo (the coin pill rises) */
     if (t === 'released' && d.bred && d.rare) { toast('✨ ' + Z.RARE[d.sp].name + ' · +' + fmt(d.coins) + ' to a partner zoo', 'gold', 'rare'); Z.sfx.level(); } /* c140 QA #2: a rare one still has its moment */
+    if (t === 'baby') { if (d.placed && d.hab && Z.SP[d.hab.sp] && R.claimFrom && performance.now() - R.claimFrom.t < 1000) { const f = R.claimFrom, p = Z.SP[d.hab.sp]; (R.hops || (R.hops = [])).push({ fx: f.x, fy: f.y, tx: (d.hab.x + p.w / 2) * T, ty: (d.hab.y + p.h / 2) * T, art: d.rare ? Z.rareArt(d.sp) : Z.SP[d.sp].art, hid: d.hab.id, t0: performance.now() }); R.claimFrom = null; } /* c141 (c140 Advocate #2): the baby hops from the Nursery to its pen */ }
     if (t === 'baby' && d.rare) toast('✨ ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'gold', 'rare'); /* c115 Advocate #1: a rare reveal has its own key and gold style, so the next baby can't wipe it */
     else if (t === 'baby') { if (d.placed && d.hab && Z.SP[d.hab.sp]) { const p = Z.SP[d.hab.sp]; R.float((d.hab.x + p.w / 2) * T, d.hab.y * T, '×' + d.hab.n, '#ffffff', null, 0, true); } else toast('Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby'); } /* c140 Slop #1: a baby that joined its pen floats ×N over it; only 'is in the Shop' (you must act) is a toast */
     if (t === 'reset') { $('#goals').dataset.k = ''; }

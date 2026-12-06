@@ -539,6 +539,8 @@
     signOvl.forEach(f => f()); // c125: a pinned sign is above pens and bubbles
     // floating text and sparks (iso px)
     const now = performance.now();
+    if (R.hops && R.hops.length) { R.hops = R.hops.filter(h => { const k = (now - h.t0) / 900; if (k >= 1) { R.bump[h.hid] = now; return false; } /* c141: the baby lands and the pen hops */
+        const a = P(h.fx, h.fy), b = P(h.tx, h.ty), x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - Math.abs(Math.sin(k * Math.PI * 3)) * T * .55; Z.art.animalCached(c, h.art, x, y, T * .62 * ANI * .55 * (h.art.s || 1), b.x >= a.x ? 1 : -1, R.cam.z * dpr, 0, 0, 0); return true; }); }
     R.pops = R.pops.filter(p => now - p.t0 < 300);
     const kb = R.bubK(); // c137 (c134 Art #2): sparks and floats keep their screen size when zoomed out, like the bubbles they pay off
     for (const p of R.pops) { if (now < p.t0) continue; const k = (now - p.t0) / 300; /* c77: delayed pops wait */ c.globalAlpha = 1 - k;
