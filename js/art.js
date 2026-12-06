@@ -156,7 +156,7 @@
     const step = mv ? Math.sin(t * 10) : 0, bob = mv ? Math.abs(Math.sin(t * 10)) * u * .05 : Math.sin(t * 2) * u * .015;
     const ch = a.chunky ? 1.18 : 1, dk = A.shade(a.b, -.18);
     shadow(c, u * .95, u * .22);
-    const legH = u * (a.neck ? .75 : a.bear ? .38 : .5), legW = u * (a.bear ? .3 : a.chunky ? .24 : .16), by = -legH - u * .28 * ch;
+    const legH = u * (a.neck ? .75 : a.bear ? .38 : a.muzzle ? .32 : .5), legW = u * (a.bear ? .3 : a.muzzle ? .28 : a.chunky ? .24 : .16) /* c136 (c134 Art #3): the hippo's legs are short stumps */, by = -legH - u * .28 * ch;
     const legC = a.panda ? a.a : a.wool ? a.a : null;
     [[-.55, 1, dk], [.4, -1, dk], [-.35, -1, a.b], [.6, 1, a.b]].forEach(([lx, ph, col], li) => {
       const sw = step * ph * u * .08, fy = li < 2 ? u * .09 : 0; // c135 (c134 Style #1): the far pair stands a little higher, so the four feet make an iso parallelogram on the ground
@@ -226,7 +226,7 @@
         c.lineCap = 'round'; for (const [w, col] of [[hr * .13 + L * 2, OUT], [hr * .13, '#d9c49a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (const [[x1, y1], [x2, y2]] of pts) { c.moveTo(x1, y1); c.lineTo(x2, y2); } c.stroke(); } };
       ant(hx - hr * .25, hy - hr * .75, -1); ant(hx + hr * .18, hy - hr * .82, 1); } /* c131 (c128 Art #1): Y-shaped antlers with a side tine */
     if (a.horn === 'nose') { ell(c, hx + hr * .75, hy + hr * .2, hr * .7, hr * .42, a.b); poly(c, [hx + hr * .9, hy - hr * .05, hx + hr * 1.35, hy - hr * .02, hx + hr * 1.3, hy - hr * 1.35], '#ece3cf'); poly(c, [hx + hr * .45, hy - hr * .3, hx + hr * .78, hy - hr * .3, hx + hr * .62, hy - hr * .85], '#ece3cf'); } /* c65: long snout and a big front horn */ // rhino: horns on the nose
-    if (a.muzzle) { ell(c, hx + hr * .7, hy + hr * .3, hr * 1.05, hr * .72, a.l); ellNo(c, hx + hr * .85, hy - hr * .12, hr * .12, hr * .08, '#3a2a30'); ellNo(c, hx + hr * 1.3, hy - hr * .08, hr * .12, hr * .08, '#3a2a30'); c.strokeStyle = A.shade(a.l, -.3); c.lineWidth = L; c.beginPath(); c.arc(hx + hr * .9, hy + hr * .45, hr * .45, .3, 1.4); c.stroke(); } /* c65: big hippo muzzle, nostrils on top, a smile line */ // hippo: wide muzzle with nostrils on top
+    if (a.muzzle) { ell(c, hx + hr * .9, hy + hr * .28, hr * 1.3, hr * .62, a.b); { c.save(); c.beginPath(); c.ellipse(hx + hr * .9, hy + hr * .28, hr * 1.3, hr * .62, 0, 0, 7); c.clip(); ellNo(c, hx + hr * .9, hy + hr * .78, hr * 1.25, hr * .32, a.l); c.restore(); } /* c136 (c134 Art #3): a wide flat muzzle in the coat colour, pale only on the lower jaw (the pale disc read as a pig snout) */ for (const nx of [.95, 1.45]) { ell(c, hx + hr * nx, hy - hr * .22, hr * .16, hr * .12, a.b); ellNo(c, hx + hr * nx, hy - hr * .2, hr * .08, hr * .05, '#3a2a30'); } /* nostril bumps on top */ c.strokeStyle = A.shade(a.l, -.3); c.lineWidth = L; c.beginPath(); c.arc(hx + hr * .9, hy + hr * .45, hr * .45, .3, 1.4); c.stroke(); } /* c65: big hippo muzzle, nostrils on top, a smile line */ // hippo: wide muzzle with nostrils on top
     if (a.stripes && !a.mane) { c.strokeStyle = a.stripes; c.lineWidth = u * .05; for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + k * hr * .3, hy - hr * .95); c.lineTo(hx + k * hr * .3 + hr * .1, hy - hr * .55); c.stroke(); } }
     if (a.ears === 'fan') ear(hx - hr * .3, hy - hr * .1);
     if (a.panda) { ellNo(c, hx + hr * .45, hy - hr * .1, hr * .26, hr * .2, a.a, -.5); }

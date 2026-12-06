@@ -5,13 +5,11 @@ Format: [impact/effort] item — source/evidence
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
 - [high/S] (c134 Econ #1) From L25 star/put-in/project XP × min(1, R25 / zooIncome) (REVERT if any 14-day target moves or day-21 level median < 28)
-- [high/S] (c134 Advocate #2 / c94 / c76) Star tier on the pen: fence post caps bronze ★3+, silver ★6+, gold at the cap; spark ring on tier change
 - [high/M] (c134 Advocate #3) Collection sets by region in the Menu; finishing a set's rares gives a landmark
 - [med/S] (c134 Econ #3 / c131 Econ #2) Wild project pieces cap 12 → 24
 - [med/S] (c134 Style #2) R.seaClip: foam and the sand-bank halo stay off owned land and the cliff
 - [med/S] (c134 Style #3) Unused lawn: fewer, clustered fillers instead of an even polka-dot of bushes and logs
 - [med/S] (c134 Art #2) Floats, pops and hearts scale with R.bubK at far zoom
-- [med/S] (c134 Art #3) Hippo: stubby legs, coat-colour flat muzzle with nostril bumps, eyes on top of the skull
 - [med/S] (c134 Slop #1 rest) Say the partner-zoo payout before the tap ("Family full · partner zoo pays N", "Breed again" / "Send"); drop the partner-zoo toast; bot calls Z.growUp
 - [med/S] (c134 Slop #2 rest) Rarebreed job text "Breed your Sheep" (and its tap route)
 - [med/S] (c134 Slop #3) Shop opens on a tab with something to buy; drop the "N built / in your album" card

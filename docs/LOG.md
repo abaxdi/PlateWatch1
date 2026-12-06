@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 136 — 2026-12-06 — star tier on the fence; the hippo reads as a hippo
+- Advocate #2 (c134 / c94 / c76): a pen's fence post caps show its star tier: bronze from ★3, silver from ★6, gold at the cap (same test as the gold pill). The tier is in the fence bake key, so a star buy re-bakes it.
+- Art #3 (c134): the hippo has short stump legs (legH .32u, legW .28u) and a wide flat muzzle in the coat colour with a pale lower jaw only and nostril bumps on top (the pale disc read as a pig snout); the Pink Hippo rare is a deeper rose.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 168, no_star_no_buy 3%. fps 57 → 55, fps_z1 42 → 44, fps_z15 32 → 31. Slop 7/41/20, toasts/session 5.2.
+- Seat scores: no council this cycle (next c137; last average 6.25).
+
 ## Cycle 135 — 2026-12-06 — animals stand on the ground; the tapped pen stays above its panel
 - Style #1 (c134 / c109 / c106): the far pair of a quadruped's legs ends .09u higher, so the four feet form an iso parallelogram instead of one flat line; the baked ground shadow is iso-round (.9 rx × .4 rx, was .19 as tall as wide) and centred a little above the front feet, so both rows of feet stand on it.
 - FTUE #1 (c134): when a habitat panel opens over the pen you tapped (or a goal opened it), the camera moves the pen up between the goal cards and the panel top. Checked at 390×844: pen centre y 617 under a panel top at 607 → 370.
