@@ -213,7 +213,7 @@
       body = `<div class="pair"><div class="slot"><canvas data-pv="sp:${n.job.a}"></canvas></div>+<div class="slot"><canvas data-pv="sp:${n.job.b}"></canvas></div>→<div class="slot"><canvas data-pv="sp:${r.id}"></canvas></div></div>
         <p ${left > 0 ? `data-left-n="${n.id}"` : ''}>${left > 0 ? 'Baby ' + esc(r.name) + ' arrives in <b>' + time(left) + '</b>' : 'Your baby ' + esc(r.name) + ' is here!'}</p>
         <div class="meter"><i data-meter-n="${n.id}" style="width:${(1 - left / n.job.dur) * 100}%"></i></div>
-        <div class="row">${left > 0 ? (Z.S.gems < Z.rushCost(left) ? '' /* c103 Advocate #3: no gem button you can't use */ : `<button class="act" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>`) : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
+        <div class="row">${left > 0 ? (Z.S.gems < Z.rushCost(left) ? '' /* c103 Advocate #3: no gem button you can't use */ : `<button class="ghost" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>`) : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
@@ -242,7 +242,7 @@
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
     if (s.land) return open(`<h2>Builders at work</h2><p>Ready in <b data-left-land="1">${time(left)}</b></p>
       <div class="meter"><i data-meter-land="1" style="width:${Math.max(0, Math.min(1, 1 - left / s.land.dur)) * 100}%"></i></div>
-      ${s.gems >= Z.rushCost(left) ? `<div class="row"><button class="act" data-rush-land="1">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) === 1 ? '' : 's'}</button></div>` : ''}`, chunkPanel);
+      ${s.gems >= Z.rushCost(left) ? `<div class="row"><button class="ghost" data-rush-land="1">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) === 1 ? '' : 's'}</button></div>` : ''}`, chunkPanel);
     if (!nk) return open('<h2>Your island is complete</h2><p>Every plot is yours.</p>');
     open(`<h2>Expand your island</h2><p><b>${dur(info.time)}</b> · +${fmt(Math.ceil(info.cost * Z.ECON.xpPerCoinSpent))} XP</p>
       <div class="row"><button class="act" data-chunk="${nk}" ${info.cost > s.coins ? 'disabled' : ''}>${info.cost > s.coins ? 'Need ' + coinIc + fmt(info.cost - s.coins) + ' more' : 'Expand · ' + coinIc + fmt(info.cost)}</button>${info.cost > s.coins ? (() => { const pay = h => Math.round(Z.SP[h.sp].inc * Z.effN(h) * Z.incomeMult(s) * Z.starMult(h)), rd = s.habs.filter(Z.habReady); return rd.length ? `<button class="go" data-collect-all="1">Collect all · +${fmt(rd.reduce((t, h) => t + pay(h), 0))}</button>` : `<small class="hint">Your animals earn ~${fmt(s.habs.reduce((t, h) => t + pay(h) / Z.SP[h.sp].cyc * 60, 0))} a minute</small>`; })() : ''}</div>`, chunkPanel); /* c47 FTUE #1: say where the coins come from */

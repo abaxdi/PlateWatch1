@@ -394,7 +394,7 @@
     upright();
     R.signAt = null;
     for (const [cx, cy] of Z.S.habs.length ? signs : []) { // no expansion signs before the first habitat
-      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70), R.cam.x + W / R.cam.z - 70) /* c95 FTUE #3: the sign stays fully on screen */, sy = q.y, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy };
+      const info = Z.chunkInfo(), q = P((cx + .5) * n * T, (cy + .5) * n * T), sx = Math.min(Math.max(q.x, R.cam.x + 70), R.cam.x + W / R.cam.z - 70) /* c95 FTUE #3: the sign stays fully on screen */, sy = Math.max(R.cam.y + 64 / R.cam.z + 50, Math.min(q.y, R.cam.y + (H - 104) / R.cam.z - 36)) /* c119: above the bottom buttons, below the HUD */, can = true, bld = !!Z.S.land; R.signAt = { x: sx, y: sy, k: cx + ',' + cy };
       c.fillStyle = '#8b5a2b'; c.fillRect(sx - 4, sy - 6, 8, 40);
       c.fillStyle = can ? '#fff4d6' : '#d9d2c3'; c.beginPath(); c.roundRect(sx - 62, sy - 50, 124, 52, 10); c.fill(); c.strokeStyle = '#8b5a2b'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#5a3a1a'; c.font = 'bold 15px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -403,7 +403,7 @@
         c.strokeStyle = '#e8d8b0'; c.lineWidth = 2.5; c.beginPath(); for (let k = 0; k < 8; k++) { const a = ps[k], b = ps[k + 1]; c.moveTo(a.x, a.y - 14); c.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 - 8, b.x, b.y - 14); } c.stroke();
         for (let k = 0; k < 8; k++) { const a = ps[k]; c.fillStyle = '#b07a42'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.8; c.beginPath(); c.roundRect(a.x - 3, a.y - 20, 6, 22, 2); c.fill(); c.stroke(); }
         { const f = Math.max(0, Math.min(1, 1 - Z.landLeft() / Z.S.land.dur)); c.fillStyle = '#e8dcc0'; c.fillRect(sx - 50, sy - 4, 100, 7); c.fillStyle = '#4caf50'; c.fillRect(sx - 50, sy - 4, 100 * f, 7); // progress bar
-        for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = q.x + dx * T, by = sy + dy * T; /* c97 QA #1: props stay on the plot */ c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
+        for (const [dx, dy, k] of [[-1.6, .9, 0], [1.7, .6, 1]]) { const bx = q.x + dx * T, by = q.y + dy * T; /* c97 QA #1 / c119: props stay on the plot */ c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; /* c57 Style #2: inked builders' props (crate, plank stack), no traffic signs */
           if (!k) Z.art.isoBox(c, bx, by, 14, 16, '#d9a36a', '#b7804a', '#9a6838'); /* c95 Style #2: an iso crate */
           else for (let p = 0; p < 3; p++) { const y = by - p * 6, ox = (p % 2 ? 4 : -2), L2 = 20, Wd = 14; /* iso planks along the grid */ const P0 = [bx + ox - L2, y - L2 * .5 + Wd * .5], P1 = [bx + ox + L2, y + L2 * .5 + Wd * .5]; c.fillStyle = p % 2 ? '#c99358' : '#b07a42'; c.beginPath(); c.moveTo(P0[0] + Wd * .8, P0[1] - Wd * .4); c.lineTo(P1[0] + Wd * .8, P1[1] - Wd * .4); c.lineTo(P1[0], P1[1]); c.lineTo(P0[0], P0[1]); c.closePath(); /* width along the other iso axis */ c.fill(); c.stroke(); c.fillStyle = '#8a5a30'; c.beginPath(); c.moveTo(P0[0], P0[1]); c.lineTo(P1[0], P1[1]); c.lineTo(P1[0], P1[1] + 5); c.lineTo(P0[0], P0[1] + 5); c.closePath(); c.fill(); c.stroke(); } } } }
     }
