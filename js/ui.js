@@ -333,9 +333,13 @@
       coin() { const n = performance.now(); burst = n - last < 400 ? Math.min(burst + 1, 8) : 0; last = n; const k = Math.pow(2, burst / 12); tone(880 * k, 1320 * k, .08, 'square', .04, burst * .05); } /* c61 QA #3: a rising run, not a chord */,
       build() { tone(140, 70, .18, 'triangle', .25); }, pop() { tone(520, 1040, .09, 'sine', .16); },
       level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .16, 'triangle', .14, i * .09)); } }; })();
-  Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor' || t === 'upgraded') Z.sfx.build(); /* c106 Art #2: a star buy has a sound */ else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
+  Z.on((t, d) => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor' || t === 'upgraded') Z.sfx.build(); /* c106 Art #2: a star buy has a sound */ else if (t === 'baby' && d && d.rare) Z.sfx.level(); /* c134 Art #1: a rare colour sounds like a win */ else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
   Z.on(t => { if (t === 'ui:placedone' && R.placing) cancelPlace(); });
-  Z.on((t, d) => { const h = d && (d.hab || (d.h && d.h.id != null ? d.h : null)); if ((t === 'upgraded' || t === 'added' || t === 'baby') && h && h.id != null) R.bump[h.id] = performance.now(); }); /* c106 Art #2 / c116 Art #1: a star, an added animal or a baby joining makes the animal hop */
+  Z.on((t, d) => { const h = d && (d.hab || (d.h && d.h.id != null ? d.h : null)); if ((t === 'upgraded' || t === 'added' || t === 'baby') && h && h.id != null) R.bump[h.id] = performance.now(); });
+  Z.on((t, d) => { if (t !== 'baby' || !d || !d.rare || !d.hab || d.hab.id == null) return; const h = d.hab, p = Z.SP[h.sp]; if (!p) return; /* c134 (c134 Art #1): a rare colour gets a moment on the map: two gold spark rings and a big name float */
+    const now = performance.now(), cq = R.iso((h.x + p.w / 2) * T, (h.y + p.h / 2) * T), rx = (p.w + p.h) * T * .3, ry = (p.w + p.h) * T * .15;
+    for (const [w, k0] of [[1, 0], [1.3, 150]]) for (let k = 0; k < 12; k++) R.pops.push({ x: cq.x + Math.cos(k / 12 * Math.PI * 2) * rx * w, y: cq.y + Math.sin(k / 12 * Math.PI * 2) * ry * w, t0: now + k0 + k * 25 });
+    R.float((h.x + p.w / 2) * T, (h.y + p.h / 2) * T, '✨ ' + Z.RARE[h.sp].name, '#ffd23f', null, 0, true); }); /* c106 Art #2 / c116 Art #1: a star, an added animal or a baby joining makes the animal hop */
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
     if (t === 'ui:build') { bsel = []; nursery(d); }

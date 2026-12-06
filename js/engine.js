@@ -177,7 +177,7 @@
   /* ---------- habitat stars (late-game coin sink) ---------- */
   Z.MAX_STARS = 5;
   // star cap by tier: starter animals can't be the best star farm (5★ duck cost 8k vs 480k for a whale's first star)
-  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) + (Z.S.lvl >= 31) : 0); /* c128 Econ #3: ★10 at L31 (was 32) */ /* c51: ★8 at L25, ★9 at L27; c103: ★10 at L32 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 + (Z.S ? (Z.S.lvl >= 24) + (Z.S.lvl >= 28) : 0) : /* c109: early ★4 at L28 */ L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) + (Z.S ? (Z.S.lvl >= 23) + (Z.S.lvl >= 29) + (Z.S.lvl >= 30) : 0) /* c128 Econ #3: mid ★8 at L30 (was 34) */ : top; }; /* c103 Loop #1: first mid step at L23 */ /* c73 Econ #2: mid-tier stars at L26/L29 */ /* c64 Econ #1: early animals get stars again at L28/L30 */ // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
+  Z.maxStars = h => { const L = Z.SP[h.sp].lvl; const top = Z.MAX_STARS + (Z.ECON.starLate && Z.S ? (Z.S.lvl >= 19) + (Z.S.lvl >= 21) + (Z.S.lvl >= 25) + (Z.S.lvl >= 27) + (Z.S.lvl >= 31) + (Z.S.lvl >= 35) : 0); /* c128 Econ #3: ★10 at L31 (was 32); c134: ★11 at L35 */ /* c51: ★8 at L25, ★9 at L27; c103: ★10 at L32 */ return !Z.ECON.starTiers ? top : L <= 3 ? 2 + (Z.S ? (Z.S.lvl >= 24) + (Z.S.lvl >= 28) + (Z.S.lvl >= 33) : 0) : /* c109: early ★4 at L28 */ L <= 9 ? (Z.ECON.starTiers === 1 ? 4 : Z.MAX_STARS) + (Z.S ? (Z.S.lvl >= 23) + (Z.S.lvl >= 29) + (Z.S.lvl >= 30) + (Z.S.lvl >= 34) : 0) /* c128 Econ #3: mid ★8 at L30 (was 34); c134: ★9 at L34 */ : top; }; /* c103 Loop #1: first mid step at L23 */ /* c73 Econ #2: mid-tier stars at L26/L29 */ /* c64 Econ #1: early animals get stars again at L28/L30 */ // late ★6/★7 only for lvl ≥ 10 animals (c14 Econ: XP went to starring obsolete pens) // top-tier animals get ★6 at L19, ★7 at L21
   Z.starMult = h => 1 + (h.stars || 0) * 0.25;
   Z.BUY_MAX = 2; Z.habCap = h => 4; // owner c37 (genre classic): one habitat per species holding up to 4 — buy 2, breed the 3rd and 4th
   Z.habCap1 = h => 1; // one animal per habitat (owner, c25): babies and extra animals get their own habitat
@@ -246,7 +246,7 @@
   /* ---------- expansion ---------- */
   const adj = (s, k) => { const [cx, cy] = k.split(',').map(Number); return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => s.chunks.includes((cx + a) + ',' + (cy + b))); };
   Z.landDone = (s = Z.S) => { if (s.stats.landDone) return true; const d = s.lvl >= 24 && Z.SPECIES.every(p => p.hybrid || p.lvl > s.lvl || Z.count(s, p.id)) && !!Z.findSpot(4, 4, 'land'); if (d) s.stats.landDone = 1; return d; }; /* c76 QA #1: once done it stays done (decor filling the last 4×4 brought the plots back) */ // c74 Econ #1: every species owned and room to spare: no more plots to buy
-  Z.nextChunk = () => { const s = Z.S; if (Z.landDone(s) && !s.land) return null; return Z.LAND_ORDER.find(k => !s.chunks.includes(k) && adj(s, k)) || null; }; // the island's next plot
+  Z.nextChunk = () => { const s = Z.S; /* c134 Econ #2: the next plot stays on offer after landDone (late price path, no income bonus) */ return Z.LAND_ORDER.find(k => !s.chunks.includes(k) && adj(s, k)) || null; }; // the island's next plot
   Z.landLeft = () => Z.S.land ? Math.max(0, Z.S.land.end - Z.now()) : 0;
   Z.chunkBuyable = key => !Z.S.land && key === Z.nextChunk();
   Z.buyChunk = key => { // start building the next plot (key optional: it is always the next one)
@@ -270,7 +270,7 @@
     return hy ? hy.r : null;
   };
   Z.breedCost = r => Math.round(Z.SP[r].cost * (Z.SP[r].herd || 1) * 0.25);
-  Z.breedTime = r => Math.round(Math.max(120, (Z.SP[r].cyc0 || Z.SP[r].cyc) * 0.6) * (Z.SP[r].hybrid ? 2 : 1));
+  Z.breedTime = r => Math.round((Z.SP[r].hybrid ? 1 : 0) ? Math.max(120, (Z.SP[r].cyc0 || Z.SP[r].cyc) * 0.6) * 2 : Math.min(10200, Math.max(120, (Z.SP[r].cyc0 || Z.SP[r].cyc) * 0.6))); /* c134 Loop #2: a non-hybrid breed never spans two 3h check-ins (cap 2h50m) */
   Z.canBreed = (a, b) => {
     if (!a || !b) return 'Pick two parents';
     const r = Z.breedResult(a, b); if (!r) return 'These two cannot have a baby together';
