@@ -306,4 +306,6 @@ window.Z = window.Z || {};
     { id: 'g56', lvl: 27, after: 'g55', text: 'Give a habitat 9 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 9), r: { coins: 400000, gems: 24 } },
     { id: 'g57', lvl: 31, after: 'g56', text: 'Give a habitat 10 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 10), r: { coins: 500000, gems: 30 } } /* c134 Loop #1: ★10 opens at L31 */,
   ];
+  /* c134 QA #2: any goal without a level waits for the highest unlock level of the animals its text names (a crossbreed counts as its parents), so no goal shows before its animal */
+  for (const g of Z.GOALS) if (!g.lvl) { const t = g.text.toLowerCase(), named = Z.SPECIES.filter(p => t.includes(p.name.toLowerCase())); let L = 0; for (const p of named) { const hy = p.hybrid && Z.HYBRIDS.find(x => x.r === p.id); L = Math.max(L, p.lvl || 0, ...(hy ? [Z.SP[hy.a].lvl, Z.SP[hy.b].lvl] : [])); } if (L > 1) g.lvl = L; }
 })(window.Z);
