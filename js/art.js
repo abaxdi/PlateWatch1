@@ -3,6 +3,7 @@
   const A = Z.art = {};
   const OUT = 'rgba(38,26,20,.72)';
   let L = 1; // current outline width
+  let DIR = 1; // facing while drawing an animal (the canvas is mirrored for left-facing ones)
 
   // volume shading: every outlined shape gets a soft top-left light and a darker underside (chunky, toy-like look)
   const HEX = /^#[0-9a-f]{6}$/i;
@@ -10,15 +11,17 @@
     if (!A.volume || typeof fill !== 'string' || !HEX.test(fill)) return fill;
     let g; const n = parseInt(fill.slice(1), 16), luma = (.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) / 255;
     if (luma < .3) { g = rad ? c.createRadialGradient(x0, y0, 0, x0, y0, rad) : c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, A.shade(fill, .45)); g.addColorStop(rad ? .55 : .5, fill); g.addColorStop(1, A.shade(fill, -.08)); return g; } // dark coats keep their form (gorilla, chimp, panda)
-    if (rad) { g = c.createRadialGradient(x0, y0, 0, x0, y0, rad); g.addColorStop(0, A.shade(fill, .3)); g.addColorStop(.55, fill); g.addColorStop(1, A.shade(fill, -.28)); }
-    else { g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, A.shade(fill, .22)); g.addColorStop(.5, fill); g.addColorStop(1, A.shade(fill, -.25)); }
+    /* c107 Tap Zoo-style cel shading (owner ok): three hard tones — a highlight, the base, a shadow band — instead of a soft blur */
+    const hi = A.shade(fill, .24), sh = A.shade(fill, -.22);
+    if (rad) { g = c.createRadialGradient(x0, y0, 0, x0, y0, rad); g.addColorStop(0, hi); g.addColorStop(.3, hi); g.addColorStop(.32, fill); g.addColorStop(.74, fill); g.addColorStop(.77, sh); g.addColorStop(1, sh); }
+    else { g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, hi); g.addColorStop(.2, hi); g.addColorStop(.22, fill); g.addColorStop(.66, fill); g.addColorStop(.69, sh); g.addColorStop(1, sh); }
     return g;
   };
   A.volume = true;
   function ell(c, x, y, rx, ry, fill, rot) {
     rx = Math.max(rx, .1); ry = Math.max(ry, .1);
     c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2);
-    c.fillStyle = vol(c, fill, x - rx * .35, y - ry * .45, 0, 0, Math.max(rx, ry) * 1.25); c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.fillStyle = vol(c, fill, x - rx * .25 * DIR, y - ry, x + rx * .15 * DIR, y + ry); /* c107: cel bands top to bottom, light from the top-left */ /* c107 Style #2: light stays top-left when the animal faces left */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
   }
   function ellNo(c, x, y, rx, ry, fill, rot) {
     c.beginPath(); c.ellipse(x, y, Math.max(rx, .1), Math.max(ry, .1), rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
@@ -35,7 +38,7 @@
   }
   function eye(c, x, y, r) {
     ellNo(c, x, y, r, r * 1.15, '#1c1612');
-    ellNo(c, x + r * .35, y - r * .4, r * .38, r * .38, '#fff');
+    ellNo(c, x - r * .3 * DIR, y - r * .42, r * .4, r * .4, '#fff'); ellNo(c, x + r * .38 * DIR, y + r * .42, r * .16, r * .16, 'rgba(255,255,255,.85)'); /* c107: glints from the top-left light, plus a small second glint (Tap Zoo-like eyes) */
   }
   function shadow(c, rx, ry) { if (A.baking) { A.bakeShadow = [rx, ry]; return; } ellNo(c, 0, 0, rx, ry, 'rgba(0,0,0,.18)'); }
   A.shade = (hex, f) => { // f<0 darker, f>0 lighter
@@ -52,8 +55,8 @@
   const inkSafe = art => { let o = INKS.get(art); if (o) return o; o = art; const ks = ['b', 'a', 'face'].filter(k => lum(art[k]) < .26); if (ks.length) { o = Object.assign({}, art); for (const k of ks) o[k] = lift(art[k]); } INKS.set(art, o); return o; };
   A.animal = (c, art, x, y, size, t, dir, moving) => {
     const u = size * art.s; L = Math.max(1, Math.min(u * .06, 2.6)); // one ink weight: big single animals no longer get heavy outlines (c29 Art Style)
-    c.save(); c.translate(x, y); c.scale(dir || 1, 1);
-    const f = A['d_' + art.t]; if (f) f(c, inkSafe(art), u, t, moving); c.restore();
+    c.save(); c.translate(x, y); c.scale(dir || 1, 1); DIR = dir < 0 ? -1 : 1;
+    const f = A['d_' + art.t]; try { if (f) f(c, inkSafe(art), u, t, moving); } finally { DIR = 1; } c.restore();
   };
 
   // live spout over a cached whale sprite (same geometry as the vector draw)

@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 107b — 2026-12-06 — Tap Zoo-style cel shading, step 1 (owner approved)
+- The owner asked for a Tap Zoo-style look (2D, cel-shaded cartoon). Step 1 is applied to every outlined shape through vol(): three hard tones (a highlight band at the top, the base, a shadow band underneath) instead of a soft blur gradient. Body ellipses use a top-left to bottom band. Tones are ±.22–.24.
+- Style #2 (c103): the light stays top-left when an animal faces left (DIR flips the highlight offset inside the mirrored canvas).
+- Eyes: the main glint sits on the light side, with a small second glint opposite.
+- Original work: shapes, colours and characters are ours; only the shading technique (cel bands) is the genre convention.
+- Next steps (queued): varied line weight (heavier silhouette, thinner inner lines), brows and expressive faces, the same bands on sea animals (they skip vol()).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 40, fps_z15 37. Jobs 85, rares 25, slop 7/41/21.
+
 ## Cycle 107 — 2026-12-06 — panel shows real gains; compact stars; far pills by their animal
 - Advocate #2 (c106): the habitat panel shows what each button earns. "Add Bunny +6 · 🪙36" sits next to "★ +2 · 🪙120", so the better deal is obvious. Before, it was a bare "★ +25%".
 - Slop #2: the panel star row is a compact "★3/5", like the map pill, instead of up to 10 glyphs.
