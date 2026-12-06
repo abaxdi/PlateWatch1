@@ -2,12 +2,28 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c113 FTUE #1 / c109) "Add a 2nd Bunny" first goal: needs a pacing offset (whale 147h when tried); maybe whale lvl +1 together
+- [high/M] (c113 Econ #1 / c109) Lighthouse as the late landmark (chip-in, +5% income each; council page-test: L25 kept, whale 150/156)
+- [med/S] (c113 Econ #2) Top-tier ★10/11/12 at L28/30/32 (council-tested: days 22–28 no-progress 10→5%)
+- [med/S] (c113 Econ #3 / Loop #2) After all rares: rarebreed targets pens with rare < n; "Own N rare-colour animals" goals; panel "✨ 2/4 rare"
+- [high/S] (c113 Loop #1 / c109) Late cycles fit the 3h check-in rhythm with a payMul (coins per day unchanged)
+- [med/S] (c113 Loop #3 / c109) Late job coins scale with a round (capC)
+- [med/S] (c113 Art #1) Contact shadow stays on the ground during hops
+- [med/S] (c113 Art #3) Far-zoom pills cover small animals: offset below the feet
+- [med/S] (c113 FTUE #2) First-breed goal preselects a pair
+- [med/S] (c113 FTUE #3) First 30 s: show the countdown pill on a new pen
+- [med/S] (c113 Advocate #1) Rare reveal gets its own toast key (not replaced by the next baby)
+- [med/S] (c113 Advocate #2) Menu keeps the completed album and found rares viewable
+- [med/S] (c113 Advocate #3) Decor caps block planting late: raise the small-decor caps when land is free
+- [med/S] (c113 Style #1) Acacia: trunk and layered canopy, not a flat lime disc
+- [med/S] (c113 Style #2) Spots as soft round blotches, not square pixel blocks
+- [med/S] (c113 Style #3 / c106) Next plot sand bank: outline and cel shading like the island
+- [med/S] (c113 Slop #3) Goal-done toasts: shorter ("✓ Done · +120")
 - [owner rule] (c111b) No 3D. Art stays 2D, cel-shaded cartoon (Tap Zoo family), drawn in code
 - [med/S] (c109 Econ #1) Star price also capped at 30× the star's own daily gain (council-tested: L25, whale 150/156, peak 1.35M)
 - [high/S] (c109 Econ #2 / c106) Lighthouse as the late landmark: priced 1 round from L24, +5% income each (max 3)
 - [high/S] (c109 Loop #1) Late cycles fit the 3h check-in rhythm (3.5/4h → 3h, 7h → 6h; collectsPerDay by slots)
 - [high/S] (c109 Loop #2 / c106 / c79) Late goal and job coins scale with a round (lateC helper)
-- [med/S] (c109 FTUE #1) The Bunny star goal teaches the worse buy: change it to "Add a 2nd Bunny" without shifting XP
 - [med/S] (c109 FTUE #2 / c91) Phone Expand goal: keep the zoo in view, pulse the Expand button
 - [med/S] (c109 FTUE #3) 12px placement hint and lock tag → 13px
 - [med/S] (c109 QA #1) ★4 can cost more than ★5 for pricey animals: make the price curve monotonic
@@ -15,7 +31,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c109 Advocate #3) Late goal ladders never pay less for a harder step
 - [high/M] (c109 Style #1 / c94) Legs on the iso baseline, iso contact shadow
 - [med/S] (c109 Style #2 / c100) Sea animals: more of the body below the waterline (moves the baked waterline, not the sprite)
-- [med/S] (c109 Style #3 / c106) Construction and next plots inked and cel-shaded
 - [med/S] (c109 Slop #1) The late star button repeats the goal card: one number
 - [med/S] (c109 Slop #2 / c82) "Need N more" on shop cards with the coin icon; toasts consistent
 - [med/S] (c109 Slop #3) Appeal at max: one wording
@@ -29,7 +44,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c106 FTUE #3) Level-up sheet main button follows the new goal; Sea tab tap target 44px
 - [med/S] (c106 Advocate #1) Rare chain rewards never pay less for a harder step
 - [med/S] (c106 Advocate #3) Gem items: something new to buy with gems, not a 3rd rainbow
-- [med/S] (c106 Style #2) Construction and next plots: inked, textured, not placeholder pale
 - [med/S] (c106 Style #3 / c94) Animal shadows along the iso axis
 - [med/S] (c106 Slop #3) "N babies grew up": drop the cumulative count; "sure in 7" needs a noun
 - [watch] (c103) whale_h 150 at the lower bound after the star cap

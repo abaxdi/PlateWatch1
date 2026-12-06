@@ -216,7 +216,8 @@
     if (!Z.canPlace(x, y, d.w, d.h, d.zone || 'land', o)) return no("Can't move there");
     o.x = x; o.y = y; Z.moveTick++; clearTrashUnder(x, y, d.w, d.h); Z.emit('moved', {}); return ok();
   };
-  Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + dd.name + 's'); }
+  Z.plural = w => /(sh|ch|x|s)$/i.test(w) ? w + 'es' : /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : /(sheep|deer|fish)$/i.test(w) ? w : w + 's'; /* c113 Slop #1: Foxes, Bunnies, Sheep */
+  Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + Z.plural(dd.name)); }
     const d = Z.DC[t]; if (!d) return no('Unknown');
     if (d.lvl > Z.S.lvl) return no('Locked');
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
@@ -269,7 +270,7 @@
   Z.canBreed = (a, b) => {
     if (!a || !b) return 'Pick two parents';
     const r = Z.breedResult(a, b); if (!r) return 'These two cannot have a baby together';
-    if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.SP[a].name + 's (buy a 2nd in its habitat)'; // owner c37: a pair breeds, like the genre classic
+    if (a === b && Z.count(Z.S, a) < 2) return 'You need two ' + Z.plural(Z.SP[a].name) + ' (buy a 2nd in its habitat)'; // owner c37: a pair breeds, like the genre classic
     if (Z.count(Z.S, a) < 1 || Z.count(Z.S, b) < 1) return 'You need both parents in your zoo';
     if (Z.SP[r].zone !== Z.SP[a].zone && Z.SP[r].zone !== Z.SP[b].zone) return 'Wrong zone';
     if (a !== b && Z.SP[r].lvl > Z.S.lvl) return 'Opens at level ' + Z.SP[r].lvl; /* c90: late crossbreeds wait for their level */

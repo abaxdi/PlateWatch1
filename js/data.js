@@ -182,7 +182,7 @@ window.Z = window.Z || {};
     bunny: { name: 'Golden Bunny', b: '#f0c45a', l: '#fff1c4' }, duck: { name: 'Mandarin Duck', b: '#e88a4a', l: '#fde2c8', a: '#d94a2b' },
     donkey: { name: 'Cream Donkey', b: '#e9dcc3', l: '#fbf5ea', a: '#a08a6a' }, penguin: { name: 'Royal Penguin', b: '#2b3a5c', a: '#ffcc33' },
     kangaroo: { name: 'Red Kangaroo', b: '#b44a32', l: '#e8b39b' }, zebra: { name: 'Golden Zebra', b: '#f5dc8c', l: '#fff3cf', stripes: '#7a4a1e', a: '#7a4a1e' },
-    goat: { name: 'Black Goat', b: '#3a3532', l: '#5a5450', a: '#d8c9a8' }, sheep: { name: 'Black Sheep', woolC: '#3a3532', a: '#1a1614' }, fox: { name: 'Silver Fox', b: '#8e9298', l: '#e6e8ea', a: '#2a2c30' },
+    goat: { name: 'Black Goat', b: '#3a3532', l: '#5a5450', a: '#d8c9a8' }, sheep: { name: 'Black Sheep', woolC: '#4a4442', b: '#5c5552', l: '#6e6763', a: '#2e2826' } /* c113 Art #2: charcoal wool, no white belly, face still readable */, fox: { name: 'Silver Fox', b: '#8e9298', l: '#e6e8ea', a: '#2a2c30' },
     deer: { name: 'White Deer', b: '#f1ece2', l: '#ffffff', spots: '#d9cfbd', a: '#8a7a68' }, monkey: { name: 'Golden Monkey', b: '#d99a3a', l: '#f2c77a', a: '#8a5a1a' }, wolf: { name: 'Arctic Wolf', b: '#f2f2ee', l: '#ffffff', a: '#9aa0a6' },
     chimp: { name: 'Bonny Chimp', b: '#6a4a3a', l: '#8a6a58', face: '#f0d2b0' }, cheetah: { name: 'King Cheetah', b: '#e6b04a', spots: '#3a2210' }, camel: { name: 'White Camel', b: '#f0e6d2', l: '#fbf6ea', a: '#b8a888' },
     rhino: { name: 'Snow Rhino', b: '#d8d8dc', l: '#efeff2', a: '#9a9aa2' }, hippo: { name: 'Pink Hippo', b: '#e8a2b4', l: '#f6d0da', a: '#b86a80' }, brownbear: { name: 'Spirit Bear', b: '#f2ead6', l: '#ffffff', a: '#3a2c20' },
@@ -206,7 +206,7 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck habitat', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Add a 2nd Bunny to its habitat', chk: s => Z.count(s, 'bunny') >= 2, r: { coins: 120, xp: 10 } }, /* c113 FTUE #1 (c109): teach the better buy (Add +6 for 36) and the owner rule (buy 2, breed 2), not a 120-coin star */
+    { id: 'g6', text: 'Add a star to your Bunny habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), r: { coins: 120, xp: 10 } }, /* c113 tried 'Add a 2nd Bunny': whale_h 147 (fail), reverted */
     { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g9', text: 'Expand your island', chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },

@@ -194,7 +194,7 @@
       <div class="row">
         ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} +${fmt(Math.round(p.inc * Z.incomeMult(Z.S) * Z.starMult(h)))} · ${Z.animalCost(h.sp) > Z.S.coins ? 'Need ' + coinIc + fmt(Z.animalCost(h.sp) - Z.S.coins) + ' more' : coinIc + fmt(Z.animalCost(h.sp))}</button>` : ''}
         ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +${fmt(Math.max(1, Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * .25)))} · ${uc > Z.S.coins ? 'Need ' + coinIc + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : coinIc + fmt(uc)}${h.starPaid ? ' · ' + fmt(h.starPaid) + ' in' : '' /* c100 Slop #1: what is already put in */}</button>${uc > Z.S.coins && Z.S.lvl >= 19 && Z.S.coins >= Math.max(1000, uc * .05) /* c100: not for a sliver */ ? `<button class="act" data-chip="${h.id}">Put in ${coinIc}${fmt(Math.floor(Z.S.coins * .9))}</button>` : ''}`}
-        ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
+        ${left > 600000 && Z.S.gems >= Z.rushCost(left) /* c113 Slop #2 */ ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
       </div>
@@ -329,7 +329,7 @@
     if (t === 'grown') { // several pens growing up in the same tick share one toast
       (grownQ = grownQ || []).push(d); clearTimeout(grownT);
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
-        toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.SP[q[0].sp].name + 's' : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up' : n + ' babies grew up', 'good'); }, 50);
+        toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.plural(Z.SP[q[0].sp].name) : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up' : n + ' babies grew up', 'good'); }, 50);
     }
     if (t === 'baby' && d.rare) toast('✨ Rare ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'good', 'baby');
     else if (t === 'baby') toast(d.placed ? 'Baby ' + Z.SP[d.sp].name + ' joined its family' : 'Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby');

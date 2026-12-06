@@ -346,7 +346,7 @@
     c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip();
     ellNo(c, u * .2 * k, u * .25, u * .8 * k, u * .2, a.l);
-    if (a.orca) { ellNo(c, u * .45, -u * .12, u * .14, u * .07, '#fff', -.2); ellNo(c, -u * .2, u * .05, u * .3, u * .12, '#fff', -.3); }
+    if (a.orca) { const pc = lum(a.b) > .6 ? a.a : '#fff'; /* c113 QA #2: a pale (rare) orca gets dark patches */ ellNo(c, u * .45, -u * .12, u * .14, u * .07, pc, -.2); ellNo(c, -u * .2, u * .05, u * .3, u * .12, pc, -.3); }
     if (a.whale) { c.strokeStyle = A.shade(a.l, -.15); c.lineWidth = 1; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(u * .1 * k, u * (.12 + i * .05)); c.lineTo(u * .8 * k, u * (.06 + i * .04)); c.stroke(); } }
     c.restore();
     if (a.beak) ell(c, u * 1.0 * k, u * .06, u * .2, u * .07, a.b);

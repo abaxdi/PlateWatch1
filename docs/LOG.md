@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 113 — 2026-12-06 — council 6.25 (owner rule: no 3D); construction site art; fixes to c109–c112 work
+- Council c113 (8 seats, briefed with "art stays 2D, no 3D"): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c109: 6.25).
+- Style (c109 #3): the building plot is a work site, with inked two-tone dirt mounds, pebbles and a stake-and-rope fence around the plot. QA #3: its sand detail is clipped to the plot (it spilled onto the sea and cliff).
+- QA #1 (c112 regression): the see-through window for tall pieces (2×2 arches, the Lighthouse) is larger, so they actually fade when an animal stands behind them.
+- QA #2: a pale (rare) orca gets dark patches (they were hard-coded white on ivory).
+- Art #2: the Black Sheep has charcoal wool and no white belly, so it no longer reads as a cow or skunk.
+- Slop #1: correct plurals ("two Foxes", "Bunnies", "Sheep", "3 Flower Arches") via Z.plural. Slop #2: the habitat panel hides "Finish now · N gems" when you can't pay.
+- Tried and reverted: "Add a 2nd Bunny" instead of the Bunny star goal (FTUE #1). The cheaper early buy sped up pacing and the whale came at 147h (FAIL). Kept: an "add" goal tap pulses the Add button.
+- Metrics: 18/18 targets PASS on the second run. No js errors. Smoke tests 11/11. fps 59, fps_z1 36, fps_z15 34. Jobs 85, rares 25, no-progress 2%, late_unspent 1.52M, whale_h 150 (bound), final L25. Slop 7/41/21, toast_avg_chars 27.
+
 ## Cycle 112 — 2026-12-06 — 2D game feel: squash and stretch, sea idle beats, see-through arches
 - Art #2 (c109): every hop (collect, tap, star buy, idle beat) squashes on take-off and landing (16%) and stretches in the air (10%), pivoting on the animal's feet. Sea animals now get idle beats too (a hop, no turn).
 - Art #3: the Rainbow Arch, Flower Arch and Lighthouse join the see-through set. The c97 crown test still applies, so they fade only when an animal stands right behind them.
