@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 108 — 2026-12-06 — Tap Zoo-style step 2: sea animals cel-shaded, varied line weight, brows
+- Sea animal bodies (seal, dolphin and orca, shark, whale) now go through vol(), so they get the same three cel bands (highlight on the back, shadow underneath) as land animals. Before, they were flat fills.
+- Varied line weight: inner lines are thinner (.9–1.9 px, was 1–2.6), and the baked silhouette stays 1.6–2.4 px, so the outline reads heavier than the inner detail.
+- Eyes get a friendly curved brow when big enough (r > 1.4) for more expressive faces.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 40→42, fps_z15 36. Jobs 85, rares 25, slop 7/41/21.
+- Seat scores: no council this cycle (next c109; last average 6.25).
+
 ## Cycle 107b — 2026-12-06 — Tap Zoo-style cel shading, step 1 (owner approved)
 - The owner asked for a Tap Zoo-style look (2D, cel-shaded cartoon). Step 1 is applied to every outlined shape through vol(): three hard tones (a highlight band at the top, the base, a shadow band underneath) instead of a soft blur gradient. Body ellipses use a top-left to bottom band. Tones are ±.22–.24.
 - Style #2 (c103): the light stays top-left when an animal faces left (DIR flips the highlight offset inside the mirrored canvas).

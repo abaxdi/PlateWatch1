@@ -2,9 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [high/M] (owner c107b) Tap Zoo-style step 2: brows, mouths and expressive faces per animal type
-- [high/M] (owner c107b / c103 Style #1) Cel bands on sea animals (their bodies skip vol())
-- [med/S] (owner c107b) Line weight: thinner inner lines vs the heavy baked silhouette
+- [high/M] (owner c107b) Tap Zoo-style step 3: mouths and expressions per animal type (brows done c108)
 - [med/S] (c106 Econ #1) L23 drought: xpLate 1.0 overshoots (final L26); try xpLate 1.0 only for L21–23 or xpNeed(23) flattened
 - [high/S] (c106 Loop #1) Z.checkinIncome (pens paying per check-in) for the star cap and star pick, so every check-in can finish a star
 - [med/M] (c106 Econ #3 / Loop #2 / c100) One or two late landmarks (Grand Aviary L25/26, Coral Gate L28)
@@ -20,7 +18,6 @@ Format: [impact/effort] item — source/evidence
 - [watch] (c103) whale_h 150 at the lower bound after the star cap
 - [med/S] (c103 Econ #2) fundXpPerCoin .12 → .10 so a star beats a project per coin
 - [med/S] (c103 Art #2) Two markers per pen at zoom ≥ .7: merge into one "×4 ★5" pill like the far zoom
-- [high/M] (c103 Style #1 / c49) Sea animals: route body fills through vol() for volume shading
 - [high/M] (c100 Econ #1 / c91 Econ #3 / Loop #2) Late landmarks L26–L29 (one-off decor, priced ~1.5 rounds, +5% appeal cap) so week 3 has something to buy
 - [med/S] (c100 Econ #3) xpCollectLate .06 and xpSpentLate .14 from L24 (levels follow choices)
 - PART c102 (c100 Loop #1) gold bar done; report-only no_visible_progress left

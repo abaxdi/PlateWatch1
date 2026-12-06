@@ -38,7 +38,7 @@
   }
   function eye(c, x, y, r) {
     ellNo(c, x, y, r, r * 1.15, '#1c1612');
-    ellNo(c, x - r * .3 * DIR, y - r * .42, r * .4, r * .4, '#fff'); ellNo(c, x + r * .38 * DIR, y + r * .42, r * .16, r * .16, 'rgba(255,255,255,.85)'); /* c107: glints from the top-left light, plus a small second glint (Tap Zoo-like eyes) */
+    ellNo(c, x - r * .3 * DIR, y - r * .42, r * .4, r * .4, '#fff'); ellNo(c, x + r * .38 * DIR, y + r * .42, r * .16, r * .16, 'rgba(255,255,255,.85)'); if (r > 1.4) { c.save(); c.strokeStyle = 'rgba(38,26,20,.8)'; c.lineWidth = Math.max(1, r * .38); c.lineCap = 'round'; c.beginPath(); c.moveTo(x - r * 1.05, y - r * 1.75); c.quadraticCurveTo(x, y - r * 2.45, x + r * 1.05, y - r * 1.9); c.stroke(); c.restore(); } /* c108: a friendly brow (expressive faces) */ /* c107: glints from the top-left light, plus a small second glint (Tap Zoo-like eyes) */
   }
   function shadow(c, rx, ry) { if (A.baking) { A.bakeShadow = [rx, ry]; return; } ellNo(c, 0, 0, rx, ry, 'rgba(0,0,0,.18)'); }
   A.shade = (hex, f) => { // f<0 darker, f>0 lighter
@@ -54,7 +54,7 @@
   const lift = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, k = Math.max(0, .26 - (.299 * r + .587 * g + .114 * b) / 255) * 255; return '#' + [r, g, b].map(v => Math.min(255, Math.round(v + k)).toString(16).padStart(2, '0')).join(''); };
   const inkSafe = art => { let o = INKS.get(art); if (o) return o; o = art; const ks = ['b', 'a', 'face'].filter(k => lum(art[k]) < .26); if (ks.length) { o = Object.assign({}, art); for (const k of ks) o[k] = lift(art[k]); } INKS.set(art, o); return o; };
   A.animal = (c, art, x, y, size, t, dir, moving) => {
-    const u = size * art.s; L = Math.max(1, Math.min(u * .06, 2.6)); // one ink weight: big single animals no longer get heavy outlines (c29 Art Style)
+    const u = size * art.s; L = Math.max(.9, Math.min(u * .042, 1.9)); /* c108: thinner inner lines, the baked silhouette stays heavy (varied line weight) */ // one ink weight: big single animals no longer get heavy outlines (c29 Art Style)
     c.save(); c.translate(x, y); c.scale(dir || 1, 1); DIR = dir < 0 ? -1 : 1;
     const f = A['d_' + art.t]; try { if (f) f(c, inkSafe(art), u, t, moving); } finally { DIR = 1; } c.restore();
   };
@@ -305,7 +305,7 @@
     c.quadraticCurveTo(u * .45, -u * .12, u * .48, -u * .7);
     c.quadraticCurveTo(u * .35, -u * 1.0, u * .1, -u * .75);
     c.quadraticCurveTo(-u * .25, -u * .48, -u * .75, -u * .38); c.closePath();
-    c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip(); ellNo(c, u * .2, -u * .25, u * .45, u * .2, a.l, -.4); c.restore();
     ell(c, u * .25, -u * .2, u * .22, u * .08, a.a, .7); // front flipper
     const hx = u * .38, hy = -u * 1.0;
@@ -342,7 +342,7 @@
     c.quadraticCurveTo(-u * .3 * k, -u * .5, u * .55 * k, -u * .25);
     c.quadraticCurveTo(u * .95 * k, -u * .1, u * (a.beak ? .85 : 1.0) * k, u * .05);
     c.quadraticCurveTo(u * .3 * k, u * .38, -u * 1.0 * k, 0); c.closePath();
-    c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip();
     ellNo(c, u * .2 * k, u * .25, u * .8 * k, u * .2, a.l);
     if (a.orca) { ellNo(c, u * .45, -u * .12, u * .14, u * .07, '#fff', -.2); ellNo(c, -u * .2, u * .05, u * .3, u * .12, '#fff', -.3); }
@@ -373,7 +373,7 @@
     poly(c, [0, -u * .02, -u * .32, -u * .6, -u * .2, -u * .02, -u * .26, u * .22, 0, u * .06], a.b); c.restore(); // big top lobe
     c.beginPath(); c.moveTo(-u * .95, 0); c.quadraticCurveTo(-u * .2, -u * .4, u * .7, -u * .1);
     c.lineTo(u * 1.05, u * .02); c.quadraticCurveTo(u * .2, u * .32, -u * .95, 0); c.closePath();
-    c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip();
     c.beginPath(); c.moveTo(-u, u * .3); for (let i = 0; i <= 10; i++) c.lineTo(-u + i * u * .2, u * (i % 2 ? .02 : .1)); c.lineTo(u * 1.1, u * .3); c.closePath(); c.fillStyle = a.l; c.fill();
     c.restore();
@@ -400,7 +400,7 @@
     c.quadraticCurveTo(u * 1.25, -u * .45, u * 1.2, u * .02);           // big blunt rounded head
     c.quadraticCurveTo(u * 1.15, u * .38, u * .4, u * .36);             // deep jaw
     c.quadraticCurveTo(-u * .5, u * .26, -u * 1.15, u * .02); c.closePath();
-    c.fillStyle = a.b; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
+    c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip();
     ellNo(c, u * .45, u * .3, u * .85, u * .16, a.l);
     c.strokeStyle = A.shade(a.l, -.18); c.lineWidth = Math.max(1, u * .02);
