@@ -44,6 +44,25 @@ const goalRoutes = await page.evaluate(() => { const ag = Z.activeGoals, bad = [
     if (!isFinite(Z.R.cam.x) || !isFinite(Z.R.cam.y)) bad.push(g.id + ':camera'); Object.assign(Z.R.cam, cam0); const x = document.querySelector('#sheet .x'); if (x && document.querySelector('#sheet').offsetParent) x.click(); }
   Z.activeGoals = ag; return bad; });
 check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goalRoutes.join(', ') + ')' : ''), goalRoutes.length === 0);
+// c149 (council QA #1–#3): late goals a 14-day run never reaches, checked on a fresh page
+{ const qp = await ctx.newPage(); watch(qp); await qp.goto(url); await qp.waitForTimeout(500);
+  const q = await qp.evaluate(async () => { const S = Z.S, L0 = S.lvl; S.lvl = 60; const cap = Z.SPECIES.reduce((n, p) => n + Z.maxStars({ sp: p.id }), 0); S.lvl = L0;
+    const over = Z.GOALS.map(g => +((g.text.match(/^Reach (\d+) habitat stars$/) || [])[1] || 0)).filter(n => n > cap);
+    S.lvl = 33; S.coins = 1e12; const placed = [];
+    for (const sp of ['lion', 'sealion', 'panda', 'redpanda']) { const p = Z.SP[sp], at = Z.findSpot(p.w, p.h, p.zone); if (at && Z.buyHabitat(sp, at.x, at.y).ok) placed.push(sp); }
+    const ag = Z.activeGoals, wrong = [];
+    for (const [sp, text] of [['sealion', 'Sea Lion family 4'], ['redpanda', 'Red Panda family 4'], ['lion', 'Lion family 4'], ['panda', 'Panda family 4']]) {
+      Z.activeGoals = () => [{ id: 'gq_' + sp, text, chk: () => false, r: {} }]; const el = document.querySelector('#goals'), b = document.createElement('button'); b.className = 'goal'; b.dataset.goal = 'gq_' + sp; el.appendChild(b); b.click(); b.remove();
+      const h = document.querySelector('#sheet:not([hidden]) h2, #sheet:not([hidden]) h3'), t = h ? h.textContent : ''; if (!t.startsWith(Z.SP[sp].name)) wrong.push(text + ' -> ' + (t || 'no sheet'));
+      const x = document.querySelector('#sheet .x'); if (x) x.click(); }
+    Z.activeGoals = ag;
+    S.goals.push(...Z.GOALS.filter(g => g.id !== 'g30b').map(g => g.id)); S.album = Z.SPECIES.map(p => p.id); Z.checkGoals(); await new Promise(r => setTimeout(r, 1500));
+    const act = document.querySelector('#sheet:not([hidden]) .levelup .act');
+    return { cap, over, placed, wrong, album: act ? act.textContent : 'no sheet' }; });
+  check('star-total goals are reachable (cap ' + q.cap + (q.over.length ? '; over: ' + q.over.join(',') : '') + ')', q.over.length === 0);
+  check('Sea Lion / Red Panda goals open their own pen' + (q.wrong.length ? ' (' + q.wrong.join('; ') + ')' : ''), q.placed.length === 4 && q.wrong.length === 0);
+  check('album finale button is "See the album" (' + q.album + ')', q.album === 'See the album');
+  await qp.close(); }
 await page.waitForTimeout(150);
 
 // ---------- 2. mobile layout ----------

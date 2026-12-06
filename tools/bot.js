@@ -42,7 +42,7 @@
       if (pick && Z.startBreed(n.id, pick[0], pick[1]).ok) { did++; mark('breed:' + pick.join('+')); }
     }
     // spend
-    const goalTxt = Z.activeGoals().map(g => g.text.toLowerCase()).join(' ');
+    const goalTxt = Z.activeGoals().map(g => g.text.toLowerCase()).join(' '), goalSp = new Set(Z.activeGoals().map(g => (Z.spInText(g.text) || {}).id)); /* c149 QA #2: 'Sea Lion' goals are not Lion goals */
     for (let guard = 0; guard < 20; guard++) {
       const opts = [];
       for (const p of Z.SPECIES) {
@@ -51,7 +51,7 @@
         let mult = 1;
         if (!Z.count(s, p.id)) mult *= 3;
         if (!room && Z.pensOf(s, p.id) >= Z.MAX_PENS) continue;                                                   // species cap
-        if (goalTxt.includes(p.name.toLowerCase())) mult *= 4;            // and goals
+        if (goalSp.has(p.id)) mult *= 4;            // and goals
         if (room) opts.push({ k: 'add', p, cost: Z.animalCost(p.id), val: rate / Z.animalCost(p.id) * mult, h: room });
         else opts.push({ k: 'hab', p, cost: Z.habCost(p.id), val: rate / Z.habCost(p.id) * mult, tileRate: rate * p.cap / (p.w * p.h) });
       }
