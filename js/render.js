@@ -18,7 +18,7 @@
     if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
     input(); requestAnimationFrame(loop);
   };
-  R.centerOn = (wx, wy) => { const p = P(wx, wy); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; R.clampCam(); };
+  R.centerOn = (wx, wy) => { if (R.padB) { R.liftY = null; R.dragSince = false; } /* c146 QA #2: a goal that moves the camera starts a fresh lift */ const p = P(wx, wy); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; R.clampCam(); };
   R.clampCam = () => {
     if (!isFinite(R.cam.x) || !isFinite(R.cam.y) || !(R.cam.z > 0)) { console.error('camera was not a number; reset'); R.cam.z = R.cam.z > 0 ? R.cam.z : 1; const p = P(10 * T, 10 * T); R.cam.x = p.x - W / 2 / R.cam.z; R.cam.y = p.y - H / 2 / R.cam.z; }
     // pan limits follow the island (owned plots + the one being built + the next one), not the whole map: the zoo can't be lost at sea
