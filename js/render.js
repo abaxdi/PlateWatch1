@@ -115,11 +115,11 @@
         return; // the front rim rail is its own image, drawn over the animals (tankRail)
       }
       const y0 = th; // rim rail at the water line
-      c.fillStyle = 'rgba(200,240,255,.34)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill(); c.strokeStyle = 'rgba(59,42,26,.55)'; c.lineWidth = 1.5; c.stroke(); /* c47 Style #2: a real glass pane, outlined */
+      c.fillStyle = 'rgba(200,240,255,.34)'; c.beginPath(); c.moveTo(a.x, a.y - y0); c.lineTo(b.x, b.y - y0); c.lineTo(b.x, b.y - y0 - gh); c.lineTo(a.x, a.y - y0 - gh); c.closePath(); c.fill(); c.strokeStyle = 'rgba(59,42,26,.75)'; c.lineWidth = 2.2; c.stroke(); /* c47 Style #2: a real glass pane, outlined; c104 Style #3: firmer ink */
       c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = T * .035; c.lineCap = 'round'; for (const k of [.22, .3]) { const x1 = a.x + (b.x - a.x) * k, y1 = a.y + (b.y - a.y) * k; c.beginPath(); c.moveTo(x1, y1 - y0 - gh * .2); c.lineTo(x1 + T * .12, y1 + (b.y - a.y) / (b.x - a.x || 1) * T * .12 - y0 - gh * .85); c.stroke(); } /* glints */
-      { const ct = T * .07; c.fillStyle = '#e8e2d6'; c.beginPath(); c.moveTo(a.x, a.y - y0 + ct * .3); c.lineTo(b.x, b.y - y0 + ct * .3); c.lineTo(b.x, b.y - y0 - ct * .7); c.lineTo(a.x, a.y - y0 - ct * .7); c.closePath(); c.fill(); c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.stroke(); } /* stone coping at the water line, same stone as the paving */
+      { const ct = T * .07; c.fillStyle = '#e8e2d6'; c.beginPath(); c.moveTo(a.x, a.y - y0 + ct * .3); c.lineTo(b.x, b.y - y0 + ct * .3); c.lineTo(b.x, b.y - y0 - ct * .7); c.lineTo(a.x, a.y - y0 - ct * .7); c.closePath(); c.fill(); c.strokeStyle = '#3b2a1a'; c.lineWidth = 2.6; c.stroke(); } /* stone coping at the water line, same stone as the paving */
       c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = T * .03; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y - y0 - gh); c.lineTo(b.x, b.y - y0 - gh); c.stroke();
-      for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#7fa6b8'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x - T * .04, y - y0 - gh, T * .08, gh + (front ? y0 : 0), 2); c.fill(); c.stroke(); c.fillStyle = '#c4dbe5'; c.fillRect(x - T * .04 + 1.5, y - y0 - gh + 2, T * .025, gh + (front ? y0 : 0) - 4); }
+      for (const k of [0, 1]) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; c.fillStyle = '#7fa6b8'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2.6; c.beginPath(); c.roundRect(x - T * .055, y - y0 - gh, T * .11, gh + (front ? y0 : 0), 2); c.fill(); c.stroke(); c.fillStyle = '#c4dbe5'; c.fillRect(x - T * .055 + 2, y - y0 - gh + 2, T * .03, gh + (front ? y0 : 0) - 4); }
       return;
     }
     const fh = T * .34, col = ocean ? '#e8e2d6' : '#8a5a2e', top = ocean ? '#ffffff' : '#c08a52';
@@ -459,7 +459,7 @@
     }
 
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
-    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k], tp = R.top && R.top[k]; return ap.y < q.y - 4 && ap.y > q.y - TT * .9 && Math.abs(ap.x - q.x) < hw * .7 && (tp == null || tp > q.y - TT * 1.3); }); /* c97 Art #1: only when the animal sits right behind the crown */ /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .7; Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr); if (fade) c.globalAlpha = 1; } }); }
+    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k], tp = R.top && R.top[k]; return ap.y < q.y - 4 && ap.y > q.y - TT * .9 && Math.abs(ap.x - q.x) < hw * .7 && (tp == null || tp > q.y - TT * 1.3); }); /* c97 Art #1: only when the animal sits right behind the crown */ /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .7; const db = R.dbump && R.dbump.id === o.o.id ? (performance.now() - R.dbump.t0) / 320 : 1, dy = db > 0 && db < 1 ? -Math.sin(db * Math.PI) * TT * .12 : 0; if (dy) c.translate(0, dy); Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr); if (dy) c.translate(0, -dy); if (fade) c.globalAlpha = 1; } }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
     for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr) }); }
@@ -551,6 +551,7 @@
     const w = R.toWorld(sx, sy), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
     if (R.placing && R.placing.again && R.placing.again.x === R.placing.x && R.placing.again.y === R.placing.y /* c85 QA #1: only while it reads Placed ✓ */ && (gx < R.placing.x - 1 || gy < R.placing.y - 1 || gx > R.placing.x + R.placing.w || gy > R.placing.y + R.placing.h)) Z.emit('ui:placedone'); /* c82 FTUE #1: after a placement, a tap away ends it and is handled normally */
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
+    { const tr0 = Z.S.trash.find(q => q.x === gx && q.y === gy); if (tr0) { const r = Z.cleanTrash(tr0.id); if (r.ok) R.float(w.x, w.y, '+' + r.coins, '#ffd23f', 'coin'); return; } } /* c104 FTUE #1: litter under a coin bubble still takes the tap on its own tile */
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy), bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h); return Math.abs(ip.x - b.x) <= 28 && ip.y >= b.y - 28 && ip.y <= b.y + 30; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
@@ -578,7 +579,7 @@
       R.selected = o.o; R.bump[o.o.id] = performance.now(); /* c83 Art #2: the animal hops when its habitat is tapped */ Z.emit('ui:hab', o.o); return;
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }
-    if (o && o.k === 'decor') { Z.emit('ui:decor', o.o); return; }
+    if (o && o.k === 'decor') { R.dbump = { id: o.o.id, t0: performance.now() }; Z.emit('ui:decor', o.o); return; } /* c104 Art #3: tapped decor bounces */
     if (!o && R.signAt && Z.S.habs.length && Math.abs(ip.x - R.signAt.x) <= 62 && ip.y >= R.signAt.y - 50 && ip.y <= R.signAt.y + 4) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit */
     if (gx >= 0 && gy >= 0 && gx < C.mapW && gy < C.mapH && !Z.unlocked(gx, gy) && [Z.S.land && Z.S.land.key, Z.nextChunk()].includes(Z.chunkOf(gx, gy))) { Z.emit(Z.S.habs.length ? 'ui:chunk' : 'ui:hint', Z.S.habs.length ? Z.chunkOf(gx, gy) : 'Build your first habitat first: tap Shop'); return; } // only the next plot (or the one being built) opens the builders: other sea is just sea
     R.selected = null;

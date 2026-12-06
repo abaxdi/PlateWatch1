@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 104 — 2026-12-06 — litter always tappable; decor bounces on tap; inked tank frames
+- FTUE #1 (c103): a tap on a litter tile cleans it before the coin-bubble hit test, so litter under a bubble can always be picked up (the early litter goal no longer stalls).
+- Art #3: a tapped decor piece bounces (320 ms, R.dbump) as its panel opens. Pens already hop (c83).
+- Style #3: tank frames match the inked wood fences. The glass pane outline is firmer (.75, 2.2 px), and the coping and glass posts have 2.6 px ink; posts are wider (T*.11).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 56, fps_z1 38→39, fps_z15 33. Jobs 89, rares 25, slop 7/41/25.
+- Seat scores: no council this cycle (next c106; last average 6.25).
+
 ## Cycle 103 — 2026-12-06 — council 6.25; late stars capped at .4 of a round; earlier mid/early tiers; L30–36 unlocks; filler cut
 - Council c103 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c100: 6.25).
 - Econ #1: from ★5, a star costs at most .4 of a collect round (Z.upgradeCost = min(curve, .4 × zooIncome), then the Spotlight discount). The council's 21-day test: days 15–21 no-progress 26%→7% (seed 12345), 26%→12% (seed 777), peak15-21 about 1.5M.
