@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 147 — 2026-12-06 — four late animals (Sea Lion, Beluga, Bison, Red Panda)
+- Big item (c140 Loop #1 / c146 Econ, Loop, Advocate): four week-3 animals on the Okapi template (2h30m pens, slow first round, .75 pay): Sea Lion L27 (400k, tank), Beluga L29 (480k, deep tank), Bison L31 (560k), Red Panda L33 (650k). Each has a rare colour (Golden Sea Lion, Blush Beluga, White Bison, Shadow Red Panda) and a "family 4" goal; build goals with level gates come from the generic loop.
+- Own shapes, not recolours: the sea lion holds its head up on a neck, plants its front flippers and has an ear flap; the beluga has a round melon forehead, short beak and a back ridge instead of a fin; the bison has a big shaggy shoulder hump, low head, hooked horns and a chin beard; the red panda has white ears and brow spots, tear marks, dark legs and a ringed tail.
+- Album: g30 is now "Album: 41 animals" (today's set, so the 14-day run is unchanged); new g30b "Complete the Animal album" (L33, 3M + 40 gems) carries the album celebration. g44 (every rare) now counts 45.
+- 28-day run (first long baseline, saved in reports/d28.md): Sea Lion at day 15.3, Beluga 17.5, Bison 19.4, Red Panda 21.3; album 100%; final level 44 (L25 294h, L30 441h, L35 537h, L40 606h); late_unspent 3.72M. Levels past L35 come every 9–18h, so week-3 XP pacing (c146 Econ #2) is next.
+- Metrics 14 days (c146 → c147): 19/19 PASS, unchanged. No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.51M, album_pct 91, rares 35. fps 54, fps_z1 40. Slop 30/68/58.
+- Backlog: c146 council items added; done items removed (tank ★4 prop, slop meter, four late animals).
+- Seat scores: no council this cycle (next c149; last average 6.25).
+
 ## Cycle 146 — 2026-12-06 — council 6.25; slop meter fixed; why the scores are flat
 - Council c146 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (flat since c113).
 - Owner question (why scores and slop meters do not move): (1) the slop meter skipped every element with child elements (goal cards, buttons with an icon); fixed to count visible text nodes. Real words: start 30, shop 68, habitat panel 58 (it read 7/41/20). (2) Cycles took the S items while the score-capping items (late game runs out ~day 22, wild projects show nothing, week-3 XP) stayed queued. (3) In c137/c140/c143/c146 the QA seat's top bugs were regressions from the cycle before. (4) Seats score whole numbers from scratch with no reference to the previous score.

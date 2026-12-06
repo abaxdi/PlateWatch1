@@ -157,7 +157,7 @@
     const ch = a.chunky ? 1.18 : 1, dk = A.shade(a.b, -.18);
     shadow(c, u * .95, u * .22);
     const legH = u * (a.neck ? .75 : a.bear ? .38 : a.muzzle ? .32 : .5), legW = u * (a.bear ? .3 : a.muzzle ? .28 : a.chunky ? .24 : .16) /* c136 (c134 Art #3): the hippo's legs are short stumps */, by = -legH - u * .28 * ch;
-    const legC = a.panda ? a.a : a.wool ? a.a : null;
+    const legC = a.panda || a.wool || a.rpanda ? a.a : null; /* c147: the red panda's dark legs */
     [[-.55, 1, dk], [.4, -1, dk], [-.35, -1, a.b], [.6, 1, a.b]].forEach(([lx, ph, col], li) => {
       const sw = step * ph * u * .08, fy = li < 2 ? u * .09 : 0; // c135 (c134 Style #1): the far pair stands a little higher, so the four feet make an iso parallelogram on the ground
       const lc = legC || col, x0 = lx * u + sw, tw = legW * .68, bw = legW * .48, top = by + u * .1; // tapered leg reaching up under the belly
@@ -175,7 +175,7 @@
     else c.quadraticCurveTo(-u * 1.05, by + u * .1, -u * 1.0 + tw * .3, by + u * .35);
     if (a.tail !== 'brush') c.stroke();
     if (a.tail === 'tuft') ellNo(c, -u * 1.0 + tw * .3, by + u * .38, u * .09, u * .12, a.a);
-    if (a.tail === 'brush') { const cx = -u * 1.1, cy = by - u * .2 + tw * .3; ell(c, cx, cy, u * .42, u * .15, a.b, -.6); ellNo(c, cx - .825 * u * .3, cy + .565 * u * .3, u * .14, u * .1, a.tipC || a.l, -.6); } /* c129 (c128 Art #1): a bushy brush tail for fox and wolf (was a thin string) */
+    if (a.tail === 'brush') { const cx = -u * 1.1, cy = by - u * .2 + tw * .3; ell(c, cx, cy, u * .42, u * .15, a.b, -.6); ellNo(c, cx - .825 * u * .3, cy + .565 * u * .3, u * .14, u * .1, a.tipC || a.l, -.6); if (a.rpanda) { c.save(); c.beginPath(); c.ellipse(cx, cy, u * .42, u * .15, -.6, 0, 7); c.clip(); c.strokeStyle = A.shade(a.b, -.35); c.lineWidth = u * .07; for (const d of [-.12, .08, .28]) { const px = cx + .825 * u * d, py = cy - .565 * u * d; c.beginPath(); c.moveTo(px - .565 * u * .3, py - .825 * u * .3); c.lineTo(px + .565 * u * .3, py + .825 * u * .3); c.stroke(); } c.restore(); } /* c147: ringed tail */ } /* c129 (c128 Art #1): a bushy brush tail for fox and wolf (was a thin string) */
     if (a.hump) ell(c, -u * .08, by - u * .4 * ch, u * .42, u * .36, a.b); // camel hump, above the back line
     // body
     ell(c, 0, by, u * .88, u * .45 * ch, a.b);
@@ -196,6 +196,7 @@
     }
     // neck + head
     let hx = u * .82, hy = by - u * .42;
+    if (a.bison) { hx = u * .98; hy = by - u * .02; ell(c, u * .32, by - u * .34, u * .55, u * .44, A.shade(a.b, -.2)); c.save(); c.beginPath(); c.ellipse(u * .32, by - u * .34, u * .55, u * .44, 0, 0, 7); c.clip(); c.fillStyle = 'rgba(255,240,220,.12)'; c.beginPath(); c.ellipse(u * .2, by - u * .55, u * .4, u * .18, -.2, 0, 7); c.fill(); c.restore(); } /* c147: the bison's big shaggy shoulder hump, head carried low */
     if (a.neck) { const cam = a.neck === 'camel'; /* c131 (c128 Art #1): the camel gets a short neck leaning forward, not a teddy head on the body */
       hx = u * (cam ? 1.15 : .95); hy = by - u * (cam ? .85 : 1.45);
       poly(c, [u * .4, by - u * .2, u * .75, by - u * .1, hx + u * .15, hy + u * .1, hx - u * .2, hy + u * .05], a.b);
@@ -213,7 +214,7 @@
     const hr = u * (a.chunky ? .4 : .34);
     // ears behind head
     const ear = (ex, ey) => {
-      if (a.ears === 'round') { const er = a.bear ? .22 : a.muzzle || a.horn === 'nose' || a.neck === 'camel' ? .16 : .32; /* c65 Art #2: hippo and rhino have small ears */ ell(c, ex, ey, hr * er, hr * er, a.panda ? a.a : a.b); ellNo(c, ex, ey, hr * er * .53, hr * er * .53, a.panda ? a.a : a.l); }
+      if (a.ears === 'round') { const er = a.bear ? .22 : a.muzzle || a.horn === 'nose' || a.neck === 'camel' || a.bison ? .16 : .32; /* c65 Art #2: hippo and rhino have small ears */ ell(c, ex, ey, hr * er, hr * er, a.panda ? a.a : a.rpanda ? '#fbf4ea' : a.b); ellNo(c, ex, ey, hr * er * .53, hr * er * .53, a.panda ? a.a : a.rpanda ? a.b : a.l); }
       if (a.ears === 'tall') { poly(c, [ex - hr * .2, ey + hr * .2, ex, ey - hr * .6, ex + hr * .2, ey + hr * .2], a.b); }
       if (a.ears === 'donkey') { ell(c, ex - hr * .05, ey - hr * .45, hr * .22, hr * .72, a.b, -.35); ellNo(c, ex - hr * .05, ey - hr * .42, hr * .1, hr * .5, a.l, -.35); }
       if (a.ears === 'pointy') { poly(c, [ex - hr * .22, ey + hr * .15, ex + hr * .05, ey - hr * .45, ex + hr * .22, ey + hr * .15], a.b); }
@@ -230,6 +231,7 @@
     if (a.stripes && !a.mane) { c.strokeStyle = a.stripes; c.lineWidth = u * .05; for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + k * hr * .3, hy - hr * .95); c.lineTo(hx + k * hr * .3 + hr * .1, hy - hr * .55); c.stroke(); } }
     if (a.ears === 'fan') ear(hx - hr * .3, hy - hr * .1);
     if (a.panda) { ellNo(c, hx + hr * .45, hy - hr * .1, hr * .26, hr * .2, a.a, -.5); }
+    if (a.bison) { c.lineCap = 'round'; for (const d of [-1, 1]) { const x0 = hx + d * hr * .5 + hr * .1, y0 = hy - hr * .7; for (const [w, col] of [[hr * .16 + L * 2, OUT], [hr * .16, '#e6dcc4']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + d * hr * .4, y0 - hr * .05, x0 + d * hr * .3, y0 - hr * .45); c.stroke(); } } poly(c, [hx + hr * .2, hy + hr * .65, hx + hr * .75, hy + hr * .7, hx + hr * .4, hy + hr * 1.3], a.a); } /* c147: short hooked horns and a chin beard */
     // snout
     if (a.trunk) {
       c.strokeStyle = a.b; c.lineCap = 'round'; c.lineWidth = hr * .45; const sw = Math.sin(t * 1.5) * hr * .3;
@@ -243,6 +245,7 @@
       if (a.snout !== 'wedge' && !a.muzzle) ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * (a.bear ? .2 : .13), hr * (a.bear ? .15 : .1), a.bear ? '#1d1d1d' : a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
     }
     eye(c, hx + hr * .38, hy - hr * .15, hr * .13);
+    if (a.rpanda) { ellNo(c, hx + hr * .36, hy - hr * .5, hr * .14, hr * .09, '#fbf4ea'); poly(c, [hx + hr * .3, hy - hr * .02, hx + hr * .44, hy - hr * .02, hx + hr * .32, hy + hr * .55], A.shade(a.b, -.32), false); } /* c147: white brow spot and the red panda's tear mark */
     if (!a.bear) ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
     if (!a.trunk && !a.muzzle) { const nx = hx + hr * (a.snout === 'wedge' ? 1.15 : a.ears === 'donkey' || a.horn === 'nose' ? 1.05 : .9), ny = hy + hr * .32; c.save(); c.strokeStyle = 'rgba(38,26,20,.75)'; c.lineWidth = Math.max(.9, hr * .06); c.lineCap = 'round'; c.beginPath(); c.moveTo(nx - hr * .22, ny - hr * .02); c.quadraticCurveTo(nx - hr * .08, ny + hr * .12, nx + hr * .04, ny + hr * .01); c.stroke(); c.restore(); } /* c109: a small smile (Tap Zoo-like friendly faces) */
     c.restore();
@@ -306,7 +309,7 @@
     const r = Math.sin(t * 1.6) * .05;
     /* c87 Style #2: no pale wake ellipse */
     c.save(); c.rotate(r);
-    const wal = a.walrus, ot = a.otter; /* c131 Art #2: seal, otter and walrus are three animals, not one sprite in three colours */
+    const wal = a.walrus, ot = a.otter, sl = a.sealion; /* c131 Art #2: seal, otter and walrus are three animals, not one sprite in three colours; c147: the sea lion props up on its front flippers */
     if (ot) poly(c, [-u * .68, -u * .3, -u * 1.2, -u * .16, -u * .68, -u * .12], a.b); // one thick tapered otter tail
     else { // rear flippers splayed in a V
     poly(c, [-u * .7, -u * .22, -u * 1.05, -u * .5, -u * .95, -u * .2], a.a);
@@ -319,8 +322,8 @@
     c.quadraticCurveTo(-u * .25, -u * .48, -u * .75, -u * .38); c.closePath();
     c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip(); ellNo(c, u * .2, -u * .25, u * .45, u * .2, a.l, -.4); c.restore();
-    ell(c, u * .25, -u * .2, u * .22, u * .08, a.a, .7); // front flipper
-    const hx = u * .38, hy = -u * 1.0, hs = wal ? 1.25 : ot ? .78 : 1;
+    if (sl) { ell(c, u * .36, -u * 1.0, u * .17, u * .3, a.b, .25); ell(c, u * .5, -u * .08, u * .2, u * .07, a.a, .2); } /* c147: neck up, front flipper planted flat */ else ell(c, u * .25, -u * .2, u * .22, u * .08, a.a, .7); // front flipper
+    const hx = u * (sl ? .44 : .38), hy = -u * (sl ? 1.28 : 1.0), hs = wal ? 1.25 : ot ? .78 : sl ? .88 : 1;
     if (ot) { ell(c, hx - u * .1, hy - u * .17, u * .06, u * .06, a.b); ell(c, hx + u * .09, hy - u * .19, u * .06, u * .06, a.b); } // small round otter ears
     ell(c, hx, hy, u * .27 * hs, u * .24 * hs, a.b);
     if (ot) { ellNo(c, hx + u * .06, hy + u * .05, u * .16, u * .11, a.l); ell(c, u * .46, -u * .58, u * .07, u * .06, a.a); ell(c, u * .36, -u * .52, u * .07, u * .06, a.a); } // pale face mask, paws at the chest
@@ -332,6 +335,7 @@
     c.strokeStyle = 'rgba(30,30,30,.45)'; c.lineWidth = 1;
     for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .28, hy + u * .1); c.lineTo(hx + u * .55, hy + u * .08 + k * u * .07); c.stroke(); }
     eye(c, hx + u * .05, hy - u * .06, u * .065);
+    if (sl) ell(c, hx - u * .13, hy + u * .0, u * .035, u * .06, a.a, .3); /* c147: small ear flap, the sea lion's tell */
     c.restore();
   };
 
@@ -371,9 +375,10 @@
       c.beginPath(); c.moveTo(-u * .05 * k, -u * .3); c.quadraticCurveTo(u * .02, -u * .5, -u * .22, -u * .68); c.quadraticCurveTo(u * .25, -u * .5, u * .3 * k, -u * .26); c.closePath();
       c.fillStyle = a.a; c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
       c.strokeStyle = '#2b3a46'; c.lineWidth = Math.max(1, u * .025); c.beginPath(); c.moveTo(u * 1.12 * k, u * .1); c.quadraticCurveTo(u * .95 * k, u * .17, u * .75 * k, u * .1); c.stroke();
-    } else poly(c, [-u * .1 * k, -u * .32, u * .1 * k, -u * (a.orca ? .85 : .6), u * .25 * k, -u * .28], a.a === '#ffffff' ? a.b : a.a);
+    } else if (a.beluga) { ell(c, u * .78, -u * .16, u * .3, u * .24, a.b); ellNo(c, u * .74, -u * .24, u * .14, u * .07, '#ffffff', -.3); ell(c, u * 1.02, u * .02, u * .1, u * .06, a.b); c.strokeStyle = A.shade(a.b, -.25); c.lineWidth = Math.max(1, u * .025); c.beginPath(); c.moveTo(-u * .3, -u * .3); c.quadraticCurveTo(u * .05, -u * .38, u * .3, -u * .3); c.stroke(); } /* c147: the beluga's round melon and short beak; a back ridge, no fin */
+    else poly(c, [-u * .1 * k, -u * .32, u * .1 * k, -u * (a.orca ? .85 : .6), u * .25 * k, -u * .28], a.a === '#ffffff' ? a.b : a.a);
     ell(c, u * .1 * k, u * .14, u * .2, u * .07, A.shade(a.b, -.15), .5);
-    eye(c, u * .6 * k, -u * .02, u * .055);
+    eye(c, u * (a.beluga ? .74 : .6) * k, -u * .02, u * .055);
     c.restore();
     if (a.whale) { // spout
       const ph = (t % 6) / 6; if (ph < .35) {

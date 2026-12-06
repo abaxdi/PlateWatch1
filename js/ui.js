@@ -303,7 +303,7 @@
   const confetti = () => `<div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff6b8b', '#4fb3ff', '#6bd66b', '#b084f5'][i % 5]};animation-delay:${(i % 6) * .05}s"></i>`).join('')}</div>`;
   function flushLevel() {
     if (!pendingLvl && pendingCele && !(Z.noSave && window.BOT) && $('#sheet').hidden && !R.placing) { const g = pendingCele; pendingCele = null; const [c, n] = g.prog ? g.prog(Z.S) : [0, 0];
-      open(`<div class="levelup">${confetti()}<h2>${g.id === 'g30' ? 'Album complete!' : 'Every rare colour!'}</h2><div class="num">${n}/${n}</div><p>+${coinIc}${fmt(g.r.coins || 0)}${g.r.gems ? ' · +' + gemIc + g.r.gems : ''}</p><div class="row" style="justify-content:center"><button class="act" data-menu="1">${g.id === 'g30' ? 'See the album' : 'See your rare colours'}</button><button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.build && Z.sfx.build(); return; }
+      open(`<div class="levelup">${confetti()}<h2>${g.id === 'g30b' ? 'Album complete!' : 'Every rare colour!'}</h2><div class="num">${n}/${n}</div><p>+${coinIc}${fmt(g.r.coins || 0)}${g.r.gems ? ' · +' + gemIc + g.r.gems : ''}</p><div class="row" style="justify-content:center"><button class="act" data-menu="1">${g.id === 'g30' ? 'See the album' : 'See your rare colours'}</button><button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.build && Z.sfx.build(); return; }
     if (!pendingLvl || Z.noSave && window.BOT) return;
     if (!$('#sheet').hidden || R.placing) return; // shown when the current sheet closes / placement ends
     const d = pendingLvl; pendingLvl = null;
@@ -368,7 +368,7 @@
     if (!t.startsWith('ui:') && t !== 'levelup' && sheetRefresh && !$('#sheet').hidden && !pointerInSheet && !$('#sheetBody [data-armed="1"]')) {
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
-    if (t === 'goal' && (d.g.id === 'g30' || d.g.id === 'g44')) { pendingCele = d.g; setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
+    if (t === 'goal' && (d.g.id === 'g30b' || d.g.id === 'g44')) { pendingCele = d.g; setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
     /* c137 Slop #2: no toast for a common baby sent to a partner zoo (the coin pill rises) */
     if (t === 'released' && d.bred && d.rare) { toast('✨ ' + Z.RARE[d.sp].name + ' · +' + fmt(d.coins) + ' to a partner zoo', 'gold', 'rare'); Z.sfx.level(); } /* c140 QA #2: a rare one still has its moment */

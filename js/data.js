@@ -113,6 +113,15 @@ window.Z = window.Z || {};
       art: { real: 1.05, t: 'quad', b: '#c9ac80', l: '#efe1c3', a: '#3f2e20', ears: 'round', chunky: 1, bear: 1, s: 1.18 } },
     { id: 'geep', name: 'Geep', zone: 'land', lvl: 25 /* c94 Advocate #1 / Loop #3 */, cost: 80000, w: 3, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 2000, xp: 35, ground: 'grass', hybrid: 1,
       art: { real: 0.75, t: 'quad', b: '#e8dcc6', l: '#fbf6ea', a: '#6d5a44', ears: 'pointy', horns: 1, wool: 1, woolC: '#efe5d2', s: 0.8 } },
+    /* c147 (c140 Loop #1 / c143 Econ #3): four week-3+ animals on the Okapi/Walrus template, so the late game still has something new to save for (none is reached in the 14-day run) */
+    { id: 'sealion', name: 'Sea Lion', zone: 'ocean', lvl: 27, cost: 400000, w: 4, h: 3, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'water',
+      art: { t: 'seal', sealion: 1, b: '#6b4a33', l: '#a07a5a', a: '#3a2618', s: 1.05 } },
+    { id: 'beluga', name: 'Beluga', zone: 'ocean', lvl: 29, cost: 480000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'deep',
+      art: { t: 'cetacean', beluga: 1, b: '#e6edf2', l: '#ffffff', a: '#9fb0bc', s: 1.1 } },
+    { id: 'bison', name: 'Bison', zone: 'land', lvl: 31, cost: 560000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'savanna',
+      art: { real: 1.15, t: 'quad', bison: 1, b: '#7a5636', l: '#a07c58', a: '#2e1f14', ears: 'round', chunky: 1, tail: 'tuft', s: 1.12 } },
+    { id: 'redpanda', name: 'Red Panda', zone: 'land', lvl: 33, cost: 650000, w: 3, h: 3, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'bamboo',
+      art: { real: 0.6, t: 'quad', rpanda: 1, b: '#c4552a', l: '#fbf4ea', a: '#3a2418', ears: 'round', tail: 'brush', tipC: '#6e2c14', s: 0.7 } },
   ];
   Z.SP = {}; Z.SPECIES.forEach(s => (Z.SP[s.id] = s));
   // income per cycle comes from a payback-time curve: bigger animals pay back slower per coin
@@ -178,7 +187,7 @@ window.Z = window.Z || {};
   };
 
   // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)
-  Z.RARE = { zonkey: { name: 'Cream Zonkey', b: '#e8ddc8', l: '#fbf6ea', a: '#5a4a3a', legStripes: '#8a7a68' }, liger: { name: 'White Liger', b: '#f2ece0', l: '#fffaf2', a: '#8a7a6a', stripes: '#d6cbb8' }, wholphin: { name: 'Pearl Wholphin', b: '#d8e2ea', l: '#f6f9fb', a: '#8a9aa8' }, pizzly: { name: 'Cocoa Pizzly', b: '#7a5236', l: '#c9a27a', a: '#3a2416' }, geep: { name: 'Black Geep', b: '#3e3834', l: '#5e5650', a: '#d8c9a8', woolC: '#4a4440' }, /* c143 Loop #2: the crossbreeds have rare colours too (41 in all) */
+  Z.RARE = { sealion: { name: 'Golden Sea Lion', b: '#c9a05a', l: '#ecd8a8', a: '#7a5a2a' }, beluga: { name: 'Blush Beluga', b: '#f4d4dc', l: '#fff4f6', a: '#c99aa6' }, bison: { name: 'White Bison', b: '#ece6da', l: '#fffaf2', a: '#8a8070' }, redpanda: { name: 'Shadow Red Panda', b: '#5a3a2e', l: '#c9a88e', a: '#24160f' }, /* c147 */ zonkey: { name: 'Cream Zonkey', b: '#e8ddc8', l: '#fbf6ea', a: '#5a4a3a', legStripes: '#8a7a68' }, liger: { name: 'White Liger', b: '#f2ece0', l: '#fffaf2', a: '#8a7a6a', stripes: '#d6cbb8' }, wholphin: { name: 'Pearl Wholphin', b: '#d8e2ea', l: '#f6f9fb', a: '#8a9aa8' }, pizzly: { name: 'Cocoa Pizzly', b: '#7a5236', l: '#c9a27a', a: '#3a2416' }, geep: { name: 'Black Geep', b: '#3e3834', l: '#5e5650', a: '#d8c9a8', woolC: '#4a4440' }, /* c143 Loop #2: the crossbreeds have rare colours too (41 in all) */
     bunny: { name: 'Golden Bunny', b: '#f0c45a', l: '#fff1c4' }, duck: { name: 'Mandarin Duck', b: '#e88a4a', l: '#fde2c8', a: '#d94a2b' },
     donkey: { name: 'Cream Donkey', b: '#e9dcc3', l: '#fbf5ea', a: '#a08a6a' }, penguin: { name: 'Royal Penguin', b: '#2b3a5c', a: '#ffcc33' },
     kangaroo: { name: 'Red Kangaroo', b: '#b44a32', l: '#e8b39b' }, zebra: { name: 'Golden Zebra', b: '#f5dc8c', l: '#fff3cf', stripes: '#7a4a1e', a: '#7a4a1e' },
@@ -240,7 +249,8 @@ window.Z = window.Z || {};
     { id: 'g29g', lvl: 25, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g49', after: 'g25', text: 'Album: 20 animals', chk: s => s.album.length >= 20, prog: s => [s.album.length, 20], r: { coins: 30000, gems: 5 } },
     { id: 'g50', lvl: 12, after: 'g49', text: 'Album: 28 animals', chk: s => s.album.length >= 28, prog: s => [s.album.length, 28], r: { coins: 80000, gems: 8 } },
-    { id: 'g30', lvl: 25 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
+    { id: 'g30', lvl: 25 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Album: 41 animals', chk: s => s.album.length >= 41, prog: s => [s.album.length, 41], /* c147: today's set; the full album is g30b */ r: { coins: 300000, gems: 20 } },
+    { id: 'g30b', lvl: 33, after: 'g30', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 3000000, gems: 40 } }, /* c147: with the four late animals */
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g46a', lvl: 18, after: 'g16', text: 'Own 32 plots', chk: s => s.chunks.length >= 32, prog: s => [s.chunks.length, 32], r: { coins: 50000, gems: 4 } },
     { id: 'g46b', lvl: 18, after: 'g46a', text: 'Own 36 plots', chk: s => s.chunks.length >= 36, prog: s => [s.chunks.length, 36], r: { coins: 60000, gems: 5 } },
@@ -275,7 +285,7 @@ window.Z = window.Z || {};
     { id: 'g32', lvl: 22, text: 'Blue Whale tank to 3 stars', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },
-    ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale', 'pizzly', 'geep'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: p.name + ' family 4', /* c134 Slop #2: reads 'to 2/4' on the card */ chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
+    ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale', 'pizzly', 'geep', 'sealion', 'beluga', 'bison', 'redpanda'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: p.name + ' family 4', /* c134 Slop #2: reads 'to 2/4' on the card */ chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
     { id: 'g54a', lvl: 19, text: 'Give a habitat 6 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 6), prog: s => [Math.min(6, Math.max(0, ...s.habs.map(h => h.stars || 0))), 6], r: { coins: 120000, gems: 6 } }, // c67 Loop #2: a step to ★7
     { id: 'g54', lvl: 21, after: 'g54a', text: 'Give a habitat 7 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 7), prog: s => [Math.min(7, Math.max(0, ...s.habs.map(h => h.stars || 0))), 7], r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals
     { id: 'g55', lvl: 25, after: 'g54', text: 'Give a habitat 8 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 8), r: { coins: 300000, gems: 16 } },

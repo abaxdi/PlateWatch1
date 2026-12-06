@@ -4,13 +4,22 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
+- [high/M] (c146 Econ #2 / c143 Econ #1) Week-3 XP pacing: from L25 xpNeed ×(1 + .15(L−24)) together with reserve stars (+★1 cap per 12 funds after the 48th); check with a 28-day run (L27–L33 animals must stay reachable)
+- [med/S] (c146 Econ #3) Lv 22+ animals: second habitat round costs ×2 (coin sink before the new late animals)
+- [med/S] (c146 Loop #2) Star tiers past L35 (★12 at L38, ★13 at L41)
+- [med/S] (c146 Loop) Late nursery feedback: a claimed late baby shows on the pen with a pop and a count-up of the ×N badge
+- [med/S] (c146 Loop) Collect-all also welcomes ready babies
+- [med/S] (c146 Art #2) Coin count-up on the HUD after a collect
+- [med/S] (c146 Art #3) Building chip and pen timer look different (a building is not a pen)
+- [med/S] (c146 Style #1) Lawn: chevron tufts and a faint tile checker on open cells
+- [med/S] (c146 FTUE #1) A coin-blocked Build/Expand stays the phone's top card
+- [med/S] (c146 QA #3) Crossbreed rares read as other animals (rare liger looks like a lion, rare wholphin like a dolphin): keep the hybrid's marks
+- [process] (c146) Every QA-found bug gets a smoke test; council seats get their previous score and may give half points
 - [high/M] (c143 Advocate #2 / c137) A coin project turns a whole bare owned plot wild (marsh/mangroves, turtle beach, palm valley); Sea reserve adds buoys/boats
 - [high/M] (c143 Econ #1) From L25 xpNeed ×(1 + .15(L−24)) together with +★1 cap per 12 projects after the 48th; then Okapi to L21 (Econ #2); one late tank animal at L27 (Econ #3)
 - [med/S] (c143 FTUE #2 / c140, rest) a coin-blocked Build/Expand stays the phone's top card; "Reach level" route does not spend those coins
-- [med/S] (c143 Art #3 rest) ★4 prop for tanks (beach ball at the back corner)
 - [med/S] (watch) late_unspent 1.80M after crossbreed rares (limit 2M)
 - [med/S] (c140 Advocate #2b) Drop baby half pay (check final_level / whale_h)
-- [high/M] (c140 Loop #1) Four late animals (L26 Sea Lion, L28 Beluga, L30 Bison, L32 Red Panda) on the Okapi template; g30/g44 keep today's sets, new complete-album/every-rare goals at L32
 - [high/M] (c140 Econ #1) Reserve stars from wild projects after fund 48 (+★1 cap per 16 funds) and xpNeed ×(1 + .25(L−24)) from L25, together (REVERT if any 14-day target moves)
 - [med/S] (c140 Advocate #3 / c128) Missing rares of fast breeders: lower pity (found rares are now easier than missing ones)
 - [med/S] (c140 FTUE #1 rest) "Reach level" route does not spend coins a visible Build/Expand goal needs ("Saving for Penguin · 491/720")
@@ -30,7 +39,6 @@ Tested-failed, do not retry: twins (c146: final L26, L10 24h → 13h, whale 159h
 - [med/S] (c131 Loop #2 rest) Report-only 4×/day bot pass (coins_d10_14_4x, whale_h_4x)
 - [med/S] (c131 FTUE #2) Blocked coin goals show have/price on the card; when all are blocked show the nearest
 - [med/S] (c131 Slop #2) "Need N more" → greyed Buy on shop cards; Add/Expand buttons use have/price
-- [low/S] (c131 Slop #1 rest) slop meter counts visible text nodes (start screen is 33 words, meter says 7)
 - [med/S] (c128 Loop #2) Rarebreed card asks ×min(3, tries left) of its pair; bot may use several nests
 - [med/S] (c128 Advocate #2) Rare pity 6 for species breeding < 30 min (REVERT if rares_d14 > 33)
 - [med/S] (c128 Advocate #3) g48d–g48g pay a free star (+★1) instead of 100k
