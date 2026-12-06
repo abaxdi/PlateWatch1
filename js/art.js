@@ -254,22 +254,24 @@
     c.save(); c.translate(0, -hop);
     if (a.roo) { c.strokeStyle = a.b; c.lineWidth = u * .22; c.lineCap = 'round'; c.beginPath(); c.moveTo(-u * .3, -u * .4); c.quadraticCurveTo(-u * 1.0, -u * .1, -u * 1.1, -u * .05); c.stroke(); }
     else ell(c, -u * .5, -u * .55, u * .16, u * .16, '#fff');
-    ell(c, u * .05, -u * .06, u * .38, u * .1, A.shade(a.b, -.1));                    // foot
-    ell(c, 0, -u * (a.roo ? .75 : .5) + br, u * .5, u * (a.roo ? .6 : .45), a.b);    // body
-    { const cy = -u * (a.roo ? .75 : .5) + br, ry = u * (a.roo ? .6 : .45); c.save(); c.beginPath(); c.ellipse(0, cy, u * .5, ry, 0, 0, 7); c.clip(); ellNo(c, u * .18, -u * (a.roo ? .65 : .42), u * .25, u * (a.roo ? .42 : .3), a.l); c.fillStyle = 'rgba(60,35,25,.2)'; c.fillRect(-u, cy + ry * .45, 2 * u, u); c.restore(); } /* c125 Style #1: same shadow band over the hopper's belly */
+    if (a.roo) ell(c, u * .2, -u * .04, u * .48, u * .08, A.shade(a.b, -.15)); else ell(c, u * .05, -u * .06, u * .38, u * .1, A.shade(a.b, -.1)); // foot (c131 Art #1: the roo's long flat hind foot sticks out past the belly)
+    const bx0 = u * (a.roo ? .42 : .5); ell(c, 0, -u * (a.roo ? .75 : .5) + br, bx0, u * (a.roo ? .6 : .45), a.b);    // body
+    { const cy = -u * (a.roo ? .75 : .5) + br, ry = u * (a.roo ? .6 : .45); c.save(); c.beginPath(); c.ellipse(0, cy, bx0, ry, 0, 0, 7); c.clip(); ellNo(c, u * .18, -u * (a.roo ? .65 : .42), u * .25, u * (a.roo ? .42 : .3), a.l); c.fillStyle = 'rgba(60,35,25,.2)'; c.fillRect(-u, cy + ry * .45, 2 * u, u); c.restore(); } /* c125 Style #1: same shadow band over the hopper's belly */
+    if (a.roo) ell(c, -u * .12, -u * .42, u * .34, u * .3, A.shade(a.b, -.08)); // c131 Art #1: a big hind haunch
     if (a.roo) rr(c, u * .35, -u * 1.0, u * .3, u * .1, u * .05, a.b);
     const hx = u * .38, hy = -u * (a.roo ? 1.45 : 1.0), hr = u * (a.roo ? .3 : .32);
     const ew = Math.sin(t * 1.7) * .08;
     if (a.ears === 'long') {
       ell(c, hx - hr * .5, hy - hr * 1.4, hr * .28, hr * 1.0, a.b, -.25 + ew); ellNo(c, hx - hr * .5, hy - hr * 1.35, hr * .13, hr * .75, a.a, -.25 + ew);
       ell(c, hx - hr * .05, hy - hr * 1.45, hr * .28, hr * 1.0, a.b, .1 - ew); ellNo(c, hx - hr * .05, hy - hr * 1.4, hr * .13, hr * .75, a.a, .1 - ew);
+    } else if (a.roo) { for (const [ox, rot] of [[-.35, -.18 + ew], [.05, .12 - ew]]) { ell(c, hx + hr * ox, hy - hr * 1.3, hr * .22, hr * .85, a.b, rot); ellNo(c, hx + hr * ox, hy - hr * 1.25, hr * .1, hr * .6, a.l, rot); } /* c131 Art #1: tall narrow roo ears */
     } else {
       poly(c, [hx - hr * .6, hy - hr * .3, hx - hr * .5, hy - hr * 1.4, hx - hr * .1, hy - hr * .6], a.b);
       poly(c, [hx - hr * .2, hy - hr * .4, hx, hy - hr * 1.5, hx + hr * .3, hy - hr * .6], a.b);
     }
     ell(c, hx, hy, hr, hr * .9, a.b);
-    ell(c, hx + hr * .65, hy + hr * .25, hr * .42, hr * .32, a.l);
-    ellNo(c, hx + hr * 1.0, hy + hr * .1, hr * .13, hr * .1, a.roo ? '#3a2418' : a.a);
+    ell(c, hx + hr * (a.roo ? .75 : .65), hy + hr * .25, hr * (a.roo ? .5 : .42), hr * (a.roo ? .34 : .32), a.l);
+    ellNo(c, hx + hr * (a.roo ? 1.18 : 1.0), hy + hr * .1, hr * .13, hr * .1, a.roo ? '#3a2418' : a.a);
     eye(c, hx + hr * .3, hy - hr * .2, hr * .14);
     ellNo(c, hx + hr * .2, hy + hr * .35, hr * .15, hr * .08, 'rgba(255,120,140,.4)');
     c.restore();

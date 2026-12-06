@@ -19,7 +19,7 @@ window.Z = window.Z || {};
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
     landBase: 300, landGrowth: 1.35, landCap: 1500000 /* c49 Econ #2 (sweep: peak10-14 1.87 → 1.46M, whale unchanged) */, fundXp: .6, starBaseTop: 1.75, xpCap: 1.2e7, xpLate: 1.25 /* c106 Econ #1 tried 1.0: final L26 (fail), reverted */, priceMult: 2 /* c122 Econ #2: Lv 19+ habitats are a save-up (with the single star cap) */, babyXp: 1.5 /* c42: babies join habitats far more now (4 per habitat, extra nests) */, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
-    jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
+    jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01, jobXpLate: .015 /* c131 Econ #1: from L25 a job pays .015 of a level (was .03), so week 3 doesn't outrun the unlock list */ }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
   Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly', '★3 for Lv 1–3 animals'], 25: ['★8 for Lv 10+ animals', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6 for Lv 10+ animals'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7 for Lv 10+ animals'], 23: ['Nursery 4', '★6 for Lv 4–9 animals'], 27: ['★9 for Lv 10+ animals'],   29: ['★7 for Lv 4–9 animals'], 26: ['Nursery 5'], 28: ['★4 for Lv 1–3 animals'], 31: ['★10 for Lv 10+ animals'], 30: ['★8 for Lv 4–9 animals'] /* c128 Econ #3: L30/L31 unlock something */ /* c103 Loop #3 (c100): late levels still unlock something */ } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
@@ -96,7 +96,7 @@ window.Z = window.Z || {};
     { id: 'dolphin', name: 'Dolphin', zone: 'ocean', lvl: 14, cost: 18000, w: 4, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 820, xp: 20, ground: 'water',
       art: { t: 'cetacean', b: '#5fb8e8', l: '#e3f4fc', a: '#3f93c4', beak: 1, s: 1.0 } },
     { id: 'shark', name: 'Shark', zone: 'ocean', lvl: 16, cost: 30000, w: 4, h: 3, cap: 1, herd: 2, cyc: 10800, inc: 1200, xp: 26, ground: 'deep',
-      art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .8 /* c58: snout, eye and back above the water */} },
+      art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .62 /* c131 Art #3: belly under the water tint like the other sea animals (was .8) */} },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 14400, payMul: .5, inc: 1800, xp: 32, ground: 'deep',
       art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
     { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 21, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 3000, xp: 45, ground: 'deep',
@@ -220,22 +220,22 @@ window.Z = window.Z || {};
     { id: 'g12', lvl: 5, text: 'Build a Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
     { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
-    { id: 'g15', text: 'Build a Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
+    { id: 'g15', lvl: 8 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
     { id: 'g16', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
-    { id: 'g17', text: 'Build a Seal tank', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
-    { id: 'g18', text: 'Build an Elephant habitat', chk: s => Z.count(s, 'elephant') >= 1, r: { coins: 4000, gems: 2 } },
-    { id: 'g19', text: 'Build a Dolphin tank', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
+    { id: 'g17', lvl: 10 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Seal tank', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
+    { id: 'g18', lvl: 11 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an Elephant habitat', chk: s => Z.count(s, 'elephant') >= 1, r: { coins: 4000, gems: 2 } },
+    { id: 'g19', lvl: 14 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Dolphin tank', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
     { id: 'g20', text: 'Crossbreed a Liger', chk: s => Z.count(s, 'liger') + (s.inv.liger || 0) >= 1, r: { coins: 8000, gems: 4 } },
     { id: 'g21', lvl: 18, text: 'Build an Orca tank', chk: s => Z.count(s, 'orca') >= 1, r: { coins: 15000, gems: 4 } },
     { id: 'g23', text: 'Give a habitat its first star', chk: s => Z.totalStars(s) >= 1, r: { coins: 2000, gems: 2 } },
     { id: 'g24', text: 'Build a Giraffe habitat', chk: s => Z.count(s, 'giraffe') >= 1, r: { coins: 5000, gems: 2 } },
     { id: 'g25', text: 'Collect 12 animals in your album', chk: s => s.album.length >= 12, prog: s => [s.album.length, 12], r: { coins: 8000, gems: 3 } },
     { id: 'g35', text: 'Find 2 rare colours', chk: s => (s.rares || []).length >= 2, prog: s => [(s.rares || []).length, 2], r: { coins: 20000, gems: 3 } },
-    { id: 'g26', text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
+    { id: 'g26', lvl: 13 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
     { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
     { id: 'g28', lvl: 16, text: 'Build a Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
     { id: 'g22', lvl: 21, /* c49 QA #1: the whale unlocks at 21 */ text: 'Build a Blue Whale tank', chk: s => Z.count(s, 'whale') >= 1, prog: s => [Math.min(s.coins, Z.habCost('whale')), Z.habCost('whale')], /* c46: saving shows */ r: { coins: 40000, gems: 10 } },
-    { id: 'g29', text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
+    { id: 'g29', lvl: 18 /* c131 Loop #1: not before the animal unlocks */, text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
     { id: 'g29p', lvl: 24, text: 'Crossbreed a Pizzly', chk: s => Z.count(s, 'pizzly') + (s.inv.pizzly || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g29g', lvl: 25, text: 'Crossbreed a Geep', chk: s => Z.count(s, 'geep') + (s.inv.geep || 0) >= 1, r: { coins: 300000, gems: 10 } },
     { id: 'g49', after: 'g25', text: 'Collect 20 animals in your album', chk: s => s.album.length >= 20, prog: s => [s.album.length, 20], r: { coins: 30000, gems: 5 } },

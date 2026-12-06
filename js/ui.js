@@ -42,6 +42,7 @@
 
   function goalBlocked(g, s) { // c129: a goal the player can't act on right now
     const t = g.text.toLowerCase(), m = t.match(/^build an? (.+?) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name.toLowerCase() === m[1]);
+    { const named = Z.SPECIES.filter(p => t.includes(p.name.toLowerCase())), hy = named.find(p => p.hybrid), par = hy && Z.HYBRIDS.find(x => x.r === hy.id); if (named.some(p => p.lvl > s.lvl) || (par && [par.a, par.b].some(k => Z.SP[k].lvl > s.lvl))) return true; } // c131 Loop #1: a goal naming an animal (or a crossbreed parent) above your level
     if (sp) return !Z.count(s, sp.id) && Z.habCost(sp.id) > s.coins;
     if (/expand/.test(t)) return !s.land && Z.chunkInfo().cost > s.coins;
     if (/^collect coins/.test(t)) return !s.habs.some(Z.habReady);
