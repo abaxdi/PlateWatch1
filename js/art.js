@@ -509,9 +509,16 @@
   A.prop = (c, kind, x, y, s, t) => {
     L = Math.max(1, s * .03);
     ellNo(c, x, y, s * .42, s * .14, 'rgba(0,0,0,.18)');
-    if (kind === 'hay') { /* c143 (c140 Advocate #1): a hay bale in a wooden rack, the ★4 prop */ c.strokeStyle = OUT; c.lineWidth = L * 1.2; for (const dx of [-.34, .34]) { c.fillStyle = '#8a5a2e'; c.beginPath(); c.roundRect(x + s * dx - s * .04, y - s * .62, s * .08, s * .62, 2); c.fill(); c.stroke(); }
-      c.fillStyle = '#e8c95a'; c.beginPath(); c.roundRect(x - s * .3, y - s * .42, s * .6, s * .34, s * .08); c.fill(); c.stroke(); c.fillStyle = '#c9a23a'; c.fillRect(x - s * .3, y - s * .3, s * .6, s * .05); c.fillRect(x - s * .3, y - s * .19, s * .6, s * .05);
-      c.strokeStyle = '#b08a2a'; c.lineWidth = L * .8; c.beginPath(); for (const dx of [-.2, -.05, .1, .22]) { c.moveTo(x + s * dx, y - s * .42); c.lineTo(x + s * (dx - .04), y - s * .52); } c.stroke(); c.strokeStyle = OUT; c.lineWidth = L * 1.2; c.fillStyle = '#a8743f'; c.beginPath(); c.roundRect(x - s * .4, y - s * .66, s * .8, s * .07, 2); c.fill(); c.stroke(); return; }
+    if (kind === 'hay') { /* c143 Art #1 / Style #2: an inked iso hay bale on a low pallet (the flat rack read as a sign) */ c.strokeStyle = OUT; c.lineWidth = L * 1.2; c.lineJoin = 'round';
+      poly(c, [x - s * .4, y - s * .04, x, y + s * .14, x + s * .4, y - s * .04, x, y - s * .22], '#a8743f'); c.beginPath(); c.moveTo(x - s * .4, y - s * .04); c.lineTo(x, y + s * .14); c.lineTo(x + s * .4, y - s * .04); c.stroke();
+      const t0 = [x - s * .32, y - s * .42, x, y - s * .58, x + s * .32, y - s * .42, x, y - s * .26], dy = s * .3;
+      poly(c, [t0[0], t0[1], t0[6], t0[7], t0[6], t0[7] + dy, t0[0], t0[1] + dy], '#e2c25a'); poly(c, [t0[6], t0[7], t0[4], t0[5], t0[4], t0[5] + dy, t0[6], t0[7] + dy], '#c9a23a'); poly(c, t0, '#f3dc7a');
+      c.strokeStyle = '#9c7a2e'; c.lineWidth = L * 1.1; c.beginPath(); for (const f of [.35, .7]) { c.moveTo(t0[0] + (t0[6] - t0[0]) * f, t0[1] + (t0[7] - t0[1]) * f); c.lineTo(t0[0] + (t0[6] - t0[0]) * f, t0[1] + (t0[7] - t0[1]) * f + dy); c.moveTo(t0[6] + (t0[4] - t0[6]) * f, t0[7] + (t0[5] - t0[7]) * f); c.lineTo(t0[6] + (t0[4] - t0[6]) * f, t0[7] + (t0[5] - t0[7]) * f + dy); } c.stroke();
+      c.strokeStyle = '#c9a23a'; c.lineWidth = L * .8; c.beginPath(); for (const [ax, ay] of [[-.12, -.45], [.02, -.5], [.14, -.42], [-.02, -.36], [.36, -.02], [-.36, -.02]]) { c.moveTo(x + s * ax, y + s * ay); c.lineTo(x + s * (ax + .05), y + s * (ay - .06)); } c.stroke(); return; }
+    if (kind === 'floe') { /* c143 Art #1: an ice floe with a fish on it, the ★4 snow prop */ ell(c, x, y - s * .06, s * .46, s * .2, '#9cc9e6'); ell(c, x, y - s * .12, s * .42, s * .17, '#f4fbff'); ellNo(c, x - s * .12, y - s * .16, s * .16, s * .06, '#ffffff');
+      c.fillStyle = '#8a98a6'; c.strokeStyle = OUT; c.lineWidth = L; c.beginPath(); c.ellipse(x + s * .08, y - s * .16, s * .12, s * .05, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x + s * .19, y - s * .16); c.lineTo(x + s * .28, y - s * .22); c.lineTo(x + s * .28, y - s * .1); c.closePath(); c.fill(); c.stroke(); return; }
+    if (kind === 'lilies') { /* c143 Art #1: lily pads and a pink flower, the ★4 pond prop */ for (const [dx, dy, r] of [[-.2, -.02, .16], [.16, .02, .13], [-.02, -.14, .12]]) { c.fillStyle = '#5fae4a'; c.strokeStyle = OUT; c.lineWidth = L; c.beginPath(); c.ellipse(x + s * dx, y + s * dy, s * r, s * r * .5, 0, .35, Math.PI * 2 - .05); c.lineTo(x + s * dx, y + s * dy); c.closePath(); c.fill(); c.stroke(); }
+      for (let k = 0; k < 5; k++) { const an = k / 5 * Math.PI * 2; ell(c, x - s * .02 + Math.cos(an) * s * .06, y - s * .2 + Math.sin(an) * s * .03, s * .06, s * .035, '#f6a3c0'); } ellNo(c, x - s * .02, y - s * .2, s * .035, s * .025, '#ffd23f'); return; }
     if (kind === 'frame') { /* c143: a climbing frame with a rope, the ★4 prop for apes */ c.strokeStyle = OUT; c.lineWidth = s * .09 + L * 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - s * .38, y); c.lineTo(x - s * .3, y - s * .95); c.moveTo(x + s * .38, y); c.lineTo(x + s * .3, y - s * .95); c.moveTo(x - s * .34, y - s * .9); c.lineTo(x + s * .34, y - s * .9); c.stroke();
       c.strokeStyle = '#a8743f'; c.lineWidth = s * .09; c.stroke(); c.strokeStyle = '#d9c49a'; c.lineWidth = L * 1.4; c.beginPath(); c.moveTo(x, y - s * .9); c.quadraticCurveTo(x + s * .05, y - s * .5, x, y - s * .3); c.stroke(); ell(c, x, y - s * .28, s * .07, s * .07, '#d9c49a'); return; }
     if (kind === 'iceberg') { poly(c, [x - s * .42, y, x - s * .3, y - s * .4, x - s * .18, y - s * .3, x - s * .05, y - s * .78, x + s * .12, y - s * .45, x + s * .24, y - s * .55, x + s * .42, y], '#f4fbff'); poly(c, [x - s * .05, y - s * .78, x + s * .12, y - s * .45, x + s * .24, y - s * .55, x + s * .42, y, x + s * .05, y], '#cfe7f5', false); }
@@ -533,7 +540,7 @@
       const b = crop(cv); e = { cv: b.cv, ox: m - b.x0 / sc, oy: m * 1.5 - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; PRC.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
-  A.PROPS3 = { grass: 'hay', dirt: 'hay', savanna: 'hay', sand: 'hay', snow: 'iceberg', jungle: 'frame', bamboo: 'frame', pond: 'reeds' }; // c143: the ★4 prop
+  A.PROPS3 = { grass: 'hay', dirt: 'hay', savanna: 'hay', sand: 'hay', snow: 'floe', jungle: 'frame', bamboo: 'frame', pond: 'lilies' }; // c143: the ★4 prop
   A.PROPS2 = { snow: 'boulder', savanna: 'rock', sand: 'log', bamboo: 'rock', jungle: 'bush2', dirt: 'log', grass: 'log', pond: 'reeds' };
   A.PROPS = { snow: 'iceberg', savanna: 'acacia', sand: 'rock', bamboo: 'bamboo', jungle: 'log', dirt: 'rock', water: 'boulder' };
   A.fence = (c, x, y, w, h, T, ocean) => {
