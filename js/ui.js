@@ -118,7 +118,7 @@
           ${lock ? '' : `<button class="act" data-buy-sp="${p.id}" ${poor || maxed ? 'disabled' : ''}>${maxed ? 'Built' : poor ? 'Need ' + fmt(cost - s.coins) + ' more' : 'Buy'}</button>`}</div>`;
       }).join('');
       if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
-      if (built) cards += `<div class="card more" data-menu="1"><b>${built} built</b><div class="meta">in your album</div></div>`;
+      /* c137 (c134 Slop #3): no 'N built · in your album' filler card (the Menu album lists them) */
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
       if (hy.length && s.builds.some(b => b.t === 'nursery')) cards += hy.filter(p => Z.pensOf(s, p.id) < Z.MAX_PENS && p.lvl <= s.lvl + 2 /* c91 QA #2 / Slop #2: late crossbreeds only near their level */).map(/* c48 Slop #2: crossbreed teasers only once there is a Nursery */p => { const h = Z.HYBRIDS.find(q => q.r === p.id); return `<div class="card locked"><span class="lock">Nursery</span><canvas data-pv="sp:${p.id}"></canvas><b>${esc(p.name)}</b><div class="meta">${s.album.includes(p.id) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) : esc(h.hint)}</div></div>`; }).join('');
     }
@@ -374,8 +374,9 @@
 
   // Shop opens on the tab the current goal needs (a species' zone, decor, buildings), otherwise the last tab used
   const goalTab = () => { for (const g of Z.activeGoals()) { const t = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
-      if (sp && !/\bstar/.test(t)) return sp.zone; if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery/.test(t)) return 'build'; } };
-  $('#shopBtn').onclick = () => shop(goalTab());
+      if (sp && !/\bstar/.test(t) && Z.pensOf(Z.S, sp.id) < Z.MAX_PENS) return sp.zone; /* c137 (c134 Slop #3): an owned animal's goal (breed, family) is not a reason to open its shop tab */ if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery/.test(t)) return 'build'; } };
+  const buyTab = () => { const s = Z.S, L = s.lvl; for (const z of ['land', 'ocean']) if (Z.SPECIES.some(p => !p.hybrid && p.zone === z && p.lvl <= L && !Z.count(s, p.id) && Z.habCost(p.id) <= s.coins)) return z; if (Z.BUILDINGS.some(q => q.lvl <= L && Z.bdOwned(q.id) < Z.bdMax(q) && Z.bdCost(q) > 0 && Z.bdCost(q) <= s.coins)) return 'build'; return Z.SPECIES.some(p => !p.hybrid && p.lvl <= L && !Z.count(s, p.id)) ? (Z.SPECIES.find(p => !p.hybrid && p.lvl <= L && !Z.count(s, p.id)).zone) : 'decor'; }; // c137: else the tab that has something to buy
+  $('#shopBtn').onclick = () => shop(goalTab() || buyTab());
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
     toast('+' + fmt(r.coins) + ' coins', 'gold', 'collect');

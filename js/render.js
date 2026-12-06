@@ -37,8 +37,8 @@
   R.bubble = h => { const p = Z.SP[h.sp], q = P((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); const y0 = q.y - K2 * (p.w + p.h) * T / 2 - 8, top = R.top && R.top[h.id]; const ap = p.zone !== 'ocean' && R.apos && R.apos[h.id]; let y = top != null ? Math.min(y0, top - 16) : y0; if (ap) y = Math.min(y, ap.y - 40); /* c88 Art #1 (c85): clear of the ×N badge at the feet */ return { x: q.x, y }; };
 
   const floatIso = (x, y, text, color, icon, delay, big) => { const t0 = performance.now() + (delay || 0); // floats near each other stack 28px apart
-    const n = R.fx.filter(f => t0 - f.t0 < 1400 && Math.abs(f.wx - x) < 70 && Math.abs(f.wy0 - y) < 60).length; /* c67 Art #3: any live float nearby pushes the next one up */
-    R.fx.push({ wx: x, wy0: y, wy: y - n * 28, text, color, icon, t0, big }); };
+    const kb = R.bubK ? R.bubK() : 1, n = R.fx.filter(f => t0 - f.t0 < 1400 && Math.abs(f.wx - x) < 70 * kb && Math.abs(f.wy0 - y) < 60 * kb).length; /* c67 Art #3: any live float nearby pushes the next one up; c137 (c134 Art #2): spacing scales when zoomed out */
+    R.fx.push({ wx: x, wy0: y, wy: y - n * 28 * kb, text, color, icon, t0, big }); };
   R.float = (wx, wy, text, color, icon, delay, big) => { const p = P(wx, wy); floatIso(p.x, p.y - 30, text, color, icon, delay, big); };
   // collect feedback: animals hop, the coin bubble pops into sparks
   R.collected = (o, coins, xp) => { const b = R.bubble(o.o); R.bump[o.o.id] = performance.now(); R.pops.push({ x: b.x, y: b.y, t0: performance.now() });
@@ -525,16 +525,17 @@
     // floating text and sparks (iso px)
     const now = performance.now();
     R.pops = R.pops.filter(p => now - p.t0 < 300);
+    const kb = R.bubK(); // c137 (c134 Art #2): sparks and floats keep their screen size when zoomed out, like the bubbles they pay off
     for (const p of R.pops) { if (now < p.t0) continue; const k = (now - p.t0) / 300; /* c77: delayed pops wait */ c.globalAlpha = 1 - k;
-      for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = 10 + k * 30; c.fillStyle = j % 2 ? '#ffd23f' : '#fff6c2'; c.beginPath(); c.arc(p.x + Math.cos(an) * r, p.y + Math.sin(an) * r, 5 * (1 - k) + 1, 0, 7); c.fill(); }
+      for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = (10 + k * 30) * kb; c.fillStyle = j % 2 ? '#ffd23f' : '#fff6c2'; c.beginPath(); c.arc(p.x + Math.cos(an) * r, p.y + Math.sin(an) * r, (5 * (1 - k) + 1) * kb, 0, 7); c.fill(); }
       c.globalAlpha = 1; }
     R.fx = R.fx.filter(f => now - f.t0 < 1400);
     for (const f of R.fx) {
       if (now < f.t0) continue;
-      const k = (now - f.t0) / 1400, y = f.wy - k * 50, pop = 1 + .45 * Math.max(0, 1 - k * 6);
-      c.globalAlpha = 1 - k * k; c.font = 'bold ' + Math.round(22 * pop * (f.big ? 1.3 : 1)) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.lineWidth = f.big ? 9 : 5; c.strokeStyle = f.big ? '#5a3a1a' : 'rgba(0,0,0,.45)'; if (f.big) { c.strokeText(f.text, f.wx + 10, y); c.lineWidth = 4; c.strokeStyle = '#fff'; } /* c74 Art #2: dark outer ink + white inner edge, readable under the panel scrim */ c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
-      if (f.icon === 'coin') Z.art.coin(c, f.wx - c.measureText(f.text).width / 2 - 6, y, 10);
+      const k = (now - f.t0) / 1400, y = f.wy - k * 50 * kb, pop = 1 + .45 * Math.max(0, 1 - k * 6);
+      c.globalAlpha = 1 - k * k; c.font = 'bold ' + Math.round(22 * pop * (f.big ? 1.3 : 1) * kb) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = (f.big ? 9 : 5) * kb; c.strokeStyle = f.big ? '#5a3a1a' : 'rgba(0,0,0,.45)'; if (f.big) { c.strokeText(f.text, f.wx + 10, y); c.lineWidth = 4 * kb; c.strokeStyle = '#fff'; } /* c74 Art #2: dark outer ink + white inner edge, readable under the panel scrim */ c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
+      if (f.icon === 'coin') Z.art.coin(c, f.wx - c.measureText(f.text).width / 2 - 6 * kb, y, 10 * kb);
       c.globalAlpha = 1;
     }
   }
