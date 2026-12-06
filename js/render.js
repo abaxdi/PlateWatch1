@@ -25,10 +25,10 @@
     const z = R.cam.z, m = 2 * T, n = C.chunk, ks = Z.S ? [...Z.S.chunks, Z.S.land && Z.S.land.key, Z.nextChunk && Z.nextChunk()].filter(Boolean) : ['0,0'];
     let l = 1e9, r = -1e9, tp = 1e9, b = -1e9;
     for (const k of ks) { const [cx, cy] = k.split(',').map(Number); for (const [a, d] of [[cx, cy], [cx + 1, cy], [cx, cy + 1], [cx + 1, cy + 1]]) { const q = P(a * n * T, d * n * T); l = Math.min(l, q.x); r = Math.max(r, q.x); tp = Math.min(tp, q.y); b = Math.max(b, q.y); } }
-    l -= m; r += m; tp -= m * 2; b += m + (R.padB || 0) / z; // c137 QA #1: an open panel adds room below the island, so a front pen can be lifted above it
+    l -= m; r += m; tp -= m * 2; b += m; const bp = b + (R.padB || 0) / z; // c137 QA #1: an open panel adds room below the island (bp), so a front pen can be lifted above it; c140 QA #1: centring ignores it
     // an island smaller than the screen is centred instead of pinned to a corner
     R.cam.x = r - l < W / z ? (l + r) / 2 - W / 2 / z : Math.min(Math.max(R.cam.x, l), r - W / z);
-    R.cam.y = b - tp < H / z ? (tp + b) / 2 - H / 2 / z : Math.min(Math.max(R.cam.y, tp), b - H / z);
+    R.cam.y = b - tp < H / z && !R.padB ? (tp + b) / 2 - H / 2 / z : Math.min(Math.max(R.cam.y, Math.min(tp, (tp + b) / 2 - H / 2 / z)), Math.max(bp - H / z, (tp + b) / 2 - H / 2 / z));
   };
   const toIso = (sx, sy) => ({ x: sx / R.cam.z + R.cam.x, y: sy / R.cam.z + R.cam.y });
   R.toWorld = (sx, sy) => { const i = toIso(sx, sy); return unP(i.x, i.y); };
@@ -570,7 +570,7 @@
       if (!pts.has(e.pointerId)) {
         return; // no hover-follow: the ghost moves only on tap or press-drag (mouse works like touch)
       }
-      pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+      pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); R.dragSince = true; // c140 QA #1: the player moved the view
       if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d); return; }
       if (drag) {
         const dx = e.offsetX - drag.sx, dy = e.offsetY - drag.sy;

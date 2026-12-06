@@ -90,7 +90,7 @@
     $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; paintIcons($('#sheetBody')); sheetRefresh = refresh || null;
   }
   function markSeen() { if (shopOpen) Z.SPECIES.forEach(p => { if (p.lvl <= Z.S.lvl) seen.add(p.id); }); shopOpen = false; }
-  function close() { R.padB = 0; nursery.all = 0; markSeen(); $('#sheet').hidden = true; sheetRefresh = null; R.selected = null; flushLevel(); }
+  function close() { if (R.padB) { if (R.liftY != null && !R.dragSince) R.cam.y = R.liftY; R.padB = 0; R.liftY = null; R.clampCam(); } /* c140 QA #1: the view drops back when the panel closes */ nursery.all = 0; markSeen(); $('#sheet').hidden = true; sheetRefresh = null; R.selected = null; flushLevel(); }
   Z.closeSheet = close;
   $('#sheet').addEventListener('click', e => { const t = e.target.closest('[data-close]'); if (t && (t.classList.contains('x') || performance.now() - openedAt > 400)) close(); }); // the X always works; the scrim ignores the opening tap's ghost click
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) close(); else if (R.placing) cancelPlace(); } });
@@ -207,7 +207,7 @@
   const stars = (n, max) => '<span class="stars">★' + n + '<i>/' + (max || Z.MAX_STARS) + '</i></span>'; /* c107 Slop #2: compact, like the map pill */
   function showPen(h) { // c135 (c134 FTUE #1): the pen you tapped stays visible above its panel (phones: the sheet covered it)
     const pn = $('.panel'); if (!pn || !h || !Z.SP[h.sp]) return; const top = innerHeight - pn.offsetHeight, p = Z.SP[h.sp], q = R.toScreen((h.x + p.w / 2) * T, (h.y + p.h / 2) * T);
-    R.padB = pn.offsetHeight; if (q.y > top - 40) { const ty = Math.max(120, (165 + top) / 2); R.cam.y += (q.y - ty) / R.cam.z; R.clampCam(); }
+    R.padB = pn.offsetHeight; R.liftY = R.cam.y; R.dragSince = false; if (q.y > top - 40) { const ty = Math.max(120, (165 + top) / 2); R.cam.y += (q.y - ty) / R.cam.z; R.clampCam(); }
   }
   function habPanel(h) {
     if (!Z.S.habs.includes(h)) return close();
@@ -250,7 +250,7 @@
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
       body = `${bsel.length ? '' : '<p>Same kind: rare chance · two kinds: crossbreed</p>' /* c91 Slop #1: the rule only until a parent is picked */}
         <div class="pair"><div class="slot">${bsel[0] ? `<canvas data-pv="sp:${bsel[0]}"></canvas>` : 'Parent 1'}</div>+<div class="slot">${bsel[1] ? `<canvas data-pv="sp:${bsel[1]}"></canvas>` : 'Parent 2'}</div>→<div class="slot">${res ? `<canvas data-pv="sp:${res}"></canvas>` : '?'}</div></div>
-        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">✨ ${rareOdds(res)}</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) : ''}`) : ''}
+        ${bsel.length === 2 ? (err ? `<p><b>${esc(err)}</b></p>` : `<p><b>${esc(Z.SP[res].name)}</b> · ${dur(Z.breedTime(res))} · ${coinIc}${fmt(Z.breedCost(res))}</p>${bsel[0] === bsel[1] && Z.RARE[res] ? (k => `<p class="hint">${(hh => hh && hh.n >= Z.habCap(hh) && (hh.rare || 0) >= hh.n ? 'Family all ✨ · goes to a partner zoo' : '✨ ' + rareOdds(res))(Z.S.habs.find(q => q.sp === res))}</p>`)(Z.pityFor(res) - ((Z.S.pity || {})[res] || 0)) /* c140 QA #2 */ : ''}`) : ''}
         <div class="row"><button class="go" data-breed="${n.id}" ${bsel.length === 2 && !err ? '' : 'disabled'}>Start breeding</button></div>
         <div class="chips">${(own.length > 12 && !nursery.all ? own.filter(id => bsel.includes(id) || (Z.RARE[id] && !(Z.S.rares || []).includes(id) && Z.count(Z.S, id) >= 2) || (chainOpen() && moreRare(id)) /* c132: chain species stay in the late picker */ || Z.HYBRIDS.some(h => (h.a === id || h.b === id) && Z.SP[h.r].lvl <= Z.S.lvl && Z.count(Z.S, h.r) + (Z.S.inv[h.r] || 0) < 4) || Z.S.habs.some(h => h.sp === id && h.n < Z.habCap(h))) /* c100 Slop #1 (c97): late, only pairs with something to win */ : own).slice().sort((a, b) => (+!!(Z.RARE[b] && !(Z.S.rares || []).includes(b) && Z.count(Z.S, b) >= 2) - +!!(Z.RARE[a] && !(Z.S.rares || []).includes(a) && Z.count(Z.S, a) >= 2))).map((id, i) => `<button class="chip" data-pick="${id}" aria-pressed="${bsel.includes(id)}"><canvas data-pv="sp:${id}"></canvas>${esc(Z.SP[id].name)}${i < 3 && Z.RARE[id] && !(Z.S.rares || []).includes(id) && Z.count(Z.S, id) >= 2 ? ' ✨' : '' /* c91 Slop: ✨ on the top three only */}</button>`).join('') + (own.length > 12 && !nursery.all ? ` <button class="chip" data-allpairs="1">All animals</button>` : '') /* c75 Advocate #3: pairs still missing a rare come first, marked ✨ */ || '<p>Build some habitats first.</p>'}</div>
         ${Z.HYBRIDS.every(h => Z.S.album.includes(h.r)) || !Z.HYBRIDS.some(h => (!Z.S.album.includes(h.r) || bsel.length === 0) && Z.SP[h.r].lvl <= Z.S.lvl + 2) /* c94 QA #3: no empty header */ ? '' : `<h3>Crossbreeds · ${Z.HYBRIDS.filter(h => Z.S.album.includes(h.r)).length}/${Z.HYBRIDS.length} found</h3><p>${Z.HYBRIDS.filter(h => (!Z.S.album.includes(h.r) || bsel.length === 0) && Z.SP[h.r].lvl <= Z.S.lvl + 2).map(h => Z.S.album.includes(h.r) ? esc(Z.SP[h.a].name) + ' + ' + esc(Z.SP[h.b].name) + ' → <b>' + esc(Z.SP[h.r].name) + '</b>' : '<b>' + esc(Z.SP[h.r].name) + '</b> <small>· ' + esc(h.hint) + '</small>').join('<br>')}</p>`}`;
@@ -364,6 +364,7 @@
     if (t === 'goal' && (d.g.id === 'g30' || d.g.id === 'g44')) { pendingCele = d.g; setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
     /* c137 Slop #2: no toast for a common baby sent to a partner zoo (the coin pill rises) */
+    if (t === 'released' && d.bred && d.rare) { toast('✨ ' + Z.RARE[d.sp].name + ' · +' + fmt(d.coins) + ' to a partner zoo', 'gold', 'rare'); Z.sfx.level(); } /* c140 QA #2: a rare one still has its moment */
     if (t === 'baby' && d.rare) toast('✨ ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'gold', 'rare'); /* c115 Advocate #1: a rare reveal has its own key and gold style, so the next baby can't wipe it */
     else if (t === 'baby') toast(d.placed ? 'Baby ' + Z.SP[d.sp].name + ' joined its family' : 'Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
@@ -373,7 +374,7 @@
   // Shop opens on the tab the current goal needs (a species' zone, decor, buildings), otherwise the last tab used
   const goalTab = () => { for (const g of Z.activeGoals()) { const t = g.text.toLowerCase(), sp = Z.SPECIES.find(p => !p.hybrid && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies'))));
       if (sp && !/\bstar/.test(t) && Z.pensOf(Z.S, sp.id) < Z.MAX_PENS) return sp.zone; /* c137 (c134 Slop #3): an owned animal's goal (breed, family) is not a reason to open its shop tab */ if (/tree|decor|appeal/.test(t)) return 'decor'; if (/nursery/.test(t)) return 'build'; } };
-  const buyTab = () => { const s = Z.S, L = s.lvl; for (const z of ['land', 'ocean']) if (Z.SPECIES.some(p => !p.hybrid && p.zone === z && p.lvl <= L && !Z.count(s, p.id) && Z.habCost(p.id) <= s.coins)) return z; if (Z.BUILDINGS.some(q => q.lvl <= L && Z.bdOwned(q.id) < Z.bdMax(q) && Z.bdCost(q) > 0 && Z.bdCost(q) <= s.coins)) return 'build'; return Z.SPECIES.some(p => !p.hybrid && p.lvl <= L && !Z.count(s, p.id)) ? (Z.SPECIES.find(p => !p.hybrid && p.lvl <= L && !Z.count(s, p.id)).zone) : 'decor'; }; // c137: else the tab that has something to buy
+  const buyTab = () => { const s = Z.S, L = s.lvl; { const st = Object.keys(s.inv).find(k => s.inv[k] > 0 && Z.SP[k]); if (st) return Z.SP[st].zone; } /* c140 QA #2: a stored animal (Geep) opens its own tab */ for (const z of ['land', 'ocean']) if (Z.SPECIES.some(p => !p.hybrid && p.zone === z && p.lvl <= L && !Z.count(s, p.id) && Z.habCost(p.id) <= s.coins)) return z; if (Z.BUILDINGS.some(q => q.lvl <= L && Z.bdOwned(q.id) < Z.bdMax(q) && Z.bdCost(q) > 0 && Z.bdCost(q) <= s.coins)) return 'build'; return Z.SPECIES.some(p => !p.hybrid && p.lvl <= L && !Z.count(s, p.id)) ? (Z.SPECIES.find(p => !p.hybrid && p.lvl <= L && !Z.count(s, p.id)).zone) : 'decor'; }; // c137: else the tab that has something to buy
   $('#shopBtn').onclick = () => shop(goalTab() || buyTab());
   $('#collectBtn').onclick = () => {
     const r = Z.collectAll(); if (!r.ok || !r.n) return;
