@@ -213,15 +213,19 @@
     const q = P(x * T, y * T); c.drawImage(cv, q.x - h * T * K1, q.y - (sp.zone === 'ocean' ? TANK_H : 0), (w + h) * T * K1, (w + h) * T * K2);
   }
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
-  const CGC = new Map();
+  const CGC = new Map(); const PVC = new Map();
   const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
   R.hcap = (art, room, sz0) => { const tu = Z.art.topU(art); if (!tu || room <= 0) return 1; const k = room / (tu * sz0 * art.s); return k >= 1 ? 1 : Math.max(.72, k); }; // shrink (to 72% at most) when the sprite top would pass the back corner
   function chunkGround(cx, cy, paved) {
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
-    let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < .42 ? 2 : 0; } // 2 = unused lawn that gets a bush, flowers or a rock
+    const pck = cx + ',' + cy + '|' + un + bld; let pce = PVC.get(pck); // c132: pv and the neighbour ring are recomputed only when the state changes (Z.ver), not every frame (~140 paved() calls per chunk)
+    if (!pce || pce.v !== Z.ver) { let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < .42 ? 2 : 0; } // 2 = unused lawn that gets a bush, flowers or a rock
+      let rg = ''; for (let i = -1; i <= n; i++) rg += +!!paved(cx * n + i, cy * n - 1) + '' + +!!paved(cx * n + i, cy * n + n) + +!!paved(cx * n - 1, cy * n + i) + +!!paved(cx * n + n, cy * n + i); // the neighbour ring, so a path edge re-bakes when a pen is built next door
+      pce = { v: Z.ver, pv, rg }; PVC.set(pck, pce); if (PVC.size > 400) PVC.delete(PVC.keys().next().value); }
+    const pv = pce.pv, rg = pce.rg;
     const TM = pv.includes('2') ? Math.round(T * .7) : 0;
-    const bk = cx + ',' + cy + '|' + un + bld + '|' + pv, k = cx + ',' + cy + '|' + un + bld + '|' + sc + '|' + pv;
+    const bk = cx + ',' + cy + '|' + un + bld + '|' + pv + rg, k = cx + ',' + cy + '|' + un + bld + '|' + sc + '|' + pv + rg;
     let cv = CGC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('c' + cx + ',' + cy);
       if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
@@ -249,9 +253,20 @@
         /* c79 Style (c73 #3): three stone layouts and warmer tones so long walks don't read as a grid */
         const st = lay < .45 ? [[0, 0, h, h], [h, 0, h, h], [0, h, h, h], [h, h, h, h]] : lay < .75 ? [[0, 0, T, h], [0, h, h * 1.3, h], [h * 1.3, h, T - h * 1.3, h]] : [[0, 0, T * .62, T * .62], [T * .62, 0, T * .38, T * .38], [T * .62, T * .38, T * .38, T * .62], [0, T * .62, T * .62, T * .38]];
         st.forEach(([a, b, sw, sh], i) => { const hv = hash(gx * 4 + i, gy * 3 + i), w = sw - 5, v = sh - 5, ax = X + a + 2.5, by = Y + b + 2.5;
-          g.fillStyle = hv < .33 ? '#ecd8ae' : hv < .66 ? '#e2c99b' : '#f3e4c3'; g.fillRect(ax, by, w, v); // stones in three warm tones
-          g.fillStyle = '#fff4dc'; g.fillRect(ax, by, w, 1.5); g.fillRect(ax, by, 1.5, v); g.fillStyle = '#c4a978'; g.fillRect(ax, by + v - 1.5, w, 1.5); g.fillRect(ax + w - 1.5, by, 1.5, v);
+          g.fillStyle = hv < .33 ? '#e2c99b' : hv < .66 ? '#d6bb88' : '#e9d3a6'; g.fillRect(ax, by, w, v); // stones in three warm tones (c132 Style #1: one step darker, so pale animals out-value the path)
+          g.fillStyle = '#f6e6c4'; g.fillRect(ax, by, w, 1.5); g.fillRect(ax, by, 1.5, v); g.fillStyle = '#c4a978'; g.fillRect(ax, by + v - 1.5, w, 1.5); g.fillRect(ax + w - 1.5, by, 1.5, v);
           if (hv > .86) { g.fillStyle = 'rgba(150,120,80,.35)'; g.beginPath(); g.arc(ax + w * .6, by + v * .45, 1.6, 0, 7); g.arc(ax + w * .35, by + v * .7, 1.1, 0, 7); g.fill(); } }); // the odd speckled stone
+      }
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '1') { // c132 (c131 Style #1): a kerb where the path meets lawn, rounded outer corners
+        const X = x * T, Y = y * T, gx = cx * n + x, gy = cy * n + y, kw = 4, r = T * .28, L0 = !paved(gx - 1, gy), U0 = !paved(gx, gy - 1), R0 = !paved(gx + 1, gy), D0 = !paved(gx, gy + 1);
+        const side = (x1, y1, x2, y2, ox, oy, front) => { g.fillStyle = front ? '#8f7248' : '#a8895a'; g.fillRect(Math.min(x1, x2) - (ox < 0 ? 0 : ox > 0 ? kw : 0), Math.min(y1, y2) - (oy < 0 ? 0 : oy > 0 ? kw : 0), Math.abs(x2 - x1) || kw, Math.abs(y2 - y1) || kw); };
+        if (L0) side(X + kw, Y, X + kw, Y + T, 1, 0); if (U0) side(X, Y + kw, X + T, Y + kw, 0, 1); if (R0) side(X + T, Y, X + T, Y + T, 1, 0, 1); if (D0) side(X, Y + T, X + T, Y + T, 0, 1, 1);
+        g.strokeStyle = 'rgba(70,48,26,.7)'; g.lineWidth = 1.6; g.beginPath(); if (L0) { g.moveTo(X + .8, Y); g.lineTo(X + .8, Y + T); } if (U0) { g.moveTo(X, Y + .8); g.lineTo(X + T, Y + .8); } if (R0) { g.moveTo(X + T - .8, Y); g.lineTo(X + T - .8, Y + T); } if (D0) { g.moveTo(X, Y + T - .8); g.lineTo(X + T, Y + T - .8); } g.stroke();
+        for (const [a1, a2, cxr, cyr, sx, sy] of [[L0, U0, X + r, Y + r, X, Y], [U0, R0, X + T - r, Y + r, X + T, Y], [R0, D0, X + T - r, Y + T - r, X + T, Y + T], [D0, L0, X + r, Y + T - r, X, Y + T]]) if (a1 && a2) {
+          const a0 = Math.atan2(sy - cyr, sx - cxr), st = a0 - Math.PI / 4, en = a0 + Math.PI / 4; // the quarter facing the outer corner
+          g.fillStyle = Z.art.shade('#8fd062', (hash(gx, gy) - .5) * .09); g.beginPath(); g.moveTo(sx, sy); g.lineTo(cxr + Math.cos(st) * r * 1.42, cyr + Math.sin(st) * r * 1.42); g.arc(cxr, cyr, r, st, en); g.lineTo(cxr + Math.cos(en) * r * 1.42, cyr + Math.sin(en) * r * 1.42); g.closePath(); g.fill(); // back to lawn outside the round
+          g.lineWidth = kw; g.strokeStyle = sx > X && sy > Y ? '#8f7248' : '#a8895a'; g.beginPath(); g.arc(cxr, cyr, r - kw / 2, st, en); g.stroke(); g.lineWidth = 1.6; g.strokeStyle = 'rgba(70,48,26,.7)'; g.beginPath(); g.arc(cxr, cyr, r - .8, st, en); g.stroke();
+        }
       }
       if (TM) { // natural fill on unused owned land (c31: late zoos were bare lawn); low props only, cleared when something is built there
         g.save(); g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);

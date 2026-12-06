@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 132 — 2026-12-06 — kerbed paths with round corners; the rare-animal chain has a route
+- Style #1 (c131): where a path meets lawn it gets a kerb (4 px strip, darker on the two front sides) with an ink line, and outer corners are cut round (r .28 T) back to lawn with the kerb running round them; path stones are one step darker so pale animals out-value the path. The chunk bake key includes the neighbour ring, so a pen built next door re-bakes the edge.
+- Perf: the per-chunk paving signature (pv) and the new neighbour ring are cached by state version (Z.ver) instead of ~140 paved() calls per chunk every frame. A/B vs c131 (b47e099), 2 interleaved runs: before the cache z.4 29/24 vs 33/37 and z1 40/32, 42/39 vs 49/45, 41/47 (a regression); after it z.4 40/35 vs 38/41 and z1 47/42, 44/55 vs 45/41, 49/47.
+- Advocate #1 (c131, a–c): while "Own N rare-colour animals" is up, the late Nursery picker keeps species whose pen can still get a rare-colour animal, tapping the goal preselects the pair closest to a sure rare (checked: "Chimpanzee · 36m · ✨ next baby"), and the habitat panel's rare line adds the odds ("· sure in N"). (d) slower found-rare re-rolls not done.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 168, final level 25, late_unspent 1.02M, no_star_no_buy 3%. fps 56 → 55, fps_z1 33 → 41, fps_z15 26 → 30. Jobs 109, rares 29. Slop 7/41/20, toasts/session 5.1.
+- Seat scores: no council this cycle (next c134; last average 6.25).
+
 ## Cycle 131 — 2026-12-06 — council 6.25; no ghost taps on phones; goals wait for their animal; three distinct sea mammals
 - Council c131 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c128: 6.25).
 - Before the council (c128 Art #1 rest): the camel has a short forward neck, small ears and long legs; the deer has inked Y-antlers; goat and giraffe horns are drawn after the head, so they show.
