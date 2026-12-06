@@ -15,6 +15,7 @@
   function act(session) {
     const s = Z.S; let did = 0;
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
+    if ((s.jobs || []).some(j => j.k === 'fund') && Z.fundCost('mid') && Z.fundCost('mid') <= s.coins && Z.donate('mid').ok) { did++; session.funds = (session.funds || 0) + 1; } // c128 Econ #1: the fund job is done right after collecting
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }
     // nursery
     const nests = s.builds.filter(b => b.t === 'nursery'); /* c42: every nest */

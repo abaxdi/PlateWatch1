@@ -2,10 +2,10 @@
 
 Format: [impact/effort] item — source/evidence
 
+Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
+
 - [high/S] (c125 Loop #1) After g44: "Own 39/42/45/48 rare-colour animals" chain (page-tested: 14-day report unchanged)
-- [high/S] (c125 Econ #1 / c109) From L19 also cap a star at 30 days of its own payback (REVERT if >30/41 pens maxed at day 21)
 - [med/S] (c125 Econ #2) Fund job pays .3 of a small project; bot taps it (REVERT if no-progress >5%)
-- [med/S] (c125 Econ #3) xpNeed from L25 = xpCap × 1.1^(L−24) (not in the same cycle as Econ #1)
 - [med/S] (c125 Loop #3 / c122) cyc 10800 for brownbear, orangutan, orca, pizzly with payMul .5 (watch rares over 3 seeds)
 - [high/M] (c125 Style #2) Tanks: TANK_H .6T, thin stone foot, shaded SE glass face, second glint
 - [high/S] (c125 FTUE #1 / c119) Phones: top goal card is a doable one (display-only sort)
@@ -18,7 +18,6 @@ Format: [impact/effort] item — source/evidence
 - [med/M] (c122 Style #1) Sea animals look like stickers on the water
 - [low/S] (c122 Slop #2) Tiny XP numbers on goal cards
 - [high/S] (c119 Econ #1 / c116) Land keeps growing after landDone: +1% income per extra plot (page-tested: 14-day targets untouched)
-- [med/S] (c119 Econ #3) Lv 20+ goals pay max(listed, .2 round) (page-tested; .5 overshoots)
 - [high/S] (c119 Loop #2 / c116) Generated "Reach N habitat stars" goals after the fixed list
 - [med/S] (c119 Loop #3) Rarebreed from L20: pairs breeding ≥ 30 min, never the same pair twice in a row
 - [med/S] (c119 FTUE #1 / c113) Phone: only one goal card; prefer a doable one on top
