@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 112 — 2026-12-06 — 2D game feel: squash and stretch, sea idle beats, see-through arches
+- Art #2 (c109): every hop (collect, tap, star buy, idle beat) squashes on take-off and landing (16%) and stretches in the air (10%), pivoting on the animal's feet. Sea animals now get idle beats too (a hop, no turn).
+- Art #3: the Rainbow Arch, Flower Arch and Lighthouse join the see-through set. The c97 crown test still applies, so they fade only when an animal stands right behind them.
+- The squash frames were not checked on screen (the frame grab missed the animal); the logic only scales the draw around the feet point.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 43, fps_z15 33. Jobs 85, rares 25, whale_h 150, final L25. Slop 7/41/21.
+- Seat scores: no council this cycle (next c112 tick; last average 6.25).
+
 ## Cycle 111b — 2026-12-06 — owner: no 3D; clay prototype removed
 - The owner rejected the 3D "Painted Clay" direction ("no 3D"). proto.html and js/clay.js are deleted; the game never loaded them. Art stays 2D: code-drawn cel-shaded cartoon in the Tap Zoo family (c107b–c109 work).
 

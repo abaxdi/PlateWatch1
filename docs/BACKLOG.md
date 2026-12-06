@@ -7,8 +7,6 @@ Format: [impact/effort] item — source/evidence
 - [high/S] (c109 Econ #2 / c106) Lighthouse as the late landmark: priced 1 round from L24, +5% income each (max 3)
 - [high/S] (c109 Loop #1) Late cycles fit the 3h check-in rhythm (3.5/4h → 3h, 7h → 6h; collectsPerDay by slots)
 - [high/S] (c109 Loop #2 / c106 / c79) Late goal and job coins scale with a round (lateC helper)
-- [med/S] (c109 Art #2) Squash-and-stretch on hops; idle beats for sea animals too
-- [med/S] (c109 Art #3) Rainbow, Flower Arch and Lighthouse join the see-through set
 - [med/S] (c109 FTUE #1) The Bunny star goal teaches the worse buy: change it to "Add a 2nd Bunny" without shifting XP
 - [med/S] (c109 FTUE #2 / c91) Phone Expand goal: keep the zoo in view, pulse the Expand button
 - [med/S] (c109 FTUE #3) 12px placement hint and lock tag → 13px

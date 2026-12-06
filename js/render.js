@@ -191,7 +191,7 @@
     if (icon === 'heart') Z.art.heart(c, x, by - 2, 12); else Z.art.coin(c, x, by - 2, 13);
   }
   // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
-  const TALL = new Set(['tree', 'palm', 'mangrove', 'palmgrove']); // c97 Art #1: only leafy pieces fade
+  const TALL = new Set(['tree', 'palm', 'mangrove', 'palmgrove', 'rainbow', 'arch', 'lighthouse']); // c97 Art #1: leafy pieces fade; c112 Art #3: arches and the lighthouse too (crown test keeps it rare)
   const VARD = new Set(['tree', 'flowers', 'bush']); // decor with 3 drawn variants (by id % 3)
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
   const anySet = (k, cv) => { ANY.delete(k); ANY.set(k, cv); if (ANY.size > 120) ANY.delete(ANY.keys().next().value); }; // latest canvas per chunk / pen only
@@ -317,7 +317,7 @@
     paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
-    { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs.filter(o => Z.SP[o.o.sp].zone !== 'ocean'), pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; R.flip[pk.o.id] = n2 + 2000; const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */
+    { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs, pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; if (Z.SP[pk.o.sp].zone !== 'ocean') R.flip[pk.o.id] = n2 + 2000; /* c112 Art #2: sea animals get idle beats too (no turn) */ const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */
     // ---- static ground layer, cached as one screen image until the camera or the zoo changes (c21 perf: pixel fill dominated) ----
     { const sig = [R.cam.x, R.cam.y, z, W, H, dpr, Z.S.chunks.length, Z.S.land ? Z.S.land.key : '', Z.S.habs.length, Z.S.decor.length, Z.S.builds.length, Z.objects().reduce((a, o) => (a * 31 + o.x * 97 + o.y * 13 + o.w + (o.o.id || 0)) % 1e9, 7), Z.S.habs.reduce((a, h) => a + (h.stars || 0), 0)].join('|');
       const cvW = c.canvas.width, cvH = c.canvas.height;
@@ -453,8 +453,10 @@
         const live = false /* c58 QA #2: hops use the baked sprite too (live drawing flickered thin ink) */ /* c55: a selected animal keeps its baked bold look */ /* c45 QA #1: tank animals always use the baked sprite (it carries the waterline) */ /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
-        if (!oc) { items.push({ y: q.y, f: draw }); continue; }
-        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * .45); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ c.fillStyle = 'rgba(8,48,90,.22)'; c.beginPath(); c.ellipse(ax, ay + sizeA * .35, sizeA * (sp.art.t === 'whale' ? 1.3 : .95), sizeA * .2, 0, 0, 7); c.fill(); /* c98 Style #1: a soft water shadow under the swimmer */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); draw(); c.globalAlpha = 1; } else draw(); c.restore(); } });
+        const sq = bk > 0 && bk < 1 ? (() => { const e = bk < .18 ? 1 - bk / .18 : bk > .82 ? (bk - .82) / .18 : 0, sy = 1 + .1 * Math.sin(bk * Math.PI) - .16 * e; return [1 + (1 - sy) * .8, sy]; })() : null; /* c112 Art #2: squash on take-off and landing, stretch in the air */
+        const drawS = () => { if (!sq) return draw(); c.save(); c.translate(ax, ay); c.scale(sq[0], sq[1]); c.translate(-ax, -ay); draw(); c.restore(); };
+        if (!oc) { items.push({ y: q.y, f: drawS }); continue; }
+        items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * .45); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ c.fillStyle = 'rgba(8,48,90,.22)'; c.beginPath(); c.ellipse(ax, ay + sizeA * .35, sizeA * (sp.art.t === 'whale' ? 1.3 : .95), sizeA * .2, 0, 0, 7); c.fill(); /* c98 Style #1: a soft water shadow under the swimmer */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); drawS(); c.globalAlpha = 1; } else drawS(); c.restore(); } });
       }
     }
 
