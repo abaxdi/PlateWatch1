@@ -22,7 +22,7 @@ window.Z = window.Z || {};
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly'], 25: ['★8', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4'], 27: ['★9'], 26: ['★6 for mid animals'], 28: ['More stars for early animals'], 29: ['★7 for mid animals'], 30: ['Nursery 5'], 32: ['★10'], 34: ['★8 for mid animals'], 36: ['More stars for early animals'] /* c103 Loop #3 (c100): late levels still unlock something */ } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
+  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly', 'More stars for early animals'], 25: ['★8', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7'], 23: ['Nursery 4', '★6 for mid animals'], 27: ['★9'],   29: ['★7 for mid animals'], 30: ['Nursery 5'], 32: ['★10'], 34: ['★8 for mid animals'], 36: ['More stars for early animals'] /* c103 Loop #3 (c100): late levels still unlock something */ } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
   Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
@@ -243,8 +243,7 @@ window.Z = window.Z || {};
     { id: 'g30', lvl: 25 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Complete the Animal album', chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 300000, gems: 20 } },
     { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
     { id: 'g46a', lvl: 18, after: 'g16', text: 'Own 32 plots', chk: s => s.chunks.length >= 32, prog: s => [s.chunks.length, 32], r: { coins: 50000, gems: 4 } },
-    { id: 'g46c', lvl: 18, after: 'g46a', text: 'Own 34 plots', chk: s => s.chunks.length >= 34, prog: s => [s.chunks.length, 34], r: { coins: 30000, gems: 3 } }, // c58 Loop #2: in-between steps
-    { id: 'g46b', lvl: 18, after: 'g46c', text: 'Own 36 plots', chk: s => s.chunks.length >= 36, prog: s => [s.chunks.length, 36], r: { coins: 60000, gems: 5 } },
+    { id: 'g46b', lvl: 18, after: 'g46a', text: 'Own 36 plots', chk: s => s.chunks.length >= 36, prog: s => [s.chunks.length, 36], r: { coins: 60000, gems: 5 } },
     { id: 'g31a', after: 'g31', text: 'Reach 32 habitat stars', chk: s => Z.totalStars(s) >= 32, prog: s => [Z.totalStars(s), 32], r: { coins: 60000, gems: 5 } },
     { id: 'g34', lvl: 18, text: 'Make a 3-star Orca tank', chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'orca') || {}).stars || 0), 3], r: { coins: 150000, gems: 5 } },
     { id: 'g36', after: 'g35', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
@@ -267,10 +266,8 @@ window.Z = window.Z || {};
     { id: 'g48c', after: 'g48b', text: 'Reach 110 habitat stars', chk: s => Z.totalStars(s) >= 110, prog: s => [Z.totalStars(s), 110], r: { coins: 300000, gems: 12 } },
     { id: 'g48d', after: 'g48c', text: 'Reach 140 habitat stars', chk: s => Z.totalStars(s) >= 140, prog: s => [Z.totalStars(s), 140], r: { coins: 100000, gems: 12 } }, // c67 Econ #1: week-3 star chain
     { id: 'g48e', after: 'g48d', text: 'Reach 170 habitat stars', chk: s => Z.totalStars(s) >= 170, prog: s => [Z.totalStars(s), 170], r: { coins: 100000, gems: 15 } },
-    { id: 'g48e2', after: 'g48e', text: 'Reach 185 habitat stars', chk: s => Z.totalStars(s) >= 185, prog: s => [Z.totalStars(s), 185], r: { coins: 100000, gems: 10 } },
-    { id: 'g48f', after: 'g48e2', text: 'Reach 200 habitat stars', chk: s => Z.totalStars(s) >= 200, prog: s => [Z.totalStars(s), 200], r: { coins: 100000, gems: 18 } },
-    { id: 'g48f2', after: 'g48f', text: 'Reach 210 habitat stars', chk: s => Z.totalStars(s) >= 210, prog: s => [Z.totalStars(s), 210], r: { coins: 100000, gems: 12 } }, // c70 Econ #2: steps every day or two
-    { id: 'g48g', after: 'g48f2', text: 'Reach 220 habitat stars', chk: s => Z.totalStars(s) >= 220, prog: s => [Z.totalStars(s), 220], r: { coins: 100000, gems: 24 } },
+    { id: 'g48f', after: 'g48e', /* c103 Advocate #2: filler steps cut */ text: 'Reach 200 habitat stars', chk: s => Z.totalStars(s) >= 200, prog: s => [Z.totalStars(s), 200], r: { coins: 100000, gems: 18 } },
+    { id: 'g48g', after: 'g48f', text: 'Reach 220 habitat stars', chk: s => Z.totalStars(s) >= 220, prog: s => [Z.totalStars(s), 220], r: { coins: 100000, gems: 24 } },
     { id: 'g32', lvl: 21, text: 'Make a 3-star Blue Whale tank', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },

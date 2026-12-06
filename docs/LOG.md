@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 103 — 2026-12-06 — council 6.25; late stars capped at .4 of a round; earlier mid/early tiers; L30–36 unlocks; filler cut
+- Council c103 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c100: 6.25).
+- Econ #1: from ★5, a star costs at most .4 of a collect round (Z.upgradeCost = min(curve, .4 × zooIncome), then the Spotlight discount). The council's 21-day test: days 15–21 no-progress 26%→7% (seed 12345), 26%→12% (seed 777), peak15-21 about 1.5M.
+- Econ #3: the bot counts every finished star buy as session progress (it used to count only ★1/★5). Every star is visible on the plinth since c94. This changes the no-progress definition.
+- Loop #1: the first mid-tier star step moves to L23 and the early-tier step to L24 (with LVL_EXTRA text). Loop #3 / pre-council: LVL_EXTRA L30 Nursery 5, L32 ★10 for top animals, L34 ★8 for mid, L36 more for early animals. The load clamp allows ★10.
+- Loop #2: from L18, plot goals hide while a 4×4 still fits (findSpot cached per state version). Loop #3: the "Welcome babies" job only below L20.
+- Advocate #2: the filler goals g48e2 (185 stars), g48f2 (210) and g46c (34 plots) are cut and their chains relinked. Advocate #3: the Nursery's "Finish now · N gems" shows only when you can afford it.
+- QA #1: the gold put-in bar also shows on a ★0 pen.
+- fps: the first run had fps_z1 29 (FAIL). A/B vs c102, 3 rounds at z1 steady state: old 47/56, 56/53, 49/40; new 51/52, 50/53, 53/52, the same. The re-run was 38 (PASS).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 41→38. Jobs 67→89, rares 24→25, no-progress after day 3 8→2% (partly the new every-star definition), late_unspent 1.53M, whale_h 153→150 (bound, watch), final L25. Slop 7/41/25.
+
 ## Cycle 102 — 2026-12-05 — coins put in show on the map
 - Loop #1 (c100): a pen with coins put in toward its next star shows a thin gold bar under its ★ pill, filled to starPaid / star cost. A put-in is now visible at the next check-in, not only inside the panel.
 - Tried and reverted: lowering sea animals by T*.1 (Style #2). The sprite's baked waterline moved below the tank surface and left an untinted band. That needs a waterline-aware change.

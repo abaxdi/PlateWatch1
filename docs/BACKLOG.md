@@ -2,11 +2,24 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [watch] (c103) whale_h 150 at the lower bound after the star cap
+- [med/S] (c103 Econ #2) fundXpPerCoin .12 → .10 so a star beats a project per coin
+- [med/S] (c103 Art #1) Pale Whale vanishes blue-on-blue in its tank: a lighter body tint or a stronger ink
+- [med/S] (c103 Art #2) Two markers per pen at zoom ≥ .7: merge into one "×4 ★5" pill like the far zoom
+- [med/S] (c103 Art #3) Tapping decor: a small bounce in the world
+- [med/S] (c103 FTUE #1) Litter under a coin bubble can't be tapped: the litter tap wins, or the litter moves
+- [med/S] (c103 FTUE #3) Phone placebar: the hint on one line (nowrap, ellipsis)
+- [med/S] (c103 QA #2) Phone shop: the Build tab under the sticky × at scrollLeft 0
+- [med/S] (c103 QA #3) The put-in refund leaves XP and the spent stat for refunded coins
+- [high/M] (c103 Style #1 / c49) Sea animals: route body fills through vol() for volume shading
+- [med/S] (c103 Style #2) Light direction flips with facing: build gradients before the mirror
+- [med/S] (c103 Style #3) Tank frames: inked chunky glass posts and coping like the wood fences
+- [med/S] (c103 Slop #2) "Expand" written three ways: one money style
+- [med/S] (c103 Slop #3) Spotlight chip: a label or icon that isn't ★
 - [high/M] (c100 Econ #1 / c91 Econ #3 / Loop #2) Late landmarks L26–L29 (one-off decor, priced ~1.5 rounds, +5% appeal cap) so week 3 has something to buy
 - [med/S] (c100 Econ #3) xpCollectLate .06 and xpSpentLate .14 from L24 (levels follow choices)
 - PART c102 (c100 Loop #1) gold bar done; report-only no_visible_progress left
 - [med/S] (c100 Loop #2) After the star job lands, name the next cheapest star at once
-- [med/S] (c100 Loop #3) LVL_EXTRA L30–L36 (Nursery 5, ★10 top, ★8 mid, ★4 early)
 - [rejected] (c100 Art #2) hide ×4 on full families: conflicts with the owner rule (one animal + ×N badge)
 - [med/S] (c100 FTUE #1) Phone shop: tab row moves between tabs (panel top changes); fix the panel height
 - [med/S] (c100 FTUE #2 / c97) Expand sign hidden until the Donkey or room is short
@@ -15,21 +28,17 @@ Format: [impact/effort] item — source/evidence
 - [med/M] (c100 Style #2) Sea animals lower in the water: needs the baked waterline (art.wl) moved with it
 - [med/S] (c100 Slop #2 / c79) Late Shop: open on a tab with something to buy; drop the "built" card
 - [med/S] (c100 Slop #3 / c88) Star goals in one sentence shape
-- [high/S] (c97 Econ #1 / c94) From ★4 on lvl ≥ 16 species, star price ≤ .6 × a collect round
 - [med/S] (c97 Econ #2 / Loop #3 / c88) Late goal coins = max(listed, .3–.5 × a collect round)
 - [med/S] (c97 Econ #3 / c94) sweep.mjs: seed list, medians, noprog15-21 column
 - [med/S] (c97 Loop #2) busy_pct counts decisions, not collects; decisions_per_session_d10_14
 - [med/S] (c97 FTUE #3) Early Expand goal only after the Penguin or when room is short
 - [med/S] (c97 Advocate #1) Late goal list: fewer star-total steps, something to collect
-- [med/S] (c97 Advocate #3) Nursery "Finish now" with gems on a rare roll: consider removing or a flat price
 - [watch] (c96) fps at z.4 a bit lower after the sea depth image (A/B 36–44 vs 48–49)
 - [watch] (c94) rares 29→22 after Pizzly/Geep: the bot's hybrid breeding takes nest time; consider a crossbreed nest or shorter hybrid times
-- [med/S] (c94 Econ #2) From ★5, upgradeCost ≤ .6 × a collect round (late stars as a steady sink)
 - [med/S] (c94 Econ #3) sweep.mjs takes a seed list; median of 3 seeds for econ revert rules
 - [med/S] (c94 Loop #2 / c76) Fence or rim tint by star tier (bronze/silver/gold) + sparkle on star buy
 - [med/S] (c94 FTUE #1 / c79) Phone: goal-done toast over the Shop header
 - [high/M] (c94 Style #1 / c85 / c45) Land animals in 3/4 view: legs on an iso baseline, iso contact shadow
-- [med/S] (c91 Econ #1) Mid ★6 at L23, early ★3 at L24 (22 of 40 pens are capped by day 14)
 - [med/S] (c91 Econ #2) L30 ★8 mid, L31 ★4 early, L32 Nursery 5 (L30 is reached at 483h)
 - [med/S] (c91 Econ #3) Coral Fountain (L20, 1.5M) and Grand Aviary (L24, 4M) as late decor sinks
 - [high/M] (c91 Loop #2) Landmark ladder L30–L40 so "Next:" never runs out; cut the g48e2/g48f2 filler
@@ -40,7 +49,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c88 Econ #3) sweep.mjs prints noprog15-21 and zerospend15-21; xpCap 9e6 is safe (sweep: L25 unchanged)
 - [med/S] (c88 FTUE #2 / c85) A goal route to the shop dims the other Buy buttons
 - [med/S] (c88 Advocate #1) Rare hunt: keep the last parent pair picked after a claim; a missed roll refunds more
-- [med/S] (c88 Advocate #2 / c82) Plot goals L18–23 only when land is short
 - [med/S] (c88 Advocate #3 / c85) Appeal cap grows with level
 - [med/S] (c88 Slop #3) Star goals in one sentence shape
 - [high/S] (c85 Econ #1b) Stars give .14 XP per coin from L19 so a visible ★ beats a project
@@ -58,7 +66,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c82 Econ #3) xpCap 9e6 together with L30 ★8 for mid animals (sweep: 14-day unchanged)
 - [med/S] (c82 Loop #3) g47a/g47b Fund 30/45; a named landmark every 10th project once all pieces are grown
 - [med/S] (c82 Advocate #1) Late discovery: something new to find in days 10–14
-- [med/S] (c82 Advocate #3) Plot goals L18–23 when land is unused: gate them like landDone
 - [med/S] (c82 Slop #2) Money written one way: coin icon on habitat buttons, placebar, sign, toasts, Sell; gem icon on rush buttons
 - [med/S] (c82 Slop #3) Menu: no "sure in N" on every chip; Nursery ✨ only on the top few; hide the crossbreed rule line once all are found
 - [med/S] (c79 Loop #1 / c73) Late jobs skip the half-goal cap from L18; late fixed goals pay max(listed, .5 round)

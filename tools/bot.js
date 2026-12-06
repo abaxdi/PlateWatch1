@@ -98,8 +98,8 @@
           const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
         }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
-        { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), jh = jb && s.habs.find(h => h.sp === jb.sp); if (jh && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) <= s.coins && Z.upgradeHab(jh.id).ok /* c88 Loop #1: a player who taps the job pays in full */) { did++; session.ups = (session.ups || 0) + 1; continue; } if (jh && s.lvl >= 19 && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) > s.coins && s.coins > 2e5 && Z.chipIn(jh.id, Math.floor(s.coins * .9)).ok) { did++; session.chips = (session.chips || 0) + 1; } } /* c99: a player puts coins in toward the named star */ /* c85: a player taps the named star job */
-        if (up && Z.upgradeHab(up.h.id).ok) { did++; session.ups = (session.ups || 0) + 1; if (up.h.stars === 1 || up.h.stars === 5) session.stars = (session.stars || 0) + 1; continue; }
+        { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), jh = jb && s.habs.find(h => h.sp === jb.sp); if (jh && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) <= s.coins && Z.upgradeHab(jh.id).ok /* c88 Loop #1: a player who taps the job pays in full */) { did++; session.ups = (session.ups || 0) + 1; session.stars = (session.stars || 0) + 1; continue; } if (jh && s.lvl >= 19 && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) > s.coins && s.coins > 2e5 && Z.chipIn(jh.id, Math.floor(s.coins * .9)).ok) { did++; session.chips = (session.chips || 0) + 1; } } /* c99: a player puts coins in toward the named star */ /* c85: a player taps the named star job */
+        if (up && Z.upgradeHab(up.h.id).ok) { did++; session.ups = (session.ups || 0) + 1; session.stars = (session.stars || 0) + 1; /* c103 Econ #3: every star bought is visible progress (★N on the plinth) */ continue; }
         break;
       }
     }

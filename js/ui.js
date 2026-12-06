@@ -213,7 +213,7 @@
       body = `<div class="pair"><div class="slot"><canvas data-pv="sp:${n.job.a}"></canvas></div>+<div class="slot"><canvas data-pv="sp:${n.job.b}"></canvas></div>→<div class="slot"><canvas data-pv="sp:${r.id}"></canvas></div></div>
         <p ${left > 0 ? `data-left-n="${n.id}"` : ''}>${left > 0 ? 'Baby ' + esc(r.name) + ' arrives in <b>' + time(left) + '</b>' : 'Your baby ' + esc(r.name) + ' is here!'}</p>
         <div class="meter"><i data-meter-n="${n.id}" style="width:${(1 - left / n.job.dur) * 100}%"></i></div>
-        <div class="row">${left > 0 ? `<button class="act" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
+        <div class="row">${left > 0 ? (Z.S.gems < Z.rushCost(left) ? '' /* c103 Advocate #3: no gem button you can't use */ : `<button class="act" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>`) : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
