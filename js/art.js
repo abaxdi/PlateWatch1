@@ -668,8 +668,11 @@
     rr(c, x - s * .48 - st * .2, y - s * 1.12, s * .16, s * .42, s * .08, v.shirt); rr(c, x + s * .32 + st * .2, y - s * 1.12, s * .16, s * .42, s * .08, v.shirt); // arm stubs
     rr(c, x - s * .34, y - s * 1.2, s * .68, s * .8, s * .26, v.shirt);
     ell(c, x, y - s * 1.62, s * .46, s * .44, v.skin);
-    c.save(); c.beginPath(); c.ellipse(x, y - s * 1.62, s * .46, s * .44, 0, 0, 7); c.clip(); ellNo(c, x, y - s * 1.98, s * .56, s * .42, v.hair); c.restore(); // hair cap
-    ellNo(c, x - s * .15, y - s * 1.56, s * .05, s * .06, '#2a1a12'); ellNo(c, x + s * .15, y - s * 1.56, s * .05, s * .06, '#2a1a12'); // eyes
+    ellNo(c, x - s * .14, y - s * 1.76, s * .2, s * .14, A.shade(v.skin, .18)); // c128 Style #2: a top-left skin highlight
+    c.save(); c.beginPath(); c.ellipse(x, y - s * 1.62, s * .46, s * .44, 0, 0, 7); c.clip(); ellNo(c, x, y - s * 2.12, s * .56, s * .42, v.hair); ellNo(c, x - s * .4, y - s * 1.66, s * .12, s * .2, v.hair); c.restore(); // hair cap ends above the eyes (fringe), one side lock
+    for (const ex of [-.15, .15]) { ellNo(c, x + s * ex, y - s * 1.52, s * .065, s * .075, '#2a1a12'); ellNo(c, x + s * ex - s * .022, y - s * 1.55, s * .022, s * .022, '#fff'); } // eyes with a glint
+    ellNo(c, x - s * .27, y - s * 1.42, s * .08, s * .05, 'rgba(255,120,120,.35)'); ellNo(c, x + s * .27, y - s * 1.42, s * .08, s * .05, 'rgba(255,120,120,.35)'); // cheeks
+    c.strokeStyle = '#2a1a12'; c.lineWidth = L * .8; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - s * .08, y - s * 1.38); c.quadraticCurveTo(x, y - s * 1.31, x + s * .08, y - s * 1.38); c.stroke(); // a small smile
     if (v.balloon) { c.strokeStyle = '#555'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + s * .42, y - s * 1.0); c.lineTo(x + s * .55, y - s * 2.5); c.stroke(); ell(c, x + s * .55, y - s * 2.8, s * .3, s * .36, v.balloon); }
   };
   // c43: guests were drawn live every frame (~5 fps at zoom 1); now 3 baked walk poses per guest and zoom step
