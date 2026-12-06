@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 124 — 2026-12-06 — coin bubbles readable at far zoom; pinned sign on top; level goals in order
+- Art #2 (c122): coin and heart bubbles grow when zoomed out (×max(1, .8/zoom)) and get the same brown ink outline as the pills, tail included. They no longer get lost among the ×N ★ pills. The tap area grows with them.
+- QA #1 follow-up: a sign pinned to the screen edge is now drawn after the pens (it was drawn before the depth-sorted pens, so an animal could cover it). Builders' props stay on the ground.
+- FTUE #2: "Reach level 4" appears only after "Reach level 3" is done.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. Pacing unchanged (L4 0.24h, whale 168h, final level 25). fps 59, fps_z1 37→45, fps_z15 30→32. Jobs 88, rares 36, slop 7/41/21.
+- Seat scores: no council this cycle (next c125; last average 6.25).
+
 ## Cycle 123 — 2026-12-06 — tank pills on their own tank; small animals stay small
 - Art #1 (c122): at far zoom a tank's ×N ★S pill sits on the tank's own stand at the front corner. It was on the ground below the corner, where it read as the next pen's.
 - Art #3: the "small starters fill their pen" rule now scales by real size against the biggest animal for that pen size. The duck and bunny are about 78% of the width the donkey has, not the same.

@@ -4,8 +4,6 @@ Format: [impact/effort] item — source/evidence
 
 - [med/S] (c122 Econ #3) xpLate 1.05 plus a late XP cap that grows 1.08^(L−25) (xpLate 1.0 failed twice: final level 26)
 - [high/M] (c122 Loop #1) 3h collect shares for habitats with cyc > 3h from L21
-- [med/S] (c122 Art #2) Coin bubbles get lost among pills at far zoom: bubble above pill, bigger
-- [med/S] (c122 FTUE #2) "Reach level 4" shows while L3 goals are still open
 - [med/S] (c122 QA #3) LVL_EXTRA "Lv 10+" texts name levels the player can't see yet
 - [med/S] (c122 Advocate #3) Menu hides found rares and the album: add an Album entry
 - [med/M] (c122 Style #1) Sea animals look like stickers on the water

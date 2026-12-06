@@ -212,7 +212,7 @@ window.Z = window.Z || {};
     { id: 'g9', text: 'Expand your island', chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, prog: s => s.lvl >= 3 ? [1, 1] : s.lvl === 2 ? [Math.floor(s.xp), Z.xpNeed(2)] : [0, 1], r: { coins: 150, gems: 1 } },
     { id: 'g8', lvl: 3 /* c88 FTUE #1: not before Penguin unlocks */, text: 'Build a Penguin habitat', chk: s => Z.count(s, 'penguin') >= 1, r: { coins: 250, xp: 15 } },
-    { id: 'g7b', text: 'Reach level 4', chk: s => s.lvl >= 4, prog: s => s.lvl >= 4 ? [1, 1] : s.lvl === 3 ? [Math.floor(s.xp), Z.xpNeed(3)] : [0, 1], r: { coins: 200 } },
+    { id: 'g7b', after: 'g7' /* c122 FTUE #2: not while 'Reach level 3' is open */, text: 'Reach level 4', chk: s => s.lvl >= 4, prog: s => s.lvl >= 4 ? [1, 1] : s.lvl === 3 ? [Math.floor(s.xp), Z.xpNeed(3)] : [0, 1], r: { coins: 200 } },
     { id: 'g10', lvl: 4, text: 'Build the Nursery', chk: s => s.builds.some(b => b.t === 'nursery'), r: { coins: 300, xp: 20 } },
     { id: 'g11', lvl: 4, text: 'Breed a baby animal', chk: s => s.stats.bred >= 1, r: { coins: 400, gems: 2 } },
     { id: 'g12a', lvl: 2, text: 'Build a Goat habitat', chk: s => Z.count(s, 'goat') >= 1, r: { coins: 150, xp: 20 } },
