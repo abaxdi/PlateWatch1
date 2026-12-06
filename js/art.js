@@ -564,7 +564,7 @@
   const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
-    if (!STATIC_DECOR.has(id)) return A.decor(c, id, x, y, T, t);
+    if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
     const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
     let e = DGC.get(k);
     if (!e && (A.sprBudget <= 0 || A.over())) e = DGC.get(idv + '|' + T + '|any');
@@ -583,8 +583,12 @@
   };
   A.isoBox = (c, cx, by, hw, h, top, left, right) => { const hh = hw * .5; // c75 Style #2: an isometric plinth (two lit/shaded faces and a top), not a flat rectangle
     poly(c, [cx - hw, by - hh, cx, by, cx, by - h, cx - hw, by - hh - h], left); poly(c, [cx, by, cx + hw, by - hh, cx + hw, by - hh - h, cx, by - h], right); poly(c, [cx - hw, by - hh - h, cx, by - h, cx + hw, by - hh - h, cx, by - hh * 2 - h], top); };
+  const GOLD = {}; A.goldArt = sp => GOLD[sp] || (GOLD[sp] = Object.assign({}, Z.SP[sp].art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }, ...['stripes', 'spots', 'legStripes', 'tipC', 'woolC'].filter(k => Z.SP[sp].art[k]).map(k => ({ [k]: '#b8860b' })))); /* c151: one gold art object per species (the sprite cache keys on identity) */
   A.decor = (c, id, x, y, T, t, v = 0) => {
     L = Math.max(1, T * .03); const cx = x + T / 2, by = y + T * .85;
+    if (id.startsWith('gs_')) { const sp = id.slice(3), a = Z.SP[sp] && A.goldArt(sp); if (!a) return; ellNo(c, cx, by + T * .02, T * .42, T * .1, 'rgba(0,0,0,.18)');
+      A.isoBox(c, cx, by, T * .36, T * .22, '#f4f0e6', '#d6cfbf', '#b9b1a1'); rr(c, cx - T * .3, by - T * .3, T * .6, T * .05, 2, '#e2b52a', false); /* white stone plinth, gold band */
+      Z.art.animal(c, a, cx, by - T * .4, T * .34 / Math.pow(a.s || 1, .85), 0, 1, false); ellNo(c, cx + T * .2, by - T * .78, T * .04, T * .04, '#fffbe0'); ellNo(c, cx - T * .16, by - T * .62, T * .03, T * .03, '#fffbe0'); return; } /* c151 (c149 Advocate #2): a gold statue of an all-rare family on a white plinth */
     if (v && (id === 'mangrove' || id === 'palmgrove') && T > 20) { for (const [dx, dy] of [[-.3, -.14], [.3, -.12], [0, -.26]].slice(0, v)) A.decor(c, id === 'mangrove' ? 'mangrove' : 'palm', x + dx * T + T * .22, y + dy * T + T * .3, T * .56, t, 0); } /* c82: grown stages add smaller ones behind */
     if (id === 'mangrove') { A.water(c, cx, by - T * .02, T * .36, T * .12, '#5d8f3e'); c.lineCap = 'round'; /* c78 Style #2: the wet patch first, roots stand in it */ for (const k of [-1, 0, 1]) for (const [col, w] of [[OUT, T * .06 + 2 * L], ['#7a5a3a', T * .06]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(cx + k * T * .05, by - T * .28); c.quadraticCurveTo(cx + k * T * .22, by - T * .2, cx + k * T * .26, by); c.stroke(); } A.decor(c, 'tree', x, y - T * .1, T, t, 0); return; } /* no fruit */ // c60: tree on arched roots over a wet patch
     if (id === 'turtlenest') { ell(c, cx, by - T * .06, T * .34, T * .14, '#e8d4a0'); ellNo(c, cx - T * .06, by - T * .1, T * .2, T * .07, '#f4e6bc'); for (const [ex, ey] of [[-.1, -.12], [.06, -.14], [-.01, -.07]].slice(0, 3 - Math.min(2, v))) ell(c, cx + ex * T, by + ey * T, T * .06, T * .07, '#fffaf0'); for (let i = 0; i < v * 2; i++) { const hx = cx + (i * .13 - .2) * T + (i % 2) * T * .04, hy = by + (.02 + (i % 3) * .05) * T; ell(c, hx + T * .035, hy - T * .01, T * .018, T * .016, '#8fbf6a'); ell(c, hx, hy, T * .035, T * .024, '#4f8a4a'); } return; } /* c82: hatchlings head for the sea */

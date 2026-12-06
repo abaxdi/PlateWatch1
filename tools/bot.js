@@ -116,6 +116,7 @@
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
     if (s.lvl >= Z.FUND_LVL) {
       const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(jobStarCost(s), want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0, !want && Z.bdOwned('nursery') && Z.bdOwned('nursery') < Z.bdMax(Z.BD.nursery) ? Z.bdCost(Z.BD.nursery) : 0); /* c45 Econ #2: save for the next nest once no new species is waiting */
+      for (const d of Z.DECOR.filter(d => d.gstat && Z.statueOpen(d.gstat) && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > (s.coins - reserve) * .7) break; const at = Z.findSpot(1, 1, 'land'); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.statues = (session.statues || 0) + 1; } // c151: a collector buys the gold statue of each all-rare family
       if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
       for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }

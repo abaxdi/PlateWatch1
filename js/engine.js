@@ -208,7 +208,7 @@
     if (kind === 'build' && o.job) return no('Nursery is busy');
     // refund only what was actually paid (free nursery babies are worth nothing when sold)
     let v = kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1))
-      : kind === 'decor' ? Z.DC[o.t].cost : (o.paid != null ? o.paid : Z.BD[o.t].cost);
+      : kind === 'decor' ? (o.paid != null ? o.paid : Z.DC[o.t].cost) : (o.paid != null ? o.paid : Z.BD[o.t].cost);
     v = Math.round(v * C.sellRefund); s.coins += v; list.splice(i, 1);
     const g = kind === 'decor' ? Math.floor((Z.DC[o.t].gems || 0) * C.sellRefund) : 0; s.gems += g; // gem decor refunds gems
     Z.emit('sold', { kind, coins: v, gems: g }); return ok({ coins: v, gems: g });
@@ -221,12 +221,14 @@
     o.x = x; o.y = y; Z.moveTick++; clearTrashUnder(x, y, d.w, d.h); Z.emit('moved', {}); return ok();
   };
   Z.plural = w => /(sheep|deer|fish)$/i.test(w) ? w : /wolf$/i.test(w) ? w.slice(0, -1) + 'ves' : /(sh|ch|x|s)$/i.test(w) ? w + 'es' : /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : w + 's'; /* c116 QA #3: Wolves; irregulars first */ /* c113 Slop #1: Foxes, Bunnies, Sheep */
+  Z.statueOpen = sp => Z.S.habs.some(h => h.sp === sp && (h.n || 0) >= 4 && (h.rare || 0) >= h.n); /* c151: the family is all rare colours */
+  Z.decorCost = d => d.gstat ? Math.max(10000, Math.round(zooIncome(Z.S) / 1000) * 1000) : d.cost; /* c151: a gold statue costs one full collect round */
   Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + Z.plural(dd.name)); }
     const d = Z.DC[t]; if (!d) return no('Unknown');
-    if (d.lvl > Z.S.lvl) return no('Locked');
+    if (d.lvl > Z.S.lvl && !(d.gstat && Z.statueOpen(d.gstat))) return no('Locked');
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
-    const e = pay(d.cost, d.gems); if (e) return no(e);
-    const o = { id: Z.S.nextId++, t, x, y }; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
+    const cost = Z.decorCost(d), e = pay(cost, d.gems); if (e) return no(e);
+    const o = { id: Z.S.nextId++, t, x, y }; if (d.gstat) o.paid = cost; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
     Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o }); // count first, so the 3rd placement completes the job at once
   };
   Z.bdOwned = t => Z.S.builds.filter(b => b.t === t).length;
