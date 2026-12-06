@@ -65,7 +65,7 @@
         const x = Math.floor(rnd() * C.oceanX), y = Math.floor(rnd() * C.mapH);
         if (freeLand(x, y) && (k > 20 || !R.paved || R.paved(x, y))) { /* c78 Style #3: guests start on paths */
           const r = n => n[Math.floor(rnd() * n.length)];
-          R.visitors.push({ x: (x + .5) * T, y: (y + .7) * T, tx: null, seed: rnd() * 9, shirt: r(SHIRTS), pants: r(['#34495e', '#2c3e50', '#7f8c8d', '#5d4037']), skin: r(SKINS), hair: r(HAIR), balloon: rnd() < .2 ? r(SHIRTS) : null, wait: 0, dir: 1 });
+          R.visitors.push({ x: (x + .5) * T, y: (y + .7) * T, tx: null, seed: rnd() * 9, shirt: r(SHIRTS), pants: r(['#34495e', '#2c3e50', '#7f8c8d', '#5d4037']), skin: r(SKINS), hair: r(HAIR), balloon: rnd() < .2 ? r(SHIRTS) : null, wait: 0, dir: 1, born: performance.now() }); /* c140 (c137 Art #3): fades in */
           break;
         }
       }
@@ -73,11 +73,15 @@
     }
     if (R.visitors.length > want) R.visitors.length = want;
     for (const v of R.visitors) {
+      if (v.gone) continue;
+      { const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T); if (!v.out && !freeLand(gx, gy)) { /* c140 (c137 Art #3): a pen was just built on this guest: walk off it, or fade out */
+        v.wait = 0; let best = null; for (let r = 1; r <= 3 && !best; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== r || !freeLand(gx + a, gy + b)) continue; const pv = R.paved && R.paved(gx + a, gy + b); if (!best || (pv && !best.pv)) best = { x: gx + a, y: gy + b, pv }; }
+        if (best) { v.out = true; v.tx = (best.x + .5) * T; v.ty = (best.y + .6) * T; } else v.gone = performance.now(); } }
       if (v.wait > 0) { v.wait -= dt; continue; }
       if (v.tx == null || Math.hypot(v.tx - v.x, v.ty - v.y) < 3) {
-        const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T), opts = [];
+        v.out = false; const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T), opts = [];
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { if (freeLand(gx + a, gy + b)) opts.push([gx + a, gy + b]); });
-        if (!opts.length || !freeLand(gx, gy)) { v.dead = true; continue; }
+        if (!opts.length || !freeLand(gx, gy)) { v.gone = v.gone || performance.now(); continue; } /* c140: fade out instead of vanishing */
         const pp = R.paved ? opts.filter(([a, b]) => R.paved(a, b)) : [], pool = pp.length && rnd() < .9 ? pp : opts, o = pool[Math.floor(rnd() * pool.length)]; /* c78: 90% of steps stay on paving */
         v.tx = (o[0] + .2 + rnd() * .6) * T; v.ty = (o[1] + .3 + rnd() * .6) * T;
         if (rnd() < .25) v.wait = 1 + rnd() * 3;
@@ -85,7 +89,7 @@
       const dx = v.tx - v.x, dy = v.ty - v.y, d = Math.hypot(dx, dy) || 1, sp = 28 * dt;
       v.x += dx / d * Math.min(sp, d); v.y += dy / d * Math.min(sp, d); if (Math.abs(dx) > .5) v.dir = dx > 0 ? 1 : -1;
     }
-    R.visitors = R.visitors.filter(v => !v.dead);
+    R.visitors = R.visitors.filter(v => !v.dead && !(v.gone && performance.now() - v.gone > 300));
   }
 
   /* ---------- draw ---------- */
@@ -502,7 +506,7 @@
     for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k], tp = R.top && R.top[k]; const big = d.h > 1 || o.o.t === 'lighthouse', top = q.y - TT * (big ? 2.2 : 1.3), aTop = tp == null ? ap.y - TT : tp, aw = (ap.y - aTop) * .45; if (!(ap.y < q.y - 4 && ap.y > q.y - TT * (big ? 2.2 : 1.1))) return false; const ox = Math.min(q.x + hw, ap.x + aw) - Math.max(q.x - hw, ap.x - aw), oy = Math.min(q.y, ap.y) - Math.max(top, aTop); return ox > 0 && oy > 0 && ox * oy > .25 * (2 * aw) * (ap.y - aTop); }); /* c116 QA #2: fade when the piece really covers a quarter of the animal's box */ /* c113 QA #1: arches and the lighthouse are taller, so their window is bigger */ /* c97 Art #1: only when the animal sits right behind the crown */ /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .7; const db = R.dbump && R.dbump.id === o.o.id ? (performance.now() - R.dbump.t0) / 320 : 1, dy = db > 0 && db < 1 ? -Math.sin(db * Math.PI) * TT * .12 : 0; if (dy) c.translate(0, dy); Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr); if (dy) c.translate(0, -dy); if (fade) c.globalAlpha = 1; } }); }
     for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T); items.push({ y: q.y, f: () => Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t) }); }
-    for (const v of R.visitors) { const q = P(v.x, v.y); items.push({ y: q.y, f: () => Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr) }); }
+    { const nw = performance.now(); for (const v of R.visitors) { const q = P(v.x, v.y), al = Math.min(1, v.born ? (nw - v.born) / 400 : 1, v.gone ? Math.max(0, 1 - (nw - v.gone) / 300) : 1); if (al <= 0) continue; items.push({ y: q.y, f: () => { if (al < 1) c.globalAlpha = al; Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr); c.globalAlpha = 1; } }); } } /* c140 (c137 Art #3): guests fade in and out */
     if (PL && PL.x != null) { const q = P((PL.x + PL.w / 2) * T, (PL.y + PL.h / 2) * T); items.push({ y: 1e9, f: () => {
       c.globalAlpha = .8;
       if (PL.sp) { const pc = penCorners(PL.x, PL.y, PL.w, PL.h), oc = PL.zone === 'ocean'; fenceEdge(pc.left, pc.top, PL.h, oc); fenceEdge(pc.top, pc.right, PL.w, oc); Z.art.animal(c, Z.SP[PL.sp].art, q.x, q.y + 8, T * .62 * ANI, t, 1, false); fenceEdge(pc.left, pc.bottom, PL.w, oc); fenceEdge(pc.bottom, pc.right, PL.h, oc); }

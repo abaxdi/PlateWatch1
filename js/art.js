@@ -692,7 +692,7 @@
   };
   // c43: guests were drawn live every frame (~5 fps at zoom 1); now 3 baked walk poses per guest and zoom step
   A.visitorCached = (c, v, x, y, T, t, px) => {
-    const sc = step(px), ph = Math.round(Math.sin(t * 9 + v.seed)), k = (T | 0) + '|' + sc + '|' + ph; v._spr = v._spr || {};
+    const sc = step(px), ph = v.wait > 0 ? 0 : Math.round(Math.sin(t * 9 + v.seed)) /* c140 (c128 Art #2): a waiting guest stands still */, k = (T | 0) + '|' + sc + '|' + ph; v._spr = v._spr || {};
     let e = v._spr[k];
     if (!e) { const s = T * .3, w = Math.ceil(s * 2.4 * sc), h = Math.ceil(s * 3.6 * sc), cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.scale(sc, sc);
       A.visitor(g, v, s * 1.1, s * 3.4, T, 0, ph); e = v._spr[k] = { cv, ox: s * 1.1, oy: s * 3.4, w: w / sc, h: h / sc }; }
