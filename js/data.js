@@ -22,7 +22,7 @@ window.Z = window.Z || {};
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01 }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
-  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly', '★3 for early animals'], 25: ['★8 for top animals', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6 for top animals'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7 for top animals'], 23: ['Nursery 4', '★6 for mid animals'], 27: ['★9 for top animals'],   29: ['★7 for mid animals'], 30: ['Nursery 5'], 32: ['★10 for top animals'], 34: ['★8 for mid animals'], 36: ['★4 for early animals'] /* c103 Loop #3 (c100): late levels still unlock something */ } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
+  Z.LVL_EXTRA = { 24: ['New crossbreed: Pizzly', '★3 for early animals'], 25: ['★8 for top animals', 'New crossbreed: Geep'], 14: ['Nursery 2'], 19: ['★6 for top animals'], 20: ['Nursery 3', 'Wild projects'], 21: ['★7 for top animals'], 23: ['Nursery 4', '★6 for mid animals'], 27: ['★9 for top animals'],   29: ['★7 for mid animals'], 26: ['Nursery 5'], 28: ['★4 for early animals'], 32: ['★10 for top animals'], 34: ['★8 for mid animals'] /* c103 Loop #3 (c100): late levels still unlock something */ } /* c76 QA #2: text matches maxStars */; // c51 Econ #1: late levels unlock something (shown on level-up)
   Z.xpNeed = L => { if (L === 1) return 90; const base = Math.round(Z.ECON.xpBase * Math.pow(Z.ECON.xpGrowth, L - 1) + 10 * L); return L === 4 || L === 5 ? Math.round(base * .5) : Math.min(base * (L >= 21 ? Z.ECON.xpLate || 1 : 1), Z.ECON.xpCap || Infinity); }; // xpCap: late levels keep coming once the collection is complete // quick first level-up (FTUE); L5→6 halved (was a 3.7h wall)
 
   // art: type, colours (b body, l belly/light, a accent), feature flags
@@ -155,7 +155,7 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000], [30, 6000000]] /* c103: Nursery 5 at L30 */ /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000], [26, 6000000]] /* c103: Nursery 5; c109 Loop #3: at L26 */ /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
   ];
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;
@@ -194,7 +194,7 @@ window.Z = window.Z || {};
     elephant: { name: 'Rose Elephant', b: '#c9a8ad', l: '#e8d2d5', a: '#9d7f84' }, polarbear: { name: 'Golden Bear', b: '#e8c98a', l: '#f8e8c4' },
     seal: { name: 'Spotted Seal', b: '#c9c3b4', l: '#efe9dc', a: '#7a705e' }, turtle: { name: 'Golden Turtle', b: '#d8b24a', l: '#f0da8e', a: '#8a6a1e' },
     dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Lemon Shark', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
-    orca: { name: 'Snow Orca', b: '#e8eef3', l: '#ffffff', a: '#9fb2c2' }, whale: { name: 'Pale Whale', b: '#e4e6e2', l: '#ffffff', a: '#9aa3a6' } /* c105 Art #1: pale ivory-grey, not blue on blue water */,
+    orca: { name: 'Snow Orca', b: '#f4f1ea', l: '#ffffff', a: '#4c5a66' } /* c109 QA #3: ivory with dark patches, readable in the tank */, whale: { name: 'Pale Whale', b: '#e4e6e2', l: '#ffffff', a: '#9aa3a6' } /* c105 Art #1: pale ivory-grey, not blue on blue water */,
   };
   Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.SP[sp] && Z.SP[sp].lvl >= 13 ? 8 : Z.PITY; /* c65: 6 → 8; c67 Loop #1: no album-complete switch (it dumped 11 rares in 33h); a 24h drought guard instead */ // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
   const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, Z.RARE[sp], { name: undefined })); // one object per species (sprite cache keys on identity)

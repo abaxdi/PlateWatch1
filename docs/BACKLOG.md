@@ -2,6 +2,24 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c109 Econ #1) Star price also capped at 30× the star's own daily gain (council-tested: L25, whale 150/156, peak 1.35M)
+- [high/S] (c109 Econ #2 / c106) Lighthouse as the late landmark: priced 1 round from L24, +5% income each (max 3)
+- [high/S] (c109 Loop #1) Late cycles fit the 3h check-in rhythm (3.5/4h → 3h, 7h → 6h; collectsPerDay by slots)
+- [high/S] (c109 Loop #2 / c106 / c79) Late goal and job coins scale with a round (lateC helper)
+- [med/S] (c109 Art #2) Squash-and-stretch on hops; idle beats for sea animals too
+- [med/S] (c109 Art #3) Rainbow, Flower Arch and Lighthouse join the see-through set
+- [med/S] (c109 FTUE #1) The Bunny star goal teaches the worse buy: change it to "Add a 2nd Bunny" without shifting XP
+- [med/S] (c109 FTUE #2 / c91) Phone Expand goal: keep the zoo in view, pulse the Expand button
+- [med/S] (c109 FTUE #3) 12px placement hint and lock tag → 13px
+- [med/S] (c109 QA #1) ★4 can cost more than ★5 for pricey animals: make the price curve monotonic
+- [med/S] (c109 Advocate #1) Rare pens: show the ✨ on every rare pen at near zoom, or the plain animal
+- [med/S] (c109 Advocate #3) Late goal ladders never pay less for a harder step
+- [high/M] (c109 Style #1 / c94) Legs on the iso baseline, iso contact shadow
+- [med/S] (c109 Style #2 / c100) Sea animals: more of the body below the waterline (moves the baked waterline, not the sprite)
+- [med/S] (c109 Style #3 / c106) Construction and next plots inked and cel-shaded
+- [med/S] (c109 Slop #1) The late star button repeats the goal card: one number
+- [med/S] (c109 Slop #2 / c82) "Need N more" on shop cards with the coin icon; toasts consistent
+- [med/S] (c109 Slop #3) Appeal at max: one wording
 - [high/M] (owner c107b) Tap Zoo-style step 3: mouths and expressions per animal type (brows done c108)
 - [med/S] (c106 Econ #1) L23 drought: xpLate 1.0 overshoots (final L26); try xpLate 1.0 only for L21–23 or xpNeed(23) flattened
 - [high/S] (c106 Loop #1) Z.checkinIncome (pens paying per check-in) for the star cap and star pick, so every check-in can finish a star

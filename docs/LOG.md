@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 109 — 2026-12-06 — council 6.25; cel bands on dark coats; one underwater tint; smiles; ×N at every zoom
+- Council c109 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c106: 6.25). It judged the new cel look and found gaps, now fixed:
+- QA #2: dark coats (penguin, gorilla, chimp, okapi, orca, wholphin, dark stripes and patches) get the three hard cel bands too (highlight +.4, mild shadow). They used to keep the old soft blur.
+- Art #1: sea animals were tinted twice below the waterline. The pre-ink tint is removed and one .26 tint remains, so they read solid next to the cel-shaded land animals.
+- QA #3: the rare Snow Orca is ivory with dark slate patches (it was pale blue on blue water).
+- Advocate #2 (owner rule): the far-zoom pill always shows "×N ★S". Below zoom .5 it had dropped the ×N.
+- Loop #3 / Econ #3: Nursery 5 moves to L26 and early animals' ★4 to L28, so week-3 level-ups unlock something.
+- Before the council: a small smile on land quads (except trunk and muzzle species).
+- Tried and reverted: gating "Add a star to your Bunny habitat" to L4 (FTUE #1). The early XP reshuffle gave final_level 26 (FAIL). It needs a different fix.
+- Metrics: 18/18 targets PASS on the second run. No js errors. Smoke tests 11/11. Jobs 85→87, rares 25→26, whale_h 150 (bound), final L25. Slop 7/41/21.
+
 ## Cycle 108 — 2026-12-06 — Tap Zoo-style step 2: sea animals cel-shaded, varied line weight, brows
 - Sea animal bodies (seal, dolphin and orca, shark, whale) now go through vol(), so they get the same three cel bands (highlight on the back, shadow underneath) as land animals. Before, they were flat fills.
 - Varied line weight: inner lines are thinner (.9–1.9 px, was 1–2.6), and the baked silhouette stays 1.6–2.4 px, so the outline reads heavier than the inner detail.
