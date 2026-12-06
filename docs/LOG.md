@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 135 — 2026-12-06 — animals stand on the ground; the tapped pen stays above its panel
+- Style #1 (c134 / c109 / c106): the far pair of a quadruped's legs ends .09u higher, so the four feet form an iso parallelogram instead of one flat line; the baked ground shadow is iso-round (.9 rx × .4 rx, was .19 as tall as wide) and centred a little above the front feet, so both rows of feet stand on it.
+- FTUE #1 (c134): when a habitat panel opens over the pen you tapped (or a goal opened it), the camera moves the pen up between the goal cards and the panel top. Checked at 390×844: pen centre y 617 under a panel top at 607 → 370.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 168, final level 25, late_unspent 0.96M, no_star_no_buy 3%. fps 54 → 57, fps_z1 41 → 42, fps_z15 33 → 32. Slop 7/41/20, toasts/session 5.2.
+- Seat scores: no council this cycle (next c137; last average 6.25).
+
 ## Cycle 134 — 2026-12-06 — council 6.25; one-tap re-breed; celebrations; late game keeps going; rare families
 - Council c134 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c131: 6.25).
 - Before the council: Nursery "Welcome · again" claims and restarts the same pair in one tap (c131 Advocate #2); the full album and every rare colour open a confetti sheet with the reward and an album button (c131 Advocate #3).

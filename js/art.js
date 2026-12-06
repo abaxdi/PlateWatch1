@@ -109,7 +109,7 @@
       if (sea) { const wl = wlY, ink = document.createElement('canvas'); ink.width = ol.width; ink.height = ol.height; ink.getContext('2d').drawImage(ol, 0, 0); og.save(); og.beginPath(); og.rect(0, wl, ol.width, ol.height); og.clip(); og.clearRect(0, wl, ol.width, ol.height); og.drawImage(ink, 0, 0); og.globalCompositeOperation = 'source-atop'; og.fillStyle = 'rgba(40,140,190,.26)'; /* c88 Style #1: lighter, so species colour and form survive */ og.fillRect(0, wl, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.restore(); /* c87 Style #2 / Art #3: a solid body under water, tinted by the water, ink kept */ /* c53 Style #1: faint ink and form under water, not a pale ghost */ /* no ink under water: the body shows through as a soft shape */
         og.strokeStyle = 'rgba(255,255,255,.6)'; og.lineCap = 'round'; og.lineWidth = Math.max(1.2, u * .04 * sc); for (const [rx, a0, a1] of [[1, .6, 1.15], [1, 1.95, 2.5]]) /* c87: two short ripples, not a white streak */ { og.beginPath(); og.ellipse(fx, wl, u * rx * sc, u * .16 * rx * sc, 0, a0, a1); og.stroke(); } } /* ripple arcs at the waterline, no dark blob */
       og.globalCompositeOperation = 'destination-over';
-      const shB = !sea && A.bakeShadow ? [A.bakeShadow[0], A.bakeShadow[1] * .8] : null; /* c116 Art #1: the shadow is drawn live on the ground, not baked into the sprite */
+      const shB = !sea && A.bakeShadow ? [A.bakeShadow[0] * .9, A.bakeShadow[0] * .4, -A.bakeShadow[0] * .1] : null; /* c135 (c134 Style #1): an iso-round ground shadow (was a thin sliver .19 tall), centred a little above the front feet so both rows stand on it */ /* c116 Art #1: the shadow is drawn live on the ground, not baked into the sprite */
       og.globalCompositeOperation = 'source-over';
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(ol, 0, 0);
       // crop to the visible pixels: drawing big mostly-transparent canvases was the main frame cost
@@ -127,7 +127,7 @@
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
       e = { cv: out, ox: u * 2.3 - x0 / sc, oy: u * 3.5 - y0 / sc, w: cw / sc, h: ch / sc, sh: shB }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
     }
-    if (e.sh) { const k = Math.max(.55, 1 - lift / Math.max(1, size * .9)); c.fillStyle = 'rgba(40,30,20,' + (.28 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y + lift, e.sh[0] * k, e.sh[1] * k, 0, 0, 7); c.fill(); } /* stays on the ground and shrinks while the animal is in the air */
+    if (e.sh) { const k = Math.max(.55, 1 - lift / Math.max(1, size * .9)); c.fillStyle = 'rgba(40,30,20,' + (.28 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y + lift + (e.sh[2] || 0) * k, e.sh[0] * k, e.sh[1] * k, 0, 0, 7); c.fill(); } /* stays on the ground and shrinks while the animal is in the air */
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 
@@ -158,13 +158,13 @@
     shadow(c, u * .95, u * .22);
     const legH = u * (a.neck ? .75 : a.bear ? .38 : .5), legW = u * (a.bear ? .3 : a.chunky ? .24 : .16), by = -legH - u * .28 * ch;
     const legC = a.panda ? a.a : a.wool ? a.a : null;
-    [[-.55, 1, dk], [.4, -1, dk], [-.35, -1, a.b], [.6, 1, a.b]].forEach(([lx, ph, col]) => {
-      const sw = step * ph * u * .08;
+    [[-.55, 1, dk], [.4, -1, dk], [-.35, -1, a.b], [.6, 1, a.b]].forEach(([lx, ph, col], li) => {
+      const sw = step * ph * u * .08, fy = li < 2 ? u * .09 : 0; // c135 (c134 Style #1): the far pair stands a little higher, so the four feet make an iso parallelogram on the ground
       const lc = legC || col, x0 = lx * u + sw, tw = legW * .68, bw = legW * .48, top = by + u * .1; // tapered leg reaching up under the belly
-      poly(c, [x0 - tw, top, x0 + tw, top, x0 + bw, -u * .06, x0 - bw, -u * .06], lc);
-      ell(c, x0 + u * .03, -u * .05, legW * .62, u * .07, A.shade(lc, -.15));
+      poly(c, [x0 - tw, top, x0 + tw, top, x0 + bw, -u * .06 - fy, x0 - bw, -u * .06 - fy], lc);
+      ell(c, x0 + u * .03, -u * .05 - fy, legW * .62, u * .07, A.shade(lc, -.15));
       if (a.legStripes) for (let k = 1; k < 4; k++) rr(c, lx * u - legW / 2 + sw, -legH + k * legH * .22, legW, legH * .07, 0, a.legStripes, false);
-      ellNo(c, lx * u + sw, -u * .02, legW * .6, u * .05, a.trunk ? '#e9e4dc' : A.shade(legC || col, -.25));
+      ellNo(c, lx * u + sw, -u * .02 - fy, legW * .6, u * .05, a.trunk ? '#e9e4dc' : A.shade(legC || col, -.25));
     });
     c.save(); c.translate(0, -bob);
     // tail

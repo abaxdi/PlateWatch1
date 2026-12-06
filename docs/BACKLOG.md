@@ -4,8 +4,6 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c134 Style #1 / c109 / c106) Quads stand on the ground: far legs .09u higher (iso parallelogram), shadow rx*.9 × rx*.4 centred .1u above the feet
-- [high/S] (c134 FTUE #1) Habitat panel covers the tapped pen on phones: R.showAbove moves the camera so the pen sits above the panel
 - [high/S] (c134 Econ #1) From L25 star/put-in/project XP × min(1, R25 / zooIncome) (REVERT if any 14-day target moves or day-21 level median < 28)
 - [high/S] (c134 Advocate #2 / c94 / c76) Star tier on the pen: fence post caps bronze ★3+, silver ★6+, gold at the cap; spark ring on tier change
 - [high/M] (c134 Advocate #3) Collection sets by region in the Menu; finishing a set's rares gives a landmark
