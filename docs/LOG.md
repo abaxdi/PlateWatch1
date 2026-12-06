@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 117 — 2026-12-06 — a chunkier island edge
+- Style #2 (c116): the island cliff is deeper (T*.62, was .45). The grass lip has a shade line, the face has strata and inked-looking stones, and the sand sits at the waterline instead of as trim under the grass. The baked sea-depth canvas moved down with it.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 44→47, fps_z15 38. Jobs 81, rares 26, slop 7/41/21.
+- Seat scores: no council this cycle (next c119; last average 6.25).
+
 ## Cycle 116 — 2026-12-06 — council 6.25; ground shadows; fixes to c113/c116 work; job XP tied to cost
 - Council c116 (8 seats, "no 3D" rule): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c113: 6.25).
 - Art (c113 #1): an animal's contact shadow is drawn live on the ground (no longer baked into the sprite), so it stays put and shrinks while the animal hops.

@@ -295,7 +295,7 @@
     const y0 = Math.max(0, Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1), y1 = Math.min(C.mapH, Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1);
     // island sides (front faces under the land and the sea edge)
     upright();
-    const D = T * .45, side = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.closePath(); c.fill(); };
+    const D = T * .62 /* c117 Style #2: a chunkier island edge (was .45) */, side = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.closePath(); c.fill(); };
     let edges = [];
     { // the island's coast follows the plots you own: earth faces under every edge that meets the sea, then a foam line
       const n = C.chunk, own = new Set(Z.S.chunks); if (Z.S.land) own.add(Z.S.land.key);
@@ -340,12 +340,13 @@
         for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let d = 6; if (U[y * w + x]) d = 0; else for (let r = 1; r <= 5 && d === 6; r++) for (let i = -r; i <= r; i++) if (ok(x + i, y - r) || ok(x + i, y + r) || ok(x - r, y + i) || ok(x + r, y + i)) { d = r; break; }
           const o = (y * w + x) * 4, sh = d <= 2, deep = Math.min(1, Math.max(0, (d - 3) / 3)); if (sh) { im.data[o] = 120; im.data[o + 1] = 226; im.data[o + 2] = 224; im.data[o + 3] = d <= 1 ? 120 : 50; /* c98: stronger shallows */ } else { im.data[o] = 16; im.data[o + 1] = 60; im.data[o + 2] = 120; im.data[o + 3] = Math.round(deep * 56); } }
         g.putImageData(im, 0, 0); R.depthM = M; }
-      const z = R.cam.z, M = R.depthM; c.save(); c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, -dpr * z * R.cam.x, dpr * z * (T * .45 - R.cam.y)); /* c98: at sea level, below the cliff */ c.imageSmoothingEnabled = true; c.drawImage(R.depthCv, -M * T, -M * T, R.depthCv.width * T, R.depthCv.height * T); c.restore(); }
+      const z = R.cam.z, M = R.depthM; c.save(); c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, -dpr * z * R.cam.x, dpr * z * (T * .62 - R.cam.y)); /* c98: at sea level, below the cliff (c117: deeper cliff) */ c.imageSmoothingEnabled = true; c.drawImage(R.depthCv, -M * T, -M * T, R.depthCv.width * T, R.depthCv.height * T); c.restore(); }
           upright();
       for (const [a, b, c1, c2] of edges) { c.save(); c.transform(b.x - a.x, b.y - a.y, 0, D, a.x, a.y); const gr = c.createLinearGradient(0, 0, 0, 1); gr.addColorStop(0, c1); gr.addColorStop(1, c2); c.fillStyle = gr; c.fillRect(0, 0, 1, 1.02); c.restore(); /* c101 Style #3: the gradient runs down the face, so it no longer restarts at each chunk */
-        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 5); c.lineTo(a.x, a.y + 5); c.fill(); // grass lip
-        c.fillStyle = '#f2dca0'; c.beginPath(); c.moveTo(a.x, a.y + 5); c.lineTo(b.x, b.y + 5); c.lineTo(b.x, b.y + 11); c.lineTo(a.x, a.y + 11); c.fill(); // sand
-        c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.45, .72]) { c.moveTo(a.x, a.y + D * f + 4); c.lineTo(b.x, b.y + D * f + 4); } c.stroke(); // earth strata
+        c.fillStyle = '#6fb24a'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y + 7); c.lineTo(a.x, a.y + 7); c.fill(); c.strokeStyle = 'rgba(40,80,20,.5)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a.x, a.y + 7); c.lineTo(b.x, b.y + 7); c.stroke(); // grass lip with a shade line
+        c.strokeStyle = 'rgba(92,62,34,.35)'; c.lineWidth = 2; c.beginPath(); for (const f of [.38, .62]) { c.moveTo(a.x, a.y + D * f); c.lineTo(b.x, b.y + D * f); } c.stroke(); // earth strata
+        { const len = Math.hypot(b.x - a.x, b.y - a.y), nR = Math.floor(len / 26); for (let i = 0; i < nR; i++) { const f = (i + .5) / nR, hv = hash(Math.round(a.x + i * 7), Math.round(a.y)), rx = a.x + (b.x - a.x) * f, ry = a.y + (b.y - a.y) * f + D * (.25 + hv * .4), rs = 3 + hv * 4; c.fillStyle = '#8a6a48'; c.beginPath(); c.ellipse(rx, ry, rs * 1.4, rs, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,240,210,.25)'; c.beginPath(); c.ellipse(rx - rs * .3, ry - rs * .35, rs * .6, rs * .35, 0, 0, 7); c.fill(); } } // stones in the cliff
+        c.fillStyle = '#e8d29a'; c.beginPath(); c.moveTo(a.x, a.y + D - 9); c.lineTo(b.x, b.y + D - 9); c.lineTo(b.x, b.y + D); c.lineTo(a.x, a.y + D); c.fill(); c.strokeStyle = 'rgba(150,110,60,.5)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a.x, a.y + D - 9); c.lineTo(b.x, b.y + D - 9); c.stroke(); // c117: sand at the waterline, not as trim under the grass
         c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y + D); c.lineTo(b.x, b.y + D); c.stroke(); }
       // c98: no hard shallows band (baked depth)
           ground();
