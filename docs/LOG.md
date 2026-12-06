@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 146 — 2026-12-06 — council 6.25; slop meter fixed; why the scores are flat
+- Council c146 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (flat since c113).
+- Owner question (why scores and slop meters do not move): (1) the slop meter skipped every element with child elements (goal cards, buttons with an icon); fixed to count visible text nodes. Real words: start 30, shop 68, habitat panel 58 (it read 7/41/20). (2) Cycles took the S items while the score-capping items (late game runs out ~day 22, wild projects show nothing, week-3 XP) stayed queued. (3) In c137/c140/c143/c146 the QA seat's top bugs were regressions from the cycle before. (4) Seats score whole numbers from scratch with no reference to the previous score.
+- Built: ★4 tanks get a bobbing beach ball. Twins tried: final L26, L10 24h → 13h (reverted, tested-failed).
+- Council fixes: ★11 survives reload (load clamp was ★10); the 11 late 3h pens run 2h30m (same collects per day; a player back early finds them ready; Loop #1); a diving animal sinks below its waterline instead of turning see-through (Art #1); late star prices rise ×(1 + .15(★−6)) from L26 (from L25 it pushed late_unspent to 1.98M); "Welcome" closes the sheet when the pen is visible (the panel was measured after the claim re-rendered it; QA #1); a goal that moves the camera starts a fresh lift (QA #2); a habitat that can still grow has "♥ Breed · fee" opening the Nursery with the pair picked (Advocate #1), shown only when a nest is free (Slop #1: a disabled timer button showed on 17 of 20 panels).
+- Metrics (c145 → c146): 19/19 PASS. No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.80M → 1.51M, no_star_no_buy 0%. Rares 28 → 35. fps 51 → 54, fps_z1 36 → 39, fps_z15 27 → 31. Slop (new meter) 30/68/58, toasts/session 2.9 → 3.0.
+- Next (process): one big item per cycle instead of many S fixes; every QA bug gets a smoke test; council seats get their previous score and half points.
+
 ## Cycle 145 — 2026-12-06 — a real sand bank on screen one; build cards show have/price
 - Style #3 (c143 / c128): the sand bank of the next plot has a smooth 72-step outline (28 facets showed), an extruded wet-sand side about .25T thick inked at the foot like the island cliff, a wet band inside its edge, shells and pebbles, and two tufts of beach grass.
 - FTUE #2 (c143, part a): every "Build a X habitat/tank" card shows have/price while the animal is not owned ("Build a Penguin habitat 81/720"), like the Expand card.
