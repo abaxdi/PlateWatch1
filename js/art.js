@@ -329,13 +329,14 @@
     if (ot) { ellNo(c, hx + u * .06, hy + u * .05, u * .16, u * .11, a.l); ell(c, u * .46, -u * .58, u * .07, u * .06, a.a); ell(c, u * .36, -u * .52, u * .07, u * .06, a.a); } // pale face mask, paws at the chest
     if (wal) { poly(c, [hx + u * .2, hy + u * .16, hx + u * .24, hy + u * .55, hx + u * .3, hy + u * .16], '#f6efdc'); poly(c, [hx + u * .33, hy + u * .15, hx + u * .38, hy + u * .52, hx + u * .43, hy + u * .14], '#f6efdc'); // inked ivory tusks
       ell(c, hx + u * .19, hy + u * .1, u * .14, u * .11, a.l); ell(c, hx + u * .37, hy + u * .1, u * .14, u * .11, a.l); } // wide whisker pad
+    else if (sl) ell(c, hx + u * .26, hy + u * .07, u * .16, u * .08, a.l); /* c149 Art #2: a narrow, long, dog-like muzzle (the seal's is round) */
     else ell(c, hx + u * .2 * hs, hy + u * .07, u * .15 * hs, u * .11 * hs, a.l);
     ellNo(c, hx + u * (wal ? .3 : .3 * hs), hy + u * (wal ? -.02 : .01), u * .055, u * .045, '#222');
     c.fillStyle = 'rgba(40,40,40,.55)'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(hx + u * (.17 + k * .06) * (wal ? 1.15 : hs), hy + u * .1, u * .015, 0, 7); c.fill(); }
     c.strokeStyle = 'rgba(30,30,30,.45)'; c.lineWidth = 1;
     for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .28, hy + u * .1); c.lineTo(hx + u * .55, hy + u * .08 + k * u * .07); c.stroke(); }
     eye(c, hx + u * .05, hy - u * .06, u * .065);
-    if (sl) ell(c, hx - u * .13, hy + u * .0, u * .035, u * .06, a.a, .3); /* c147: small ear flap, the sea lion's tell */
+    if (sl) ell(c, hx - u * .14, hy - u * .02, u * .07, u * .11, a.a, .3); /* c147: ear flap, the sea lion's tell; c149 Art #2: bigger than the eye */
     c.restore();
   };
 

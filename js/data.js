@@ -115,7 +115,7 @@ window.Z = window.Z || {};
       art: { real: 0.75, t: 'quad', b: '#e8dcc6', l: '#fbf6ea', a: '#6d5a44', ears: 'pointy', horns: 1, wool: 1, woolC: '#efe5d2', s: 0.8 } },
     /* c147 (c140 Loop #1 / c143 Econ #3): four week-3+ animals on the Okapi/Walrus template, so the late game still has something new to save for (none is reached in the 14-day run) */
     { id: 'sealion', name: 'Sea Lion', zone: 'ocean', lvl: 27, cost: 400000, w: 4, h: 3, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'water',
-      art: { t: 'seal', sealion: 1, b: '#6b4a33', l: '#a07a5a', a: '#3a2618', s: 1.05 } },
+      art: { t: 'seal', sealion: 1, b: '#6b4a33', l: '#a07a5a', a: '#3a2618', s: 1.05, wl: .8 /* c149 Art #2: hauled out, chest and front flipper above the tint */ } },
     { id: 'beluga', name: 'Beluga', zone: 'ocean', lvl: 29, cost: 480000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'deep',
       art: { t: 'cetacean', beluga: 1, b: '#e6edf2', l: '#ffffff', a: '#9fb0bc', s: 1.1 } },
     { id: 'bison', name: 'Bison', zone: 'land', lvl: 31, cost: 560000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'savanna',
@@ -293,8 +293,12 @@ window.Z = window.Z || {};
     { id: 'g57', lvl: 31, after: 'g56', text: 'Give a habitat 10 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 10), r: { coins: 500000, gems: 30 } } /* c134 Loop #1: ★10 opens at L31 */,
   ];
   { /* c149 (c148 28-day run: fixed goals ran out at day 23): goal chains for week 4 — habitat stars past 220 and the ★11–★13 tiers */
-    { let prev = 'g48g'; for (let k = 1; k <= 8; k++) { const n = 220 + 40 * k, id = 'g48s' + n; Z.GOALS.push({ id, after: prev, text: 'Reach ' + n + ' habitat stars', chk: s => Z.totalStars(s) >= n, prog: s => [Z.totalStars(s), n], r: { coins: 100000, gems: Math.min(30, 12 + 3 * k) } }); prev = id; } } /* stars only: a parallel wild-project chain cut jobs 314 → 214 in 28 days, and in one chain its steps were already met (free 400k each) */
+    { let prev = 'g48g'; for (let k = 1; k <= 6; k++) { /* c149 Econ #1: to 460; one pen per kind caps the zoo near 487 stars at L40 */ const n = 220 + 40 * k, id = 'g48s' + n; Z.GOALS.push({ id, after: prev, text: 'Reach ' + n + ' habitat stars', chk: s => Z.totalStars(s) >= n, prog: s => [Z.totalStars(s), n], r: { coins: 100000, gems: Math.min(30, 12 + 3 * k) } }); prev = id; } Z.GOALS.push({ id: 'g48top', lvl: 40, after: prev, text: 'Every habitat at its top star', chk: s => s.habs.length >= 20 && s.habs.every(h => (h.stars || 0) >= Z.maxStars(h)), prog: s => [s.habs.filter(h => (h.stars || 0) >= Z.maxStars(h)).length, s.habs.length], r: { coins: 100000, gems: 40 } }); /* c149 Econ #1: the chain ends at a finish the player can reach */ } /* stars only: a parallel wild-project chain cut jobs 314 → 214 in 28 days, and in one chain its steps were already met (free 400k each) */
     let prev = 'g57'; for (const [st, L] of [[11, 35], [12, 37], [13, 40]]) { const id = 'g57s' + st; Z.GOALS.push({ id, lvl: L, after: prev, text: 'Give a habitat ' + st + ' stars', chk: s => s.habs.some(h => (h.stars || 0) >= st), r: { coins: 500000, gems: 30 } }); prev = id; }
+  }
+  { /* c149 Loop #3: the rare-family goals were already met when they opened (g44, g45f1, g45f3, g45f6 in one tick, 4.5M at once); they now count families made all rare after the chain opens */
+    const rfam = s => s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length, rfNew = s => rfam(s) - (Number.isFinite(s.stats.rfBase) ? s.stats.rfBase : (s.stats.rfBase = rfam(s)));
+    for (const [id, k] of [['g45f1', 1], ['g45f3', 2], ['g45f6', 4], ['g45f12', 8]]) { const g = Z.GOALS.find(q => q.id === id); if (!g) continue; g.text = 'Make ' + k + ' more ' + (k > 1 ? 'families' : 'family') + ' all rare colours'; g.chk = s => rfNew(s) >= k; g.prog = s => [Math.max(0, rfNew(s)), k]; }
   }
   /* c145 (c143 FTUE #2): a 'Build a X habitat/tank' card shows have/price while the animal is not owned */
   for (const g of Z.GOALS) { const m = !g.prog && g.text.match(/^Build an? (.+) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name === m[1]); if (sp) g.prog = s => Z.count(s, sp.id) ? [1, 1] : [Math.min(s.coins, Z.habCost(sp.id)), Z.habCost(sp.id)]; }
