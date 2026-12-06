@@ -626,8 +626,11 @@
     L = Math.max(1, T * .03);
     // the Nursery is an open animal-care yard, not a house: straw patch, low wooden fence, a thatched shelter on posts, a baby-bottle sign
     const cx = x + T, by = y + T * 1.95, hw = T * .92, hh = T * .46;
-    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.75, .72); if (sp) A.animalCached(c, sp.art, bx, byy, T * .34 * Math.min(1, .75 / (sp.art.s || 1)), 1, A.curPx || 1, 0, 1); /* c58: big species (whale) stay inside the nest */ /* dry: no waterline in the straw (c45 QA #3) */ /* c43: was drawn live every frame per nest */
+    if (id === 'nursery:baby') { const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], sp = Z.SP[busy], [bx, byy] = D(.62, .6), sea = sp && sp.zone === 'ocean'; if (sea) { ell(c, bx, byy - T * .02, T * .3, T * .15, '#8a5a2e'); A.water(c, bx, byy - T * .03, T * .24, T * .11, '#b07a42'); } /* c142: a sea baby rests in a small tub, not on straw */ if (sp) A.animalCached(c, sp.art, bx, byy, T * .34 * Math.min(1, .75 / (sp.art.s || 1)), 1, A.curPx || 1, 0, sea ? 0 : 1); /* c58: big species (whale) stay inside the nest */ /* dry: no waterline in the straw (c45 QA #3) */ /* c43: was drawn live every frame per nest */
       const ph2 = (t * .6) % 1; c.fillStyle = 'rgba(80,80,140,' + (1 - ph2) + ')'; c.font = 'bold ' + Math.round(T * .18) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('z', bx + T * .2, byy - T * .35 - ph2 * T * .3); return; }
+    if (id === 'nursery:front') { /* c142 (c140 Style #2): the yard's front fences are drawn after the baby, so it sits inside the yard */
+      const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh], fence = (a, b, n) => { const [ax, ay] = D(...a), [bx, by2] = D(...b), fh = T * .2; c.strokeStyle = '#8a5a2e'; c.lineWidth = T * .045; c.lineCap = 'round'; for (const hgt of [.45, .9]) { c.beginPath(); c.moveTo(ax, ay - fh * hgt); c.lineTo(bx, by2 - fh * hgt); c.stroke(); } for (let k = 0; k <= n; k++) { const f = k / n, px = ax + (bx - ax) * f, py = ay + (by2 - ay) * f; c.fillStyle = '#8a5a2e'; c.beginPath(); c.roundRect(px - T * .03, py - fh, T * .06, fh, 2); c.fill(); } };
+      fence([0, 1], [1, 1], 4); fence([1, 1], [1, 0], 4); return; }
     if (id === 'nursery') {
       const D = (u, v) => [cx + (u - v) * hw, by - (2 - u - v) * hh]; // (u,v) in [0,1]^2 across the footprint; (1,1) = front corner
       const dia = (u0, v0, u1, v1) => [...D(u0, v0), ...D(u1, v0), ...D(u1, v1), ...D(u0, v1)];
@@ -655,7 +658,7 @@
       // baby-bottle sign at the front-left
       { const [sx, sy] = D(.15, .95); rr(c, sx - T * .025, sy - T * .55, T * .05, T * .55, 2, '#8a5a2e'); ell(c, sx, sy - T * .62, T * .16, T * .16, '#fffaf0');
         rr(c, sx - T * .05, sy - T * .66, T * .1, T * .14, 3, '#cfe9ff'); rr(c, sx - T * .055, sy - T * .7, T * .11, T * .04, 2, '#f48fb1'); ellNo(c, sx, sy - T * .73, T * .03, T * .03, '#f48fb1'); }
-      fence([0, 1], [1, 1], 4); fence([1, 1], [1, 0], 4);
+      if (!A.nurseryBack) { fence([0, 1], [1, 1], 4); fence([1, 1], [1, 0], 4); }
     }
   };
   // buildings are baked once per size/zoom step; only the moving bits (the sleeping baby) are drawn each frame
@@ -663,10 +666,10 @@
   A.buildingCached = (c, id, x, y, T, t, busy, px) => {
     const sc = step(px), k = id + '|' + T + '|' + sc; let e = BGC.get(k);
     if (!e) { const mx = T * .3, my = T * 1.4, cv = document.createElement('canvas'); cv.width = Math.ceil((2 * T + mx * 2) * sc); cv.height = Math.ceil((2 * T + my + T * .3) * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.baking = true; try { A.building(g, id, mx, my, T, 0, null); } finally { A.baking = false; }
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.baking = true; A.nurseryBack = id === 'nursery'; try { A.building(g, id, mx, my, T, 0, null); } finally { A.baking = false; A.nurseryBack = false; }
       const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; if (BGC.size > 40) BGC.clear(); BGC.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
-    A.curPx = px; if (busy && id === 'nursery') A.building(c, 'nursery:baby', x, y, T, t, busy);
+    A.curPx = px; if (id === 'nursery') { if (busy) A.building(c, 'nursery:baby', x, y, T, t, busy); A.buildingCached(c, 'nursery:front', x, y, T, t, null, px); } /* c142: baby between the back and front fences */
   };
   A.trash = (c, k, x, y, T, t) => {
     L = Math.max(1, T * .025); const cx = x + T / 2, cy = y + T * .62, b = Math.sin(t * 3 + k) * T * .02;

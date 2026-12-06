@@ -9,9 +9,7 @@ Tested-failed (c128 Econ #2, 21 days × 3 seeds), do not retry: payback star cap
 - [high/M] (c140 Econ #1) Reserve stars from wild projects after fund 48 (+★1 cap per 16 funds) and xpNeed ×(1 + .25(L−24)) from L25, together (REVERT if any 14-day target moves)
 - [high/M] (c140 Advocate #1) Star tiers add props to the pen (★4 third prop, ★7 trough + flowers, cap pennant)
 - [med/S] (c140 Advocate #3 / c128) Missing rares of fast breeders: lower pity (found rares are now easier than missing ones)
-- [med/S] (c140 Style #2) Nursery baby drawn under the yard's front fence; sea babies in a small tub
 - [med/S] (c140 FTUE #1 rest) "Reach level" route does not spend coins a visible Build/Expand goal needs ("Saving for Penguin · 491/720")
-- [med/S] (c140 FTUE #2) Tree placement keeps offering "Another" after the tree goal is done
 - [med/S] (c140 Slop #2) Shorter goal texts ("Grow Orangutans to 2/4", "Seal tank ★7", "Breed Blue Whales · ✨ 1/4") with matching tap routes
 - [med/S] (c140 Econ #3) Late star goals pay +★1 instead of coins
 - [high/M] (c137 Advocate #1) Wild projects turn a bare owned plot into a baked wild scene in 3 stages (mangroves, turtle beach, palm valley)

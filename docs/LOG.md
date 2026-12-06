@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 142 — 2026-12-06 — babies sit inside the Nursery yard; sea babies in a tub; no extra trees
+- Style #2 (c140): the Nursery's front fences are baked separately and drawn after the sleeping baby, so the baby sits inside the yard (it was drawn over the front rails); the baby lies on open straw in front of the shelter, and a sea baby rests in a small wooden tub of water (its waterline shows) instead of on dry straw.
+- FTUE #2 (c140): after a tree/bench goal placement, "Another" is offered only while a goal still wants that same piece (an open bench goal kept offering more Oak Trees, which spent the Expand/Donkey coins).
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 177, final level 25, L2 0.58 min, L5 16 min. fps 56, fps_z1 40 → 41, fps_z15 32 → 41. Slop 7/41/20, toasts/session 2.9.
+- Seat scores: no council this cycle (next c143; last average 6.25).
+
 ## Cycle 141 — 2026-12-06 — you see the baby go home; the dolphin is not the water
 - Advocate #2 (c140, part a): on "Welcome" or "Welcome · again" a placed baby (rare or not) hops in three arcs from the Nursery to its pen (~0.9 s, baked sprite at half size); its pen then does its hop. The Nursery sheet steps aside after the claim so the hop is seen. Baby half pay (part b) not changed: it would move final_level.
 - Style #3 (c140): the common Dolphin is blue-grey (#8a9bb0) with a pale belly instead of the tank's own blue.
