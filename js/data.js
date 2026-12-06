@@ -292,6 +292,11 @@ window.Z = window.Z || {};
     { id: 'g56', lvl: 27, after: 'g55', text: 'Give a habitat 9 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 9), r: { coins: 400000, gems: 24 } },
     { id: 'g57', lvl: 31, after: 'g56', text: 'Give a habitat 10 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 10), r: { coins: 500000, gems: 30 } } /* c134 Loop #1: ★10 opens at L31 */,
   ];
+  { /* c149 (c148 28-day run: fixed goals ran out at day 23): goal chains for week 4 — habitat stars past 220, the ★11–★13 tiers, wild projects past 20 */
+    let prev = 'g48g'; for (let k = 1; k <= 8; k++) { const n = 220 + 40 * k, id = 'g48s' + n; Z.GOALS.push({ id, after: prev, text: 'Reach ' + n + ' habitat stars', chk: s => Z.totalStars(s) >= n, prog: s => [Z.totalStars(s), n], r: { coins: 100000, gems: Math.min(30, 12 + 3 * k) } }); prev = id; }
+    prev = 'g57'; for (const [st, L] of [[11, 35], [12, 37], [13, 40]]) { const id = 'g57s' + st; Z.GOALS.push({ id, lvl: L, after: prev, text: 'Give a habitat ' + st + ' stars', chk: s => s.habs.some(h => (h.stars || 0) >= st), r: { coins: 500000, gems: 30 } }); prev = id; }
+    prev = 'g47'; for (const n of [30, 45, 60, 80, 100]) { const id = 'g47f' + n; Z.GOALS.push({ id, after: prev, text: 'Fund ' + n + ' wild projects', chk: s => (s.stats.fund || 0) >= n, prog: s => [s.stats.fund || 0, n], r: { coins: 400000, gems: 10 } }); prev = id; }
+  }
   /* c145 (c143 FTUE #2): a 'Build a X habitat/tank' card shows have/price while the animal is not owned */
   for (const g of Z.GOALS) { const m = !g.prog && g.text.match(/^Build an? (.+) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name === m[1]); if (sp) g.prog = s => Z.count(s, sp.id) ? [1, 1] : [Math.min(s.coins, Z.habCost(sp.id)), Z.habCost(sp.id)]; }
   /* c134 QA #2: any goal without a level waits for the highest unlock level of the animals its text names (a crossbreed counts as its parents), so no goal shows before its animal */
