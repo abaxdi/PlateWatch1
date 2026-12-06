@@ -5,7 +5,7 @@ import { createRequire } from 'module'; const { chromium } = createRequire(impor
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const days = +(process.argv[2] || 14);
-const out = path.join(root, 'reports'), shots = path.join(out, 'shots');
+const out = process.env.REPORT_DIR || path.join(root, 'reports') /* c149: long runs write elsewhere */, shots = path.join(out, 'shots');
 fs.mkdirSync(shots, { recursive: true });
 const url = 'file://' + path.join(root, 'index.html') + '?bot=1';
 const errors = [];
