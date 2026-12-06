@@ -98,19 +98,19 @@
     requestAnimationFrame(loop);
   }
   // upright fence along one pen edge: posts every tile, two rails (pts are iso px along the edge)
-  const TANK_H = T * .4; // tanks stand this tall: their water surface is raised by it
+  const TANK_H = T * .6; /* c128 (c125 Style #2): a tall glass tank on land, not a paddling pool (was .4) */ // tanks stand this tall: their water surface is raised by it
   function fenceEdge(a, b, n, ocean) {
     if (ocean) { // tank: raised water box. Front faces: stone plinth + glass showing the water body; a low glass rail on the rim
-      const th = TANK_H, ph = th * .38, front = ocean === 'front' || ocean === 'rail', gh = T * .16;
+      const th = TANK_H, ph = th * .18 /* c128: a thin stone foot, more glass */, front = ocean === 'front' || ocean === 'rail', gh = T * .16;
       if (ocean === 'front') {
         c.fillStyle = '#93a2ad'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(b.x, b.y - ph); c.lineTo(a.x, a.y - ph); c.closePath(); c.fill(); c.strokeStyle = '#3b2a1a'; c.lineWidth = 2.5; c.stroke(); // outlined plinth, like the fences
         c.fillStyle = '#b4c1ca'; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - ph + 3); c.lineTo(a.x, a.y - ph + 3); c.closePath(); c.fill(); // lit lip
         c.strokeStyle = '#7a8994'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a.x, a.y - ph * .5); c.lineTo(b.x, b.y - ph * .5); c.stroke();
         const wg = c.createLinearGradient(0, Math.min(a.y, b.y) - th, 0, Math.max(a.y, b.y) - ph); wg.addColorStop(0, 'rgba(70,180,230,.82)'); wg.addColorStop(1, 'rgba(25,95,160,.9)');
-        c.fillStyle = wg; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - th); c.lineTo(a.x, a.y - th); c.closePath(); c.fill();
+        c.fillStyle = wg; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - th); c.lineTo(a.x, a.y - th); c.closePath(); c.fill(); if (b.y < a.y) { c.fillStyle = 'rgba(10,40,80,.2)'; c.fill(); } /* c128 (c125 Style #2): the SE face is in shade, like the island cliff */
         c.fillStyle = '#e8d4a0'; c.beginPath(); c.moveTo(a.x, a.y - ph); c.lineTo(b.x, b.y - ph); c.lineTo(b.x, b.y - ph - T * .06); c.lineTo(a.x, a.y - ph - T * .06); c.closePath(); c.fill();
         for (let k = .2; k < 1; k += .3) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - ph - T * .05; c.strokeStyle = '#3f9a6a'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5, y - T * .1, x - 2, y - T * .2); c.stroke(); }
-        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .05; c.beginPath(); c.moveTo(a.x + (b.x - a.x) * .12, a.y + (b.y - a.y) * .12 - ph - T * .02); c.lineTo(a.x + (b.x - a.x) * .2, a.y + (b.y - a.y) * .2 - th + T * .03); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = T * .05; for (const k of [.12, .62]) { c.beginPath(); c.moveTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k - ph - T * .02); c.lineTo(a.x + (b.x - a.x) * (k + .08), a.y + (b.y - a.y) * (k + .08) - th + T * .03); c.stroke(); } /* c128: a second glint */
         c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y - th); c.lineTo(b.x, b.y - th); c.stroke();
         return; // the front rim rail is its own image, drawn over the animals (tankRail)
       }
