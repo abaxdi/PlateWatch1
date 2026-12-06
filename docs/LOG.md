@@ -5,6 +5,20 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 140 — 2026-12-06 — council 6.25; biome fences; four regressions fixed; fewer toasts; fair late pay
+- Council c140 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c137: 6.25).
+- Before the council: guests leave a newly built pen, fade in/out and stand still while waiting (c137 Art #3); fence material by ground: white picket on grass/pond, logs on savanna/sand, bamboo on jungle, birch on snow (c137 Style #2; A/B no fps change).
+- QA #3 (c139 regression): the family job paid on every breed start (~1M per tap for a 563–21k fee); it now completes when a ✨ joins the named family. QA repro: 5 starts cost 15k each and pay nothing until a rare joins.
+- QA #2 (c137 regressions): a rare baby sent to a partner zoo gets its gold toast and the win sound again, and the Nursery says "Family all ✨ · goes to a partner zoo" for such pairs; a stored animal (Geep) makes the Shop open its tab.
+- QA #1 (c137): closing a lifted panel drops the camera back (unless the player dragged); centring ignores the panel pad, so a small drag no longer throws the island.
+- Art #1: capped pens get a white pill with a gold rim (the coin bubble is the only gold sign); below z .6 the pill shows only ×N. Art #2: a guest on a new pen fades out at once (walking out took longer than "Built!"). Art #3: an off-screen building plot is a small "1h 38m" chip at the edge, not a board over a pen.
+- Loop #2: a fund job comes back at most once per check-in (2h after it pays).
+- Style #1: the pale belly is a crescent along the underside and the core shadow follows the body's curve (was a mid-flank oval over a flat bar).
+- FTUE #1 (part): "Expand your island 208/300"; on phones an affordable Build/Expand goal beats a sticky "Reach level".
+- Slop #1: a baby that joins its pen floats "×N" over it and a finished plot floats "New plot!" (both were toasts); only "is in the Shop" stays a toast.
+- Econ #2: payMul orca .5 → .6, brown bear .5 → .95, orangutan .5 → .8, snow leopard .58 → .68 (newer animals earned less than older ones), xpLate 1.8 → 1.9.
+- Metrics (c139 → c140): 19/19 PASS. No js errors. Smoke 11/11. whale_h 183 → 177, final level 25, late_unspent 1.19M → 1.18M, no_star_no_buy 3 → 0%. Jobs 120 → 121, rares 28 → 32. fps 49 → 55, fps_z1 41 → 36, fps_z15 33 → 31. Slop 7/41/20, toasts/session 4.1 → 2.9.
+
 ## Cycle 139 — 2026-12-06 — rare families after every rare colour: a job, a short chain, a fair pity
 - Loop #2 (c137): once every rare colour is found, the rare-breed job stays: it names the family with the fewest common animals left (pairs that breed ≥ 30 min first, ties to the longer breed) as "Breed Blue Whale + Blue Whale · ✨ 1/4", and ends when that family is all rare. Same-kind tries of a found rare now count for the job (rareTries still counts missing rares only).
 - Advocate #2 (c137): "Own 39/42/45/48 rare-colour animals" and the 24/36-family steps are gone; after "Find every rare colour" comes "Make a family all rare colours" → 3 → 6 → 12 families. A found rare's pity is 3 (was 8–12), so a whole rare family is a few days, not ~700 babies.

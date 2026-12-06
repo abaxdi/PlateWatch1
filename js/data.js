@@ -18,7 +18,7 @@ window.Z = window.Z || {};
   // dailyROI: coins a casual player (6 check-ins a day) earns per day, per coin spent. Falls with level,
   // while income per TILE rises with level, so bigger animals win once land gets scarce.
   Z.ECON = { roiBase: 5.0, roiDecay: 0.875, roiDecayLate: 0.93, roiSplitLvl: 9, hybridRoi: 1.15, xpPerCoinCollect: 0.12, xpPerCoinSpent: 0.1, xpBase: 110, xpGrowth: 1.65,
-    landBase: 300, landGrowth: 1.35, landCap: 1500000 /* c49 Econ #2 (sweep: peak10-14 1.87 → 1.46M, whale unchanged) */, fundXp: .6, starBaseTop: 1.75, xpCap: 1.6e7, xpLate: 1.8 /* c137: re-tuned once the bot let babies grow up (real pace): 1.2e7/1.25 gave final L27; sweep 1.8/1.6e7/2.2 → L25 */, priceMult: 2.2 /* c122 Econ #2: Lv 19+ habitats are a save-up (with the single star cap) */, babyXp: 1.5 /* c42: babies join habitats far more now (4 per habitat, extra nests) */, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
+    landBase: 300, landGrowth: 1.35, landCap: 1500000 /* c49 Econ #2 (sweep: peak10-14 1.87 → 1.46M, whale unchanged) */, fundXp: .6, starBaseTop: 1.75, xpCap: 1.6e7, xpLate: 1.9 /* c140 Econ #2: 1.8 → 1.9 absorbs the higher late pay; */ /* c137: re-tuned once the bot let babies grow up (real pace): 1.2e7/1.25 gave final L27; sweep 1.8/1.6e7/2.2 → L25 */, priceMult: 2.2 /* c122 Econ #2: Lv 19+ habitats are a save-up (with the single star cap) */, babyXp: 1.5 /* c42: babies join habitats far more now (4 per habitat, extra nests) */, penScale: 3, penRamp: .1, fundXpPerCoin: .12, landTime0: 600, landTimeGrowth: 1.45, landTimeCap: 21600, oceanBase: 8000, oceanGrowth: 2.0, checkins: 6, sessionSec: 300, jobReward: .1, starTiers: 2, capMin1: 1, starLate: 1, capLate: 1,
     jobW: { litter: .1, collect: .5, rarebreed: 1, star: 1, breed: 1.5 }, jobXp: .01, jobXpLate: .015 /* c131 Econ #1: from L25 a job pays .015 of a level (was .03), so week 3 doesn't outrun the unlock list */ }; // job coins weighted by effort (litter was 14% of all income)
   Z.collectsPerDay = cyc => Math.min(86400 / cyc, Z.ECON.checkins * (1 + Math.floor(Z.ECON.sessionSec / cyc)));
   // xp needed to go from level L to L+1
@@ -76,13 +76,13 @@ window.Z = window.Z || {};
       art: { real: 1.15, t: 'quad', b: '#a89d88', l: '#cbc2b0', a: '#6d6452', ears: 'round', horns: 1, horn: 'nose', chunky: 1, s: 1.2 } },
     { id: 'hippo', name: 'Hippo', zone: 'land', lvl: 17, cost: 28000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, inc: 1100, xp: 23, ground: 'pond',
       art: { real: 1.15, t: 'quad', b: '#9a7c93', l: '#e4adbd', a: '#5f4a5b', ears: 'round', chunky: 1, muzzle: 1, s: 1.2 } },
-    { id: 'brownbear', name: 'Brown Bear', zone: 'land', lvl: 19, cost: 34000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, cyc0: 12600, payMul: .5, inc: 1300, xp: 25, ground: 'grass',
+    { id: 'brownbear', name: 'Brown Bear', zone: 'land', lvl: 19, cost: 34000, w: 4, h: 4, cap: 1, herd: 3, cyc: 10800, cyc0: 12600, payMul: .95 /* c140 Econ #2: was .5; a newer animal no longer earns less than an older one */, inc: 1300, xp: 25, ground: 'grass',
       art: { real: 1.05, t: 'quad', b: '#7a4f2e', l: '#a8764c', a: '#2b1c12', ears: 'round', chunky: 1, bear: 1, s: 1.15 } },
-    { id: 'orangutan', name: 'Orangutan', zone: 'land', lvl: 20, cost: 42000, w: 3, h: 3, cap: 1, herd: 3, cyc: 10800, cyc0: 14400, payMul: .5, inc: 1500, xp: 27, ground: 'jungle',
+    { id: 'orangutan', name: 'Orangutan', zone: 'land', lvl: 20, cost: 42000, w: 3, h: 3, cap: 1, herd: 3, cyc: 10800, cyc0: 14400, payMul: .8 /* c140 Econ #2: was .5; a newer animal no longer earns less than an older one */, inc: 1500, xp: 27, ground: 'jungle',
       art: { real: 0.8, t: 'ape', b: '#c0642a', l: '#e08c4a', a: '#7a3a14', face: '#8a6a52', s: 1.0 } },
     { id: 'okapi', name: 'Okapi', zone: 'land', lvl: 22, cost: 220000, w: 3, h: 3, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'jungle',
       art: { real: 1.0, t: 'quad', b: '#5a3424', l: '#8a5a40', a: '#2a1810', ears: 'tall', legStripes: '#f4efe6', s: 1.0 } },
-    { id: 'snowleopard', name: 'Snow Leopard', zone: 'land', lvl: 24, cost: 320000, w: 3, h: 3, cap: 1, herd: 2, cyc: 10800, cyc0: 25200, payMul: .58, inc: 0, xp: 0, ground: 'snow',
+    { id: 'snowleopard', name: 'Snow Leopard', zone: 'land', lvl: 24, cost: 320000, w: 3, h: 3, cap: 1, herd: 2, cyc: 10800, cyc0: 25200, payMul: .68 /* c140 Econ #2: was .58; a newer animal no longer earns less than an older one */, inc: 0, xp: 0, ground: 'snow',
       art: { real: .85, t: 'quad', b: '#dcdcd6', l: '#f6f6f2', a: '#3a3a3e', ears: 'round', spots: '#4a4a50', ros: 1, tail: 'long', s: 0.9 } },
     // ---------- sea animals (tanks on land; zone 'ocean' = Aquarium shop tab + tank art) ----------
     { id: 'seal', name: 'Seal', zone: 'ocean', lvl: 10, cost: 6000, w: 3, h: 3, cap: 1, herd: 3, cyc: 3600, inc: 380, xp: 12, ground: 'water',
@@ -97,7 +97,7 @@ window.Z = window.Z || {};
       art: { t: 'cetacean', b: '#5fb8e8', l: '#e3f4fc', a: '#3f93c4', beak: 1, s: 1.0 } },
     { id: 'shark', name: 'Shark', zone: 'ocean', lvl: 16, cost: 30000, w: 4, h: 3, cap: 1, herd: 2, cyc: 10800, inc: 1200, xp: 26, ground: 'deep',
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .62 /* c131 Art #3: belly under the water tint like the other sea animals (was .8) */} },
-    { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 14400, payMul: .5, inc: 1800, xp: 32, ground: 'deep',
+    { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 14400, payMul: .6 /* c140 Econ #2: was .5; a newer animal no longer earns less than an older one */, inc: 1800, xp: 32, ground: 'deep',
       art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
     { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 22 /* c138: was 21; at real pace the first whale landed on the 150h floor whatever its price (income-gated two check-ins after unlock); L22 puts it at ~183h */, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 10800, cyc0: 21600, payMul: .75, inc: 3000, xp: 45, ground: 'deep',
       art: { t: 'whale', b: '#4f78a8', l: '#c3d6ea', a: '#3d6491', s: 1.7 } },
@@ -209,7 +209,7 @@ window.Z = window.Z || {};
     { id: 'g6', text: 'Add a star to your Bunny habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), r: { coins: 120, xp: 10 } }, /* c113 tried 'Add a 2nd Bunny': whale_h 147 (fail), reverted */
     { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
-    { id: 'g9', text: 'Expand your island', chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },
+    { id: 'g9', text: 'Expand your island', prog: s => s.land ? [1, 1] : [Math.min(s.coins, Z.chunkInfo().cost), Z.chunkInfo().cost] /* c140 FTUE #1: reads 'Expand your island 208/300' */, chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, prog: s => s.lvl >= 3 ? [1, 1] : s.lvl === 2 ? [Math.floor(s.xp), Z.xpNeed(2)] : [0, 1], r: { coins: 150, gems: 1 } },
     { id: 'g8', lvl: 3 /* c88 FTUE #1: not before Penguin unlocks */, text: 'Build a Penguin habitat', chk: s => Z.count(s, 'penguin') >= 1, r: { coins: 250, xp: 15 } },
     { id: 'g7b', after: 'g7' /* c122 FTUE #2: not while 'Reach level 3' is open */, text: 'Reach level 4', chk: s => s.lvl >= 4, prog: s => s.lvl >= 4 ? [1, 1] : s.lvl === 3 ? [Math.floor(s.xp), Z.xpNeed(3)] : [0, 1], r: { coins: 200 } },

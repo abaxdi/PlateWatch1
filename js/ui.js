@@ -32,7 +32,7 @@
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
-    const gs0 = Z.activeGoals(), bl = innerWidth < 600 ? gs0.map(g => goalBlocked(g, s)) : gs0.map(() => false), stick = innerWidth < 600 && hud.top ? gs0.findIndex((g, i) => g.id === hud.top && !bl[i]) : -1, first = stick >= 0 ? stick : bl[0] ? bl.indexOf(false) : 0; /* c129 (c128 FTUE #1): on phones the one card shown is one you can act on now (display only); c137 FTUE #2: it stays put until done or blocked */
+    const gs0 = Z.activeGoals(), bl = innerWidth < 600 ? gs0.map(g => goalBlocked(g, s)) : gs0.map(() => false), buildNow = innerWidth < 600 ? gs0.findIndex((g, i) => !bl[i] && /^(build|expand)/i.test(g.text)) : -1, stick0 = innerWidth < 600 && hud.top ? gs0.findIndex((g, i) => g.id === hud.top && !bl[i]) : -1, stick = buildNow >= 0 && stick0 >= 0 && /^reach level/i.test(gs0[stick0].text) ? buildNow : stick0 /* c140 FTUE #1: a build you can pay beats a sticky 'Reach level' */, first = stick >= 0 ? stick : bl[0] ? bl.indexOf(false) : 0; /* c129 (c128 FTUE #1): on phones the one card shown is one you can act on now (display only); c137 FTUE #2: it stays put until done or blocked */
     const gs = first > 0 ? [gs0[first], ...gs0.filter((g, i) => i !== first)] : gs0; hud.top = gs[0] && gs[0].id; const key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '') + '|' + bl.join('');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
@@ -353,7 +353,7 @@
     if (t === 'ui:build') { bsel = []; nursery(d); }
     if (t === 'ui:decor') decorPanel(d);
     if (t === 'ui:chunk') { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); if (k) { const [cx, cy] = k.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } chunkPanel(); }
-    if (t === 'expand') toast('New plot ready', 'good', 'land');
+    if (t === 'expand') { const k = d && d.key; if (k) { const [cx, cy] = k.split(',').map(Number), n = Z.CFG.chunk; R.float((cx + .5) * n * T, (cy + .5) * n * T, 'New plot!', '#ffffff', null, 0, true); } } /* c140 Slop #1: a float on the plot, not a toast */
     if (t === 'levelup') {
       pendingLvl = pendingLvl ? { lvl: d.lvl, gems: pendingLvl.gems + d.gems, unlocks: pendingLvl.unlocks.concat(d.unlocks) } : { lvl: d.lvl, gems: d.gems, unlocks: d.unlocks.slice() };
       setTimeout(flushLevel, R.placing ? 0 : 900); /* c78 FTUE #3: let the build float land before the level-up sheet */
@@ -366,7 +366,7 @@
     /* c137 Slop #2: no toast for a common baby sent to a partner zoo (the coin pill rises) */
     if (t === 'released' && d.bred && d.rare) { toast('✨ ' + Z.RARE[d.sp].name + ' · +' + fmt(d.coins) + ' to a partner zoo', 'gold', 'rare'); Z.sfx.level(); } /* c140 QA #2: a rare one still has its moment */
     if (t === 'baby' && d.rare) toast('✨ ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'gold', 'rare'); /* c115 Advocate #1: a rare reveal has its own key and gold style, so the next baby can't wipe it */
-    else if (t === 'baby') toast(d.placed ? 'Baby ' + Z.SP[d.sp].name + ' joined its family' : 'Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby');
+    else if (t === 'baby') { if (d.placed && d.hab && Z.SP[d.hab.sp]) { const p = Z.SP[d.hab.sp]; R.float((d.hab.x + p.w / 2) * T, d.hab.y * T, '×' + d.hab.n, '#ffffff', null, 0, true); } else toast('Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby'); } /* c140 Slop #1: a baby that joined its pen floats ×N over it; only 'is in the Shop' (you must act) is a toast */
     if (t === 'reset') { $('#goals').dataset.k = ''; }
     if (!t.startsWith('ui:')) Z.save();
   });
