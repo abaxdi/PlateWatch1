@@ -164,6 +164,7 @@
     if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else bsel = []; return sheetRefresh && sheetRefresh(); }
     if (d.rushBreed) { const r = Z.rushBreed(+d.rushBreed); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
     if (d.claim) { const r = Z.claimBaby(+d.claim); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
+    if (d.again) { const n = Z.S.builds.find(q => q.id === +d.again), j = n && n.job && { a: n.job.a, b: n.job.b }, r = Z.claimBaby(+d.again); if (!r.ok) { toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); } if (j) { const r2 = Z.startBreed(+d.again, j.a, j.b); if (!r2.ok) toast(r2.err, 'bad'); } return sheetRefresh && sheetRefresh(); } // c134: claim + the same pair again
     if (d.reset) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again: erase everything'; return; } Z.reset(); R.visitors = []; close(); toast('New zoo started', 'good'); return; }
     if (d.goShop) { return shop(d.goShop); }
   });
@@ -235,7 +236,7 @@
       body = `<div class="pair"><div class="slot"><canvas data-pv="sp:${n.job.a}"></canvas></div>+<div class="slot"><canvas data-pv="sp:${n.job.b}"></canvas></div>→<div class="slot"><canvas data-pv="sp:${r.id}"></canvas></div></div>
         <p ${left > 0 ? `data-left-n="${n.id}"` : ''}>${left > 0 ? 'Baby ' + esc(r.name) + ' arrives in <b>' + time(left) + '</b>' : 'Your baby ' + esc(r.name) + ' is here!'}</p>
         <div class="meter"><i data-meter-n="${n.id}" style="width:${(1 - left / n.job.dur) * 100}%"></i></div>
-        <div class="row">${left > 0 ? (Z.S.gems < Z.rushCost(left) ? '' /* c103 Advocate #3: no gem button you can't use */ : `<button class="ghost" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>`) : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`}</div>`;
+        <div class="row">${left > 0 ? (Z.S.gems < Z.rushCost(left) ? '' /* c103 Advocate #3: no gem button you can't use */ : `<button class="ghost" data-rush-breed="${n.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>`) : (() => { const j = n.job, again = j && !Z.canBreed(j.a, j.b) && Z.breedCost(Z.breedResult(j.a, j.b)) <= Z.S.coins; /* c134 (c131 Advocate #2): claim and restart the same pair in one tap */ return again ? `<button class="go" data-again="${n.id}">Welcome · again ${coinIc}${fmt(Z.breedCost(Z.breedResult(j.a, j.b)))}</button><button class="ghost" data-claim="${n.id}">Welcome</button>` : `<button class="go" data-claim="${n.id}">Welcome the baby</button>`; })()}</div>`;
     } else {
       const own = Z.ownedSpecies();
       const res = bsel.length === 2 ? Z.breedResult(bsel[0], bsel[1]) : null, err = bsel.length === 2 ? Z.canBreed(bsel[0], bsel[1]) : null;
@@ -283,8 +284,11 @@
   }
 
   /* ---------- level-up modal (queued so it is never lost or hidden by the action that caused it) ---------- */
-  let pendingLvl = null;
+  let pendingLvl = null, pendingCele = null; // c134 (c131 Advocate #3): the album and every rare colour get a celebration, not a toast
+  const confetti = () => `<div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff6b8b', '#4fb3ff', '#6bd66b', '#b084f5'][i % 5]};animation-delay:${(i % 6) * .05}s"></i>`).join('')}</div>`;
   function flushLevel() {
+    if (!pendingLvl && pendingCele && !(Z.noSave && window.BOT) && $('#sheet').hidden && !R.placing) { const g = pendingCele; pendingCele = null; const [c, n] = g.prog ? g.prog(Z.S) : [0, 0];
+      open(`<div class="levelup">${confetti()}<h2>${g.id === 'g30' ? 'Album complete!' : 'Every rare colour!'}</h2><div class="num">${n}/${n}</div><p>+${coinIc}${fmt(g.r.coins || 0)}${g.r.gems ? ' · +' + gemIc + g.r.gems : ''}</p><div class="row" style="justify-content:center"><button class="act" data-menu="1">${g.id === 'g30' ? 'See the album' : 'See your rare colours'}</button><button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.build && Z.sfx.build(); return; }
     if (!pendingLvl || Z.noSave && window.BOT) return;
     if (!$('#sheet').hidden || R.placing) return; // shown when the current sheet closes / placement ends
     const d = pendingLvl; pendingLvl = null;
@@ -345,7 +349,7 @@
     if (!t.startsWith('ui:') && t !== 'levelup' && sheetRefresh && !$('#sheet').hidden && !pointerInSheet && !$('#sheetBody [data-armed="1"]')) {
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
-    if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
+    if (t === 'goal' && (d.g.id === 'g30' || d.g.id === 'g44')) { pendingCele = d.g; setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
     if (t === 'released' && d.bred) { const now = performance.now(), rs = toast.rel && now - toast.rel.t < 4000 ? toast.rel : (toast.rel = { c: 0, n: 0 }); rs.c += d.coins || 0; rs.n++; rs.t = now; toast('+' + fmt(rs.c) + ' · ' + (rs.n > 1 ? rs.n + ' babies' : (d.rare ? '✨ ' : '') + Z.SP[d.sp].name) + ' to a partner zoo', 'good', 'release'); } /* c100 QA #2: a collapsed burst shows its total */ /* c97 Slop #1 (c94): shorter, and a burst collapses into one */
     if (t === 'grown') { // several pens growing up in the same tick share one toast
