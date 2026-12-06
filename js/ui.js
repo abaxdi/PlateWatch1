@@ -185,10 +185,10 @@
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.starLeft(h); /* c99: what is left after coins put in */
-    open(`<div class="hero"><canvas data-pv="${h.rare ? 'rare' : 'sp'}:${p.id}"></canvas><div><h2>${esc(p.name) + (p.zone === 'ocean' ? ' tank' : ' habitat')}</h2>${h.rare ? `<small>✨ ${esc(Z.RARE[h.sp].name)} ×${Math.min(h.rare, h.n)}</small>` : ''}${stars(h.stars || 0, Z.maxStars(h))}
+    open(`<div class="hero"><canvas data-pv="${h.rare ? 'rare' : 'sp'}:${p.id}"></canvas><div><h2>${esc(p.name) + (p.zone === 'ocean' ? ' tank' : ' habitat')}</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>×<b>${h.n}</b>/${cap}</span><span>+<b>${fmt(per)}</b> · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ +50% coins</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} ×${Math.min(h.rare, h.n)} · +50% coins each</p>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap && !(Z.S.stats.bred > 0) /* c81 Slop #2: only until the first baby */ ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">

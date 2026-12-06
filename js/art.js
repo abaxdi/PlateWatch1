@@ -461,7 +461,7 @@
       ellNo(c, x + W * .82, y + H * .82, W * .14, H * .1, A.shade(g[0], .1));
       c.save(); c.globalAlpha = .35; c.strokeStyle = A.shade(g[1], -.3); c.lineWidth = T * .28; c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.stroke(); c.restore();
       if (sp.ground === 'pond') A.water(c, x + W * .74, y + H * .3, W * .24, H * .22, A.shade(g[0], -.25)); /* c118 Style #3: off the animal's home spot (right corner) */
-      if (sp.ground === 'snow') A.water(c, x + W * .3, y + H * .74, W * .2, H * .15, '#c8dff0', 1); /* c118: left corner, so the animal stands on snow */
+      if (sp.ground === 'snow') A.water(c, x + W * .76, y + H * .62, W * .18, H * .13, '#c8dff0', 1); /* c118: off the animal's spot; c119 QA #1: clear of both boulder spots too */
     }
     c.restore();
   };

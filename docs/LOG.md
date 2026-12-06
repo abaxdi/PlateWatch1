@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 119 — 2026-12-06 — council 6.25; c118 regressions fixed; the whale goal finishes; clearer text
+- Council c119 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c116: 6.25).
+- QA #1 (c118 regression): the snow pool sat under the boulder in even-id pens. It moved to the right side (u .76, v .62), clear of both prop spots and the animal.
+- Slop #1 (c118 regression): one rare line in the panel ("✨ Golden Bunny ×1 · +50% coins each") instead of a run-on title line plus a duplicate "+50%" line.
+- QA #3: a rare born into a full family (swapping a common out) makes the pen hop (the event now carries the habitat).
+- Loop #1: the whale star job uses starLeft ≤ .8 of a round, so it walks ★1→★3 while "Make a 3-star Blue Whale tank" is open. g32 now finishes at 300h; before, it was not done in 14 days.
+- Slop #3: level-up lines name animals by level ("★8 for Lv 10+ animals", "Lv 4–9", "Lv 1–3") instead of internal tier names.
+- Done before the council: the Expand sign is clamped above the bottom HUD and below the top HUD (props stay on the plot), the gem rush buttons are secondary (ghost) everywhere, and there is one plot countdown (no duplicate toast; the panel says "Building…").
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 43→40, fps_z15 35. Jobs 81→79, rares 26→24, no-progress 5%, late_unspent 1.03M, whale_h 150, final L25, g32 300h. Slop 7/41/21, toast_avg_chars 27.
+
 ## Cycle 118 — 2026-12-06 — pools off the animal's spot; rare art in the panel; jittered cliff stones
 - Style #3 (c116): the pond moves to the pen's right corner and the snow pool to the left corner, so the one big animal stands on grass or snow, not on a blue rug.
 - Advocate #1 (c116/c113): a pen with a rare colour shows the rare art in its panel. The title stays "<Species> habitat", with a small "✨ <Rare name> ×N" line.

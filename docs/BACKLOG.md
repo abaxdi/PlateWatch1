@@ -2,18 +2,29 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [med/S] (c118) Expand sign clamped under the bottom HUD bar: clamp y above the bar too
-- [high/S] (c116 Econ #2) priceMult 2 together with the job XP cap (council: whale 156–168h, final L24): unlocks early-pacing fixes
-- [med/S] (c116 Econ #3) No landDone stop: each extra plot +1% income, priced min(2M, 6% of a day)
-- [high/S] (c116 Loop #1) Endless goal chains after the fixed list (stars +20, funds +5, "Own N rare-colour animals")
+- [high/S] (c119 Econ #1 / c116) Land keeps growing after landDone: +1% income per extra plot (page-tested: 14-day targets untouched)
+- [med/S] (c119 Econ #2 / c116) priceMult 2 for Lv 19+ habitats (sweep: whale 168h, peak 2.24M → watch late_unspent); fallback xpBase 116
+- [med/S] (c119 Econ #3) Lv 20+ goals pay max(listed, .2 round) (page-tested; .5 overshoots)
+- [high/S] (c119 Loop #2 / c116) Generated "Reach N habitat stars" goals after the fixed list
+- [med/S] (c119 Loop #3) Rarebreed from L20: pairs breeding ≥ 30 min, never the same pair twice in a row
+- [med/S] (c119 Art #1) Rare bears look alike (Golden Bear vs Pizzly, Spirit Bear vs Polar Bear): distinct palettes
+- [med/S] (c119 Art #2) The elephant is no longer the biggest: height cap per species rank
+- [med/S] (c119 Art #3) Apes read as blocks: face tone and bent arms
+- [med/S] (c119 FTUE #1 / c113) Phone: only one goal card; prefer a doable one on top
+- [med/S] (c119 FTUE #2 / c94) Toasts land on the sheet on phones
+- [med/S] (c119 FTUE #3) Level-up "Open shop" opens a tab of "Need N more"
+- [med/S] (c119 QA #2) See-through box uses a fixed sprite height; use A.topU per species
+- [med/S] (c119 Advocate #2 / c94) Star tier visible on the pen (fence or rim tint)
+- [med/S] (c119 Advocate #3) Hide habitat Sell behind a "…" (one pen per species)
+- [med/S] (c119 Style #2) Pen floors textured like the lawn (tufts, patches per ground type)
+- [med/S] (c119 Style #3) Building plot: mounds with height (a lit side), a visible rope
+- [med/S] (c119 Slop #2) Partner-zoo toast is the most common toast: fold into the Nursery claim line
 - [high/S] (c116 Loop #2 / c113 / c109) Late cycles fit the 3h rhythm with a payMul
 - [med/S] (c116 Loop #3) Late reward inversion: fund job flat 50k (capC)
 - [med/S] (c116 Art #3 / Style #1 / c109) Sea animals sit higher than the water: the waterline lower on the sprite, fins under the glass
 - [med/S] (c116 FTUE #2) Expand goal on phones hides the zoo while short of coins
 - [med/S] (c116 FTUE #3) The "Reach level N" route opens an unaffordable Add; route to something affordable
 - [med/S] (c116 Advocate #2) Late nursery chores: "Breed again" keeps the last pair
-- [med/S] (c116 Advocate #3) Gem rush button styled as secondary everywhere
-- [med/S] (c116 Slop #2) The plot countdown is said three ways; the finish is said twice
 - [med/S] (c116 Slop #3) Star save numbers: the goal card and the panel agree
 - [high/S] (c113 FTUE #1 / c109) "Add a 2nd Bunny" first goal: needs a pacing offset (whale 147h when tried); maybe whale lvl +1 together
 - [high/M] (c113 Econ #1 / c109) Lighthouse as the late landmark (chip-in, +5% income each; council page-test: L25 kept, whale 150/156)

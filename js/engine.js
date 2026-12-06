@@ -310,7 +310,7 @@
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
       if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n);
         let rel = 0; if (Z.noRoom(r)) { rel = Z.releaseValue(r); Z.S.coins += rel; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
-        Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel }); Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
+        Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel, hab: tgt }); /* c119 QA #3: the pen hops when a rare moves in */ Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
     }
     if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare, hab: room }); }
     else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil(Z.breedCost(r) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
@@ -370,7 +370,7 @@
       /* c85 Loop #1: from L19 the star job names one pen, the highest-starred one below its cap that costs at most ~3 collect rounds, and pays 30% of that star */
       pick: s => { if (s.lvl < 19) return undefined; const cs = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)), zi = zooIncome(s), G = s.goals || [];
         /* c85 Loop #2: a pen an open star goal needs comes first (3★ whale, then the ★6–★9 chain), up to one collect round */
-        const wh = cs.find(h => h.sp === 'whale' && (h.stars || 0) < 3); if (s.lvl >= 21 && !G.includes('g32') && wh && Z.upgradeCost(wh) <= zi * .6) return wh.sp;
+        const wh = cs.find(h => h.sp === 'whale' && (h.stars || 0) < 3); if (s.lvl >= 21 && !G.includes('g32') && wh && Z.starLeft(wh) <= zi * .8) return wh.sp; /* c119 Loop #1: the whale job walks ★1→★3 (council-tested at .8) */
         const tier = [['g54a', 6, 19], ['g54', 7, 21, 'g54a'], ['g55', 8, 25, 'g54'], ['g56', 9, 27, 'g55']].find(([id, , lv, af]) => !G.includes(id) && s.lvl >= lv && (!af || G.includes(af)));
         if (tier) { const tg = cs.filter(h => Z.maxStars(h) >= tier[1] && Z.upgradeCost(h) <= zi * .6).sort((a, b) => (b.stars || 0) - (a.stars || 0) || Z.upgradeCost(a) - Z.upgradeCost(b))[0]; if (tg) return tg.sp; }
         /* c85 Econ #1: otherwise the best payback (cost per coin a day it adds), not the most stars */
