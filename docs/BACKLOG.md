@@ -2,13 +2,26 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [med/S] (c106 Econ #1) L23 drought: xpLate 1.0 overshoots (final L26); try xpLate 1.0 only for L21–23 or xpNeed(23) flattened
+- [high/S] (c106 Loop #1) Z.checkinIncome (pens paying per check-in) for the star cap and star pick, so every check-in can finish a star
+- [med/M] (c106 Econ #3 / Loop #2 / c100) One or two late landmarks (Grand Aviary L25/26, Coral Gate L28)
+- [med/S] (c106 Loop #3 / c97) Late goal coins = max(listed, .5 × check-in income)
+- [med/S] (c106 Art #1) Far-zoom pill sits by the pen in front: anchor near the animal
+- [med/S] (c106 Art #3) Habitat panel scrim dims fresh reward floats; leave the selected pen undimmed
+- [med/S] (c106 FTUE #1 / c100) Phone litter lesson: 1 piece with a marker
+- [med/S] (c106 FTUE #3) Level-up sheet main button follows the new goal; Sea tab tap target 44px
+- [med/S] (c106 Advocate #1) Rare chain rewards never pay less for a harder step
+- [med/S] (c106 Advocate #2) "Add Bunny" shows its gain (+6 / 30s) next to the star
+- [med/S] (c106 Advocate #3) Gem items: something new to buy with gems, not a 3rd rainbow
+- [med/S] (c106 Style #2) Construction and next plots: inked, textured, not placeholder pale
+- [med/S] (c106 Style #3 / c94) Animal shadows along the iso axis
+- [med/S] (c106 Slop #2) Panel star row: "★3/5" instead of a row of up to 10 glyphs
+- [med/S] (c106 Slop #3) "N babies grew up": drop the cumulative count; "sure in 7" needs a noun
 - [watch] (c103) whale_h 150 at the lower bound after the star cap
 - [med/S] (c103 Econ #2) fundXpPerCoin .12 → .10 so a star beats a project per coin
 - [med/S] (c103 Art #2) Two markers per pen at zoom ≥ .7: merge into one "×4 ★5" pill like the far zoom
-- [med/S] (c103 QA #3) The put-in refund leaves XP and the spent stat for refunded coins
 - [high/M] (c103 Style #1 / c49) Sea animals: route body fills through vol() for volume shading
 - [med/S] (c103 Style #2) Light direction flips with facing: build gradients before the mirror
-- [med/S] (c103 Slop #2) "Expand" written three ways: one money style
 - [high/M] (c100 Econ #1 / c91 Econ #3 / Loop #2) Late landmarks L26–L29 (one-off decor, priced ~1.5 rounds, +5% appeal cap) so week 3 has something to buy
 - [med/S] (c100 Econ #3) xpCollectLate .06 and xpSpentLate .14 from L24 (levels follow choices)
 - PART c102 (c100 Loop #1) gold bar done; report-only no_visible_progress left

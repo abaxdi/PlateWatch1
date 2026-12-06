@@ -307,8 +307,9 @@
       coin() { const n = performance.now(); burst = n - last < 400 ? Math.min(burst + 1, 8) : 0; last = n; const k = Math.pow(2, burst / 12); tone(880 * k, 1320 * k, .08, 'square', .04, burst * .05); } /* c61 QA #3: a rising run, not a chord */,
       build() { tone(140, 70, .18, 'triangle', .25); }, pop() { tone(520, 1040, .09, 'sine', .16); },
       level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .16, 'triangle', .14, i * .09)); } }; })();
-  Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor') Z.sfx.build(); else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
+  Z.on(t => { if (t === 'collect') Z.sfx.coin(); else if (t === 'built' || t === 'building' || t === 'decor' || t === 'upgraded') Z.sfx.build(); /* c106 Art #2: a star buy has a sound */ else if (t === 'baby' || t === 'added') Z.sfx.pop(); else if (t === 'levelup') Z.sfx.level(); });
   Z.on(t => { if (t === 'ui:placedone' && R.placing) cancelPlace(); });
+  Z.on((t, d) => { if (t === 'upgraded' && d.hab) R.bump[d.hab.id] = performance.now(); }); /* c106 Art #2: and the animal hops */
   Z.on((t, d) => {
     if (t === 'ui:hab') habPanel(d);
     if (t === 'ui:build') { bsel = []; nursery(d); }

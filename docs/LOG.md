@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 106 — 2026-12-06 — council 6.25; star prices no longer inverted; star buys hop and sound; text consistency
+- Council c106 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c103: 6.25).
+- QA #1 (c103 regression): the .4-round cap now applies from the ★5 purchase (stars ≥ 4). Before, ★5 cost the full curve while ★6+ cost .4 of a round, so prices were inverted.
+- Econ #2: from L24, early stars (★1–★4) of lvl ≥ 19 species cost at most one collect round (council test: metrics unchanged on both seeds).
+- Econ #1 tried and reverted: xpLate 1.25 → 1.0 (to end the L23 drought) gave final_level 26 (FAIL), so it is back to 1.25 per its revert rule.
+- QA #2: late plot goals hide only while a 5×4 fits (the whale tank is 5×4). QA #3: a red placement reason wraps instead of being cut by the c105 ellipsis.
+- Art #2: buying a star plays the build sound and the animal hops.
+- Slop #1: level-up unlock lines use one shape ("★8 for top animals", "★6 for mid animals", "★3 for early animals").
+- Done before the council: the Expand sign and button use a coin icon (c103 Slop #2). A put-in refund takes back its XP and spend (c103 QA #3).
+- Metrics: 18/18 targets PASS on the second run. No js errors. Smoke tests 11/11. fps 58, fps_z1 35→43, fps_z15 40. Jobs 89→85, rares 25, zero_buy_d10_14 90→87, no-progress after day 3 2%, late_unspent 1.52M, whale_h 150 (bound), final L25. Slop 7/41/25.
+
 ## Cycle 105 — 2026-12-06 — Pale Whale readable; phone tabs and placebar fit; Spotlight chip says what it is
 - Art #1 (c103): the rare Pale Whale is ivory-grey (#e4e6e2, belly white, ink #9aa3a6) instead of pale blue, so it reads against the tank water.
 - QA #2: on phones the Shop tabs are tighter (padding 9 px, 14 px text). Measured at 390×844: the Build tab ends at x 252, and the sticky × starts at 316.
