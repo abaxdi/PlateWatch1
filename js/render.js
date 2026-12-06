@@ -233,12 +233,13 @@
   // static ground of one 5x5 chunk (tiles, tufts, locked shade), pre-projected; re-made when it unlocks or the resolution step changes
   const CGC = new Map(); const PVC = new Map();
   const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
+  const cellK = (gx, gy) => hash(((gx / 3) | 0) * 7 + 3, ((gy / 3) | 0) * 5 + 1); // c144: the lawn character of a 3×3 cell
   R.hcap = (art, room, sz0) => { const tu = art.capU || Z.art.topU(art); if (!tu || room <= 0) return 1; const k = room / (tu * sz0 * art.s); return k >= 1 ? 1 : Math.max(.72, k); }; // shrink (to 72% at most) when the sprite top would pass the back corner
   function chunkGround(cx, cy, paved) {
     const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
     const pck = cx + ',' + cy + '|' + un + bld; let pce = PVC.get(pck); // c132: pv and the neighbour ring are recomputed only when the state changes (Z.ver), not every frame (~140 paved() calls per chunk)
-    if (!pce || pce.v !== Z.ver) { let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < .42 ? 2 : 0; } // 2 = unused lawn that gets a bush, flowers or a rock
+    if (!pce || pce.v !== Z.ver) { let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < (cellK(gx, gy) < .25 ? .8 : cellK(gx, gy) < .45 ? .5 : .05) ? 2 : 0; /* c144 (c143 Style #1): decided per 3×3 cell: groves, meadows, open lawn (was an even 42% scatter) */ } // 2 = unused lawn that gets a bush, flowers or a rock
       let rg = ''; for (let i = -1; i <= n; i++) rg += +!!paved(cx * n + i, cy * n - 1) + '' + +!!paved(cx * n + i, cy * n + n) + +!!paved(cx * n - 1, cy * n + i) + +!!paved(cx * n + n, cy * n + i); // the neighbour ring, so a path edge re-bakes when a pen is built next door
       pce = { v: Z.ver, pv, rg }; PVC.set(pck, pce); if (PVC.size > 400) PVC.delete(PVC.keys().next().value); }
     const pv = pce.pv, rg = pce.rg;
@@ -290,10 +291,11 @@
         g.save(); g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);
         const spots = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '2') spots.push([x, y, hash(cx * n + x + 11, cy * n + y + 29)]);
         spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
-        for (const [x, y, hv] of spots) { const q = P((x + .5) * T, (y + .5) * T), TT = T * (.8 + hv * .3);
+        for (const [x, y, hv0] of spots) { const ck = cellK(cx * n + x, cy * n + y), hv = ck < .25 ? hv0 * .45 : ck < .45 ? .45 + hv0 * .3 : .75 + hv0 * .25 /* c144: a grove cell grows bushes, a meadow cell flowers, open lawn a tuft or a rock */, q = P((x + .5) * T, (y + .5) * T), TT = T * (ck < .25 ? 1 + hv0 * .4 : .8 + hv0 * .3);
+          if (ck < .25 && ((cx * n + x) % 3 === 1) && ((cy * n + y) % 3 === 1)) { Z.art.decor(g, 'tree', q.x - TT / 2, q.y - TT * 1.1, TT * 1.05, 0, (hv0 * 97 | 0) % 3); continue; } /* the grove's centre tile has a tree */
           if (hv < .45) { const mir = (hv * 1e4 | 0) & 1; if (mir) { g.save(); g.translate(q.x, 0); g.scale(-1, 1); g.translate(-q.x, 0); } Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0, (hv * 97 | 0) % 3); if (mir) g.restore(); }
-          else if (hv < .75) { for (let j = 0; j < 7; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; g.fillStyle = ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4]; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill(); g.fillStyle = '#5a9e3a'; g.fillRect(fx - .8, fy + 2, 1.6, 4); } }
-          else if (hv < .85) { g.strokeStyle = '#4f8f32'; g.lineWidth = 2; g.lineCap = 'round'; for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(q.x + j * 3, q.y); g.quadraticCurveTo(q.x + j * 5, q.y - 7, q.x + j * 8, q.y - 11 + Math.abs(j) * 2); g.stroke(); } } /* grass tuft */ else Z.art.prop(g, (hv * 1e3 | 0) % 3 ? 'rock' : 'log', q.x, q.y, T * .5, 0); }
+          else if (hv < .75) { for (let j = 0; j < 12; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; g.fillStyle = ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4]; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill(); g.fillStyle = '#5a9e3a'; g.fillRect(fx - .8, fy + 2, 1.6, 4); } }
+          else if (hv < .85) { g.strokeStyle = '#4f8f32'; g.lineWidth = 2; g.lineCap = 'round'; for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(q.x + j * 3, q.y); g.quadraticCurveTo(q.x + j * 5, q.y - 7, q.x + j * 8, q.y - 11 + Math.abs(j) * 2); g.stroke(); } } /* grass tuft */ else Z.art.prop(g, 'rock', q.x, q.y, T * .5, 0); } /* c144: no logs on open lawn (they read as litter) */
         g.restore();
       }
       if (bld) { // builders at work: raw sand with darker patches
@@ -521,7 +523,7 @@
     { const nw = performance.now(); for (const v of R.visitors) { const q = P(v.x, v.y), al = Math.min(1, v.born ? (nw - v.born) / 400 : 1, v.gone ? Math.max(0, 1 - (nw - v.gone) / 300) : 1); if (al <= 0) continue; items.push({ y: q.y, f: () => { if (al < 1) c.globalAlpha = al; Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr); c.globalAlpha = 1; } }); } } /* c140 (c137 Art #3): guests fade in and out */
     if (PL && PL.x != null) { const q = P((PL.x + PL.w / 2) * T, (PL.y + PL.h / 2) * T); items.push({ y: 1e9, f: () => {
       c.globalAlpha = .8;
-      if (PL.sp) { const pc = penCorners(PL.x, PL.y, PL.w, PL.h), oc = PL.zone === 'ocean'; fenceEdge(pc.left, pc.top, PL.h, oc); fenceEdge(pc.top, pc.right, PL.w, oc); Z.art.animal(c, Z.SP[PL.sp].art, q.x, q.y + 8, T * .62 * ANI, t, 1, false); fenceEdge(pc.left, pc.bottom, PL.w, oc); fenceEdge(pc.bottom, pc.right, PL.h, oc); }
+      if (PL.sp) { const pc = penCorners(PL.x, PL.y, PL.w, PL.h), oc = PL.zone === 'ocean'; FGROUND = Z.SP[PL.sp].ground; try { fenceEdge(pc.left, pc.top, PL.h, oc); fenceEdge(pc.top, pc.right, PL.w, oc); Z.art.animal(c, Z.SP[PL.sp].art, q.x, q.y + 8, T * .62 * ANI, t, 1, false); fenceEdge(pc.left, pc.bottom, PL.w, oc); fenceEdge(pc.bottom, pc.right, PL.h, oc); } finally { FGROUND = null; } } /* c144 (c143 QA #3): the ghost shows the fence the pen will get */
       else if (PL.decor) { const d = Z.DC[PL.decor], TT = T * DS; Z.art.decor(c, PL.decor, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t); }
       else if (PL.build) { const TT = T * DS; Z.art.building(c, PL.build, q.x - TT, q.y - TT * 1.6, TT, t); }
       c.globalAlpha = 1; } }); }
