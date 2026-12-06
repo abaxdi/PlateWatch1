@@ -139,7 +139,7 @@
       if (simT() < ses.at) advance(ses.at - simT());
       const spent0 = Z.S.stats.spent || 0, startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startJobs = Z.S.stats.jobs || 0, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
       for (let t = 0; t < ses.len; t += step) {
-        Z.spawnTrash(); Z.landTick();
+        Z.spawnTrash(); Z.landTick(); Z.growUp(); /* c137 Loop #1: babies grow up in the sim too (Z.tick runs only in the real frame loop) */
         const d = act(ses); steps++; if (d) { busy++; maxIdle = Math.max(maxIdle, t - lastAct); lastAct = t; }
         advance(step);
       }
