@@ -460,8 +460,8 @@
       if (gr === 'savanna') A.water(c, x + W * .7, y + H * .68, W * .16, H * .1, '#c9a86a');
       ellNo(c, x + W * .82, y + H * .82, W * .14, H * .1, A.shade(g[0], .1));
       c.save(); c.globalAlpha = .35; c.strokeStyle = A.shade(g[1], -.3); c.lineWidth = T * .28; c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.stroke(); c.restore();
-      if (sp.ground === 'pond') A.water(c, x + W * .55, y + H * .55, W * .32, H * .24, A.shade(g[0], -.25));
-      if (sp.ground === 'snow') A.water(c, x + W * .62, y + H * .62, W * .22, H * .16, '#c8dff0', 1);
+      if (sp.ground === 'pond') A.water(c, x + W * .74, y + H * .3, W * .24, H * .22, A.shade(g[0], -.25)); /* c118 Style #3: off the animal's home spot (right corner) */
+      if (sp.ground === 'snow') A.water(c, x + W * .3, y + H * .74, W * .2, H * .15, '#c8dff0', 1); /* c118: left corner, so the animal stands on snow */
     }
     c.restore();
   };

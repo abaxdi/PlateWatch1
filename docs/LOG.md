@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 118 — 2026-12-06 — pools off the animal's spot; rare art in the panel; jittered cliff stones
+- Style #3 (c116): the pond moves to the pen's right corner and the snow pool to the left corner, so the one big animal stands on grass or snow, not on a blue rug.
+- Advocate #1 (c116/c113): a pen with a rare colour shows the rare art in its panel. The title stays "<Species> habitat", with a small "✨ <Rare name> ×N" line.
+- Cliff stones (c117 note) are jittered in place and size, with some gaps, so they no longer read as rivets.
+- Seen in the check shot: the horizontally clamped Expand sign can sit under the bottom HUD buttons (backlog).
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 47→43, fps_z15 40. Jobs 81, rares 26, slop 7/41/21.
+- Seat scores: no council this cycle (next c119; last average 6.25).
+
 ## Cycle 117 — 2026-12-06 — a chunkier island edge
 - Style #2 (c116): the island cliff is deeper (T*.62, was .45). The grass lip has a shade line, the face has strata and inked-looking stones, and the sand sits at the waterline instead of as trim under the grass. The baked sea-depth canvas moved down with it.
 - Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 60, fps_z1 44→47, fps_z15 38. Jobs 81, rares 26, slop 7/41/21.

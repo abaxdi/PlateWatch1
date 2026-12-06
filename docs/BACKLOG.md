@@ -2,7 +2,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-- [low/S] (c117) Cliff stones line up too evenly: jitter spacing and size more
+- [med/S] (c118) Expand sign clamped under the bottom HUD bar: clamp y above the bar too
 - [high/S] (c116 Econ #2) priceMult 2 together with the job XP cap (council: whale 156–168h, final L24): unlocks early-pacing fixes
 - [med/S] (c116 Econ #3) No landDone stop: each extra plot +1% income, priced min(2M, 6% of a day)
 - [high/S] (c116 Loop #1) Endless goal chains after the fixed list (stars +20, funds +5, "Own N rare-colour animals")
@@ -11,10 +11,8 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c116 Art #3 / Style #1 / c109) Sea animals sit higher than the water: the waterline lower on the sprite, fins under the glass
 - [med/S] (c116 FTUE #2) Expand goal on phones hides the zoo while short of coins
 - [med/S] (c116 FTUE #3) The "Reach level N" route opens an unaffordable Add; route to something affordable
-- [med/S] (c116 Advocate #1 / c113) Rare pen panel draws the rare art; the Menu keeps found rares
 - [med/S] (c116 Advocate #2) Late nursery chores: "Breed again" keeps the last pair
 - [med/S] (c116 Advocate #3) Gem rush button styled as secondary everywhere
-- [med/S] (c116 Style #3) Pools off the animal's home spot
 - [med/S] (c116 Slop #2) The plot countdown is said three ways; the finish is said twice
 - [med/S] (c116 Slop #3) Star save numbers: the goal card and the panel agree
 - [high/S] (c113 FTUE #1 / c109) "Add a 2nd Bunny" first goal: needs a pacing offset (whale 147h when tried); maybe whale lvl +1 together
