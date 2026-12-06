@@ -150,6 +150,8 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 #spotBtn[hidden] { display: none; } /* c73: .pill's display overrode hidden (empty chip on every screen) */
 .card.locked { opacity: 1; } .card.locked canvas { filter: grayscale(1) opacity(.55); } .card.locked b, .card.locked .meta, .card.locked .price { color: #6e5a3e; } /* c76 FTUE #2: locked cards readable (AA contrast) */
 .goal small .ic { width: 12px; height: 12px; display: inline-block; vertical-align: -2px; margin: 0 1px; } /* c76: reward icons sized to the text */
+button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -4px; margin: 0 2px; } /* c125 Slop #3: coin icons on the label baseline */
+@media (max-width: 600px) { button .ic { width: 16px; height: 16px; } }
 
 /* c125: folded album and found rares in the Menu */
 #sheet details { margin: 8px 0; }

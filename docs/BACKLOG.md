@@ -2,24 +2,29 @@
 
 Format: [impact/effort] item — source/evidence
 
+- [high/S] (c125 Loop #1) After g44: "Own 39/42/45/48 rare-colour animals" chain (page-tested: 14-day report unchanged)
+- [high/S] (c125 Econ #1 / c109) From L19 also cap a star at 30 days of its own payback (REVERT if >30/41 pens maxed at day 21)
+- [med/S] (c125 Econ #2) Fund job pays .3 of a small project; bot taps it (REVERT if no-progress >5%)
+- [med/S] (c125 Econ #3) xpNeed from L25 = xpCap × 1.1^(L−24) (not in the same cycle as Econ #1)
+- [med/S] (c125 Loop #3 / c122) cyc 10800 for brownbear, orangutan, orca, pizzly with payMul .5 (watch rares over 3 seeds)
+- [med/S] (c125 Art #2) Habitat panel: no grey scrim (#sheet.hab), ring of sparks on a star buy
+- [high/M] (c125 Style #2) Tanks: TANK_H .6T, thin stone foot, shaded SE glass face, second glint
+- [high/S] (c125 FTUE #1 / c119) Phones: top goal card is a doable one (display-only sort)
+- [med/S] (c125 FTUE #2) Phones: Spotlight chip covers the top goal card; HUD nowrap, short chip
+- [med/S] (c125 Advocate #3) Nursery keeps the same pair after a claim while its rare is missing; per-baby "sure in N" toast
+- [med/S] (c125 Slop #1) A star job and the star-tier goal it serves show as two cards: hide the goal while the job is up
+- [med/S] (c125 Slop #2) Partner-zoo toast → coin float over the Nursery; rare toast without "+N"
+- [owner] (c125 Advocate #2) Remove the gem "Finish now" on habitat timers (changes gem design: ask the owner)
 - [med/S] (c122 Econ #3) xpLate 1.05 plus a late XP cap that grows 1.08^(L−25) (xpLate 1.0 failed twice: final level 26)
 - [high/M] (c122 Loop #1) 3h collect shares for habitats with cyc > 3h from L21
-- [med/S] (c122 QA #3) LVL_EXTRA "Lv 10+" texts name levels the player can't see yet
-- [med/S] (c122 Advocate #3) Menu hides found rares and the album: add an Album entry
 - [med/M] (c122 Style #1) Sea animals look like stickers on the water
-- [med/S] (c122 Style #3) Pens have no kerb: add an inked stone kerb under the fence
-- [med/S] (c122 Slop #1) The star button cost and "Put in" amounts disagree
 - [low/S] (c122 Slop #2) Tiny XP numbers on goal cards
 - [high/S] (c119 Econ #1 / c116) Land keeps growing after landDone: +1% income per extra plot (page-tested: 14-day targets untouched)
 - [med/S] (c119 Econ #3) Lv 20+ goals pay max(listed, .2 round) (page-tested; .5 overshoots)
 - [high/S] (c119 Loop #2 / c116) Generated "Reach N habitat stars" goals after the fixed list
 - [med/S] (c119 Loop #3) Rarebreed from L20: pairs breeding ≥ 30 min, never the same pair twice in a row
-- [med/S] (c119 Art #2) The elephant is no longer the biggest: height cap per species rank
 - [med/S] (c119 FTUE #1 / c113) Phone: only one goal card; prefer a doable one on top
 - [med/S] (c119 FTUE #2 / c94) Toasts land on the sheet on phones
-- [med/S] (c119 FTUE #3) Level-up "Open shop" opens a tab of "Need N more"
-- [med/S] (c119 Advocate #2 / c94) Star tier visible on the pen (fence or rim tint)
-- [med/S] (c119 Advocate #3) Hide habitat Sell behind a "…" (one pen per species)
 - [med/S] (c119 Slop #2) Partner-zoo toast is the most common toast: fold into the Nursery claim line
 - [high/S] (c116 Loop #2 / c113 / c109) Late cycles fit the 3h rhythm with a payMul
 - [med/S] (c116 Loop #3) Late reward inversion: fund job flat 50k (capC)

@@ -179,7 +179,7 @@
     // body
     ell(c, 0, by, u * .88, u * .45 * ch, a.b);
     if (a.wool) { const pts = []; for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2, r = 1 + (k % 2 ? .09 : -.02); pts.push(Math.cos(an) * u * .95 * r, by + Math.sin(an) * u * .55 * ch * r); } poly(c, pts, a.woolC || '#fbf8ef'); [[-.4, -.1], [.1, -.2], [.45, 0], [-.1, .12]].forEach(([wx, wy]) => ellNo(c, wx * u, by + wy * u, u * .13, u * .1, A.shade(a.woolC || '#fbf8ef', .12))); } // fluffy wool coat; c116 QA #1: tufts follow the wool colour (no white blots on the Black Sheep)
-    ellNo(c, u * .05, by + u * .2 * ch, u * .6, u * .2 * ch, a.l);
+    { c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip(); ellNo(c, u * .05, by + u * .12 * ch, u * .58, u * .17 * ch, a.l); c.fillStyle = 'rgba(60,35,25,.2)'; c.fillRect(-u, by + u * .17 * ch, 2 * u, u); c.restore(); } /* c125 Style #1: the belly is countershading on the flank; one shadow band covers coat and belly, so the light stays top-left */
     if (a.panda) { c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip(); c.fillStyle = a.a; c.beginPath(); c.ellipse(u * .32, by - u * .05, u * .26, u * .62, -.35, 0, 7); c.fill(); c.restore(); } /* c83 Style #1: a soft shoulder band that follows the body, not a screen-aligned bar */
     if (a.stripes) {
       c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip();
@@ -251,7 +251,7 @@
     else ell(c, -u * .5, -u * .55, u * .16, u * .16, '#fff');
     ell(c, u * .05, -u * .06, u * .38, u * .1, A.shade(a.b, -.1));                    // foot
     ell(c, 0, -u * (a.roo ? .75 : .5) + br, u * .5, u * (a.roo ? .6 : .45), a.b);    // body
-    ellNo(c, u * .18, -u * (a.roo ? .65 : .42), u * .25, u * (a.roo ? .42 : .3), a.l);
+    { const cy = -u * (a.roo ? .75 : .5) + br, ry = u * (a.roo ? .6 : .45); c.save(); c.beginPath(); c.ellipse(0, cy, u * .5, ry, 0, 0, 7); c.clip(); ellNo(c, u * .18, -u * (a.roo ? .65 : .42), u * .25, u * (a.roo ? .42 : .3), a.l); c.fillStyle = 'rgba(60,35,25,.2)'; c.fillRect(-u, cy + ry * .45, 2 * u, u); c.restore(); } /* c125 Style #1: same shadow band over the hopper's belly */
     if (a.roo) rr(c, u * .35, -u * 1.0, u * .3, u * .1, u * .05, a.b);
     const hx = u * .38, hy = -u * (a.roo ? 1.45 : 1.0), hr = u * (a.roo ? .3 : .32);
     const ew = Math.sin(t * 1.7) * .08;
@@ -423,7 +423,7 @@
 
   /* -------- habitat ground fill (top of a habitat) -------- */
   const GROUND = {
-    grass: ['#8fcf63', '#7cc152'], pond: ['#8fcf63', '#7cc152'], dirt: ['#d1a777', '#c09468'], snow: ['#eef6fb', '#d9eaf4'],
+    grass: ['#8fcf63', '#7cc152'], pond: ['#8fcf63', '#7cc152'], dirt: ['#d1a777', '#c09468'], snow: ['#b9d4e7', '#a5c3da'] /* c125 Style #3: cool packed snow, so white coats read by value */,
     sand: ['#ecd29a', '#e2c385'], savanna: ['#e3c56f', '#d4b45e'], bamboo: ['#86c66a', '#74b25a'], jungle: ['#5fae5a', '#4f9a4c'],
     water: ['#5cc4e6', '#4bb4da'], deep: ['#3a93c9', '#2f82b8'],
   }; A.GROUND = GROUND;
@@ -455,7 +455,7 @@
       for (let i = 0; i < w * h * 4; i++) { const px = x + rnd() * W, py = y + rnd() * H;
         if (gr === 'dirt' || gr === 'sand' && i % 3) { ellNo(c, px, py, T * .06, T * .045, gr === 'dirt' ? '#b08a60' : '#d9b978'); ellNo(c, px - 1, py - 1, T * .025, T * .02, gr === 'dirt' ? '#e0c8a4' : '#f4e2b0'); }
         else if (gr === 'savanna') { c.strokeStyle = '#c9a24a'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 3, py - 8); c.moveTo(px, py); c.lineTo(px + 3, py - 7); c.stroke(); }
-        else if (gr === 'snow') { ellNo(c, px + 2, py + 3, T * .14, T * .06, '#c8dff0'); ellNo(c, px, py, T * .14, T * .06, '#ffffff'); }
+        else if (gr === 'snow') { if (i % 2) { ellNo(c, px + 2, py + 3, T * .14, T * .06, '#9dbcd3'); ellNo(c, px, py, T * .14, T * .06, '#eef6fb'); } } /* c125 Style #3: fewer, softer drifts on the mid-value floor */
         else { c.strokeStyle = A.shade(g[0], -.2); c.lineWidth = 2; c.beginPath(); c.moveTo(px - 4, py - 5); c.lineTo(px, py + 2); c.lineTo(px + 4, py - 6); c.stroke(); if (gr === 'jungle' && i % 2) ellNo(c, px + 6, py + 4, T * .06, T * .03, '#3f8a3c', i); }
       }
       if (gr === 'dirt') { c.strokeStyle = '#a57f55'; c.lineWidth = 2; for (let k = 0; k < 2; k++) { const px = x + W * (.3 + rnd() * .4), py = y + H * (.3 + rnd() * .4); c.beginPath(); c.moveTo(px, py); c.lineTo(px + T * .2, py + T * .08); c.lineTo(px + T * .3, py - T * .05); c.stroke(); } }

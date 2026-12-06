@@ -5,6 +5,28 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 126 — 2026-12-06 — Menu keeps found rares; animals keep their size order
+- Advocate #3 (c122): the Menu keeps a full Animal album (folded under its ✓ header) and found rare colours (missing ones listed first, found ones folded under "Found · N" once there are 12+).
+- Art #2 (c119): the height cap that fits tall animals in their pen now scales by real size (floor .75). Elephant 116 > rhino/hippo 103 > bears 94; 3×3 animals no longer all tie at 92; bunny and duck 51 against the donkey's 68.
+- Built while the c125 council ran; its playtest is in the c125 entry.
+
+## Cycle 125 — 2026-12-06 — council 6.25; star ladder fixed from L19; fences sorted per tile; bigger whale; gold max-star tags
+- Council c125 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c122: 6.25).
+- Before the council: an inked stone kerb just inside every land pen's fence; a pinned expand sign keeps one screen size and is drawn over pens and bubbles (it filled the view when zoomed in); level-up star texts name your own animals ("★6 for Panda, Lion & 5 more") instead of "Lv 10+"; "Put in" puts in the amount on its button.
+- QA #1 (c122 regression): the c122 cap still let ★4 cost more than ★5 from L19 to L23, and priceMult 2 doubled early stars of Lv 19+ animals. From L19 every star is now capped at .4 of a collect round. g32 (3-star Blue Whale) 279h → 180h.
+- Art #1: the back fence is sorted one edge tile at a time, so a guest behind a pen is no longer drawn inside it; the pen's animal and props stay between its back and front rails.
+- Art #3: the Blue Whale is bigger (HALF 1.6 → 1.2) and swims a tighter loop mid-tank.
+- Advocate #1: a pen at its star cap shows a gold ★ tag (near and far zoom).
+- QA #3: zoomed-out bubbles grow up from the tail tip, off the animal (tap box too).
+- QA #2: level-up "Open shop" opens the tab of the affordable thing that made it gold (newest animal, else a building, else decor).
+- FTUE #3: the Expand goal moves the camera only when the plot can be paid.
+- Loop #2: the "Fund a wild project" job never shows next to an open "Fund N wild projects" goal.
+- Style #1: the pale belly on quads and hoppers is countershading inside the body, under one shadow band, so the light stays top-left.
+- Style #3: snow floors are cool packed snow (#b9d4e7) with fewer drifts, so white and cream coats read by value.
+- Slop #3: coin icons in buttons are 18px (16px on phones) on the text baseline.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. whale_h 168, final level 25, late_unspent 0.87M → 0.63M. fps 58, fps_z1 38→33 (it read 41 one run earlier with the same fence code; host noise range), fps_z15 25. Jobs 88→74 and rares 36→26: an A/B without the fund-job change gave the same, so it is the cheaper L19–23 stars pulling coins from rare breeding (Loop seat: rares vary 25–36 by seed). Slop 7/41/21, toasts/session 5.1→4.7.
+- Not done, owner's call: Advocate #2 (remove the gem "Finish now" from habitat timers) changes how gems work.
+
 ## Cycle 124 — 2026-12-06 — coin bubbles readable at far zoom; pinned sign on top; level goals in order
 - Art #2 (c122): coin and heart bubbles grow when zoomed out (×max(1, .8/zoom)) and get the same brown ink outline as the pills, tail included. They no longer get lost among the ×N ★ pills. The tap area grows with them.
 - QA #1 follow-up: a sign pinned to the screen edge is now drawn after the pens (it was drawn before the depth-sorted pens, so an animal could cover it). Builders' props stay on the ground.
