@@ -186,12 +186,12 @@
   const capTier = h => { const st = h.stars || 0, mx = Z.maxStars(h); return st > 0 && st >= mx ? '#ffd23f' : st >= 6 ? '#dfe6ee' : st >= 3 ? '#f4a24e' : null; };
   function fenceCached(o, side, xr) {
     const ct = capTier(o.o), sc = Z.art.step(R.cam.z * dpr), k = o.o.id + '|' + o.w + '|' + o.h + '|' + side + '|' + sc + '|' + (R.cam.z >= .6) + '|' + ct;
-    const pl = penCorners(0, 0, o.w, o.h), mx = T * .3, top = T * .34 + T * .15, x0 = pl.left.x - mx, x1 = pl.right.x + mx, y0 = (side === 'back' ? pl.top.y : Math.min(pl.left.y, pl.right.y)) - top, y1 = (side === 'back' ? Math.max(pl.left.y, pl.right.y) : pl.bottom.y) + T * .12;
+    const pl = penCorners(0, 0, o.w, o.h), mx = T * .3, top = T * .34 + T * .15 + (side === 'back' && ct === '#ffd23f' ? T * .55 : 0) /* c143: room for the pennant */, x0 = pl.left.x - mx, x1 = pl.right.x + mx, y0 = (side === 'back' ? pl.top.y : Math.min(pl.left.y, pl.right.y)) - top, y1 = (side === 'back' ? Math.max(pl.left.y, pl.right.y) : pl.bottom.y) + T * .12;
     let e = FNC.get(k);
     if (!e && (bakeBudget <= 0 || Z.art.over())) e = FNC.get(o.o.id + '|' + side + '|any');
     if (!e) { bakeBudget--; Z.art.baked++; const b0 = performance.now(), cvs = document.createElement('canvas'); cvs.width = Math.ceil((x1 - x0) * sc); cvs.height = Math.ceil((y1 - y0) * sc);
       const g = cvs.getContext('2d'); g.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc); const prev = c; c = g;
-      FCAP = ct; FGROUND = Z.SP[o.o.sp] && Z.SP[o.o.sp].ground; try { if (side === 'back') { fenceEdge(pl.left, pl.top, o.h, false); fenceEdge(pl.top, pl.right, o.w, false); } else { fenceEdge(pl.left, pl.bottom, o.w, false); fenceEdge(pl.bottom, pl.right, o.h, false); } } finally { c = prev; FCAP = null; FGROUND = null; }
+      FCAP = ct; FGROUND = Z.SP[o.o.sp] && Z.SP[o.o.sp].ground; try { if (side === 'back') { fenceEdge(pl.left, pl.top, o.h, false); fenceEdge(pl.top, pl.right, o.w, false); } else { fenceEdge(pl.left, pl.bottom, o.w, false); fenceEdge(pl.bottom, pl.right, o.h, false); }  if (side === 'back' && ct === '#ffd23f') { const tp = pl.top; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(tp.x, tp.y - T * .3); c.lineTo(tp.x, tp.y - T * .95); c.stroke(); c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(tp.x, tp.y - T * .95); c.lineTo(tp.x + T * .32, tp.y - T * .84); c.lineTo(tp.x, tp.y - T * .72); c.closePath(); c.fill(); c.stroke(); } /* c143 (c140 Advocate #1): a gold pennant on a maxed pen, readable when zoomed out */} finally { c = prev; FCAP = null; FGROUND = null; }
       e = { cv: cvs, x0, y0, w: x1 - x0, h: y1 - y0, sc }; if (FNC.size > 400) FNC.delete(FNC.keys().next().value); FNC.set(k, e); FNC.set(o.o.id + '|' + side + '|any', e); Z.art.bakeMs += performance.now() - b0; }
     const q = P(o.x * T, o.y * T);
     if (!xr) return c.drawImage(e.cv, q.x + e.x0, q.y + e.y0, e.w, e.h);
@@ -476,6 +476,7 @@
       } });
       const prop = Z.art.PROPS[sp.ground];
       if (prop && !oc) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
+      const prop3 = (o.o.stars || 0) >= 4 && Z.art.PROPS3[sp.ground]; if (prop3 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .25 : .8)) * T, (o.y + o.h * (side ? .8 : .25)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop3, q.x, q.y, T * .62, R.cam.z * dpr) }); } /* c143 (c140 Advocate #1): from ★4 a pen gets a third prop, so a star buy shows on the map */
       const prop2 = Z.art.PROPS2[sp.ground];
       if (prop2 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
       for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)
