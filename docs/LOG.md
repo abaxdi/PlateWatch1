@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 150 — 2026-12-06 — the partner-zoo toast once per animal; star slots from wild projects tried and reverted
+- Slop #1 (c149): the gold "✨ <rare> · +N to a partner zoo" toast with the level-up sound now plays the first time each animal's rare goes to a partner zoo; after that a quiet "+N" coin float rises over the Nursery. 28-day run: toasts/session 3.3 → 2.7, average toast 24 → 20 chars.
+- Big item tried (c149 Econ #2): once every wild piece is grown, a coin project opens a star slot (to ★16) on a maxed Lv 10+ pen. 28-day late_unspent 3.83M → 4.01M, final level 38, jobs 216: more stars only add income, so the pile grows (REVERTED by its rule; the same lesson as the c149 tier shift). The late sink has to earn nothing: next is the Gold Statue per all-rare family (c149 Advocate #2) or the Star Monument (Loop #2).
+- Metrics 14 days (c149 → c150): 19/19 PASS, unchanged. No js errors. Smoke 15/15. whale_h 177, final level 25, late_unspent 1.51M. fps 50 → 42, fps_z1 38 → 37 (an earlier run right after a container restart read fps_z1 28; warm fps9 z1 45–48). Slop 30/68/58, toasts/session 3, avg 19 chars.
+- Seat scores: no council this cycle (next c152; last average 6.38).
+
 ## Cycle 149 — 2026-12-06 — council 6.38; week-4 goals; my own c147–c149 bugs fixed with smoke tests
 - Council c149 (8 seats, each told its c146 score; half points allowed): Econ 6.5, Loop 6.5, Art 7, FTUE 7, QA 6, Advocate 6.5, Style 6, Slop 5.5. Average 6.38 (c146: 6.25). Up: late animals and slower late levels (Econ, Loop, Advocate). Down: Slop (no text cleanup since c146; partner-zoo toast floods weeks 3–4).
 - Big item (c148 28-day run: fixed goals ran out at day 23): week-4 goal chain "Reach 260 … 460 habitat stars" ending with "Every habitat at its top star" (L40), plus "Give a habitat 11/12/13 stars" (L35/37/40). fixed_goals_out_h 552 → never (28 days).

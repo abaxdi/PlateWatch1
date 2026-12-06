@@ -2,10 +2,9 @@
 
 Format: [impact/effort] item — source/evidence
 
-Tested-failed, do not retry: twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
+Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/M] (c149 Econ #2 / Loop #1) After the 48th wild project nothing changes on screen (35 of 38 projects blank on d26–28): each later project adds +1 star slot to the Lv 10+ pen with the fewest left (max ★16, gold "★ slot +1" float) or grows sea-edge pieces (reef → kelp → sandbar). REVERT if 28-day late_unspent > 3.83M or final level leaves 37–40
-- [high/S] (c149 Slop #1) Partner-zoo toast floods weeks 3–4 (41% of d15–28 toasts, one line 26×, each with the level-up sound): gold toast + sound only the first time per species, then a silent "+144k" float over the Nursery; report-only toasts_per_session_d15_28
+- [high/M] (c149 Advocate #2 / Loop #1, c150) Late coin sink that earns nothing: a Gold Statue per family made all rare (Shop › Decor, appeal 0, priced at a collect round), or sea-edge pieces (reef → kelp → sandbar) after the 48th wild project. REVERT if 28-day late_unspent > 3.83M
 - [high/S] (c149 Style #2) Sea animals at rest sit on the water like stickers: use the dive clip at a rest depth .22, faint lower body at .3 alpha, foam ring at the cut
 - [high/S] (c149 Advocate #1) Stars ★6–★12 look the same: ★8 draws a second corner prop, ★10 a silver pennant, gold at max
 - [high/S] (c149 FTUE #2) A goal you can act on takes the phone card from the Expand/Build you are saving for and spends the savings (97→61, 92→11, 200→2): stick0 keeps a blocked build/expand top; "Reach level" blocked while one is listed; smoke test
@@ -16,7 +15,6 @@ Tested-failed, do not retry: twins (c146: final L26, L10 24h → 13h, whale 159h
 - [high/M] (c149 Style #1) Land animals in flat side profile: skew d_quad (.92,.28) with a counter-skewed head; rotated shadow
 - [med/S] (c149 Style #3) Pen interiors bare while the lawn is lush: grass PROPS key, ground cover band along the back edges
 - [med/M] (c149 Loop #2) Week-4 goals pay 100k (1/40 of a job): Star Monument that gains a stage per goal instead of coins
-- [high/M] (c149 Advocate #2) Gold Statue of an animal for each family made all rare (Shop › Decor, appeal 0, late coin sink)
 - [med/S] (c149 Advocate #3) Each wild project places 3 touching pieces of one kind (patches, not lone pieces); cap 12 → 24
 - [med/S] (c148) 28-day late_unspent 2.85M: reserve stars from wild projects (+★1 cap per 12 funds after the 48th)
 - [med/S] (c146 Econ #3) Lv 22+ animals: second habitat round costs ×2 (coin sink before the new late animals)
