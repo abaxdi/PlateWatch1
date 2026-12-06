@@ -18,7 +18,7 @@ const page = await ctx.newPage(); watch(page);
 await page.goto(url); await page.waitForTimeout(700);
 await page.screenshot({ path: path.join(shots, '01-start.png') });
 // slop meter (cycle 18, owner request): words of UI text visible on key screens; fewer is cleaner
-const words = () => page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent !== null && e.children.length === 0 && !/^(CANVAS|SCRIPT|STYLE)$/.test(e.tagName)).map(e => e.textContent.trim()).join(' ').split(/\s+/).filter(Boolean).length);
+const words = () => page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = w.nextNode())) { const e = n.parentElement; if (e && e.offsetParent !== null && !/^(SCRIPT|STYLE)$/.test(e.tagName)) out.push(n.textContent.trim()); } return out.join(' ').split(/\s+/).filter(Boolean).length; }); // c146 (owner): counts every visible text node; the old meter skipped any element with children (goal cards, buttons with icons) and read 7 on a 33-word screen
 const slop = { start: await words() };
 const smoke = [];
 const check = (name, v) => smoke.push({ name, pass: !!v });
