@@ -377,8 +377,9 @@
         const X0 = cx * n * T, Y0 = cy * n * T, W0 = n * T, ccx = X0 + W0 / 2, ccy = Y0 + W0 / 2, sd = cx * 31 + cy * 17;
         const blob = (rad, wob, k0) => { c.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2, sq = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))) ** .55, r = rad * sq * (1 + wob * (Math.sin(a * 3 + sd) * .5 + Math.sin(a * 5 + sd * 1.7 + k0) * .35)); const px = ccx + Math.cos(a) * r, py = ccy + Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); };
         blob(W0 * .47, .06, 0); c.fillStyle = 'rgba(96,206,214,.45)'; c.fill();
-        c.save(); c.translate(T * .1, T * .1); blob(W0 * .36, .1, 1); c.fillStyle = 'rgba(176,140,84,.9)'; c.fill(); c.restore(); /* c99 Style #3: a low wet-sand edge gives the bank thickness */ blob(W0 * .36, .1, 1); c.fillStyle = 'rgba(232,210,146,.97)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,' + (.55 + .2 * Math.sin(t * 1.5)) + ')'; c.lineWidth = 4; c.stroke(); /* a soft breathing foam line, no marching ants */
-        blob(W0 * .22, .14, 2); c.fillStyle = 'rgba(240,224,170,.85)'; c.fill(); }
+        c.save(); c.translate(T * .1, T * .1); blob(W0 * .36, .1, 1); c.fillStyle = 'rgba(176,140,84,.9)'; c.fill(); c.restore(); /* c99 Style #3: a low wet-sand edge gives the bank thickness */ c.save(); c.translate(T * .06, T * .06); blob(W0 * .37, .1, 1); c.strokeStyle = 'rgba(255,255,255,' + (.55 + .2 * Math.sin(t * 1.5)) + ')'; c.lineWidth = 6; c.stroke(); c.restore(); /* the foam line sits just outside the sand */
+        blob(W0 * .36, .1, 1); c.fillStyle = '#c9ad6e'; c.fill(); c.save(); c.clip(); c.fillStyle = '#e4cc8e'; c.save(); c.translate(-T * .22, -T * .22); blob(W0 * .36, .1, 1); c.restore(); c.fill(); c.restore(); /* c115 Style #3: cel shadow band on the lower edge */
+        blob(W0 * .22, .14, 2); c.fillStyle = '#f2e2b4'; c.fill(); blob(W0 * .36, .1, 1); c.strokeStyle = 'rgba(80,52,26,.75)'; c.lineWidth = 2.5; c.stroke(); /* c115 Style #3: inked like the island, a highlight on top */ }
       signs.push([cx, cy]);
     }
     const PL = R.placing; let okp = false;

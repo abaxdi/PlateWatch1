@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 115 — 2026-12-06 — the next plot is an inked, cel-shaded sand bank; rare reveals stay on screen
+- Style #3 (c113/c109/c106): the next-plot sand bank has the island's look: an ink outline, a cel shadow crescent on the lower edge, a highlight on top, the thickness edge, and the foam line just outside the sand.
+- Advocate #1: a rare-colour reveal toast is gold and has its own key, so a common baby claimed right after no longer replaces it.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 56, fps_z1 48→39, fps_z15 41. Jobs 85, rares 25, slop 7/41/21.
+- Seat scores: no council this cycle (next c116; last average 6.25).
+
 ## Cycle 114 — 2026-12-06 — acacia trees and painted spots (2D)
 - Style #1 (c113): the savanna acacia is a tall forked trunk under a layered, flat-topped canopy (inked, cel bands), so it clears the animals' backs. It used to be a flat lime disc floating on the zebra.
 - Style #2: spotted coats (giraffe, cheetah, deer) use soft irregular blotches of varied size instead of square pixel blocks.

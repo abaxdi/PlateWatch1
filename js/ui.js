@@ -331,7 +331,7 @@
       grownT = setTimeout(() => { const q = grownQ; grownQ = null; const n = q.reduce((a, x) => a + x.n, 0);
         toast(q.length === 1 ? (n > 1 ? n + ' baby ' + Z.plural(Z.SP[q[0].sp].name) : 'Baby ' + Z.SP[q[0].sp].name) + ' grew up' : n + ' babies grew up', 'good'); }, 50);
     }
-    if (t === 'baby' && d.rare) toast('✨ Rare ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'good', 'baby');
+    if (t === 'baby' && d.rare) toast('✨ Rare ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? ' · +' + fmt(d.coins) : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'gold', 'rare'); /* c115 Advocate #1: a rare reveal has its own key and gold style, so the next baby can't wipe it */
     else if (t === 'baby') toast(d.placed ? 'Baby ' + Z.SP[d.sp].name + ' joined its family' : 'Baby ' + Z.SP[d.sp].name + ' is in the Shop', 'good', 'baby');
     if (t === 'reset') { $('#goals').dataset.k = ''; }
     if (!t.startsWith('ui:')) Z.save();
