@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 107 — 2026-12-06 — panel shows real gains; compact stars; far pills by their animal
+- Advocate #2 (c106): the habitat panel shows what each button earns. "Add Bunny +6 · 🪙36" sits next to "★ +2 · 🪙120", so the better deal is obvious. Before, it was a bare "★ +25%".
+- Slop #2: the panel star row is a compact "★3/5", like the map pill, instead of up to 10 glyphs.
+- Art #1: far-zoom "×4 ★N" pills sit at their land animal's feet (clamped to the pen front), not on the path by the pen in front. Tanks keep the front corner.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 56, fps_z1 43→38, fps_z15 33. Jobs 85, rares 25, slop 7/41/25→21.
+- Seat scores: no council this cycle (next c109; last average 6.25).
+
 ## Cycle 106 — 2026-12-06 — council 6.25; star prices no longer inverted; star buys hop and sound; text consistency
 - Council c106 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c103: 6.25).
 - QA #1 (c103 regression): the .4-round cap now applies from the ★5 purchase (stars ≥ 4). Before, ★5 cost the full curve while ★6+ cost .4 of a round, so prices were inverted.

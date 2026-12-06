@@ -180,7 +180,7 @@
   setInterval(() => { const P = R.placing; if (!P) return; $('#placeOk').disabled = P.ok === false; const h = $('#placeHint'), bad = P.ok === false, txt = bad ? placeWhy(P) : P.again && P.again.x === P.x && P.again.y === P.y ? 'Placed ✓' : 'Drag or tap to move'; if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('bad', bad); }, 120);
 
   /* ---------- habitat panel ---------- */
-  const stars = (n, max) => '<span class="stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(Math.max(0, (max || Z.MAX_STARS) - n)) + '</i></span>';
+  const stars = (n, max) => '<span class="stars">★' + n + '<i>/' + (max || Z.MAX_STARS) + '</i></span>'; /* c107 Slop #2: compact, like the map pill */
   function habPanel(h) {
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
@@ -192,8 +192,8 @@
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap && !(Z.S.stats.bred > 0) /* c81 Slop #2: only until the first baby */ ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">
-        ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} · ${Z.animalCost(h.sp) > Z.S.coins ? 'Need ' + fmt(Z.animalCost(h.sp) - Z.S.coins) + ' more' : fmt(Z.animalCost(h.sp))}</button>` : ''}
-        ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +25% · ${uc > Z.S.coins ? 'Need ' + coinIc + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : coinIc + fmt(uc)}${h.starPaid ? ' · ' + fmt(h.starPaid) + ' in' : '' /* c100 Slop #1: what is already put in */}</button>${uc > Z.S.coins && Z.S.lvl >= 19 && Z.S.coins >= Math.max(1000, uc * .05) /* c100: not for a sliver */ ? `<button class="act" data-chip="${h.id}">Put in ${coinIc}${fmt(Math.floor(Z.S.coins * .9))}</button>` : ''}`}
+        ${!p.hybrid && h.n < Z.BUY_MAX ? `<button class="act" data-add="${h.id}" ${Z.animalCost(h.sp) > Z.S.coins ? 'disabled' : ''}>Add ${esc(p.name)} +${fmt(Math.round(p.inc * Z.incomeMult(Z.S) * Z.starMult(h)))} · ${Z.animalCost(h.sp) > Z.S.coins ? 'Need ' + coinIc + fmt(Z.animalCost(h.sp) - Z.S.coins) + ' more' : coinIc + fmt(Z.animalCost(h.sp))}</button>` : ''}
+        ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +${fmt(Math.max(1, Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * .25)))} · ${uc > Z.S.coins ? 'Need ' + coinIc + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : coinIc + fmt(uc)}${h.starPaid ? ' · ' + fmt(h.starPaid) + ' in' : '' /* c100 Slop #1: what is already put in */}</button>${uc > Z.S.coins && Z.S.lvl >= 19 && Z.S.coins >= Math.max(1000, uc * .05) /* c100: not for a sliver */ ? `<button class="act" data-chip="${h.id}">Put in ${coinIc}${fmt(Math.floor(Z.S.coins * .9))}</button>` : ''}`}
         ${left > 600000 ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
         <button class="ghost" data-sell="hab:${h.id}">Sell</button>
