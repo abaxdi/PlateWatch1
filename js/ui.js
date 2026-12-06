@@ -32,13 +32,23 @@
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
-    const gs = Z.activeGoals(), key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '');
+    const gs0 = Z.activeGoals(), bl = innerWidth < 600 ? gs0.map(g => goalBlocked(g, s)) : gs0.map(() => false), first = bl[0] ? bl.indexOf(false) : 0; /* c129 (c128 FTUE #1): on phones the one card shown is one you can act on now (display only) */
+    const gs = first > 0 ? [gs0[first], ...gs0.filter((g, i) => i !== first)] : gs0, key = gs.map(g => g.id + (g.prog ? ':' + Math.floor(Math.min(...g.prog(s))) : '')).join() + ($('#goals').classList.contains('open') ? '|open' : '') + '|' + bl.join('');
     if ($('#goals').dataset.k !== key) {
       $('#goals').dataset.k = key;
       $('#goals').innerHTML = gs.map((g, i) => `<button class="goal${i ? ' extra' : ''}" data-goal="${g.id}">${esc(g.text)}${g.prog ? (([c, n]) => n > 1 && c < n ? ` <b class="gp">${fmt(Math.min(c, n))}/${fmt(n)}</b>` : '')(g.prog(Z.S)) : ''}<small>${[g.r.coins ? '+' + coinIc + fmt(g.r.coins) : '', g.r.gems ? '+' + gemIc + g.r.gems : '' /* c76 Slop #2: icons like the HUD */, g.r.xp ? '+' + fmt(g.r.xp) + ' XP' : ''].filter(Boolean).join(' · ')}</small></button>`).join('') + (gs.length > 1 ? `<button class="goal more" data-more="1">${$('#goals').classList.contains('open') ? 'Show fewer' : (gs.length - 1) + ' more goal' + (gs.length > 2 ? 's' : '')}</button>` : ''); paintIcons && paintIcons($('#goals'));
     }
   }
 
+  function goalBlocked(g, s) { // c129: a goal the player can't act on right now
+    const t = g.text.toLowerCase(), m = t.match(/^build an? (.+?) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name.toLowerCase() === m[1]);
+    if (sp) return !Z.count(s, sp.id) && Z.habCost(sp.id) > s.coins;
+    if (/expand/.test(t)) return !s.land && Z.chunkInfo().cost > s.coins;
+    if (/^collect coins/.test(t)) return !s.habs.some(Z.habReady);
+    if (/^reach level/.test(t)) return !s.habs.some(h => !Z.SP[h.sp].hybrid && h.n < Z.BUY_MAX && Z.animalCost(h.sp) <= s.coins) && !Z.SPECIES.some(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id) && Z.habCost(p.id) <= s.coins);
+    if (/breed|bab(y|ies)/.test(t) && !g.job) { const ns = s.builds.filter(b => b.t === 'nursery'); return ns.length > 0 && ns.every(b => b.job && Z.breedLeft(b) > 0); }
+    return false;
+  }
   /* ---------- toasts ---------- */
   function toast(msg, cls, key) {
     // one toast at a time (c18 Slop/Art: three stacked toasts covered the zoo); the rest wait in a short queue, stale ones are dropped

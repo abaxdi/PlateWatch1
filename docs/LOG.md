@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 129 — 2026-12-06 — phone goal card you can act on; fox and wolf read as canids
+- FTUE #1 (c128 / c125 / c119): on phones (one card shown) the top card is the first goal you can act on now. Blocked = an unowned species you can't afford, an expand you can't pay, "Reach level" with nothing to buy, "Collect coins" with no pen ready, a breed goal with every nest busy. Display only: engine, bot and pacing untouched. Checked at 390 px: with 50 coins and no pen the card is "Plant 2 trees" (was "Build a Bunny habitat", which needs 50+).
+- Art #1 (c128, part): fox and wolf get a bushy brush tail (fox: white tip; wolf: dark tip) and a pointed wedge muzzle with a nose at the tip; the Silver Fox rare is charcoal (#4a4e55) with a frosted tail tip, so it no longer matches the wolf. Camel neck and deer antlers stay in the backlog.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. whale_h 168, final level 25, late_unspent 0.34M. fps 56, fps_z1 37→32, fps_z15 32→20. A/B against c127 (72540ef), 2 interleaved runs each, zoom 1 warm: now 45/52 and 41/49 vs 37/36 and 38/40; zoom .4: 27/36 vs 35/40. No regression at play zoom; the playtest number is the noisy cold pass. Jobs 68, rares 31. Slop 7/41/20, toasts/session 4.6.
+- Seat scores: no council this cycle (next c131; last average 6.25).
+
 ## Cycle 128 — 2026-12-06 — council 6.25; tap-through panel; one pill per pen; tall glass tanks; fund job pays; one star button
 - Council c128 (8 seats): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c125: 6.25).
 - Before the council: tanks stand taller (TANK_H .4 → .6 T, thin stone foot, shaded SE glass face, a second glint) (c125 Style #2); "Own 39/42/45/48 rare-colour animals" chain after g44 (c125 Loop #1).

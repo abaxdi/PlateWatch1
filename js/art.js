@@ -173,8 +173,9 @@
     c.beginPath(); c.moveTo(-u * .82, by - u * .1);
     if (a.tail === 'long') c.quadraticCurveTo(-u * 1.3, by - u * .1 + tw, -u * 1.25, by - u * .55);
     else c.quadraticCurveTo(-u * 1.05, by + u * .1, -u * 1.0 + tw * .3, by + u * .35);
-    c.stroke();
+    if (a.tail !== 'brush') c.stroke();
     if (a.tail === 'tuft') ellNo(c, -u * 1.0 + tw * .3, by + u * .38, u * .09, u * .12, a.a);
+    if (a.tail === 'brush') { const cx = -u * 1.1, cy = by - u * .2 + tw * .3; ell(c, cx, cy, u * .42, u * .15, a.b, -.6); ellNo(c, cx - .825 * u * .3, cy + .565 * u * .3, u * .14, u * .1, a.tipC || a.l, -.6); } /* c129 (c128 Art #1): a bushy brush tail for fox and wolf (was a thin string) */
     if (a.hump) ell(c, -u * .08, by - u * .4 * ch, u * .42, u * .36, a.b); // camel hump, above the back line
     // body
     ell(c, 0, by, u * .88, u * .45 * ch, a.b);
@@ -234,12 +235,13 @@
       poly(c, [hx + hr * .55, hy + hr * .45, hx + hr * .95, hy + hr * .65, hx + hr * .6, hy + hr * .75], '#fffaf0');
     } else {
       const long = a.ears === 'tall' || a.ears === 'donkey' || a.neck || a.bear;
-      ell(c, hx + hr * (long ? .7 : .55), hy + hr * .3, hr * (long ? .55 : .45), hr * .38, a.l);
-      ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * (a.bear ? .2 : .13), hr * (a.bear ? .15 : .1), a.bear ? '#1d1d1d' : a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
+      if (a.snout === 'wedge') { poly(c, [hx + hr * .2, hy - hr * .05, hx + hr * 1.4, hy + hr * .3, hx + hr * .2, hy + hr * .6], a.l); ellNo(c, hx + hr * 1.36, hy + hr * .27, hr * .13, hr * .1, '#2a1a12'); } /* c129 (c128 Art #1): a pointed canid muzzle */
+      else ell(c, hx + hr * (long ? .7 : .55), hy + hr * .3, hr * (long ? .55 : .45), hr * .38, a.l);
+      if (a.snout !== 'wedge') ellNo(c, hx + hr * (long ? 1.05 : .9), hy + hr * .15, hr * (a.bear ? .2 : .13), hr * (a.bear ? .15 : .1), a.bear ? '#1d1d1d' : a.panda || a.mane === 'lion' || a.stripes ? '#3a2a25' : A.shade(a.a, -.2));
     }
     eye(c, hx + hr * .38, hy - hr * .15, hr * .13);
     if (!a.bear) ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
-    if (!a.trunk && !a.muzzle) { const nx = hx + hr * (a.ears === 'donkey' || a.horn === 'nose' ? 1.05 : .9), ny = hy + hr * .32; c.save(); c.strokeStyle = 'rgba(38,26,20,.75)'; c.lineWidth = Math.max(.9, hr * .06); c.lineCap = 'round'; c.beginPath(); c.moveTo(nx - hr * .22, ny - hr * .02); c.quadraticCurveTo(nx - hr * .08, ny + hr * .12, nx + hr * .04, ny + hr * .01); c.stroke(); c.restore(); } /* c109: a small smile (Tap Zoo-like friendly faces) */
+    if (!a.trunk && !a.muzzle) { const nx = hx + hr * (a.snout === 'wedge' ? 1.15 : a.ears === 'donkey' || a.horn === 'nose' ? 1.05 : .9), ny = hy + hr * .32; c.save(); c.strokeStyle = 'rgba(38,26,20,.75)'; c.lineWidth = Math.max(.9, hr * .06); c.lineCap = 'round'; c.beginPath(); c.moveTo(nx - hr * .22, ny - hr * .02); c.quadraticCurveTo(nx - hr * .08, ny + hr * .12, nx + hr * .04, ny + hr * .01); c.stroke(); c.restore(); } /* c109: a small smile (Tap Zoo-like friendly faces) */
     c.restore();
   };
 
