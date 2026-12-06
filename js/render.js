@@ -1,7 +1,7 @@
 /* Wildtide Zoo — world rendering, camera, input. */
 (function (Z) {
   const C = Z.CFG, T = C.tile;
-  const HALF = { ape: 1.05, quad: 1.15, hopper: .9, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.6 };
+  const HALF = { ape: 1.05, quad: 1.15, hopper: .9, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.2 /* c125 Art #3: the 168h trophy reads big (was 1.6) */ };
   const rnd = Math.random.bind(Math); // render's own randomness: never consumes the seeded game/bot RNG (keeps playtests deterministic)
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
   let cv, c, W = 0, H = 0, dpr = 1;
@@ -188,7 +188,7 @@
   R.bubK = () => Math.max(1, .8 / R.cam.z); // c123 Art #2: bubbles keep a readable size when zoomed out, above the pills
   function bubbleAt(x, y, t, icon) {
     const k = R.bubK(), by = y + Math.sin(t * 4 + x) * 4 * k;
-    c.save(); c.translate(x, by); c.scale(k, k);
+    c.save(); c.translate(x, by + 26); c.scale(k, k); c.translate(0, -26); /* c125 QA #3: grows up from the tail tip, off the animal */
     c.fillStyle = 'rgba(255,255,255,.97)'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(-8, 18); c.lineTo(-8, 18); c.arcTo(-22, 18, -22, -22, 14); c.arcTo(-22, -22, 22, -22, 14); c.arcTo(22, -22, 22, 18, 14); c.arcTo(22, 18, -22, 18, 14); c.lineTo(6, 18); c.lineTo(0, 26); c.lineTo(-6, 18); c.closePath(); c.fill(); c.stroke(); /* c123: inked like the pills, tail included */
     if (icon === 'heart') Z.art.heart(c, 0, -2, 12); else Z.art.coin(c, 0, -2, 13);
@@ -418,7 +418,11 @@
     const items = [], ovl = []; /* c39: badges and star strips draw after every pen, never under a neighbour */
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], pc = penCorners(o.x, o.y, o.w, o.h), oc = sp.zone === 'ocean';
-      if (!oc) items.push({ y: pc.top.y, f: () => fenceCached(o, 'back') });
+      if (!oc) for (const [A, B, nn, e] of [[pc.left, pc.top, o.h, 0], [pc.top, pc.right, o.w, 1]]) for (let i = 0; i < nn; i++) { // c125 Art #1: the back fence is sorted one edge tile at a time too, so a guest behind it stays behind its rails
+        const a = { x: A.x + (B.x - A.x) * i / nn, y: A.y + (B.y - A.y) * i / nn }, b = { x: A.x + (B.x - A.x) * (i + 1) / nn, y: A.y + (B.y - A.y) * (i + 1) / nn }, xr = [a.x - (!e && i === 0 ? T * .3 : 0), b.x + (e && i === nn - 1 ? T * .3 : 0)];
+        items.push({ y: Math.max(a.y, b.y) + 1, f: () => fenceCached(o, 'back', xr) });
+      }
+      const inPen = y => Math.max(pc.left.y, pc.right.y) + 2 + (y - pc.top.y) * .001; // c125 Art #1: the pen's own animal and props stay over its back rails, under its front rails
       // front fences / tank rails are sorted one edge tile at a time, so decor standing in front of a tile is drawn over it (c22 QA)
       for (const [A, B, nn] of [[pc.left, pc.bottom, o.w], [pc.bottom, pc.right, o.h]]) for (let i = 0; i < nn; i++) {
         const a = { x: A.x + (B.x - A.x) * i / nn, y: A.y + (B.y - A.y) * i / nn }, b = { x: A.x + (B.x - A.x) * (i + 1) / nn, y: A.y + (B.y - A.y) * (i + 1) / nn };
@@ -429,21 +433,21 @@
       ovl.push(() => { if (R.selected !== o.o) return; const k = .6 + .4 * Math.abs(Math.sin(t * 3)); /* c55 QA #2: drawn on top, slower pulse, stronger */ c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y); c.lineTo(pc.top.x, pc.top.y); c.lineTo(pc.right.x, pc.right.y); c.lineTo(pc.bottom.x, pc.bottom.y); c.closePath(); c.fillStyle = 'rgba(255,210,63,.1)'; c.fill(); c.globalAlpha = k; c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.stroke(); c.restore(); }); /* c52 Art #3: the selected pen glows */
       { const ap0 = R.apos && R.apos[o.o.id]; var bAx = ap0 ? ap0.x : pc.bottom.x, bAy = ap0 ? ap0.y + 8 : pc.bottom.y + 10; } /* c66 Art #3: badges sit at the animal's feet, not the pen corner */
       items.push({ y: pc.bottom.y + T * .5, f: () => { const ap = !oc && R.apos && R.apos[o.o.id], ax0 = ap ? ap.x : oc ? pc.left.x + (pc.bottom.x - pc.left.x) * .3 /* c91 Art #2: on the rim near the left corner, outside the swim loop */ : pc.bottom.x, ay0 = ap ? Math.min(ap.y + 8, pc.bottom.y + 4) : oc ? pc.left.y + (pc.bottom.y - pc.left.y) * .3 - TANK_H + 4 /* c89/c91 Art #2: on the glass rim, clear of the pen in front and the swimmer */ : pc.bottom.y + 10; /* c67 QA #1: sorted at the front (over its own fence), placed at the land animal; tanks keep the front corner */ /* c40: depth-sorted at the gate (on top of its own pen, behind pens in front); drawing over everything covered animals */
-        const st = o.o.stars || 0, cnt = o.o.n || 1, kz = Math.max(1, 1 / R.cam.z);
+        const st = o.o.stars || 0, cnt = o.o.n || 1, kz = Math.max(1, 1 / R.cam.z), mx = st > 0 && st >= Z.maxStars(o.o); /* c125 Advocate #1: a pen at its star cap gets a gold tag */
         if (R.cam.z < .7) { const sc2 = cnt > 1; /* c109 Advocate #2: owner rule, the ×N family count shows at every zoom */ if (!sc2 && !st) return; const lb = (sc2 ? '×' + cnt : '') + (st ? (sc2 ? ' ' : '') + '★' + st : ''), apF = R.apos && R.apos[o.o.id], ax0 = apF && !oc ? apF.x : pc.bottom.x, ay0 = apF && !oc ? Math.min(apF.y + 13 * kz, pc.bottom.y + 2 * kz) : pc.bottom.y - TANK_H * .55; /* c122 Art #1: on the tank's own stand, not on the ground of the pen in front */ /* c116 Art #3: just below the feet, off the animal */ /* c107 Art #1: at the animal's feet, so it never reads as the pen in front's */ /* c82 Art #1 / Slop #1: on the path at the pen's front corner, smaller; ★ only below .5 */ /* c79 Art #1 / Advocate #1: one compact ×N ★S pill when zoomed out, so families and stars stay visible */
-          ovl.push(() => { c.font = 'bold ' + Math.round(11 * kz) + 'px Fredoka, sans-serif'; const tw = c.measureText(lb).width + 12 * kz; c.fillStyle = '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.roundRect(ax0 - tw / 2, ay0 - 9 * kz, tw, 18 * kz, 9 * kz); c.fill(); c.stroke();
+          ovl.push(() => { c.font = 'bold ' + Math.round(11 * kz) + 'px Fredoka, sans-serif'; const tw = c.measureText(lb).width + 12 * kz; c.fillStyle = mx ? '#ffd23f' : '#ffffff'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2 * kz; c.beginPath(); c.roundRect(ax0 - tw / 2, ay0 - 9 * kz, tw, 18 * kz, 9 * kz); c.fill(); c.stroke();
           c.fillStyle = '#5a3a1a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lb, ax0, ay0 + kz); }); /* c94 Art #1: drawn over everything at far zoom (it sits on the path) */ return; }
         const rr = (o.o.rare || 0) > 0 && R.selected === o.o; /* c58 Art #2: ✨ only on the selected pen (most pens are rare late) */ if ((cnt > 1 || rr) && R.cam.z >= .7) { const gold = rr && R.selected === o.o; /* c49: gold only on the selected rare, pills hidden when zoomed out */ const lbl = (rr ? '✨' : '') + (cnt > 1 ? '×' + cnt : ''), w2 = (rr && cnt > 1 ? 9 : 0) * kz, bx2 = ax0 + (st ? 2 * 6.5 + 10 : 0) + (12 + w2 / kz) * kz, by2 = ay0; c.fillStyle = gold ? '#fff4c2' : '#ffffff'; c.strokeStyle = gold ? '#d99a00' : '#5a3a1a'; c.lineWidth = (gold ? 3 : 2) * kz; c.beginPath(); c.roundRect(bx2 - 13 * kz - w2, by2 - 13 * kz, 26 * kz + w2 * 2, 26 * kz, 13 * kz); c.fill(); c.stroke(); c.fillStyle = '#5a3a1a'; c.font = 'bold ' + Math.round(14 * kz) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lbl, bx2, by2 + 1); } /* c46 Advocate #1: a rare colour gets a gold ✨ badge, so it never reads as a wrong species */ /* how many animals live here; stays readable when zoomed out */
         if (!st && o.o.starPaid > 0 && R.cam.z >= .7) { const fr = Math.min(1, o.o.starPaid / Math.max(1, Z.upgradeCost(o.o))), w0 = 34; c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(ax0 - w0 / 2, ay0 + 7, w0, 3); c.fillStyle = '#ffd23f'; c.fillRect(ax0 - w0 / 2, ay0 + 7, w0 * fr, 3); } /* c103 QA #1: the put-in bar on a ★0 pen too */
         if (!st || R.cam.z < .7) return;
         const bx = ax0, by = ay0, w = 2 * 13 + 12;
-        c.fillStyle = '#5a3a1a'; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill();
-        if (o.o.starPaid > 0) { const fr = Math.min(1, o.o.starPaid / Math.max(1, Z.upgradeCost(o.o))); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(bx - w / 2 + 4, by + 7, w - 8, 3); c.fillStyle = '#ffd23f'; c.fillRect(bx - w / 2 + 4, by + 7, (w - 8) * fr, 3); } /* c102 Loop #1 (c100): coins put in show on the map */ c.fillStyle = '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★' + st /* c97 Slop #2: one format everywhere, like the far pill */, bx, by + 1);
+        c.fillStyle = mx ? '#ffd23f' : '#5a3a1a'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.beginPath(); c.roundRect(bx - w / 2, by - 10, w, 20, 8); c.fill(); if (mx) c.stroke();
+        if (o.o.starPaid > 0) { const fr = Math.min(1, o.o.starPaid / Math.max(1, Z.upgradeCost(o.o))); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(bx - w / 2 + 4, by + 7, w - 8, 3); c.fillStyle = '#ffd23f'; c.fillRect(bx - w / 2 + 4, by + 7, (w - 8) * fr, 3); } /* c102 Loop #1 (c100): coins put in show on the map */ c.fillStyle = mx ? '#5a3a1a' : '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★' + st /* c97 Slop #2: one format everywhere, like the far pill */, bx, by + 1);
       } });
       const prop = Z.art.PROPS[sp.ground];
-      if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
+      if (prop) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
       const prop2 = Z.art.PROPS2[sp.ground];
-      if (prop2) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: q.y, f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
+      if (prop2) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
       for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
@@ -458,7 +462,7 @@
         let gx = sx0 + Math.sin(ph) * mx * Math.cos(seed), gy = sy0 + Math.sin(ph * .7 + seed) * my, svx = 0;
         if (oc) { // sea animals swim one loop around their tank, spaced evenly, each facing the way it swims
           const inner = nn >= 3 && i % 2 === 1, lane = inner ? Math.floor(nn / 2) : Math.ceil(nn / 3 > 0 && nn >= 3 ? nn / 2 : nn), li = nn >= 3 ? Math.floor(i / 2) : i, dirS = inner ? -1 : 1; // 3+ animals: two lanes, the inner one swims the other way
-          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), rx = (o.w * T / 2 - T * .55) * jr * .62, ry = (o.h * T / 2 - T * .55) * jr * .62; /* c64 Art #1: tighter swim loop; c92 Art #1: a bit tighter */
+          const th = dirS * t * .12 + li / lane * Math.PI * 2 + (inner ? .8 : 0), jr = (1 + ((seed % 7) - 3) * .02) * (inner ? .5 : 1), wl = sp.art.t === 'whale' ? .35 : .62 /* c125 Art #3: the whale stays mid-tank */, rx = (o.w * T / 2 - T * .55) * jr * wl, ry = (o.h * T / 2 - T * .55) * jr * wl; /* c64 Art #1: tighter swim loop; c92 Art #1: a bit tighter */
           gx = (o.x + o.w / 2 + .22) * T + Math.cos(th) * rx; gy = (o.y + o.h / 2 + .22) * T + Math.sin(th) * ry; /* c92 Art #1: the loop sits toward the front glass, so the back of the loop stays below the back rail */ svx = dirS * (-rx * Math.sin(th) - ry * Math.cos(th));
         }
         const dive = oc && nn > 1 && i === Math.floor(t / 8) % nn && t % 8 < 2.6; // one animal at a time dips below the surface
@@ -472,7 +476,7 @@
         const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0, 0, oc ? 0 : hop + bh + bob), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         const sq = bk > 0 && bk < 1 ? (() => { const e = bk < .18 ? 1 - bk / .18 : bk > .82 ? (bk - .82) / .18 : 0, sy = 1 + .1 * Math.sin(bk * Math.PI) - .16 * e; return [1 + (1 - sy) * .8, sy]; })() : null; /* c112 Art #2: squash on take-off and landing, stretch in the air */
         const drawS = () => { if (!sq) return draw(); c.save(); c.translate(ax, ay); c.scale(sq[0], sq[1]); c.translate(-ax, -ay); draw(); c.restore(); };
-        if (!oc) { items.push({ y: q.y, f: drawS }); continue; }
+        if (!oc) { items.push({ y: inPen(q.y), f: drawS }); continue; }
         items.push({ y: q.y, f: () => { c.save(); c.beginPath(); c.moveTo(pc.left.x, pc.left.y - TANK_H - T * .45); c.lineTo(pc.top.x, pc.top.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H - T * .45); c.lineTo(pc.right.x, pc.right.y - TANK_H); c.lineTo(pc.bottom.x, pc.bottom.y - TANK_H); c.lineTo(pc.left.x, pc.left.y - TANK_H); c.closePath(); c.clip(); /* c64 Art #1: nothing crosses the glass (room above for fins) */ c.fillStyle = 'rgba(8,48,90,.22)'; c.beginPath(); c.ellipse(ax, ay + sizeA * .35, sizeA * (sp.art.t === 'whale' ? 1.3 : .95), sizeA * .2, 0, 0, 7); c.fill(); /* c98 Style #1: a soft water shadow under the swimmer */ if (dive) { c.globalAlpha = 1 - .55 * Math.sin((t % 8) / 2.6 * Math.PI); drawS(); c.globalAlpha = 1; } else drawS(); c.restore(); } });
       }
     }
@@ -575,7 +579,7 @@
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy);
     if (R.signAt && R.signAt.pin && Z.S.habs.length && R.signHit(ip)) { Z.emit('ui:chunk', R.signAt.k); return; } // c125: drawn on top of everything, so it wins the tap
-    const bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h), k = R.bubK(); return Math.abs(ip.x - b.x) <= 28 * k && ip.y >= b.y - 28 * k && ip.y <= b.y + 30 * k; });
+    const bh = Z.S.habs.find(h => { if (!Z.habReady(h)) return false; const b = R.bubble(h), k = R.bubK(); return Math.abs(ip.x - b.x) <= 28 * k && ip.y >= b.y + 26 - 54 * k && ip.y <= b.y + 26 + 4 * k; });
     if (bh) { const p = Z.SP[bh.sp], r = Z.collect(bh.id); if (r.ok) R.collected({ k: 'hab', o: bh, x: bh.x, y: bh.y, w: p.w, h: p.h }, r.coins, r.xp); return; }
     // nursery heart bubble
     const ctr = o => P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T);
