@@ -8,7 +8,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 ## Cycle 144 — 2026-12-06 — the lawn has groves and meadows; the ghost shows the real fence
 - Style #1 (c143 / c134 / c45): unused lawn is decided per 3×3-tile cell instead of per tile: a grove cell (25%) is dense with overlapping bushes and a tree on its centre tile, a meadow cell (20%) has flower clumps of 12 dots, an open cell has only the odd tuft or rock (no logs, which read as litter). Same baked path, fewer fillers overall.
 - QA #3 (c143): the placement ghost draws the fence the pen will get (white picket on grass, bamboo on jungle…), not the old brown fence.
-- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.80M. fps 55 → 56, fps_z1 44 → 45, fps_z15 28 → 30. Slop 7/41/20, toasts/session 2.9.
+- Metrics: 19/19 PASS. No js errors. Smoke 11/11. whale_h 177, final level 25, late_unspent 1.80M. fps 55 → 56/45, fps_z1 44 → 45/33, fps_z15 28 → 30/18 (two runs of the same code; the second right after a container restart; warm fps9 z1 42–56, z.4 24–40). Slop 7/41/20, toasts/session 2.9.
 - Seat scores: no council this cycle (next c146; last average 6.25).
 
 ## Cycle 143 — 2026-12-06 — council 6.25; stars show on the pen; crossbreed rares; feedback when the target is off-screen; shorter cards
