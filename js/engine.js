@@ -423,7 +423,7 @@
     if (fixed.length < 3 && s.lvl >= 6) { // jobs top the list up to 3
       while (vis().length + s.jobs.length < 3) { // c131 QA #2: count the cards actually shown (a hidden Fund-N goal left a slot empty)
         s.jobN = (s.jobN || 0) + 1;
-        const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k)); if (!all.length) break;
+        const all = JOBS.filter(d => (!d.ok || d.ok(s)) && !s.jobs.some(j => j.k === d.k) && !(d.k === 'fund' && Z.now() - (s.stats.fundJobAt || 0) < 2 * 3600e3) /* c140 Loop #2: a fund job at most once per check-in */); if (!all.length) break;
         const cands = all.filter(d => d.k !== s.lastJobK).length ? all.filter(d => d.k !== s.lastJobK) : all, d = cands[s.jobN % cands.length]; s.lastJobK = d.k; // never the same job twice in a row
         s.jobs.push({ id: 'j' + s.jobN, k: d.k, sp: d.pick ? d.pick(s) : undefined, n: d.n(s), base: 0, coins: Math.max(200, Math.min(capC, Math.round(zooIncome(s) * Z.ECON.jobReward * ((Z.ECON.jobW || {})[d.k] ?? 1) / 100) * 100)), gems: s.jobN % 2, xp: Math.round(Z.xpNeed(s.lvl) * (s.lvl >= 25 ? (Z.ECON.jobXpLate || .03) : s.lvl >= 20 ? .03 : (Z.ECON.jobXp || 0))) }); // a quick job never pays more than half the smallest open long goal
         { const nj = s.jobs[s.jobs.length - 1]; if (nj.sp) { const hh = s.habs.find(q => q.sp === nj.sp); nj.hid = hh && hh.id; } nj.base = d.stat(s, nj); if (d.pay && (nj.sp || !d.pick)) nj.coins = Math.max(nj.coins, d.pay(s, nj)); if (s.lvl >= 20) { const hh = nj.sp && s.habs.find(q => q.sp === nj.sp), tc = d.k === 'star' && hh ? Z.upgradeCost(hh) : d.k === 'rarebreed' && nj.sp ? Z.breedCost(nj.sp) : d.k === 'fund' ? Z.fundCost('mid') : d.k === 'decor' ? 300 : null; if (tc != null) nj.xp = Math.min(nj.xp, Math.max(50, Math.round(tc))); } } /* c116 Econ #1: late job XP never exceeds 1 XP per coin its target costs (a 40-coin bunny pair no longer pays 360k XP) */ /* c82 QA #3: base counts the named pair */
@@ -434,7 +434,7 @@
   Z.checkGoals = () => {
     const s0 = Z.S, act = Z.activeGoals(), hidden = s0.lvl < 18 ? [] : Z.GOALS.filter(g => !s0.goals.includes(g.id) && (!g.lvl || s0.lvl >= g.lvl) && (!g.after || s0.goals.includes(g.after)) && !act.includes(g)); // c34: met goals pay even when not on screen
     for (const g of act.concat(hidden)) if (g.chk(Z.S)) {
-      if (g.job) { Z.S.jobs = Z.S.jobs.filter(j => j.id !== g.id); Z.S.stats.jobs = (Z.S.stats.jobs || 0) + 1; } else Z.S.goals.push(g.id);
+      if (g.job) { const jj = Z.S.jobs.find(j => j.id === g.id); if (jj && jj.k === 'fund') Z.S.stats.fundJobAt = Z.now(); Z.S.jobs = Z.S.jobs.filter(j => j.id !== g.id); Z.S.stats.jobs = (Z.S.stats.jobs || 0) + 1; } else Z.S.goals.push(g.id);
       const r = g.r; Z.S.coins += r.coins || 0; Z.S.gems += r.gems || 0;
       if (r.xp) Z.addXp(r.xp);
       Z.emit('goal', { g });
