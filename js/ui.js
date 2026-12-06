@@ -139,7 +139,7 @@
     if (d.move) { const [k, id] = d.move.split(':'); close(); return startMove(k, +id); }
     if (d.remove) { Z.sell('decor', +d.remove); return close(); } /* c64 QA #1: wild scenery is removed, not sold */
     if (d.sell) { const [k, id] = d.sell.split(':'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = k === 'hab' ? (h => h && ((h.stars || 0) || (h.rare || 0) || (h.starPaid || 0)) ? 'Sell? Stars, rares and coins put in are lost' /* c100 QA #3 */ : 'Tap again to sell')(Z.S.habs.find(q => q.id === +id)) : 'Tap again to sell'; return; } /* c75 Advocate #1: say what selling a habitat loses */ const r = Z.sell(k, +id); if (r.ok) toast('Sold for ' + (r.gems ? r.gems + ' gems' + (r.coins ? ' + ' : '') : '') + (r.coins || !r.gems ? fmt(r.coins) + ' coins' : ''), 'gold'); else toast(r.err, 'bad'); return close(); }
-    if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) { const [cx, cy] = r.key.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } if (r.ok) toast('Plot ready in ' + dur(Z.chunkInfo().time > 0 ? Math.ceil(Z.landLeft() / 1000) : 0), 'good'); else toast(r.err, 'bad'); return; }
+    if (d.chunk) { close(); const r = Z.buyChunk(d.chunk); if (r.ok) { const [cx, cy] = r.key.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } if (!r.ok) toast(r.err, 'bad'); return; } /* c119 Slop #2 (c116): the sign already shows the countdown; no duplicate toast */
     if (d.rushLand) { const r = Z.rushLand(); if (!r.ok) toast(r.err, 'bad'); else close(); return; }
     if (d.pick) { breedPick(d.pick); return; }
     if (d.breed) { const r = Z.startBreed(+d.breed, bsel[0], bsel[1]); if (!r.ok) toast(r.err, 'bad'); else bsel = []; return sheetRefresh && sheetRefresh(); }
@@ -240,7 +240,7 @@
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
-    if (s.land) return open(`<h2>Builders at work</h2><p>Ready in <b data-left-land="1">${time(left)}</b></p>
+    if (s.land) return open(`<h2>Building…</h2><p><b data-left-land="1">${time(left)}</b></p>
       <div class="meter"><i data-meter-land="1" style="width:${Math.max(0, Math.min(1, 1 - left / s.land.dur)) * 100}%"></i></div>
       ${s.gems >= Z.rushCost(left) ? `<div class="row"><button class="ghost" data-rush-land="1">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) === 1 ? '' : 's'}</button></div>` : ''}`, chunkPanel);
     if (!nk) return open('<h2>Your island is complete</h2><p>Every plot is yours.</p>');
