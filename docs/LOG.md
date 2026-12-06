@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 114 — 2026-12-06 — acacia trees and painted spots (2D)
+- Style #1 (c113): the savanna acacia is a tall forked trunk under a layered, flat-topped canopy (inked, cel bands), so it clears the animals' backs. It used to be a flat lime disc floating on the zebra.
+- Style #2: spotted coats (giraffe, cheetah, deer) use soft irregular blotches of varied size instead of square pixel blocks.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 36→48, fps_z15 37. Jobs 85, rares 25, slop 7/41/21.
+- Seat scores: no council this cycle (next c116; last average 6.25).
+
 ## Cycle 113 — 2026-12-06 — council 6.25 (owner rule: no 3D); construction site art; fixes to c109–c112 work
 - Council c113 (8 seats, briefed with "art stays 2D, no 3D"): Econ 6, Loop 6, Art 7, FTUE 7, QA 6, Advocate 6, Style 6, Slop 6. Average 6.25 (c109: 6.25).
 - Style (c109 #3): the building plot is a work site, with inked two-tone dirt mounds, pebbles and a stake-and-rope fence around the plot. QA #3: its sand detail is clipped to the plot (it spilled onto the sea and cliff).

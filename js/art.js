@@ -188,7 +188,7 @@
     if (a.spots) {
       c.save(); c.beginPath(); c.ellipse(0, by, u * .88, u * .45 * ch, 0, 0, 7); c.clip();
       [[-.5, -.2], [-.15, -.3], [.25, -.15], [.55, -.3], [-.35, .1], [.1, .12], [.5, .05]].forEach(([sx, sy], i) => a.ros ? (() => { /* c41: rosettes, a broken ring of 3 dabs (snow leopard) */ for (let k = 0; k < 3; k++) { const an = k * 2.1 + i; c.fillStyle = a.spots; c.beginPath(); c.ellipse(sx * u + Math.cos(an) * u * .09, by + sy * u + Math.sin(an) * u * .06, u * .06, u * .04, an, 0, 7); c.fill(); } })() :
-        poly(c, [sx * u - u * .1, by + sy * u - u * .08, sx * u + u * .09, by + sy * u - u * .1, sx * u + u * .12, by + sy * u + u * .07, sx * u - u * .07, by + sy * u + u * .1], a.spots, false));
+        (() => { const rx = u * (.085 + (i % 3) * .018), ry = rx * (.7 + (i % 2) * .15), cxp = sx * u, cyp = by + sy * u; c.fillStyle = a.spots; c.beginPath(); for (let k = 0; k <= 9; k++) { const an = k / 9 * Math.PI * 2, w = 1 + .16 * Math.sin(an * 3 + i * 1.7); const px = cxp + Math.cos(an) * rx * w, py = cyp + Math.sin(an) * ry * w; k ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill(); })()); /* c114 Style #2: soft irregular blotches, not square pixel blocks */
       c.restore();
     }
     // neck + head
@@ -492,7 +492,9 @@
     if (kind === 'reeds') for (let i = 0; i < 5; i++) { const bx = x + (i - 2) * s * .1; c.strokeStyle = '#4f8a3a'; c.lineWidth = s * .04; c.beginPath(); c.moveTo(bx, y); c.quadraticCurveTo(bx + s * .05, y - s * .3, bx + (i - 2) * s * .04, y - s * (.5 + (i % 2) * .15)); c.stroke(); if (i % 2) rr(c, bx - s * .03, y - s * .55, s * .06, s * .14, s * .03, '#8b5a2b'); }
     if (kind === 'rock') { ell(c, x, y - s * .2, s * .38, s * .26, '#a99d8b'); ellNo(c, x - s * .12, y - s * .3, s * .14, s * .07, 'rgba(255,255,255,.35)'); ell(c, x + s * .3, y - s * .08, s * .16, s * .12, '#958a79'); }
     if (kind === 'bamboo') for (let i = 0; i < 4; i++) { const bx = x + (i - 1.5) * s * .16, hh = s * (.9 + (i % 2) * .35); rr(c, bx - s * .05, y - hh, s * .1, hh, 3, '#6aa84f'); for (let k = 1; k < 4; k++) rr(c, bx - s * .06, y - hh * k / 4, s * .12, s * .03, 1, '#4f8a3a', false); ell(c, bx + s * .1, y - hh * .8, s * .12, s * .04, '#7fc35c', -.5); }
-    if (kind === 'acacia') { rr(c, x - s * .05, y - s * .8, s * .1, s * .8, 3, '#8b5a2b'); ell(c, x, y - s * .9, s * .55, s * .16, '#6b9a3a'); ellNo(c, x - s * .15, y - s * .97, s * .25, s * .06, '#86b54c'); }
+    if (kind === 'acacia') { /* c114 Style #1 (tall, so the canopy clears the animals): a forked trunk under a layered, flat-topped canopy (inked, cel bands), not a floating disc */
+      c.lineCap = 'round'; for (const [col, w] of [[OUT, s * .1 + 2 * L], ['#8b5a2b', s * .1]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - s * 0.72); c.lineTo(x - s * .22, y - s * 1.31); c.moveTo(x, y - s * 0.72); c.lineTo(x + s * .2, y - s * 1.38); c.stroke(); }
+      ell(c, x + s * .02, y - s * 1.38, s * .58, s * .17, '#5f8f34'); ell(c, x - s * .12, y - s * 1.55, s * .36, s * .12, '#6fa23e'); ell(c, x + s * .2, y - s * 1.52, s * .3, s * .1, '#6fa23e'); ellNo(c, x - s * .16, y - s * 1.63, s * .2, s * .05, '#93c25a'); }
     if (kind === 'log') { rr(c, x - s * .4, y - s * .22, s * .8, s * .22, s * .1, '#9b6a3c'); ell(c, x + s * .38, y - s * .11, s * .08, s * .11, '#d1a777'); }
     if (kind === 'boulder') { ell(c, x, y - s * .25, s * .34, s * .3, '#9fa6ad'); ellNo(c, x - s * .1, y - s * .38, s * .12, s * .07, 'rgba(255,255,255,.35)'); }
   };

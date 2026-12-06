@@ -15,8 +15,6 @@ Format: [impact/effort] item — source/evidence
 - [med/S] (c113 Advocate #1) Rare reveal gets its own toast key (not replaced by the next baby)
 - [med/S] (c113 Advocate #2) Menu keeps the completed album and found rares viewable
 - [med/S] (c113 Advocate #3) Decor caps block planting late: raise the small-decor caps when land is free
-- [med/S] (c113 Style #1) Acacia: trunk and layered canopy, not a flat lime disc
-- [med/S] (c113 Style #2) Spots as soft round blotches, not square pixel blocks
 - [med/S] (c113 Style #3 / c106) Next plot sand bank: outline and cel shading like the island
 - [med/S] (c113 Slop #3) Goal-done toasts: shorter ("✓ Done · +120")
 - [owner rule] (c111b) No 3D. Art stays 2D, cel-shaded cartoon (Tap Zoo family), drawn in code
