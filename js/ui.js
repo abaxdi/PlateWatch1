@@ -323,7 +323,7 @@
     if (!t.startsWith('ui:') && t !== 'levelup' && sheetRefresh && !$('#sheet').hidden && !pointerInSheet && !$('#sheetBody [data-armed="1"]')) {
       const y = $('.panel').scrollTop; sheetRefresh(); $('.panel').scrollTop = y;
     }
-    if (t === 'goal') toast('✓ ' + d.g.text, 'gold');
+    if (t === 'goal') toast('✓ ' + (d.g.text.length > 24 && d.g.r && d.g.r.coins ? 'Goal done · +' + fmt(d.g.r.coins) : d.g.text), 'gold'); /* c116 Slop #3 (c113): long goal texts aren't repeated in the toast */
     if (t === 'ui:hint') toast(d, 'good');
     if (t === 'released' && d.bred) { const now = performance.now(), rs = toast.rel && now - toast.rel.t < 4000 ? toast.rel : (toast.rel = { c: 0, n: 0 }); rs.c += d.coins || 0; rs.n++; rs.t = now; toast('+' + fmt(rs.c) + ' · ' + (rs.n > 1 ? rs.n + ' babies' : (d.rare ? '✨ ' : '') + Z.SP[d.sp].name) + ' to a partner zoo', 'good', 'release'); } /* c100 QA #2: a collapsed burst shows its total */ /* c97 Slop #1 (c94): shorter, and a burst collapses into one */
     if (t === 'grown') { // several pens growing up in the same tick share one toast
