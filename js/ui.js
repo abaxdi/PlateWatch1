@@ -132,6 +132,7 @@
     if (d.buyDecor) { const fromGoal = !!b.closest('.card.pulse'); R.placing = true; close(); const p = Z.DC[d.buyDecor]; R.startPlacing({ kind: 'decor', fromGoal, decor: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + (p.gems ? p.gems + ' gems' : fmt(p.cost)) }); return showPlace(); }
     if (d.buyBuild) { R.placing = true; close(); const p = Z.BD[d.buyBuild]; R.startPlacing({ kind: 'build', build: p.id, w: p.w, h: p.h, zone: 'land', label: p.name + ' · ' + fmt(Z.bdCost(p)) }); return showPlace(); }
     if (d.allpairs) { nursery.all = 1; return sheetRefresh && sheetRefresh(); }
+    if (d.moreHab) { const sb = b.parentNode.querySelector('[data-sell]'); if (sb) { sb.hidden = false; b.hidden = true; } return; } /* c122 Advocate #3: Sell is one tap further */
     if (d.chip) { const h = Z.S.habs.find(q => q.id === +d.chip), r = Z.chipIn(+d.chip, Math.floor(Z.S.coins * .9)); if (!r.ok) toast(r.err, 'bad'); else toast('Next ★: ' + fmt(r.left) + ' coins left', 'good', 'chip'); /* toasts are plain text */ return habPanel(h); } /* c99 Loop #1 */
     if (d.upgrade) { if (performance.now() - (toast.upAt || 0) < 600) return; toast.upAt = performance.now(); const h = Z.S.habs.find(q => q.id === +d.upgrade), r = Z.upgradeHab(+d.upgrade); if (!r.ok) toast(r.err, 'bad'); else { const p = Z.SP[h.sp]; R.float((h.x + p.w / 2) * T, h.y * T, '★' + r.stars, '#ffd23f', null, 0, true); } /* c52 Slop #1: the panel already shows it */ return sheetRefresh && sheetRefresh(); } // 600 ms guard: a double tap no longer buys two stars
     if (d.add) { const r = Z.addAnimal(+d.add, d.free === '1'); if (!r.ok) toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); }
@@ -196,7 +197,7 @@
         ${maxed ? '' : `<button class="${!p.hybrid && h.n < Z.BUY_MAX ? 'ghost' : 'act'}" data-upgrade="${h.id}" ${uc > Z.S.coins ? 'disabled' : ''}>★ +${fmt(Math.max(1, Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * .25)))} · ${uc > Z.S.coins ? 'Need ' + coinIc + fmt(uc - Z.S.coins) + ' more' /* c88 Slop #3 (c85): say why it is grey */ : coinIc + fmt(uc)}${h.starPaid ? ' · ' + fmt(h.starPaid) + ' in' : '' /* c100 Slop #1: what is already put in */}</button>${uc > Z.S.coins && Z.S.lvl >= 19 && Z.S.coins >= Math.max(1000, uc * .05) /* c100: not for a sliver */ ? `<button class="act" data-chip="${h.id}">Put in ${coinIc}${fmt(Math.floor(Z.S.coins * .9))}</button>` : ''}`}
         ${left > 600000 && Z.S.gems >= Z.rushCost(left) /* c113 Slop #2 */ ? `<button class="ghost" data-rush-hab="${h.id}">Finish now · ${Z.rushCost(left)} gem${Z.rushCost(left) > 1 ? 's' : ''}</button>` : ''}
         <button class="ghost" data-move="hab:${h.id}">Move</button>
-        <button class="ghost" data-sell="hab:${h.id}">Sell</button>
+        <button class="ghost" data-more-hab="1" aria-label="More">…</button><button class="ghost" data-sell="hab:${h.id}" hidden>Sell</button>
       </div>
       `, () => habPanel(h));
   }
