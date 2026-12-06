@@ -37,7 +37,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 #placebar[hidden] { display: none; }
 #placeName { font-weight: 600; font-size: 15px; }
 #placeText { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-#placeHint { font-size: 12px; color: #7d6647; }
+#placeHint { font-size: 12px; color: #7d6647; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; } /* c105 FTUE #3: one line on phones */
 #placeHint.bad { color: #c0392b; font-weight: 600; }
 .go, .ghost, .act { height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .go { background: var(--green); color: #fff; box-shadow: 0 4px 0 #2e8644; }
@@ -106,7 +106,7 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
   .goal { font-size: 13px; padding: 6px 8px; }
   #goals .extra { display: none; } #goals.open .extra { display: block; }
   .pill { min-height: 44px; }
-  .tabs button { height: 44px; }
+  .tabs button { height: 44px; padding: 0 9px; font-size: 14px; } /* c105 QA #2: all four tabs fit beside the sticky × */
   #placeName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
 }
 @media (min-width: 601px) { #goals .more { display: none; } }

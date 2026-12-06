@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 105 — 2026-12-06 — Pale Whale readable; phone tabs and placebar fit; Spotlight chip says what it is
+- Art #1 (c103): the rare Pale Whale is ivory-grey (#e4e6e2, belly white, ink #9aa3a6) instead of pale blue, so it reads against the tank water.
+- QA #2: on phones the Shop tabs are tighter (padding 9 px, 14 px text). Measured at 390×844: the Build tab ends at x 252, and the sticky × starts at 316.
+- FTUE #3: the placebar hint stays on one line (nowrap, ellipsis, 46vw).
+- Slop #3: the Spotlight chip reads "☀ Today: Bunny · +1.4k" with a sun instead of a ★, so it no longer looks like a habitat star.
+- Metrics: 18/18 targets PASS. No js errors. Smoke tests 11/11. fps 59, fps_z1 39→35, fps_z15 26. Jobs 89, rares 25, slop 7/41/25.
+- Seat scores: no council this cycle (next c106; last average 6.25).
+
 ## Cycle 104 — 2026-12-06 — litter always tappable; decor bounces on tap; inked tank frames
 - FTUE #1 (c103): a tap on a litter tile cleans it before the coin-bubble hit test, so litter under a bubble can always be picked up (the early litter goal no longer stalls).
 - Art #3: a tapped decor piece bounces (320 ms, R.dbump) as its panel opens. Pens already hop (c83).

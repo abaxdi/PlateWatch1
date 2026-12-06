@@ -4,15 +4,11 @@ Format: [impact/effort] item — source/evidence
 
 - [watch] (c103) whale_h 150 at the lower bound after the star cap
 - [med/S] (c103 Econ #2) fundXpPerCoin .12 → .10 so a star beats a project per coin
-- [med/S] (c103 Art #1) Pale Whale vanishes blue-on-blue in its tank: a lighter body tint or a stronger ink
 - [med/S] (c103 Art #2) Two markers per pen at zoom ≥ .7: merge into one "×4 ★5" pill like the far zoom
-- [med/S] (c103 FTUE #3) Phone placebar: the hint on one line (nowrap, ellipsis)
-- [med/S] (c103 QA #2) Phone shop: the Build tab under the sticky × at scrollLeft 0
 - [med/S] (c103 QA #3) The put-in refund leaves XP and the spent stat for refunded coins
 - [high/M] (c103 Style #1 / c49) Sea animals: route body fills through vol() for volume shading
 - [med/S] (c103 Style #2) Light direction flips with facing: build gradients before the mirror
 - [med/S] (c103 Slop #2) "Expand" written three ways: one money style
-- [med/S] (c103 Slop #3) Spotlight chip: a label or icon that isn't ★
 - [high/M] (c100 Econ #1 / c91 Econ #3 / Loop #2) Late landmarks L26–L29 (one-off decor, priced ~1.5 rounds, +5% appeal cap) so week 3 has something to buy
 - [med/S] (c100 Econ #3) xpCollectLate .06 and xpSpentLate .14 from L24 (levels follow choices)
 - PART c102 (c100 Loop #1) gold bar done; report-only no_visible_progress left
