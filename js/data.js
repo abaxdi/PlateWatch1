@@ -117,7 +117,7 @@ window.Z = window.Z || {};
     { id: 'sealion', name: 'Sea Lion', zone: 'ocean', lvl: 27, cost: 400000, w: 4, h: 3, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'water',
       art: { t: 'seal', sealion: 1, b: '#6b4a33', l: '#a07a5a', a: '#3a2618', s: 1.05, wl: .8 /* c149 Art #2: hauled out, chest and front flipper above the tint */ } },
     { id: 'beluga', name: 'Beluga', zone: 'ocean', lvl: 29, cost: 480000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'deep',
-      art: { t: 'cetacean', beluga: 1, b: '#e6edf2', l: '#ffffff', a: '#9fb0bc', s: 1.1 } },
+      art: { t: 'cetacean', beluga: 1, b: '#e6edf2', l: '#ffffff', a: '#9fb0bc', s: 1.1, wl: .9 /* c152: no fin, so its back and melon ride above the surface */ } },
     { id: 'bison', name: 'Bison', zone: 'land', lvl: 31, cost: 560000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'savanna',
       art: { real: 1.15, t: 'quad', bison: 1, b: '#7a5636', l: '#a07c58', a: '#2e1f14', ears: 'round', chunky: 1, tail: 'tuft', s: 1.12 } },
     { id: 'redpanda', name: 'Red Panda', zone: 'land', lvl: 33, cost: 650000, w: 3, h: 3, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'bamboo',
