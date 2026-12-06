@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 152 — 2026-12-06 — sea animals in the water, not on it; late animals in the evidence pack; council c152
+- Style #2 (c149): a resting sea animal's body below the waterline is now seen through the water (58% opacity, a stronger water tint) and a foam ring sits where it meets the surface (back half behind the body), all baked into the cached sprite. First try drew each tank animal twice with clips: alternating full playtests showed fps_z1 41 → 31 and the overview 56 → 45, so it was rebuilt as a bake (no per-frame work). Beluga waterline .9 (no fin, it vanished).
+- Art #3 (c149): the playtest ends with shot 11-late-animals.png (L33, Sea Lion, Beluga, Bison, Red Panda, one rare family) after every metric is taken, so councils see the late art.
+- fps evidence: playtest fps_z1 is noisy on this host today; alternating runs: old code 31/36/28/37, new 33/26/25/27/29/33; fps_sea micro A/B (3 pairs) settled z1 45/50/39 new vs 41/51/43 old, z1.5 at parity. Final report run 35.
+- Metrics 14 days (c151 → c152): 19/19 PASS. No js errors. Smoke 15/15. whale_h 177, final level 25, late_unspent 1.51M (0.23 rounds). fps 58 → 50, fps_z1 44 → 35. Slop 30/68/58.
+
 ## Cycle 151 — 2026-12-06 — gold statues for all-rare families; the "late coin pile" was a scale artifact
 - Big item (c149 Advocate #2): every family made all rare unlocks its Gold statue in Shop › Decor (listed first): the animal in gold on a white plinth with a gold band, 1×1, max 1, appeal 0, earns nothing, priced at a quarter of a collect round, refunds what was paid. The bot buys one when the coins are there. 28-day run: 14 statues bought from day 16 to day 27.
 - Finding: priced at a full round the bot bought none (stars take each round first). At a quarter round it buys them, but the peak leftover hardly moves (3.83M → 3.88M). New report-only late_unspent_rounds (the same leftover in collect rounds): 0.23 on day 11, 0.21 on days 21–27. The late game is not piling coins; the absolute 2M limit (set for day 14) reads late income 10× higher as a pile. c148–c151 sink work judged on the absolute number is re-read in rounds from now on.

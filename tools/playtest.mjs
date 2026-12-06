@@ -126,6 +126,12 @@ await page.waitForTimeout(1500); // play zoom after the one-time re-bake for the
 const fpsZ1 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
 await page.evaluate(() => { Z.R.cam.z = 1.5; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(1800); // close zoom (QA c14: live paths at z>=1.2 gave 11-15 fps)
 const fpsZ15 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+// c152 (c149 Art #3): the four late animals a 14-day run never reaches, so the council sees their art (after every metric is taken)
+{ const late = await page.evaluate(() => { const S = Z.S; S.lvl = Math.max(S.lvl, 33); const c0 = S.coins; S.coins += 1e12; const hs = [];
+    for (const sp of ['sealion', 'beluga', 'bison', 'redpanda']) { const p = Z.SP[sp], at = Z.findSpot(p.w, p.h, p.zone); if (at && Z.buyHabitat(sp, at.x, at.y).ok) hs.push(S.habs[S.habs.length - 1]); }
+    hs.forEach((h, i) => { h.n = 4; if (i === 0) h.rare = 4; }); S.coins = c0; Z.closeSheet(); /* the HUD shows the real balance */
+    if (hs.length) { const cx = hs.reduce((a, h) => a + h.x + Z.SP[h.sp].w / 2, 0) / hs.length, cy = hs.reduce((a, h) => a + h.y + Z.SP[h.sp].h / 2, 0) / hs.length; Z.R.cam.z = .55; Z.R.centerOn(cx * 64, cy * 64); } return hs.length; });
+  await page.waitForTimeout(700); await page.screenshot({ path: path.join(shots, '11-late-animals.png') }); if (late < 4) console.log('late animals placed: ' + late); }
 await browser.close();
 
 // ---------- 4. metrics vs targets ----------
@@ -175,12 +181,6 @@ const rows = Object.entries(T).map(([k, t]) => {
   if (v != null) pass = (t.min == null || v >= t.min) && (t.max == null || v <= t.max);
   return { k, v: v == null ? null : +(+v).toFixed(2), t, pass };
 });
-// c152 (c149 Art #3): the four late animals a 14-day run never reaches, so the council sees their art (after every metric is taken)
-{ const late = await page.evaluate(() => { const S = Z.S; S.lvl = Math.max(S.lvl, 33); S.coins += 1e12; const hs = [];
-    for (const sp of ['sealion', 'beluga', 'bison', 'redpanda']) { const p = Z.SP[sp], at = Z.findSpot(p.w, p.h, p.zone); if (at && Z.buyHabitat(sp, at.x, at.y).ok) hs.push(S.habs[S.habs.length - 1]); }
-    hs.forEach((h, i) => { h.n = 4; if (i === 0) h.rare = 4; }); Z.closeSheet();
-    if (hs.length) { const cx = hs.reduce((a, h) => a + h.x + Z.SP[h.sp].w / 2, 0) / hs.length, cy = hs.reduce((a, h) => a + h.y + Z.SP[h.sp].h / 2, 0) / hs.length; Z.R.cam.z = .55; Z.R.centerOn(cx * 64, cy * 64); } return hs.length; });
-  await page.waitForTimeout(700); await page.screenshot({ path: path.join(shots, '11-late-animals.png') }); if (late < 4) console.log('late animals placed: ' + late); }
 const report = { when: new Date().toISOString(), days, simMs: Date.now() - t0, metrics: m, targets: rows, smoke, errors: errors.slice(0, 20), summary: sum };
 fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1));
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
