@@ -48,6 +48,10 @@
     // eye glints: a white dot on every eye part, on the light side
     for (const p of parts) if (p.eye) { const rel = [p.c[0], p.c[1], p.c[2]], sx = rel[0] * R[0] + rel[1] * R[1] + rel[2] * R[2], sy = rel[0] * U[0] + rel[1] * U[1] + rel[2] * U[2], dv = -(rel[0] * v[0] + rel[1] * v[1] + rel[2] * v[2]);
       const x = cx + sx * sc, y = cy - sy * sc, k = Math.round(y) * W + Math.round(x); if (id[k] !== parts.indexOf(p)) continue; g.fillStyle = '#fff'; g.beginPath(); g.arc(x - p.r[0] * sc * .25, y - p.r[2] * sc * .35, Math.max(1, p.r[2] * sc * .38), 0, 7); g.fill(); }
+    for (const d of (rig.decals || [])) { const hi = parts.findIndex(p => p.name === d.host); if (hi < 0) continue; const sx = d.c[0] * R[0] + d.c[1] * R[1] + d.c[2] * R[2], sy = d.c[0] * U[0] + d.c[1] * U[1] + d.c[2] * U[2], x = cx + sx * sc, y = cy - sy * sc, k = Math.round(y) * W + Math.round(x);
+      if (id[k] !== hi) continue; const z = d.s * sc; /* c111: face decals only show on the side facing the camera */
+      if (d.t === 'smile') { g.strokeStyle = 'rgba(38,26,20,.85)'; g.lineWidth = Math.max(1, z * .28); g.lineCap = 'round'; g.beginPath(); g.moveTo(x - z, y - z * .2); g.quadraticCurveTo(x, y + z * .7, x + z, y - z * .2); g.stroke(); }
+      if (d.t === 'blush') { g.fillStyle = 'rgba(255,120,140,.45)'; g.beginPath(); g.ellipse(x, y, z, z * .6, 0, 0, 7); g.fill(); } }
     return cv;
   };
 
@@ -55,22 +59,24 @@
   const pair = (c, r, col, o = {}) => [{ c: [c[0], c[1], c[2]], r, col, ...o }, { c: [c[0], -c[1], c[2]], r, col, ...o }];
   const leg = (x, y, len, rad, col) => [{ c: [x, y, len * .55], r: [rad, rad, len * .55], col }, { c: [x + rad * .25, y, rad * .55], r: [rad * 1.2, rad * 1.1, rad * .6], col }]; // a column plus a rounded foot, no pointed ends
   const legs = (xf, xb, y, len, rad, col) => [...leg(xf, y, len, rad, col), ...leg(xf, -y, len, rad, col), ...leg(xb, y, len, rad, col), ...leg(xb, -y, len, rad, col)];
+  const face = (rig, snout, head, sm, bl) => { rig.decals = [{ t: 'smile', host: snout ? 'snout' : 'head', c: sm, s: .07 }, { t: 'blush', host: 'head', c: [bl[0], bl[1], bl[2]], s: .07 }, { t: 'blush', host: 'head', c: [bl[0], -bl[1], bl[2]], s: .07 }]; return rig; };
   C.RIGS = {
     bunny: [
       { c: [-.05, 0, .62], r: [.62, .46, .5], col: '#cdb592' }, { c: [.12, 0, .45], r: [.42, .36, .34], col: '#efe3cc' },
-      { c: [.55, 0, 1.05], r: [.38, .34, .34], col: '#cdb592' }, { c: [.8, 0, .95], r: [.17, .2, .14], col: '#efe3cc' },
+      { c: [.55, 0, 1.05], r: [.38, .34, .34], col: '#cdb592', name: 'head' }, { c: [.8, 0, .95], r: [.17, .2, .14], col: '#efe3cc', name: 'snout' }, { c: [.55, 0, 1.05], r: [.001, .001, .001], col: '#cdb592', name: 'none' },
       ...pair([.5, .13, 1.55], [.08, .06, .34], '#cdb592'), ...pair([.52, .13, 1.55], [.04, .035, .26], '#f0b2bd', { noInk: true }),
-      ...pair([.82, .17, 1.1], [.06, .05, .07], '#1c1612', { eye: 1, flat: 1 }), { c: [.95, 0, .99], r: [.05, .06, .045], col: '#e98aa0', flat: 1 },
+      ...pair([.84, .16, 1.12], [.085, .07, .1], '#1c1612', { eye: 1, flat: 1 }), { c: [.95, 0, .99], r: [.05, .06, .045], col: '#e98aa0', flat: 1 },
       { c: [-.68, 0, .7], r: [.16, .16, .16], col: '#f4ece0' }, ...legs(.3, -.35, .2, .26, .11, '#bfa684')],
     lion: [
       { c: [-.1, 0, .95], r: [.95, .45, .42], col: '#e2a54e' }, { c: [.05, 0, .78], r: [.6, .38, .28], col: '#f2d29a' },
-      { c: [.8, 0, 1.25], r: [.42, .62, .62], col: '#a8622a' }, { c: [.72, 0, 1.55], r: [.36, .45, .3], col: '#a8622a' }, { c: [.72, 0, .98], r: [.36, .45, .3], col: '#a8622a' }, { c: [1.0, 0, 1.25], r: [.32, .3, .32], col: '#e2a54e' }, { c: [1.25, 0, 1.15], r: [.16, .17, .13], col: '#f2d29a' },
-      ...pair([1.2, .13, 1.36], [.05, .045, .06], '#1c1612', { eye: 1, flat: 1 }), { c: [1.38, 0, 1.2], r: [.05, .07, .045], col: '#4a2c1c', flat: 1 }, ...pair([.98, .26, 1.6], [.09, .06, .09], '#e2a54e'),
+      { c: [.8, 0, 1.25], r: [.42, .62, .62], col: '#a8622a' }, { c: [.72, 0, 1.55], r: [.36, .45, .3], col: '#a8622a' }, { c: [.72, 0, .98], r: [.36, .45, .3], col: '#a8622a' }, { c: [1.08, 0, 1.25], r: [.34, .32, .33], col: '#e2a54e', name: 'head' }, { c: [1.36, 0, 1.15], r: [.17, .18, .14], col: '#f2d29a', name: 'snout' },
+      ...pair([1.33, .14, 1.38], [.075, .065, .09], '#1c1612', { eye: 1, flat: 1 }), { c: [1.5, 0, 1.2], r: [.05, .07, .045], col: '#4a2c1c', flat: 1 }, ...pair([.98, .26, 1.6], [.09, .06, .09], '#e2a54e'),
       ...legs(.6, -.75, .24, .7, .13, '#d89a45'), { c: [-1.2, 0, 1.05], r: [.4, .06, .06], col: '#d89a45' }, { c: [-1.6, 0, 1.0], r: [.1, .1, .12], col: '#9a5524' }],
     elephant: [
-      { c: [-.1, 0, 1.25], r: [1.05, .62, .7], col: '#a3afba' }, { c: [.95, 0, 1.55], r: [.5, .46, .48], col: '#a3afba' },
+      { c: [-.1, 0, 1.25], r: [1.05, .62, .7], col: '#a3afba' }, { c: [.95, 0, 1.55], r: [.5, .46, .48], col: '#a3afba', name: 'head' },
       ...pair([.8, .48, 1.55], [.12, .32, .42], '#b9c4ce'), ...pair([.84, .5, 1.55], [.06, .24, .32], '#e6b8c0', { noInk: true }),
       { c: [1.35, 0, 1.35], r: [.16, .16, .2], col: '#a3afba' }, { c: [1.48, 0, 1.0], r: [.13, .13, .22], col: '#a3afba' }, { c: [1.52, 0, .68], r: [.11, .11, .16], col: '#a3afba' },
-      ...pair([1.3, .2, 1.65], [.05, .045, .065], '#1c1612', { eye: 1, flat: 1 }), ...pair([1.32, .16, 1.22], [.14, .035, .035], '#f6f1e4'),
+      ...pair([1.32, .2, 1.68], [.075, .065, .095], '#1c1612', { eye: 1, flat: 1 }), ...pair([1.32, .16, 1.22], [.14, .035, .035], '#f6f1e4'),
       ...legs(.6, -.75, .32, .85, .2, '#97a3ae'), { c: [-1.2, 0, 1.25], r: [.3, .04, .04], col: '#97a3ae' }] };
+  face(C.RIGS.bunny, true, true, [.94, 0, .88], [.78, .27, .98]); face(C.RIGS.lion, true, true, [1.5, 0, 1.07], [1.28, .27, 1.22]); face(C.RIGS.elephant, false, true, [1.36, 0, 1.4], [1.2, .36, 1.5]);
 })(window.Z || (window.Z = {}));

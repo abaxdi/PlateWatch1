@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 111 — 2026-12-06 — clay prototype faces
+- proto.html / js/clay.js only (game untouched, waiting for the owner's verdict on the direction):
+  - eyes about 1.5× larger with glints;
+  - painted-on face decals (a smile on the snout, blush on both cheeks), drawn only where their host part is the visible surface, so they hide when the animal faces away;
+  - the lion's head moved in front of the mane so its face reads.
+- No playtest change (index.html does not load clay.js).
+
 ## Cycle 110 — 2026-12-06 — "Painted Clay" prototype (proto.html; not in the game yet)
 - The owner asked for the boldest art direction. Prototype: js/clay.js renders animals as rigs of 3D ellipsoids, ray-cast per pixel through a 2:1 isometric camera. One top-left light, cut into three cel tones (warm highlight, base, cool grey-blue shadow), a warm rim on the far edge, and an edge-detected ink outline (thick outside, thin where parts overlap). Eye glints come from the light side.
 - proto.html shows the bunny, lion and elephant: the current sprite next to the clay rig in four iso facings. Legs stand on the iso ground and the animals can face all 4 diagonals, which fixes the long-standing "flat side profile" issue (c45/c85/c94/c109 Style #1).
