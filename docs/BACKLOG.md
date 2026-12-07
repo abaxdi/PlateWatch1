@@ -1,5 +1,7 @@
 # Backlog
 
+PAUSED 2026-12-07 after cycle 214 at the owner's request. Resume with the top items below (next council due at c215).
+
 Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
@@ -9,7 +11,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
-COUNCIL c209 (bugs first; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Econ #1 wait timeline, QA extras pill padding + Expand board; done in c212: Art #1 acacia behind the animal, Style #2 junction props off pen fronts, Style #3 seal whiskers; done in c213: Style #1 sheet ink, Slop #1 rare-try strings):
+COUNCIL c209 (bugs first; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Econ #1 wait timeline, QA extras pill padding + Expand board; done in c212: Art #1 acacia behind the animal, Style #2 junction props off pen fronts, Style #3 seal whiskers; done in c213: Style #1 sheet ink, Slop #1 rare-try strings; done in c214: Art #2 selected-pen ring):
 - [high/S] (c209 Loop #1) From day 14 29% of check-ins pay nothing (two multi-day meters + one job slot held by an unsure family job): from L18, 1 fixed goal while the job slot holds a family job whose rare is not sure; a star/fund job fills the freed slot. Scratch: dry 72/252 → 22/252, day-14 state identical. REVERT if any 14-day target or the day-14 state moves, or Diamond before d28
 - [med/S] (c209 Loop #2) "sure in N" never reaches the phone card: a family job whose pair sits in a ready nest takes the card; its tap opens the ready nest holding that pair
 - [high/S] (c209 Econ #2 = c203 Econ #1/#2) Next point never offers families (~765 coins/point vs stars at .55 round each): U/C.families, "finish 2 ✨ families", go 'families'; ship with the bot openFam tie-break and GRADE_AT Diamond 95 → 97. REVERT if Diamond < d28 on any of 3 seeds or a 14-day target moves
@@ -21,7 +23,6 @@ COUNCIL c209 (bugs first; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Eco
 - [high/S] (c209 Advocate #1 = c197 Advocate #3) Late check-ins start with a 5-nest round trip: Collect all also claims ready nests ("+5 babies"); one "Breed all again · N · coins" button
 - [high/S] (c209 Advocate #2 = c197/c188 Advocate #3) The Menu badge nags non-social players: inbox only answers your own help/gift from yesterday; unclaimed items roll into Collect all as coins; badge = c210's ✨ only, cleared once Neighbours is opened that day
 - [med/S] (c209 Advocate #3 = c191/c197 Advocate #3) Neighbour zoos show impossible rares: all-rare pens ≤ your families + 1, rare pens ≤ your colours + 2, same r() order
-- [med/S] (c209 Art #2) The selected-pen ring cuts across the animal and guests, without ink: back edges as a pen item under the animal, front edges in ovl; 6 px ink + 3 px gold
 - [med/S] (c209 Art #3) Gift in a visit gets no world feedback: a gift-box chip flies to the middle, hearts over 3 nearby guests with a hop
 - [med/S] (c209 Slop #2) Shop cards repeat the price as "Need N": when a wait is known the disabled button reads "In ~5m" / "In 1h+"; keep "Need N more" on Add and plot buttons
 - [med/S] (c209 Slop #3) Late toasts repeat rares already found: toast only a first rare ("✨ Golden Sea Lion"); repeats pop the pen pill and float coins on the coin pill

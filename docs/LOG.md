@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 214 — 2026-12-07 — the selected-pen ring goes behind the animal (last cycle before the owner's pause)
+- Art #2 (c209): the selected-pen ring was drawn on top of everything, so its back edges cut across the animal's chest and through the guests, and it was the only highlight without ink.
+  - The back edges (left → top → right) are now a pen item that sorts over the back rails and under the animal, with the pale fill. The front edges stay on top.
+  - Both are inked like the litter ring (9 px ink, 5 px gold, pulse .8–1).
+  - The corners are copied when the ring is set up and inset 7% from the rails. First tries drew the back edge on the rail base, where it vanished into the brown fence.
+  - Checked with a pixel probe and screenshots: the giraffe now draws over the back edge.
+- Owner's message (2026-12-07): make this the final cycle for now; the loop resumes when the owner says so. The scheduled loop ticks are paused, not deleted.
+- Metrics, 14 days (c213 → c214): 19/19 PASS. No js errors. Smoke 75/75. Economy unchanged. fps 46 → 40, fps_z1 34 → 32. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 213 — 2026-12-07 — sheets join the ink kit; the rare-try strings get short and use the Nursery's words
 - Style #1 (c209): c207 inked only the HUD, so any open sheet still showed the soft, un-inked kit. Sheet buttons (.go, .ghost, .act), the close ×, tabs, cards and the panel's top edge now carry the 2 px ink line (each button keeps its own drop colour). On a 390 px phone the 4 shop tabs and × still sit on one row.
 - Slop #1 (c209): the rare-try strings overflowed or read as symbol soup, and "next is ✨" was a second wording for "next baby".
