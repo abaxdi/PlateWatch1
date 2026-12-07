@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 188 — 2026-12-07 — the late grade wall comes down; dirt mounds with height on a plot being built
+- Econ #1 / Loop #2 / Advocate #3 (c184), the late grade wall: the All-rare families row scored against all 45 species, so it read 3/10 on day 28 and Diamond never came. It now fills at 20 families (×10 points).
+  - 32-day runs on seeds 4242 / 12345 / 777: grade on day 21 is 83 / 83 / 84, on day 28 94 / 93 / 94. Diamond lands on day 29.0 / 29.1 / 29.0 (revert rule: not before day 28). Platinum I/II/III on days ~16.4 / 19.2 / 23.3.
+  - Day 14 is unchanged (68 best before and after; no families yet).
+  - The neighbours' points table follows the new curve (day 21 81 → 83, day 28 89 → 93); pass days stay put (at 1.1× pace the 5th moves 17.6 → 19.6).
+- Style #2 (c184): the plot being built had flat, pancake mounds painted into the ground. Three upright dirt mounds now stand in the plot's corners, clear of the sign, inked with a lit and a shaded side, and a shovel sits in one (06-day1). The pebbles stay in the ground. First try stroked the last shading ellipse instead of the mound (a stray ring); the outline path is rebuilt before inking.
+- Metrics, 14 days (c187 → c188): 19/19 PASS. No js errors. Smoke 41/41. Economy unchanged. fps 52, fps_z1 32 → 40. Slop 32/70/55, toasts/session 0.6.
+
 ## Cycle 187 — 2026-12-07 — guests stay off the baked groves; the sandbank's foam sits at the waterline
 - Style #1 (c184): lawn groves (bushes and trees) are painted into the ground layer, so a guest standing on one was drawn pasted on top of it. Guests now treat a tile with a baked lawn prop (R.lawnProp, the bake's own rule) as not free: they don't spawn or walk there, and one caught there walks off.
 - Style #3 (c184): the expansion sandbank's foam ring was stroked just under the top rim, a white stripe across its extruded side like a layer cake. It now sits at the waterline, around the foot of the wet-sand side (01-start).
