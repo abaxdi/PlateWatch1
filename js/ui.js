@@ -380,6 +380,7 @@
     }
     if (t === 'goal' && (d.g.id === 'g30b' || d.g.id === 'g44')) { celeQ.push(d.g); setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
+    if (t === 'swept') R.float((d.x + .5) * T, (d.y + .5) * T, '+' + fmt(d.coins), '#ffd23f', null, 0, true); /* c156: the cart picked one up */
     if (t === 'grade') { if (Z.gradeTier(d.g) !== Z.gradeTier(d.from)) { celeQ.push({ grade: d.g, gems: d.gems }); setTimeout(flushLevel, 700); } else toast('Zoo grade · ' + Z.GRADES[d.g] + ' · +' + d.gems + ' gems', 'gold'); const ic = $('#appealBtn'); ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop'); } /* c155: a new metal is a moment, a step a toast */
     /* c137 Slop #2: no toast for a common baby sent to a partner zoo (the coin pill rises) */
     if (t === 'released' && d.bred && d.rare) { const pz = Z.S.stats.pz || (Z.S.stats.pz = {}); if (!pz[d.sp]) { pz[d.sp] = 1; toast('✨ ' + Z.RARE[d.sp].name + ' · +' + fmt(d.coins) + ' to a partner zoo', 'gold', 'rare'); Z.sfx.level(); } else { const nb = Z.S.builds.find(b => b.t === 'nursery'), bd = nb && Z.BD[nb.t]; if (nb) R.float((nb.x + (bd.w || 2) / 2) * T, nb.y * T, '+' + fmt(d.coins), '#ffd23f', null, 0, true); } } /* c140 QA #2: a rare one still has its moment; c150 (c149 Slop #1): only the first time per animal (41% of week 3–4 toasts were this line), then a quiet coin float over the Nursery */

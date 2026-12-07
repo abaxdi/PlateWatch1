@@ -151,6 +151,8 @@ window.Z = window.Z || {};
     { id: 'lamp', name: 'Lamp Post', lvl: 3, cost: 90, w: 1, h: 1, xp: 3, appeal: 3 },
     { id: 'bush', name: 'Round Bush', lvl: 4, cost: 140, w: 1, h: 1, xp: 4, appeal: 4, max: 12 }, // c68: no tree/bush carpet either
     { id: 'fountain', name: 'Fountain', lvl: 5, cost: 600, w: 2, h: 2, xp: 15, appeal: 12, max: 3 },
+    { id: 'bin', name: 'Litter Bin', lvl: 4, cost: 150, w: 1, h: 1, xp: 3, appeal: 1, max: 12 }, // c156 (owner): no litter within 2 tiles of a bin
+    { id: 'sweeper', name: 'Sweeper Cart', lvl: 12, cost: 20000, w: 1, h: 1, xp: 60, appeal: 3, max: 3 }, // c156 (owner): picks up litter within 4 tiles every 2 minutes
     { id: 'palm', name: 'Palm Tree', lvl: 7, cost: 400, w: 1, h: 1, xp: 8, appeal: 7 },
     { id: 'statue', name: 'Lion Statue', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25, max: 3 },
     { id: 'arch', name: 'Flower Arch', lvl: 14, cost: 15000, w: 2, h: 2, xp: 120, appeal: 60, max: 3 },

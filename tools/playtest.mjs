@@ -62,8 +62,9 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
     const capAt = L => { const S0 = Z.S; Z.S = { lvl: L }; try { return Z.SPECIES.filter(p => { const hy = p.hybrid && Z.HYBRIDS.find(x => x.r === p.id); return (hy ? Math.max(Z.SP[hy.a].lvl, Z.SP[hy.b].lvl) : p.lvl) <= L; }).reduce((n, p) => n + Z.maxStars({ sp: p.id }), 0); } finally { Z.S = S0; } }, early = Z.GOALS.filter(g => /^g48s\d+$/.test(g.id)).filter(g => capAt(g.lvl || 18) < +g.id.slice(4)) /* an ungated step can open from L18 */.map(g => g.id + '@L' + (g.lvl || '-')); /* c153 QA #1: the cap at the step's own level */
     let dry = null; { const f0 = Z.art.animalCached; Z.art.animalCached = function (...a) { if (a[1] === Z.SP.orca.art) dry = a[8]; return f0.apply(this, a); }; const nb = S.habs[0]; (Z.R.hops || (Z.R.hops = [])).push({ fx: 5 * 64, fy: 5 * 64, tx: 9 * 64, ty: 9 * 64, art: Z.SP.orca.art, hid: nb.id, t0: performance.now() }); await new Promise(r => setTimeout(r, 300)); Z.art.animalCached = f0; } /* c153 QA #2 */
     let trophy = 'no sheet'; { const h = S.habs.find(q => q.sp === 'lion'); h.n = 4; h.rare = 4; Z.emit('baby', { sp: 'lion', rare: 1, placed: true, hab: h }); for (let k = 0; k < 5 && trophy !== 'Lion Trophy!'; k++) { await new Promise(r => setTimeout(r, 1200)); const t = document.querySelector('#sheet:not([hidden]) .levelup h2'); if (t) trophy = t.textContent; if (trophy !== 'Lion Trophy!') { const x = document.querySelector('#sheet [data-close], #sheet .x'); if (x) x.click(); } } } /* c155: other queued moments (a new grade metal) may come first */ /* c153 Loop #1 */
+    S.trash = []; S.lastTrash = Z.now() - 3 * 3600e3; Z.spawnTrash(); const litter = S.trash.length; let swept = -1; if (litter) { const t = S.trash[0]; S.decor.push({ id: S.nextId++, t: 'sweeper', x: t.x + 1, y: t.y, sw: 0 }); const n0 = S.trash.length; Z.sweep(); swept = n0 - S.trash.length; } /* c156 owner: litter all game; the cart picks it up */
     const pill = (document.querySelector('#appeal') || {}).textContent, gradeOk = Z.GRADES.includes(pill) && Number.isInteger(S.grade) && Z.gradePoints() >= 0; /* c155 owner: zoo grade */
-    return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk }; });
+    return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk, litter, swept }; });
   check('star-total goals are reachable (cap ' + q.cap + (q.over.length ? '; over: ' + q.over.join(',') : '') + ')', q.over.length === 0);
   check('Sea Lion / Red Panda goals open their own pen' + (q.wrong.length ? ' (' + q.wrong.join('; ') + ')' : ''), q.placed.length === 4 && q.wrong.length === 0);
   check('album finale button is "See the album" (' + q.album + ')', q.album === 'See the album');
@@ -71,6 +72,7 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   check('a sea baby hopping over land uses the dry sprite (dry=' + q.dry + ')', q.dry === 1);
   check('a family turning all rare shows its trophy (' + q.trophy + ')', q.trophy === 'Lion Trophy!');
   check('the HUD shows the zoo grade (' + q.pill + ')', q.gradeOk);
+  check('guests litter after the tutorial and a Sweeper Cart picks it up (' + q.litter + ' pieces, swept ' + q.swept + ')', q.litter >= 2 && q.swept === 1);
   await qp.close(); }
 await page.waitForTimeout(150);
 

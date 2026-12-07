@@ -564,7 +564,7 @@
   };
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
-  const DGC = new Map(), STATIC_DECOR = new Set(['tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
+  const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
@@ -617,6 +617,8 @@
       const back = [P2(-1, -1), P2(1, -1)]; poly(c, [back[0][0], back[0][1], back[1][0], back[1][1], back[1][0], back[1][1] - bh, back[0][0], back[0][1] - bh], '#b07a45'); c.strokeStyle = 'rgba(80,45,20,.35)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(back[0][0], back[0][1] - bh * .5); c.lineTo(back[1][0], back[1][1] - bh * .5); c.stroke();
       const f0 = P2(-1, 1), f1 = P2(1, 1); poly(c, [f0[0], f0[1], f1[0], f1[1], f1[0], f1[1] + th, f0[0], f0[1] + th], '#9a6a3c');
       const t0 = P2(-1, -1), t1 = P2(1, -1); poly(c, [t0[0], t0[1], t1[0], t1[1], f1[0], f1[1], f0[0], f0[1]], '#d09358'); }
+    if (id === 'bin') { ellNo(c, cx, by, T * .2, T * .07, 'rgba(0,0,0,.18)'); rr(c, cx - T * .15, by - T * .42, T * .3, T * .4, T * .05, '#3f9a5a'); rr(c, cx - T * .17, by - T * .47, T * .34, T * .08, T * .04, '#2f7a46'); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = Math.max(1, T * .02); for (const k of [-1, 0, 1]) { c.beginPath(); c.moveTo(cx + k * T * .07, by - T * .36); c.lineTo(cx + k * T * .07, by - T * .1); c.stroke(); } return; } /* c156: green litter bin */
+    if (id === 'sweeper') { ellNo(c, cx, by, T * .3, T * .09, 'rgba(0,0,0,.18)'); rr(c, cx - T * .24, by - T * .34, T * .4, T * .26, T * .05, '#ffb23f'); rr(c, cx - T * .2, by - T * .42, T * .32, T * .1, T * .04, '#f4f0e6'); for (const k of [-.14, .1]) ell(c, cx + k * T, by - T * .06, T * .07, T * .07, '#3b2a1a'); c.strokeStyle = '#8a5a2a'; c.lineWidth = Math.max(1.5, T * .035); c.lineCap = 'round'; c.beginPath(); c.moveTo(cx + T * .14, by - T * .3); c.lineTo(cx + T * .3, by - T * .68); c.stroke(); poly(c, [cx + T * .1, by - T * .06, cx + T * .22, by - T * .3, cx + T * .3, by - T * .26, cx + T * .26, by - T * .02], '#d9b45a'); return; } /* c156: sweeper cart with a broom */
     if (id === 'lamp') { ellNo(c, cx, by, T * .16, T * .06, 'rgba(0,0,0,.18)'); rr(c, cx - T * .04, by - T * .8, T * .08, T * .8, 2, '#3c4650'); ell(c, cx, by - T * .85, T * .13, T * .13, '#ffe58a'); ellNo(c, cx, by - T * .85, T * .3, T * .3, 'rgba(255,230,120,' + (.12 + .05 * Math.sin(t * 2)) + ')'); }
     if (id === 'bush') { ellNo(c, cx, by, T * .34, T * .09, 'rgba(0,0,0,.18)'); const g = ['#3f8f3a', '#4a9a3e', '#367f3a'][v];
       ell(c, cx - T * .12, by - T * .22, T * .22, T * .2, A.shade(g, -.08)); ell(c, cx + T * .1, by - T * .26, T * .25, T * .23, g); ellNo(c, cx + T * .02, by - T * .38, T * .12, T * .07, A.shade(g, .22));
