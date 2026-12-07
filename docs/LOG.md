@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 204 — 2026-12-07 — Next point plans a point at a time; grade routes never end on a busy Nursery
+- FTUE #1 (c197): when the next grade step needed several points, Next point priced one row for all of them. Its rare-colour estimate was always cheap, so at minute 15 it said "2 rare colours" (hours of breeding), and "1 rare colour" on days 1 and 9.
+  - The plan is now built a point at a time from the cheapest row, and the first two rows are joined (e.g. "3 appeal + 1 new animal"). Rare colours count only when no other row can cover a point.
+  - The bot's zoo, HEAD → new: 15 min "2 rare colours" → "9 more ★" (1,080 coins vs 370 + a 2,417 round); 2 h "1 rare colour" → "9 more ★"; day 1 "1 rare colour" → "7 more ★"; day 3 "3 more ★" unchanged.
+  - With litter, the line still has one join ("clean N litter + first row").
+- Advocate #1 (c197): the rares route, used by the Rare colours and families rows and by Next point, opened the first Nursery even when every nest was busy, leaving "Finish now · gems" as the only working button.
+  - A ready or free nest now opens with the soonest-sure pair already picked.
+  - With every nest busy, the grade sheet stays open and a toast says "Nursery free in 30m · Storm Rhino sure in 3".
+  - Hiding "Finish now" itself is the owner's call, so it stays.
+- 2 new smoke tests (67), on a fresh page.
+- fps_z1 read 28, 29 and 29 on three runs while council c203's agents were driving Playwright on this machine (load average ~3): FAIL. Back to back against HEAD, 3 rounds each: zoom 1 41 → 44 average, overview 49 → 46; not a regression. To re-run once the council finishes.
+- Metrics, 14 days (c203 → c204): 18/19 PASS (fps_z1 29, FAIL, see above). No js errors. Smoke 65 → 67/67. Economy unchanged. fps 48 → 46. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 203 — 2026-12-07 — late on phones the card shows the job you can finish; Another for the appeal tree
 - Loop #1 (c197): from L18 the phone's one goal card sat on multi-day meters ("Reach N habitat stars" for 36 check-ins in a row) and repeated the previous check-in's text 51% of the time, while a job that could finish now hid under "2 more goals". On phones from L18, with no Build/Expand listed, the first job that can finish this check-in now takes the card ahead of a sticky non-job goal:
   - a star job whose star you can pay;
