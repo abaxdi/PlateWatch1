@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 191 — 2026-12-07 — the back coast gets its ink; the grade sheet shows your own counts
+- Style #3 (c188): the island's back (top-left and top-right) coast was flat grass running into the shallows, with no ink, sand or foam, while the front cliff and the sandbank are inked. Back edges (no owned plot to the north or west) now get, in the ground bake, a sand lip and a #3b2a1a ink line. The ink starts 3 px out, so it covers the grass bake's overdraw (a green sliver showed outside it at first). A lapping white band sits just off them; it wobbles like the front's and is kept off any land by c190's sea check.
+- Slop #1 (c188 = c184 Slop #1): the grade sheet's rows showed points ("12/25") that matched no other screen, and the families row read wrong. Each row now shows your own count, the number other screens show: Animals 35/45, Rare colours 8/45, Stars ★108, All-rare families 0/20, Appeal ✓ (or 25/30), Clean ✓ (or 3 litter). Points stay in the header ("45/51 to Gold I"). The label suffixes (" ★108", " · 3 litter") are gone.
+- fps check: fps read 52 → 50 → 47 → 44 over c188–c191, so the c189 commit and this tree were run back to back, 5 rounds each on the 14-day zoo. Overview: 49 vs 47 average. Zoom 1: 40 vs 39. Both inside this host's ±5 run-to-run noise.
+- Metrics, 14 days (c190 → c191): 19/19 PASS. No js errors. Smoke 48/48. Economy unchanged. fps 47 → 44, fps_z1 39 → 40. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 190 — 2026-12-07 — the sea stays off the land; trees go see-through only when they hide an animal
 - Style #1 (c188): wave crests, glints, swells and the foam band were drawn over the land and the brown cliffs (crests are drawn at land height, and the cliff hangs over the first row of sea tiles). Each sea mark now checks whether the land top or a cliff face covers it, using a small land grid (the land top pushed down by the cliff's depth), and skips it if so. The foam band breaks where the diagonal-front plot is owned. The same grid replaced a string lookup per sea tile.
   - Smoke test, exact cliff and plot shapes, 10 cliff views of the 14-day zoo: 0 of 642 crests on land. The same test with the check switched off: 12 / 63 / 75 crests on land at days 0 / 5 / 14.

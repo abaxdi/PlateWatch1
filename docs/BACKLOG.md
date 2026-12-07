@@ -9,11 +9,10 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
-COUNCIL c188 (bugs first; done in c189: QA #1 goal pins, QA #2 guests after Back, QA #3 coin pill, FTUE #1(c); done in c190: Style #1 sea over land, Style #2 + Art #1 ghost trees):
+COUNCIL c188 (bugs first; done in c189: QA #1 goal pins, QA #2 guests after Back, QA #3 coin pill, FTUE #1(c); done in c190: Style #1 sea over land, Style #2 + Art #1 ghost trees; done in c191: Style #3 back coast, Slop #1 grade sheet counts):
 - [high/S] (c188 Loop #1) The race from 2nd to 1st is a 10-day treadmill (the Pass line resets every morning): at rollover the row above moves at most half the points you gained since the last day base. REVERT if two passes on one check-in at 0.6–1.25× pace or 5th pass before day 14
 - [high/S] (c188 Advocate #1) Family goals don't count the families the grade row asks for; an impossible goal holds a slot 9 days: g45f1.after = 'g53a'; add g44a "Find 41 rare colours" (lvl 25); g44 lvl 33. REVERT if final_level ≠ 25, Diamond before day 28 or late_unspent > 2M on 3 seeds
 - [high/S] (c188 Econ #1, smaller c184 Econ #2) A finished 5/5 clean adds +1 pity to the full family with the fewest non-rare animals, 1 per zoo day; chip "+1 rare try · Lion"; bot makes one 5/5 visit a day
-- [high/S] (c188 Slop #1 = c184 Slop #1) Grade sheet rows: show the player's own counts ("Animals 41/45", "Stars ★214", "Clean ✓" or "3 litter"); points only in the header
 - [med/S] (c188 FTUE #1 a/b) Build/Expand beats any sticky "Reach …" card (ui.js:38 /^reach /i); appeal goals route through gradeRoute('appeal')
 - [med/S] (c188 FTUE #2) The second "Plant 2 trees" preview starts on the Duck pen's front corner: findSpot for decor skips pens' front ring
 - [med/S] (c188 FTUE #3) Phones: a visit opens at zoom 1.0 (Coral Cove 0/12 pens in view): cap the visit zoom at .7 when innerWidth < 600
@@ -23,7 +22,6 @@ COUNCIL c188 (bugs first; done in c189: QA #1 goal pins, QA #2 guests after Back
 - [med/S] (c188 Advocate #2) Neighbour zoos show rare collections you can't have: cap all-rare pens by points; a tap on a neighbour pen floats "Okapi · yours at Lv 22"
 - [med/S] (c188 Advocate #3) The red Menu badge counts up for players who never use social: inbox only answers what you did yesterday; claim on opening Neighbours
 - [med/S] (c188 Art #2) The building plot is a still life for 40 min–6 h; the shovel reads as a grey arrowhead: bury the blade, D-grip, rock ±.12 rad, dirt clods every 3 s (on screen only)
-- [med/S] (c188 Style #3) The island's back coast has no ink (green sticker on blue): sand lip + ink line on back edges, lapping band inside the sea mask
 - [med/S] (c188 Slop #2) Menu is the wordiest screen and unmeasured: the "sure in N" hint only on the soonest chip; slop_words_menu/grade/neighbours report-only
 - [med/S] (c188 Slop #3) Litter Bin card says "No litter nearby" (reads as status): tip "Stops litter nearby", shown in the panel too
 - [low/S] (c188 Art #3) Pop-ins fade from opacity 0 (washed-out ghosts in frames): pop keyframes scale only, solid
@@ -34,7 +32,6 @@ COUNCIL c184 (bugs first; done in c185: QA #1 check-in spacing, QA #2 + Art #1 c
 - [med/S] (c184 FTUE #3) The first grade step is not explained (Bronze II came at L2 from flower beds): a one-time grade sheet or chip at the first step
 - [high/S] (c184 Econ #2) A finished 5/5 clean adds +1 pity (capped pityFor − 1) to the owned pen with the fewest non-rare animals, max 2 a zoo day; chip "+1 rare try · Lion"; bot social pass + fam_d21 report-only. REVERT if Diamond before day 27 or rares_d14 > 36
 - [med/S] (c184 Econ #3 + Loop #3) sweep.mjs 'grade' mode (day-by-day grade rows, step days); rebuild reports/d28.md each council; rank/pass metrics
-- [med/S] (c184 Slop #1) Grade sheet right-hand numbers are points that contradict other screens: show the player's own counts
 - [med/S] (c184 Slop #2) "New plot ready" is the most common toast and names a place you can't see; with the rare "· +N" they are 71% of toasts: a sign chip on the plot instead; rare toast without the number
 - [med/S] (c184 Slop #3) The slop meters see only three minute-one screens: add the Menu, grade sheet and Neighbours list
 - [high/S] (c184 Advocate #1/#2/#3) visit pen taps, coins-only social, dead families row (see above)
