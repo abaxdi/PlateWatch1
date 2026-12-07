@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 168 — 2026-12-07 — a first grade goal; the litter lesson is one marked piece
+- FTUE #1 (c165): a new goal after the litter goal, "Reach Bronze II" (11/15, +100 coins, +10 XP; reached by best points). Tapping it opens the grade sheet with Next point pulsing.
+- FTUE #2 (c165): the first litter lesson adds one piece near the middle of the screen only when the island has none, and marks it with the ring and marker (the piece nearest the screen's middle). It used to add a piece every time the camera moved away, up to 3.
+- Seen for the council: on a level-1 zoo Next point says "30 appeal" (appeal comes first even when it is the costly way to a point).
+- 2 new smoke tests (29).
+- Metrics, 14 days (c167 → c168): 19/19 PASS. The first run read fps_z1 29 (host; this cycle has no render change); the second read 38. No js errors. Smoke 27 → 29/29. level10_h 24 → 13 (the goal's 100 coins move level 10 to the day-1 evening check-in), ocean 30 → 27 h, whale_h 177, final level 25, late_unspent 1.78M → 1.83M. fps 51 → 54, fps_z1 31 → 38. Slop 32/70/60, toasts/session 3.1 → 2.9.
+
 ## Cycle 167 — 2026-12-07 — coins and gems fly home instead of toasts; a grade bar on the HUD
 - Slop #1 / Art #1 (c165):
   - The end of a visit is one message: the coins fly from mid-screen to the coin pill and a "+3.3k" chip shows on the pill's edge. The "Cleaned 5 for X · +3.3k" toast after Back is gone, and a "Thanks from X!" toast still waiting is dropped.

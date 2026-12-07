@@ -102,7 +102,14 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
       const [t, n] = await read(), m = room(); if (/rare colour/.test(t) && n > m.rare || /new animal/.test(t) && n > m.buy || /★/.test(t) && n > m.star) bad.push(t); return { t, ok: !bad.length && /^Next point: (Lv \d+ · |\d)/.test(t) }; });
     check('Next point never offers what cannot be done now (' + np.t + ')', np.ok); 
     const gb = await qp.evaluate(async () => { Z.checkGrade(); await new Promise(q => setTimeout(q, 1200)); const s = Z.S, gi = Z.gradeBest(s), A = Z.GRADE_AT, want = gi + 1 < A.length ? Math.round(Math.max(0, Math.min(1, (Math.max(s.gradePts || 0, A[gi]) - A[gi]) / (A[gi + 1] - A[gi]))) * 100) + '%' : '100%', el = document.querySelector('#gbarFill'); return { got: el ? el.style.width : 'none', want }; }); /* c167 (c165 Loop #1) */
-    check('the HUD grade bar shows best points to the next step (' + gb.got + ' / ' + gb.want + ')', gb.got === gb.want); }
+    check('the HUD grade bar shows best points to the next step (' + gb.got + ' / ' + gb.want + ')', gb.got === gb.want); 
+    const ls = await qp.evaluate(async () => { const S0 = Z.S, cam = { ...Z.R.cam }; Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; for (const sp of ['bunny', 'duck']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) { s.coins += Z.habCost(sp) * 2; Z.buyHabitat(sp, at.x, at.y); } } s.goals = ['g1', 'g2', 'g3', 'g4']; s.trash = []; Z.ver++; /* c168 (c165 FTUE #1/#2) */
+      const r = {}; try { await new Promise(q => setTimeout(q, 500)); r.first = s.trash.length; r.hint = !!Z.R.litterHint && s.trash.some(q => q.x === Z.R.litterHint.x && q.y === Z.R.litterHint.y);
+        for (let i = 0; i < 3; i++) { Z.R.cam.x += 500 * (i % 2 ? -1 : 1); Z.R.cam.y += 300; await new Promise(q => setTimeout(q, 400)); } r.panned = s.trash.length;
+        Z.cleanTrash(s.trash[0].id); Z.checkGoals(); await new Promise(q => setTimeout(q, 400)); Z.closeSheet(); await new Promise(q => setTimeout(q, 300)); const el = document.querySelector('#goals [data-goal="g5b"]'); r.card = !!el; if (el) { el.click(); await new Promise(q => setTimeout(q, 200)); const h = document.querySelector('#sheetBody h2'); r.sheet = h ? h.textContent : 'none'; r.pulse = !!document.querySelector('#sheetBody [data-groute].act.pulse'); Z.closeSheet(); }
+      } finally { Z.S = S0; Object.assign(Z.R.cam, cam); Z.ver++; } return r; });
+    check('the first litter lesson is one marked piece that stays one when you pan (' + JSON.stringify(ls) + ')', ls.first === 1 && ls.hint && ls.panned === 1);
+    check('"Reach Bronze II" follows the litter goal and opens the grade sheet with Next point pulsing', ls.card && /^Zoo grade/.test(ls.sheet || '') && ls.pulse); }
   await qp.close(); }
 await page.waitForTimeout(150);
 
