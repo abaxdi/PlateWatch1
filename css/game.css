@@ -156,7 +156,7 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 @keyframes pillbump { 50% { transform: scale(1.15); } }
 
 /* phones: while a sheet or the place bar is open, toasts sit below the goal cards (c26 FTUE) */
-@media (max-width: 600px) { #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } #sheet:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } } /* sheet open: below the goal cards (c58 FTUE #3: they covered the new goal) */
+@media (max-width: 600px) { #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } #sheet:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } .panel { max-height: calc(100vh - 226px); } } /* sheet open: below the goal cards (c58 FTUE #3: they covered the new goal); c198 (c191 Slop #3): a sheet starts below the toast slot, so a toast never covers its title */
 
 .levelup { position: relative; } .confetti { position: absolute; inset: 0; pointer-events: none; overflow: visible; } .confetti i { position: absolute; top: -8px; width: 8px; height: 12px; border-radius: 2px; animation: conf 1.3s ease-out forwards; } @keyframes conf { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(170px) rotate(540deg); opacity: 0; } } /* c59 level-up confetti */
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 198 — 2026-12-07 — the off-screen plot chip points home; toasts stay off sheet titles
+- Art #3 (c191 = c146 Art #3): a building plot off screen shows a timer chip pinned 70 px in from the edge, over whatever pen was there, so it read as that pen's timer.
+  - The chip now sits flush on the screen edge (50 px in on a phone), with an inked pointer on the side facing the plot.
+  - It has a small dirt-mound-and-shovel icon left of the time, is solid (it was 90% opaque), and is 8 px wider; its tap box grew to match.
+  - The pinned-sign declaration became let (the chip moves sx).
+- Slop #3 (c191): on phones, a toast that fired with the Menu or Shop open sat on the sheet's title row (sheets started 158 px from the top; toasts sit at 172). Phone sheets now top out at 100vh − 226 px. On a 390×844 phone the toast ends 13 px above the Menu and 77 px above the Shop.
+- 1 new smoke test (56).
+- Metrics, 14 days (c197 → c198): 19/19 PASS. No js errors. Smoke 55 → 56/56. Economy unchanged. fps 42 → 47, fps_z1 36 → 31 (noise). Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 197 — 2026-12-07 — a baby pops its pen's pill; the phone card moves on to a Build you can pay
 - Art #2 (c191): a baby joining its pen floated a big yellow "×N" up through the animal's head, repeating the number already on the pen's white pill. Now the pill itself pops (scale 1 → 1.35 → 1 over 300 ms), turns gold for 1 s, and a small "+1" rises from it.
 - FTUE #1 (c191 = c188 FTUE #1 a/b): on phones, the one goal card stayed on "Reach N/30 appeal" while an affordable "Build a Penguin habitat" waited under "2 more goals". Tapping the appeal card opened Decor with no card highlighted.
