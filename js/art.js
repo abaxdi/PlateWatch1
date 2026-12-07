@@ -396,16 +396,17 @@
   A.d_shark = (c, a, u, t) => {
     const sw = Math.sin(t * 2.6) * .1;
     /* c87 Style #2: no pale wake ellipse */
-    c.save(); c.translate(0, -u * .3); c.rotate(sw * .3);
+    c.save(); c.translate(0, -u * .3); c.rotate(sw * .3 - .08); /* c200 (c197 Style #2): nose up a touch */
     c.save(); c.translate(-u * .9, 0); c.rotate(sw * 2);
-    poly(c, [0, -u * .02, -u * .32, -u * .6, -u * .2, -u * .02, -u * .26, u * .22, 0, u * .06], a.b); c.restore(); // big top lobe
+    c.beginPath(); c.moveTo(0, -u * .02); c.quadraticCurveTo(-u * .1, -u * .3, -u * .36, -u * .62); c.quadraticCurveTo(-u * .24, -u * .26, -u * .17, -u * .03); c.quadraticCurveTo(-u * .24, u * .1, -u * .29, u * .22); c.quadraticCurveTo(-u * .1, u * .13, 0, u * .06); c.closePath(); c.fillStyle = vol(c, a.b, -u * .2, -u * .5, 0, u * .2); c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke(); c.restore(); // c200: a curved, notched tail (was two straight triangles)
     c.beginPath(); c.moveTo(-u * .95, 0); c.quadraticCurveTo(-u * .2, -u * .4, u * .7, -u * .1);
     c.lineTo(u * 1.05, u * .02); c.quadraticCurveTo(u * .2, u * .32, -u * .95, 0); c.closePath();
     c.fillStyle = vol(c, a.b, -u * .2 * DIR, -u * .45, u * .1 * DIR, u * .4); /* c108: cel bands on sea animals too */ c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke();
     c.save(); c.clip();
     c.beginPath(); c.moveTo(-u, u * .3); for (let i = 0; i <= 10; i++) c.lineTo(-u + i * u * .2, u * (i % 2 ? .02 : .1)); c.lineTo(u * 1.1, u * .3); c.closePath(); c.fillStyle = a.l; c.fill();
     c.restore();
-    poly(c, [-u * .2, -u * .28, -u * .05, -u * .8, u * .25, -u * .22], a.b);                 // tall straight dorsal
+    c.beginPath(); c.moveTo(u * .26, -u * .21); c.quadraticCurveTo(u * .13, -u * .62, -u * .16, -u * .8); c.quadraticCurveTo(-u * .06, -u * .45, -u * .22, -u * .26); c.closePath(); c.fillStyle = vol(c, a.b, 0, -u * .8, u * .1, -u * .2); c.fill(); c.lineWidth = L; c.strokeStyle = OUT; c.stroke(); /* c200 (c197 Style #2): a falcate dorsal, convex front, concave back, hooked tip (was a straight triangle) */
+    c.strokeStyle = A.shade(a.b, .28); c.lineWidth = Math.max(1, u * .03); c.lineCap = 'round'; c.beginPath(); c.moveTo(u * .2, -u * .27); c.quadraticCurveTo(u * .09, -u * .6, -u * .12, -u * .74); c.stroke(); // a lit leading edge
     poly(c, [u * .1, u * .1, -u * .1, u * .42, u * .32, u * .14], a.a);
     c.strokeStyle = a.a; c.lineWidth = Math.max(1, u * .025);
     for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(u * (.38 + i * .05), -u * .1); c.lineTo(u * (.36 + i * .05), u * .04); c.stroke(); }

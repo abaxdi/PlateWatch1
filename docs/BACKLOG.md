@@ -9,7 +9,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
-COUNCIL c197 (bugs first; done in c199: QA #1 tutorial litter, QA #2 pill pop timing, QA #3 true ✓ rows, QA extras visit margin + coast corner stubs):
+COUNCIL c197 (bugs first; done in c199: QA #1 tutorial litter, QA #2 pill pop timing, QA #3 true ✓ rows, QA extras visit margin + coast corner stubs; done in c200: Style #1 neighbour zoo landmark + junction greenery, Style #2 + Art #1 shark):
 - [high/S] (c197 Econ #1 + Loop #3 = c191 Econ #1 / Advocate #1) Social pays 0.8–1% of a day: once per zoo day a full visit clean adds +1 pity (capped pityFor − 1) to today's family Breed pair, else the full family with the fewest commons whose rare is found; chip "+1 try · Lion"; bot makes one full visit a day. REVERT if final_level ≠ 25, grade_d14 > 68 or Diamond before day 28 on 3 seeds
 - [med/S] (c197 Econ #2) Grade steps pay 2+i gems (8% of gems): each step also calls Z.rareTry(s) (+1 rare try) aimed at the Families row. Same REVERT
 - [high/S] (c197 Loop #1) From L18 the phone card sits on multi-day meters (repeats 51% of check-ins) while a job that can finish now hides: put a finishable job first (star job ≤ coins, fund, breed with a free nest)
@@ -20,8 +20,6 @@ COUNCIL c197 (bugs first; done in c199: QA #1 tutorial litter, QA #2 pill pop ti
 - [high/S] (c197 Advocate #1) Next point / families row / Pass line open a busy Nursery whose only working button is "Finish now": route to a free or ready nest with the pair picked, else toast "Nursery free in 22m · … sure in 4"; hide Finish now on panels opened from a route (owner rule: keep Finish now itself)
 - [high/S] (c197 Advocate #2) All-rare families are hidden until ~L33: chainOpen() while the families row < 20 and a full pen has a found rare; panel "✨ 1/4 · sure in 3" with ♥ Breed
 - [med/S] (c197 Advocate #3 = c146 Loop) Late check-ins start by hunting 4–5 ready nests: Collect all welcomes ready babies ("+4 babies"); Nursery "Breed all again"; a "1/4 ›" nest stepper
-- [high/S] (c197 Style #1) Neighbour zoos look like car parks: a level-gated 2×2 landmark near the middle and trees/bushes on walkway junctions in genZoo
-- [med/S] (c197 Style #2 + Art #1) Shark and Lemon Shark read as two flat triangles / fins only: wl .62 → .74; bezier falcate dorsal fin and curved tail lobe, nose up −.08 rad
 - [med/S] (c197 Style #3) Locked shop cards lose their ink (grayscale + opacity .55): grayscale(1) brightness(.92) contrast(1.15), no opacity
 - [med/S] (c197 Art #2) The baby "+1" covers the pill's new ×N then the animal's face: replace it with a 4-star spark burst at the pill (R.pops)
 - [med/S] (c197 Art #3) Guests ignore taps: hit-test R.visitors in tap(); hop, face the camera, ♥, pop sound

@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 200 — 2026-12-07 — neighbour zoos get a heart and green junctions; a shark that looks like a shark
+- Style #1 (c197): neighbour zoos read as pens set down in a car park. genZoo packed every pen onto one grey walkway ring, with trees only in lawn clumps outside it. Each zoo now gets:
+  - a level-gated 2×2 landmark taken first, near the island's middle: fountain from L5, Lion Statue L9, Rainbow Arch L10, Flower Arch L14;
+  - a tree, bush or palm on each walkway junction (a ring tile with 3+ ring neighbours), up to lvl/2, never side by side. These tiles are not paved, so they show as green islands in the paving.
+  - Neither uses a random draw, so the rest of each zoo's sequence is unchanged.
+  - Smoke test: all 5 neighbours have 1 landmark and 3–4 green junctions.
+- Style #2 + Art #1 (c197): the Shark and the Lemon Shark read as two flat triangles (straight dorsal, straight tail) with only fins above the water.
+  - Their waterline is .74 (was .62), so the head, eye and mouth show above the surface like the orca's and dolphin's.
+  - The dorsal is a falcate bezier: convex front, concave back, hooked tip, cel-shaded, with a lit leading edge.
+  - The tail is a curved, notched lobe, and the body tilts nose-up .08 rad.
+- 1 new smoke test (60).
+- Metrics, 14 days (c199 → c200): 19/19 PASS. No js errors. Smoke 59 → 60/60. Economy unchanged. fps: 50 on the first run, 36 on the second with the same code plus the test (host noise). fps_z1 36 → 32. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 199 — 2026-12-07 — council c197 QA fixes (taken from the QA seat while the council runs)
 - QA #1 (c197): tutorial litter still landed on or behind baked lawn bushes in 27–29% of spawns. c195's step-aside rewrote (x0, y0), but the tutorial branch pushed the raw random (x, y). It now places the stepped spot, and a stepped spot must pass the tutorial's own 3×3 test, so it is taken on the same try. On non-tutorial spawns the step cannot fire (walkway tiles have only low bushes in front); QA noted c195's smoke test only exercised that path. New test: fresh zoo, tutorial, 400 rounds, 0 of 383 pieces on or behind a bush. 3 seeds identical to c189.
 - QA #2 (c197): c197's pill pop fired at the claim, ending before the baby landed (its hop takes 900 ms), and a pen off screen got a stale "+1" when panned to later. The pop now starts when the hop lands (next to the pen's own hop). The claim sets it only when no hop flies. "+1" floats only in the first 300 ms, and entries older than 1.2 s are dropped first.
