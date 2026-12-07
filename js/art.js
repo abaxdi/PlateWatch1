@@ -741,10 +741,19 @@
     poly(c, [x - r, y - r * .3, x - r * .5, y - r * .9, x + r * .5, y - r * .9, x + r, y - r * .3, x, y + r], '#3ee0b5');
     poly(c, [x - r * .5, y - r * .3, x, y - r * .9, x + r * .5, y - r * .3, x, y + r * .7], '#8ff5d8', false);
   };
-  A.medal = (c, x, y, r, tier) => { const col = { bronze: ['#e0995a', '#a8642c'], silver: ['#e3e9f0', '#98a5b3'], gold: ['#ffd23f', '#c99512'], platinum: ['#bff3ee', '#5fb3ac'], diamond: ['#9fe2ff', '#3f8fd0'] }[tier] || ['#e0995a', '#a8642c'];
-    c.fillStyle = '#e8545a'; c.beginPath(); c.moveTo(x - r * .55, y - r * 1.05); c.lineTo(x - r * .1, y - r * .2); c.lineTo(x + r * .1, y - r * .2); c.lineTo(x + r * .55, y - r * 1.05); c.lineTo(x + r * .2, y - r * 1.05); c.lineTo(x, y - r * .55); c.lineTo(x - r * .2, y - r * 1.05); c.closePath(); c.fill();
-    c.fillStyle = col[1]; c.beginPath(); c.arc(x, y + r * .15, r * .78, 0, 7); c.fill(); c.fillStyle = col[0]; c.beginPath(); c.arc(x, y + r * .15, r * .6, 0, 7); c.fill();
-    c.fillStyle = col[1]; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .17 : r * .38; c.lineTo(x + Math.cos(a) * rr, y + r * .15 + Math.sin(a) * rr); } c.closePath(); c.fill(); }; /* c155: zoo grade medal (ribbon, rim, star) */
+  A.medal = (c, x, y, r, tier) => { /* c155; c161 (c159 Art #2): inked like every sprite, five tiers that differ in shape, not only colour */
+    const col = { bronze: ['#e39a58', '#a8642c', '#f4c08c'], silver: ['#e6ecf2', '#8f9cab', '#ffffff'], gold: ['#ffd23f', '#c99512', '#fff0a8'], platinum: ['#c9f4ef', '#4fa9a1', '#ffffff'], diamond: ['#a8e6ff', '#3a86c8', '#ffffff'] }[tier] || ['#e39a58', '#a8642c', '#f4c08c'];
+    const ink = '#3b2a1a', lw = Math.max(1.2, r * .12), cy = y + r * .18, R0 = r * .82;
+    c.lineJoin = 'round'; c.lineWidth = lw; c.strokeStyle = ink;
+    const rib = (dx, colr) => { c.fillStyle = colr; c.beginPath(); c.moveTo(x + dx - r * .28, y - r * 1.05); c.lineTo(x + dx + r * .1, y - r * 1.05); c.lineTo(x + dx * .2 + r * .12, cy - R0 * .55); c.lineTo(x + dx * .2 - r * .16, cy - R0 * .55); c.closePath(); c.fill(); c.stroke(); };
+    rib(-r * .3, '#e8545a'); rib(r * .3, '#3f8fd0');
+    if (tier === 'platinum' || tier === 'diamond') { c.fillStyle = col[1]; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; c.beginPath(); c.ellipse(x + Math.cos(a) * R0 * 1.02, cy + Math.sin(a) * R0 * 1.02, R0 * .2, R0 * .11, a, 0, 7); c.fill(); } } /* laurel ring for the top two */
+    c.fillStyle = col[1]; c.beginPath(); c.arc(x, cy, R0, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = col[0]; c.beginPath(); c.arc(x, cy, R0 * .76, 0, 7); c.fill();
+    if (tier === 'diamond') { const g = R0 * .5; c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x - g, cy - g * .3); c.lineTo(x - g * .5, cy - g * .8); c.lineTo(x + g * .5, cy - g * .8); c.lineTo(x + g, cy - g * .3); c.lineTo(x, cy + g); c.closePath(); c.fill(); c.lineWidth = lw * .8; c.stroke(); c.beginPath(); c.moveTo(x - g, cy - g * .3); c.lineTo(x + g, cy - g * .3); c.moveTo(x - g * .25, cy - g * .8); c.lineTo(x, cy + g); c.lineTo(x + g * .25, cy - g * .8); c.stroke(); }
+    else { c.fillStyle = col[1]; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? R0 * .22 : R0 * .5; c.lineTo(x + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+    c.fillStyle = col[2]; c.globalAlpha = .7; c.beginPath(); c.ellipse(x - R0 * .38, cy - R0 * .4, R0 * .16, R0 * .1, -.6, 0, 7); c.fill(); c.globalAlpha = 1;
+    if (tier === 'bronze' || tier === 'silver' || tier === 'gold') { c.strokeStyle = ink; c.lineWidth = lw; c.beginPath(); c.arc(x, cy, R0, 0, 7); c.stroke(); } };
   A.heart = (c, x, y, r) => {
     c.fillStyle = '#ff5c8a'; c.beginPath(); c.moveTo(x, y + r * .8);
     c.bezierCurveTo(x - r * 1.4, y - r * .2, x - r * .6, y - r * 1.2, x, y - r * .4);

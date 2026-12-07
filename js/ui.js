@@ -13,7 +13,7 @@
       const d = window.devicePixelRatio || 1, w = cv.clientWidth || 24, h = cv.clientHeight || 24;
       cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
       const r = Math.min(w, h) * .42, k = cv.dataset.ic;
-      if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9); if (k === 'medal') Z.art.medal(c, w / 2, h / 2, r, cv.dataset.tier);
+      if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9); if (k === 'medal') Z.art.medal(c, w / 2, h / 2 - r * .05, r * 1.12, cv.dataset.tier); /* c161: as big as the coin */
     });
     (root || document).querySelectorAll('canvas[data-pv]').forEach(cv => { const [k, id, v] = cv.dataset.pv.split(':'); Z.art.preview(cv, k, id, +v || 0); });
   }
@@ -29,6 +29,8 @@
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
     { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; const ph = innerWidth < 600, key = sp + (ph ? '|p' : ''); if (sp && b.dataset.sp !== key) { b.dataset.sp = key; b.textContent = ph ? '☀ ' + Z.SP[sp].name /* c127 (c125 FTUE #2): short on phones, off the goal card */ : '☀ Today: ' + Z.SP[sp].name + (Z.spotStar() ? ' · star −20%' : ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp)))); /* c105 Slop #3: a sun for today's bonus animal, not a star */ } } // c72: today's Spotlight
     { const gi = Z.gradeBest(s), nm = Z.GRADES[gi], tier = Z.gradeTier(gi), ic = $('#appealBtn canvas'); if (shown.grade !== nm) { $('#appeal').textContent = nm; shown.grade = nm; } if (ic.dataset.tier !== tier) { ic.dataset.tier = tier; paintIcons($('#appealBtn')); } } /* c155 (owner): the HUD pill is the zoo grade (appeal is one of its parts, in the sheet) */
+    if (Z.social && !Z.visiting && s.lvl >= 4 && !(performance.now() - (hud.inboxAt || -1e9) < 3e5)) { hud.inboxAt = performance.now(); Z.social.inbox().catch(() => {}); } /* c161: the day's gifts arrive without opening the panel (every 5 min) */
+    { const n = (s.social && s.social.inbox || []).length, mb = $('#menuBtn'); if (mb.dataset.n !== String(n)) { mb.dataset.n = n; mb.classList.toggle('has-inbox', n > 0); } } /* c161: gifts waiting */
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
@@ -324,13 +326,14 @@
   function menu() {
     const s = Z.S;
     open(`<h2>Wildtide Zoo</h2>
+      <div class="row"><button class="act" data-social="1">Neighbours${(s.social && s.social.inbox || []).length ? ' · ' + s.social.inbox.length : ''}</button></div>
       <div class="stat"><span>Collected <b>${fmt(s.stats.coinsEarned)}</b> coins</span><span>Babies <b>${s.stats.bred}</b></span><span>Animals <b>${s.habs.reduce((a, h) => a + h.n, 0)}</b></span></div>
       ${(() => { const al = `<div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>`; /* c125 (c122 Advocate #3): a full album folds away instead of disappearing */
         return s.album.length >= Z.SPECIES.length ? `<details><summary>Animal album · ${s.album.length}/${Z.SPECIES.length} ✓</summary>${al}</details>` : `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>${al}`; })()}
       ${(() => { const R0 = s.rares || [], rk = Object.keys(Z.RARE).filter(k => R0.includes(k) || s.habs.some(h => h.sp === k)) /* c81 Slop #1: no rares of species not owned yet */, chip = k => (s.rares || []).includes(k) ? /* c76 Slop #1: late, only the missing rares are listed */ `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} ${Z.count(s, k) >= 2 && rareOdds(k) !== "1 in 12" ? `<small>${rareOdds(k)}</small>` : ""}</button>` /* c62 Advocate #2: missing rares are visible targets */, got = rk.filter(k => R0.includes(k)), fold = got.length >= 12; /* c125 (c122 Advocate #3): found rares stay viewable, folded once there are many */
         return `<h3>Rare colours · ${R0.length}/${Object.keys(Z.RARE).length}</h3><div class="chips album">${rk.filter(k => !fold || !R0.includes(k)).map(chip).join('')}</div>${fold ? `<details><summary>Found · ${got.length}</summary><div class="chips album">${got.map(chip).join('')}</div></details>` : ''}`; })()}
       <p class="hint">✨ Rare colour · +50% coins</p>
-      <h3>Neighbours</h3><div class="row"><button class="ghost" data-social="1">Visit neighbours</button></div>${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
+${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
 

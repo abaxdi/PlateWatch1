@@ -19,7 +19,7 @@
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }
     { const nb = s.decor.filter(d => d.t === 'bin').length, nc = s.decor.filter(d => d.t === 'sweeper').length, hs = s.habs; /* c157: a player buys bins and carts once litter is a chore */
       if (s.lvl >= 4 && nb < 4 && hs.length >= 4 && s.coins >= Z.DC.bin.cost * 4) { const h = hs[(nb * 7) % hs.length], p = Z.SP[h.sp], at = Z.findSpot(1, 1, 'land', { x: h.x + p.w, y: h.y + p.h }); if (at && Z.buyDecor('bin', at.x, at.y).ok) did++; }
-      if (s.lvl >= 12 && nc < 2 && s.coins >= Z.DC.sweeper.cost * 5) { const h = hs[(nc * 11 + 3) % hs.length], p = Z.SP[h.sp], at = Z.findSpot(1, 1, 'land', { x: h.x + p.w, y: h.y + p.h }); if (at && Z.buyDecor('sweeper', at.x, at.y).ok) did++; } }
+      if (s.lvl >= 12 && nc < 2 && s.coins >= Z.decorCost(Z.DC.sweeper) * 3) { const h = hs[(nc * 11 + 3) % hs.length], p = Z.SP[h.sp], at = Z.findSpot(1, 1, 'land', { x: h.x + p.w, y: h.y + p.h }); if (at && Z.buyDecor('sweeper', at.x, at.y).ok) did++; } }
     // nursery
     const nests = s.builds.filter(b => b.t === 'nursery'); /* c42: every nest */
     for (const n of nests) if (n.job && Z.breedLeft(n) === 0) { Z.claimBaby(n.id); did++; }

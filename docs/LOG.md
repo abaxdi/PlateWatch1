@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 161 — 2026-12-07 — an inked medal; carts that clean up after time away; Neighbours at the top of the Menu with a badge
+- Art #2 (c159): the grade medal is inked like every sprite (ribbon, rim, star) and the five tiers differ in shape too: platinum gets a laurel rosette, diamond a cut gem instead of the star; drawn as big as the coin in the HUD.
+- Econ #1 (c159): after time away each Sweeper Cart has fetched one piece from anywhere on the island (then sweeps its 4 tiles as before); bins no longer lower the cap, they only block their area; a cart costs max(20k, a quarter round). Litter at return d10–14 3 → 1 with the bot's 2 carts.
+- Loop #2 / FTUE #2 (c159): Neighbours is the first button in the Menu ("Neighbours · 1" when gifts wait), and the Menu button shows a red count; the inbox fills on its own every 5 minutes. Bug caught in my screenshot: the first badge class collided with the existing .badge (level circle) and shrank the Menu button — renamed.
+- Metrics 14 days (c160 → c161): 19/19 PASS (one run read fps_z1 29, the next 36). No js errors. Smoke 22/22. whale_h 177, final level 25, late_unspent 1.83M → 1.78M. fps 48 → 50, fps_z1 38 → 36. Slop 32/70/60, toasts/session 3.4.
+
 ## Cycle 160 — 2026-12-07 — neighbours you can climb past; visits open on the litter
 - Neighbours (c159 Loop #1 / Econ #2 / Advocate #1) no longer track your level: each grows on its own curve by days since your zoo began (the bot's grade and level by day × pace .7/.85/.95/1.1/1.25, capped at 94, so none reaches Diamond first). At the bot's pace you rank 3rd of 6 on day 14 (was last for the first week); "You passed Coral Cove!" when your best points overtake one.
 - Inbox (c159 Loop #2): a neighbour you helped or gifted yesterday answers today (85%); otherwise a little random help (15%). The line counts "1 gift · 2 help".
