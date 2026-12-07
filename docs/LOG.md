@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 164 — 2026-12-07 — bin, cart and lamp in the iso style; the last clean of a visit is a moment
+- Style #1 (c162): the Litter Bin is an inked isometric cylinder (ellipse foot, cel-banded body, rim with a dark opening, lid tipped open, ribs that follow the body); the Sweeper Cart is an iso hopper with a grey sack, wheels on the slant and a broom; the lamp stands on a small iso foot.
+- Art #2 (c162): cleaning the last piece in a visit plays the win sound, bursts eight sparkles, floats "♥ All clean" and toasts "Thanks from Sunfin Bay!". Per-tap "♥ n/5" floats are gone (quick taps piled them into "♥ 5/51/5"); the bar already counts.
+- Metrics 14 days (c163 → c164): 19/19 PASS. No js errors. Smoke 22/22. whale_h 177, final level 25, late_unspent 1.78M. fps 41 → 47, fps_z1 35 → 38 (cold 24). Slop 32/70/60, toasts/session 3.1.
+
 ## Cycle 163 — 2026-12-07 — council c162 fixes: visits, ranking pace, celebrations; a settled fps_z1
 - Visits (c162 QA #1 / Art #1): a neighbour's litter is 3–5 pieces on open walkway around the pen that has the most room near it, so one screen holds them (390 px phone: 5/5 on screen in all five zoos, was 1–3/5; zoom down to .45 on phones, framed on the box's middle); each piece gets a glowing ground ring and a marker drawn over every pen, ≥18 px on phones; the paper ball is kraft brown. A same-day revisit shows the zoo clean and "✓ Helped".
 - Ranking (c162 Advocate #1 / Econ #1 / Slop #1 / Loop #1): neighbours grow by the days you play and your check-ins (≥2 h apart, 6 = a day), not the calendar — a break costs no place and 2–3 check-ins a day can climb; "You passed X!" once per neighbour (was 23 times in 14 days; toasts/session 3.4 → 3.1).
