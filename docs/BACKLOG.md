@@ -7,6 +7,7 @@ Tested-failed, do not retry: late sinks that add stars (c150: star slots from wi
 OWNER PRIORITY (2026-12-07), in this order, before council items:
 1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
+2b. [owner fix, c156 council — all seats] Grade and litter on return: HUD/sheet/snapshot show the best grade (never drops), sheet shows live points and the next unpaid gem; litter that arrives while away capped at 3 and lowered by bins (−1 per 2) and carts (−2 each); bins block (no random fallback); carts catch up while away; grade rows as points with routes (Clean → nearest litter, Stars → star, Appeal → decor), no Close button, short toasts; litter redrawn (paper ball, striped cup, banana peel, ground smudge, no shirt/flower colours, drawn over guests, not on lawn trees); clean sound + pop, fmt float; Bin/Cart say what they do; bot logs grade at check-in start and buys bins/carts; playtest shot with litter; smoke tests
 3. [owner/L] Social infrastructure: js/social.js with an adapter (offline simulated neighbours + an online backend adapter), schema and API docs; visit a zoo, help clean, gift, ranking; ask the owner before creating a project on any outside service
 
 - [med/S] (c152 Loop #1 rest) "· trophy" on the 3/4 rare card; Menu line "Trophies N/45"

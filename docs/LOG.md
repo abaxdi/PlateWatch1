@@ -6,6 +6,7 @@ Branch: `claude/brave-meitner-3vvsnb`
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
 ## Cycle 156 — 2026-12-07 — litter that matters (owner priority 2)
+- Council c156 (8 seats, prev scores, half points): Econ 6.5, Loop 7, Art 7.5, FTUE 6.5, QA 6.5, Advocate 6.5, Style 6.5, Slop 6. Average 6.63 (c152: 6.63). Every seat: litter refills to its cap while away, so 76 of 78 returns open with the medal 1–2 steps (often a metal) below the best grade, the sheet promises gems already paid, bins move litter to open lawn, carts do nothing while away, and litter reads as guest shirts / lawn flowers. The bot cleans before it logs, so the report never saw it.
 - After the tutorial, guests keep littering all game: a piece every 15 min shrinking to every 4 min as the zoo grows (−20 s per habitat), up to 2 + habitats/3 pieces (max 10), dropped along a pen's front sides where the guests are, only where the tiles in front are open (no fence or coin bubble hides it). Litter is the Clean part of the zoo grade (10 pieces = 0%).
 - Tapping a piece pays 0.15% of a collect round (was 5 + 3×level; 0.3% pushed day 14 to L26) and 1 XP.
 - Litter Bin (L4, 150, max 12): no litter within 2 tiles. Sweeper Cart (L12, 20k, max 3): picks up the nearest piece within 4 tiles every 2 minutes, with a coin float.
