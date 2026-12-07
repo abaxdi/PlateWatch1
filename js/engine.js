@@ -352,7 +352,7 @@
         const x = Math.floor(Z.rand() * C.oceanX), y = Math.floor(Z.rand() * C.mapH);
         let x0 = x, y0 = y; if (!tut && s.habs.length) { const h = s.habs[Math.floor(Z.rand() * s.habs.length)], p = Z.SP[h.sp], side = Z.rand() < .5; x0 = side ? h.x + p.w + Math.floor(Z.rand() * 2) : h.x + Math.floor(Z.rand() * p.w); y0 = side ? h.y + Math.floor(Z.rand() * p.h) : h.y + p.h + Math.floor(Z.rand() * 2); } /* c156: where the guests are, along a pen's front sides (never behind a tank) */
         if (!tut && s.decor.some(d => d.t === 'bin' && Math.abs(d.x - x0) <= 2 && Math.abs(d.y - y0) <= 2)) continue; /* a bin keeps its corner clean (c157: no fallback to open lawn) */
-        if (!tut && Z.R && Z.R.paved && !Z.R.paved(x0, y0)) continue; /* c157 (c156 Art/Style): only on the paths, never on a baked lawn bush or tree */
+        if (!tut && !Z.onPath(x0, y0)) continue; /* c157 (c156 Art/Style): only on the paths (a free tile next to a pen or building), never on a baked lawn bush or tree */
         if (!tut && x0 < C.oceanX && y0 < C.mapH && Z.unlocked(x0, y0) && !s.trash.some(t => t.x === x0 && t.y === y0) && !Z.objectAt(x0, y0) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => Z.unlocked(x0 + a, y0 + b) && !Z.objectAt(x0 + a, y0 + b))) { /* open in front too, so no fence or coin bubble hides it */ s.trash.push({ id: s.nextId++, x: x0, y: y0, k: Math.floor(Z.rand() * 3) }); break; }
         if (!tut) continue;
         if (Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)))) { // open grass: not behind a tank rim or under a coin bubble
@@ -361,6 +361,7 @@
       }
     }
   };
+  Z.onPath = (x, y) => { if (!Z.unlocked(x, y) || Z.isWater(x)) return false; const o = Z.objectAt(x, y); if (o && !(o.k === 'decor' && /^(flowers|bench|lamp)$/.test(o.o.t))) return false; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = (dx || dy) && Z.objectAt(x + dx, y + dy); if (q && (q.k === 'hab' || q.k === 'build')) return true; } return false; }; /* the same rule the renderer paves by (render.js paved), from the state, not the last drawn frame */
   Z.sweep = () => { /* c156 (owner): each Sweeper Cart picks up litter within 4 tiles, one piece per 2 minutes; c157: it catches up on time away (up to 5) */ const s = Z.S, now = Z.now();
     for (const d of s.decor) { if (d.t !== 'sweeper') continue; if (!d.sw) { d.sw = now; continue; } let k = Math.min(5, Math.floor((now - d.sw) / 120000)); if (k <= 0) continue; d.sw = now;
       while (k-- > 0) { const tr = s.trash.filter(t => Math.abs(t.x - d.x) <= 4 && Math.abs(t.y - d.y) <= 4).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; if (!tr) break; const r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, coins: r.coins }); } } };
@@ -375,7 +376,7 @@
   };
   Z.cleanTrash = (id, quiet) => {
     const s = Z.S, i = s.trash.findIndex(t => t.id === id); if (i < 0) return no('Gone');
-    s.trash.splice(i, 1); const c = Math.max(5 + s.lvl * 3, Math.round(zooIncome(s) * .0015)); /* c156: worth a tap late too (0.15% of a collect round; 0.3% pushed day 14 to L26) */
+    s.trash.splice(i, 1); const c = Math.max(5 + s.lvl * 3, Math.round(zooIncome(s) * .001)); /* c156: worth a tap late too (0.1% of a collect round; 0.3% pushed day 14 to L26; c157: .15% put late_unspent at 1.9994M once litter really spawned in bot runs) */
     s.coins += c; s.stats.trash++; Z.addXp(1);
     if (!quiet) Z.emit('trash', { coins: c }); Z.checkGoals(); return ok({ coins: c });
   };
