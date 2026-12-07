@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 199 — 2026-12-07 — council c197 QA fixes (taken from the QA seat while the council runs)
+- QA #1 (c197): tutorial litter still landed on or behind baked lawn bushes in 27–29% of spawns. c195's step-aside rewrote (x0, y0), but the tutorial branch pushed the raw random (x, y). It now places the stepped spot, and a stepped spot must pass the tutorial's own 3×3 test, so it is taken on the same try. On non-tutorial spawns the step cannot fire (walkway tiles have only low bushes in front); QA noted c195's smoke test only exercised that path. New test: fresh zoo, tutorial, 400 rounds, 0 of 383 pieces on or behind a bush. 3 seeds identical to c189.
+- QA #2 (c197): c197's pill pop fired at the claim, ending before the baby landed (its hop takes 900 ms), and a pen off screen got a stale "+1" when panned to later. The pop now starts when the hop lands (next to the pen's own hop). The claim sets it only when no hop flies. "+1" floats only in the first 300 ms, and entries older than 1.2 s are dropped first.
+- QA #3 (c197): grade rows read ✓ from rounded points: Rare colours ✓ at 44/45, All-rare families ✓ at 19/20, Appeal at 90%. ✓ and the bar width now come from the real fraction. Test: 44/45, 19/20, then ✓ at 21.
+- QA extra (a): in visits the camera lean checked margins before centerOn's +40/z shift, which moves everything 30 px right. At Sunfin Bay a piece sat 11 px from the right edge with its ring cut. The check includes the shift now. The phone visit test checks pieces are 30 px from the sides.
+- QA extra (b): the back-coast strips stuck out past the island's side corners as square stubs (only the back apex was mitred). Where a back edge ends at a side corner, the sand, ink and foam taper into the corner.
+- 3 new smoke tests (59); the phone visit test is stricter.
+- Metrics, 14 days (c198 → c199): 19/19 PASS. No js errors. Smoke 56 → 59/59. Economy unchanged (3 seeds identical). fps 47 → 49, fps_z1 31 → 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 198 — 2026-12-07 — the off-screen plot chip points home; toasts stay off sheet titles
 - Art #3 (c191 = c146 Art #3): a building plot off screen shows a timer chip pinned 70 px in from the edge, over whatever pen was there, so it read as that pen's timer.
   - The chip now sits flush on the screen edge (50 px in on a phone), with an inked pointer on the side facing the plot.
