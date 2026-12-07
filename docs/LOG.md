@@ -17,6 +17,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - FTUE #2 (c176): on phones a tapped pen near the side of the screen is brought to the middle when its panel opens (x 30 → 195 in the check), not only lifted above the panel. Closing the panel puts the view back.
 - Art #3 (c176): a baby's "×N" float rises from its own pen's middle and replaces the pen's last one. It was at the pen's top edge, over the next pen, and "×4" stacked on "×3".
 - Metrics, 14 days (c179 → c180): 19/19 PASS. No js errors. Smoke 33/33. Economy unchanged. fps 46 → 41, fps_z1 35 → 36. Slop 32/70/55, toasts/session 0.7.
+- Council c180: Econ 7.5, Loop 8, Art 9.5, FTUE 8.5, QA 6.5, Advocate 7, Style 8.5, Slop 8.5. Average 8.0 (c176: 7.75), the first council at 8. Up: the honest Next point and gap, no see-through guests, the litter art, Collect all and visit-end chips, the phone panel framing. QA's three bugs fixed in c181. Queued: the neighbour base per local zoo day, floats that go olive as they fade, the album card that leads nowhere, the late grade wall, camera easing, the coin pill counting up as coins land.
 
 ## Cycle 179 — 2026-12-07 — no see-through guests; litter that reads; an inked heart
 - Style #1 (c176):
