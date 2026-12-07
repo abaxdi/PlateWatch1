@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 170 — 2026-12-07 — nothing stands on a tank's water; job cards pay with a flight, not a toast
+- Style #1 (c168), bug: glass tanks were baked into the ground layer, so guests, carts, benches and litter on the walkway behind a tank were drawn on its raised water. Tanks are now drawn with the upright things in depth order. Anything on a tank's back ring is drawn before the tank, so it hides under the rim and shows above it. Anything on its front ring is drawn after, and the tank's animal always after its tank. Checked at zoom 1.8: a bench and a guest behind a seal tank sit behind the glass; a guest in front stays in front.
+- Slop #1 (c168): a finished job card ("Breed a Tiger") no longer toasts its own text. Its coins and gems fly from the card to the pills, with one summed chip (two cards at once: "+50k", "+2"). Chips that add up are now formatted ("+50k", not "+50000").
+- 1 smoke test (31).
+- Metrics, 14 days (c169 → c170): 19/19 PASS. No js errors. Smoke 30 → 31/31. Economy unchanged (level10_h 24, whale_h 180, final L25, late_unspent 1.76M). fps 59 → 54, fps_z1 42 → 46. Slop 32/70/60, toasts/session 3.1 → 1.7.
+
 ## Cycle 169 — 2026-12-07 — council c168 fixes: tab sync, Next point by the point, the grade goal later, the lesson piece on a walkway
 - QA #1 (c168), two bugs:
   - An unreadable save written by another tab during a visit fell through to Z.load() and replaced the zoo with an empty one. Now the save is parsed first; if it can't be read, this tab stops saving and says so, and keeps its zoo.
