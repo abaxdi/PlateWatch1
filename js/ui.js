@@ -101,6 +101,7 @@
   let shopTab = 'land', shopOpen = false;
   const seen = new Set();
   function shop(tab) {
+    if (Z.visiting) return; /* c163 */
     if (tab && tab !== shopTab) markSeen();
     shopTab = tab || shopTab; const s = Z.S;
     const zoneEmpty = z => Z.SPECIES.filter(p => p.zone === z).every(p => Z.pensOf(s, p.id) >= Z.MAX_PENS) && !Object.entries(s.inv).some(([id, k]) => k > 0 && Z.SP[id] && Z.SP[id].zone === z); /* c137 Slop #1: a tab with nothing left in it is not shown */
@@ -204,7 +205,7 @@
     if (!r.ok) return toast(r.err, 'bad');
     if (P.kind !== 'move') { const now = performance.now(), cq = R.iso((P.x + P.w / 2) * T, (P.y + P.h / 2) * T); for (let k = 0; k < 3; k++) R.pops.push({ x: cq.x + (k - 1) * T * .6, y: cq.y + (k % 2) * T * .2, t0: now + k * 60 }); if (P.kind === 'hab') { const h = Z.S.habs[Z.S.habs.length - 1]; if (h) R.bump[h.id] = now + 150; } } /* c77 Art #2: a little burst and a hop when something is built */
     R.float((P.x + P.w / 2) * T, P.y * T, P.kind === 'move' ? 'Moved' : 'Built!', '#ffd23f', null, 0, true);
-    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => (P.decor === 'tree' ? /tree/ : P.decor === 'bench' ? /bench/ : /decor|appeal/).test(g.text.toLowerCase()))) /* c142 (c140 FTUE #2): 'Another' only while a goal still wants this piece (an open bench goal kept offering trees) */ && Z.DC[P.decor].cost <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x + P.w / 2, y: P.y + P.h / 2 }); /* c52 QA #3: anchor at the centre */ if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; P.lock = Date.now() + 500; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.DC[P.decor].cost); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
+    if (P.kind === 'decor' && !Z.DC[P.decor].gems && !(P.fromGoal && !Z.activeGoals().some(g => (P.decor === 'tree' ? /tree/ : P.decor === 'bench' ? /bench/ : /decor|appeal/).test(g.text.toLowerCase()))) /* c142 (c140 FTUE #2): 'Another' only while a goal still wants this piece (an open bench goal kept offering trees) */ && Z.decorCost(Z.DC[P.decor]) <= Z.S.coins && !(Z.DC[P.decor].max && Z.S.decor.filter(q => q.t === P.decor).length >= Z.DC[P.decor].max)) { const s = Z.findSpot(P.w, P.h, 'land', { x: P.x + P.w / 2, y: P.y + P.h / 2 }); /* c52 QA #3: anchor at the centre */ if (s) { P.x = s.x; P.y = s.y; P.again = { x: s.x, y: s.y }; P.lock = Date.now() + 500; $('#placeCancel').textContent = 'Done'; $('#placeOk').textContent = 'Another · ' + fmt(Z.decorCost(Z.DC[P.decor])); return; } } // keep placing decor; c45 FTUE #2: say it was placed, and that the next one costs again
     cancelPlace();
   };
   const placeWhy = P => { // why the ghost is red, in plain words
@@ -272,7 +273,7 @@
     }
     open(`<h2>Nursery</h2>${body}<div class="row"><button class="ghost" data-move="build:${n.id}">Move</button></div>`, () => nursery(n));
   }
-  function gradePanel() { /* c155 (owner): what the zoo grade is made of; c157 (c156 council): the best grade, rows as points, each row leads somewhere */
+  function gradePanel() { if (Z.visiting) return; /* c155 (owner): what the zoo grade is made of; c157 (c156 council): the best grade, rows as points, each row leads somewhere */
     const s = Z.S, p = Z.gradePoints(s), gi = Z.gradeBest(s), nx = Z.GRADE_AT[gi + 1], parts = Z.gradePoints && Z.gradeParts(s);
     const go = { 'Animals': 'animals', 'Rare colours': 'rares', 'Stars': 'stars', 'All-rare families': 'rares', 'Appeal': 'appeal', 'Clean': 'clean' };
     open(`<h2>Zoo grade · ${Z.GRADES[gi]}</h2><div class="row" style="justify-content:center"><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(gi)}" style="width:64px;height:64px"></canvas></div>
@@ -302,7 +303,7 @@
   $('#visitBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.back) Z.social.leave();
     if (b.dataset.gift) Z.social.gift(b.dataset.gift).then(() => visitBar(Z.visiting)); });
-  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); Z.sfx.pop(); if (d.tr) R.float((d.tr.x + .5) * T, (d.tr.y + .5) * T, '♥ ' + d.n + '/' + (Z.visiting.n || 5), '#ff7aa8', null, 0, true); } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
+  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); Z.sfx.pop(); if (d.tr) R.float((d.tr.x + .5) * T, (d.tr.y + .5) * T, '♥ ' + d.n + '/' + (Z.visiting.n || 5), '#ff7aa8', null, 0, true); } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); setTimeout(flushLevel, 600); /* c163: the moments that waited */ if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
@@ -342,6 +343,7 @@ ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="a
   let pendingLvl = null; const celeQ = []; /* c155: a queue, so two moments at once (album + new grade metal) both show */ // c134 (c131 Advocate #3): the album and every rare colour get a celebration, not a toast
   const confetti = () => `<div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff6b8b', '#4fb3ff', '#6bd66b', '#b084f5'][i % 5]};animation-delay:${(i % 6) * .05}s"></i>`).join('')}</div>`;
   function flushLevel() {
+    if (Z.visiting || (Z.social && Z.social.loading)) return; /* c163 (c162 QA #3): moments wait until you are home */
     if (!pendingLvl && celeQ.length && !(Z.noSave && window.BOT) && $('#sheet').hidden && !R.placing) { const g = celeQ.shift(); const [c, n] = g.prog ? g.prog(Z.S) : [0, 0];
       if (g.grade != null) { open(`<div class="levelup">${confetti()}<h2>${esc(Z.GRADES[g.grade].split(' ')[0])} zoo!</h2><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(g.grade)}" style="width:96px;height:96px"></canvas><p>${Z.GRADES[g.grade]} · +${gemIc}${g.gems}</p><div class="row" style="justify-content:center"><button class="act" data-grade="1">See grade</button><button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.level && Z.sfx.level(); return; } /* c155: new metal */
       if (g.trophy) { const d = Z.DC['gs_' + g.trophy], c = Z.decorCost(d), have = Z.S.decor.some(q => q.t === d.id); open(`<div class="levelup">${confetti()}<h2>${esc(d.name)}!</h2><canvas data-pv="decor:${d.id}" style="width:120px;height:120px"></canvas><p>Every ${esc(Z.SP[g.trophy].name)} is a rare colour</p><div class="row" style="justify-content:center">${have ? '' : `<button class="act" data-buy-decor="${d.id}" ${c > Z.S.coins ? 'disabled' : ''}>Place it · ${coinIc}${fmt(c)}</button>`}<button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.level && Z.sfx.level(); return; } /* c153: the trophy sheet */
@@ -398,7 +400,7 @@ ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="a
     for (const [w, k0] of [[1, 0], [1.3, 150]]) for (let k = 0; k < 12; k++) R.pops.push({ x: cq.x + Math.cos(k / 12 * Math.PI * 2) * rx * w, y: cq.y + Math.sin(k / 12 * Math.PI * 2) * ry * w, t0: now + k0 + k * 25 });
     R.float((h.x + p.w / 2) * T, (h.y + p.h / 2) * T, '✨', '#ffd23f', null, 0, true); }); /* the toast names it */ /* c106 Art #2 / c116 Art #1: a star, an added animal or a baby joining makes the animal hop */
   Z.on((t, d) => {
-    if (t === 'ui:hab') { habPanel(d); showPen(d); }
+    if (t === 'ui:hab' && !Z.visiting) { habPanel(d); showPen(d); }
     if (t === 'ui:build') { bsel = []; nursery(d); }
     if (t === 'ui:decor') decorPanel(d);
     if (t === 'ui:chunk') { const k = Z.S.land ? Z.S.land.key : Z.nextChunk(); if (k) { const [cx, cy] = k.split(',').map(Number); R.centerOn((cx + .5) * Z.CFG.chunk * T, (cy + .5) * Z.CFG.chunk * T); } chunkPanel(); }
@@ -412,7 +414,7 @@ ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="a
     }
     if (t === 'goal' && (d.g.id === 'g30b' || d.g.id === 'g44')) { celeQ.push(d.g); setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
-    if (t === 'gradepts' && Z.socialRankSync && Z.S.lvl >= 4) { const z = Z.socialRankSync(Z.S).filter(q => q.pts >= d.old && q.pts < d.p).sort((a, b) => b.pts - a.pts)[0]; if (z) toast('You passed ' + z.name + '!', 'gold'); } /* c160 (c159 Advocate #1) */
+    if (t === 'gradepts' && Z.socialRankSync && Z.S.lvl >= 4) { const m = Z.social.me(), ps = m.passed || (m.passed = {}); const z = Z.socialRankSync(Z.S).filter(q => q.pts >= d.old && q.pts < d.p && !ps[q.id]).sort((a, b) => b.pts - a.pts)[0]; if (z) { ps[z.id] = 1; toast('You passed ' + z.name + '!', 'gold'); } } /* c163 (c162 Slop #1 / Loop #1): each neighbour once */ /* c160 (c159 Advocate #1) */
     if (t === 'swept') R.float((d.x + .5) * T, (d.y + .5) * T, '+' + fmt(d.coins), '#ffd23f', null, 0, false); /* c156: the cart picked one up (c157 Art #2: the small float; your own tap gets the pop) */
     if (t === 'trash') Z.sfx.pop(); /* c157 (c156 Art #2): cleaning has a sound */
     if (t === 'grade') { if (Z.gradeTier(d.g) !== Z.gradeTier(d.from)) { celeQ.push({ grade: d.g, gems: d.gems }); setTimeout(flushLevel, 700); } else toast(Z.GRADES[d.g] + ' · +' + d.gems + ' gems', 'gold'); /* c157 Slop #1: short */ const ic = $('#appealBtn'); ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop'); } /* c155: a new metal is a moment, a step a toast */
@@ -477,7 +479,7 @@ ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="a
   paintIcons();
   setInterval(() => { hud(); liveTick(); }, 1000);
   // another tab saved newer progress: adopt it instead of overwriting it
-  addEventListener('storage', e => { if (e.key === Z.SAVE_KEY && e.newValue && !Z.noSave) { if (Z.visiting) Z.social.abort(); /* c159 QA #1: end a visit before taking the other tab's newer save */ Z.load(); R.visitors = []; close(); hud(); } });
+  addEventListener('storage', e => { if (e.key === Z.SAVE_KEY && e.newValue && !Z.noSave) { if (Z.visiting) { let o = null; try { o = JSON.parse(e.newValue); } catch (x) {} const v = Z.visiting.real; if (o && o.coins === v.coins && o.lvl === v.lvl && o.xp === v.xp && (o.habs || []).length === v.habs.length) return; Z.social.abort(); toast('Your zoo changed in another tab', 'good'); } /* c159 QA #1: end a visit before taking the other tab's newer save; c163 (c162 QA #3): only when the other tab really changed the zoo */ Z.load(); R.visitors = []; close(); hud(); } });
   setInterval(hud, 200);
   setInterval(Z.save, 5000);
   document.addEventListener('visibilitychange', Z.save);

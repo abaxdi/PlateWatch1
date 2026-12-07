@@ -9,6 +9,13 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 SOCIAL / GRADE FOLLOW-UPS (council c159), before other council items:
+- [high/S] (c162 FTUE #1) Grade sheet "Next point: <cheapest action>" button; Stars row shows the star count; gradeRoute('stars') pulses Upgrade
+- [high/S] (c162 Econ #2 / Loop #2) Social pays in rare tries (+1 to the Nursery hunt's pity per claimed item / finished help, max 3 a day); help received keeps litter away for n×2 h; answer any help/gift since the last fill + a welcome-back gift after 2+ days away
+- [med/M] (c162 Loop #3) Gift button on each Neighbours row (✓ when sent), ♥ on rows helped today; bot claims, gifts and visits once a day; report-only social metrics
+- [med/S] (c162 Style #1) Litter Bin and Sweeper Cart redrawn isometric (cylinder bin with rim, iso-box cart); lamp gets a foot
+- [med/S] (c162 Slop #2) One name for the zoo everywhere (Menu title = your zoo's name); no name clash with a neighbour
+- [med/S] (c162 FTUE #2) Phone card still spends/hides the build being saved for (c149 FTUE #2 rest)
+- [med/S] (c162 Art #2) A visit's 5th clean is a moment (sparkle burst, sound); leftover pieces after ✓ Helped fade
 - [low/S] (c159 Style #1 rest) playtest shot 12-visit.png
 - [med/S] (c159 Loop #1 rest) "Pass X · N pts" line on the Neighbours list routing to the cheapest grade row; report-only rank_d1/d7/d14
 - [med/M] (c159 Loop #2 rest) Goal at L6 "Help a neighbour clean" (needs the bot to visit, or the goal holds a slot in bot runs); report-only social metrics

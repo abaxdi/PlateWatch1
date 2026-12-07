@@ -340,6 +340,7 @@
   Z.spawnTrash = () => { spawnTrash0(); Z.sweep(); }; /* c157: the carts sweep after new litter lands, so what they catch up on counts */
   const spawnTrash0 = () => {
     const s = Z.S, now = Z.now();
+    { const st = s.stats, d = Math.floor(now / 864e5); if (st.playDays == null) { st.playDays = Math.max(1, Math.ceil((now - (s.created || now)) / 864e5)); st.returns = st.playDays * 6; } if (st.lastPlayDay !== d) { if (st.lastPlayDay != null) st.playDays++; st.lastPlayDay = d; } if (now - (st.seen || 0) > 2 * 3600e3) st.returns = (st.returns || 0) + 1; st.seen = now; } /* c163 (c162 Advocate #1 / Econ #1): days you played and check-ins (≥2 h apart), for the neighbours' pace */
     const tut = !s.goals.includes('g5'), nh = s.habs.length, every = (tut ? C.trashEverySec : Math.max(240, C.trashEveryLate - 20 * nh)) * 1000, max = tut ? C.trashMax : Math.max(1, Math.min(10, C.trashMaxLate + Math.floor(nh / 3)) - 2 * s.decor.filter(d => d.t === 'sweeper').length); /* c161 (c159 Econ #1): bins only block their area */ // c156 (owner): guests litter all game, more as the zoo grows (every 15 min → 4 min, up to 10 pieces); c157 (c156 Econ #2): bins (−1 per 2) and carts (−2 each) lower the cap
     let n = Math.floor((now - s.lastTrash) / every);
     if (n <= 0) return;

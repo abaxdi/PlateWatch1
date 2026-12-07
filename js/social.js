@@ -20,7 +20,7 @@
   const lerp = (tab, d) => { if (d <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (d <= tab[i][0]) { const [d0, v0] = tab[i - 1], [d1, v1] = tab[i]; return v0 + (v1 - v0) * (d - d0) / (d1 - d0); } return tab[tab.length - 1][1]; };
   const PTS = [[0, 8], [1, 23], [3, 34], [7, 45], [14, 65], [21, 81], [28, 89], [60, 94]], LVL = [[0, 1], [1, 10], [3, 16], [7, 21], [14, 25], [21, 31], [28, 38], [60, 50]];
   const nbAt = (k, days) => { const pts = Math.max(5, Math.min(94, Math.round(lerp(PTS, days * k)))), lvl = Math.max(2, Math.min(60, Math.round(lerp(LVL, days * k)))); return { pts, lvl, grade: Z.gradeIdx(pts), animals: Math.min(Z.SPECIES.length, Math.round(lvl * 1.3)) }; };
-  const daysIn = s => Math.max(0, (Z.now() - (s.created || Z.now())) / DAY);
+  const daysIn = s => { const st = s.stats || {}; if (st.playDays == null) return Math.max(0, (Z.now() - (s.created || Z.now())) / DAY); const frac = Math.max(0, Math.min(1, (Z.now() - (st.lastPlayDay || 0) * DAY) / DAY)); return Math.max(0, Math.min(st.playDays - 1 + frac, (st.returns || 0) / 6)); }; /* c163: by the days you play and the check-ins you make, not the calendar */
   Z.socialRankSync = s => NB.map(([id, name, k]) => ({ id, name, ...nbAt(k, daysIn(s)) })); /* for the 'you passed' check */
   const local = {
     async init() { return { me: { id: 'me', name: me().name } }; },
@@ -57,7 +57,11 @@
     for (let c = 0, clumps = Math.min(7, 1 + Math.floor(lvl / 5)); c < clumps && lawn.length && lawnK.length; c++) { const [sx, sy] = lawn[Math.floor(r() * lawn.length)]; for (let k = 0, m = 3 + Math.floor(r() * 3); k < 12 && m > 0; k++) { const x = sx + Math.floor(r() * 3) - 1, y = sy + Math.floor(r() * 3) - 1; if (own(x, y) && !pen.has(K(x, y)) && !ring.has(K(x, y)) && !used.has(K(x, y))) { used.add(K(x, y)); decor.push([lawnK[Math.floor(r() * lawnK.length)], x, y]); m--; } } } /* trees and bushes in clumps on the lawn */
     const trash = [], front = []; for (const [sp, x, y] of habs) { const p = Z.SP[sp]; for (let i = 0; i < p.w; i++) front.push([x + i, y + p.h]); for (let j = 0; j < p.h; j++) front.push([x + p.w, y + j]); } /* c160 (c159 Art #1): on the walkway in front of a pen, like the player's own litter */
     const isFree = (x, y) => own(x, y) && !habs.some(([sp, hx, hy]) => { const p = Z.SP[sp]; return x >= hx && y >= hy && x < hx + p.w && y < hy + p.h; }) && !builds.some(([, bx, by]) => x >= bx && y >= by && x < bx + 2 && y < by + 2) && !decor.some(([, dx, dy]) => dx === x && dy === y);
-    for (let k = 0, want = 5 + Math.floor(r() * 3); k < 60 && trash.length < want && front.length; k++) { const [x, y] = front[Math.floor(r() * front.length)]; if (isFree(x, y) && !trash.some(t => t[0] === x && t[1] === y)) trash.push([x, y, Math.floor(r() * 3)]); }
+    const openFront = (x, y) => isFree(x, y) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => isFree(x + a, y + b)); /* the player's own rule: open in front, so no fence or pen hides it */
+    const ok = front.filter(([x, y]) => openFront(x, y)), win = h => ok.filter(([x, y]) => Math.abs(x - h[1]) <= 3 && Math.abs(y - h[2]) <= 3);
+    const hub = habs.slice().sort((a, b) => win(b).length - win(a).length || Math.hypot(a[1] - mx, a[2] - my) - Math.hypot(b[1] - mx, b[2] - my))[0]; /* c163 (c162 QA #1): the pen with the most open walkway near it, so one screen holds every piece */
+    const pool = hub && win(hub).length >= 3 ? win(hub) : ok.length ? ok : front.filter(([x, y]) => isFree(x, y));
+    for (let k = 0; k < 80 && trash.length < 5 && pool.length; k++) { const [x, y] = pool[Math.floor(r() * pool.length)]; if (!trash.some(t => t[0] === x && t[1] === y)) trash.push([x, y, Math.floor(r() * 3)]); } /* 3–5 pieces, all of them cleanable */
     return { v: 1, name, grade: Z.gradeIdx(pts), pts, lvl, chunks, habs, decor, builds, trash };
   }
 
@@ -92,7 +96,8 @@
     st.builds = sn.builds.filter(([t]) => Z.BD[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.trash = sn.trash.map(([x, y, k]) => ({ id: id++, x, y, k })); st.lastTrash = Infinity;
     Z.visiting = { id: z.id, name: z.name, grade: z.grade, real, cleaned: 0, cam: prev ? prev.cam : { ...Z.R.cam } }; Z.S = st; Z.ver++; Z.R.visitors = [];
-    Z.visiting.n = Math.min(5, st.trash.length); { const tr = st.trash, P = (x, y) => ({ x: (x - y) * 64 * .75, y: (x + y) * 64 * .375 }); if (tr.length) { const ps = tr.map(t => P(t.x + .5, t.y + .5)), x0 = Math.min(...ps.map(p => p.x)), x1 = Math.max(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)), y1 = Math.max(...ps.map(p => p.y)); Z.R.cam.z = Math.max(.6, Math.min(1, (innerWidth - 80) / Math.max(1, x1 - x0 + 160), (innerHeight - 260) / Math.max(1, y1 - y0 + 160))); const cx = tr.reduce((a, t) => a + t.x + .5, 0) / tr.length, cy = tr.reduce((a, t) => a + t.y + .5, 0) / tr.length; Z.R.centerOn(cx * 64, cy * 64); } else { const h = st.habs[0] || { x: 15, y: 10 }; Z.R.centerOn((h.x + 2) * 64, (h.y + 2) * 64); } } /* c160 (c159 FTUE #1 / Art #1): open on the litter, all of it on screen */
+    if (me().helped[z.id] === today()) { st.trash = []; Z.visiting.done = true; } /* c163 (c162 QA #1): helped today — the zoo is still clean */
+    Z.visiting.n = Math.min(5, st.trash.length); { const tr = st.trash, P = (x, y) => ({ x: (x - y) * 64 * .75, y: (x + y) * 64 * .375 }); if (tr.length) { const ps = tr.map(t => P(t.x + .5, t.y + .5)), x0 = Math.min(...ps.map(p => p.x)), x1 = Math.max(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)), y1 = Math.max(...ps.map(p => p.y)); Z.R.cam.z = Math.max(innerWidth < 600 ? .45 : .6, Math.min(1, (innerWidth - 80) / Math.max(1, x1 - x0 + 160), (innerHeight - 260) / Math.max(1, y1 - y0 + 160))); const mxp = (x0 + x1) / 2, myp = (y0 + y1) / 2, wx = (mxp / .75 + myp / .375) / 2, wy = (myp / .375 - mxp / .75) / 2; Z.R.centerOn(wx, wy + 40 / Z.R.cam.z); /* c163: the box's middle, a little low for the bar */ } else { const h = st.habs[0] || { x: 15, y: 10 }; Z.R.centerOn((h.x + 2) * 64, (h.y + 2) * 64); } } /* c160 (c159 FTUE #1 / Art #1): open on the litter, all of it on screen */
     Z.emit('ui:visit', Z.visiting);
   };
   Z.social = {
