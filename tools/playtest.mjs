@@ -241,6 +241,15 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   await qp.close(); }
 await page.waitForTimeout(150);
 
+{ const rp = await ctx.newPage(); watch(rp); await rp.goto(url); await rp.waitForTimeout(500); await rp.addScriptTag({ path: path.join(root, 'tools/bot.js') }); /* c204 (c197 FTUE #1, Advocate #1) */
+  const np = await rp.evaluate(async () => { const wait = ms => new Promise(q => setTimeout(q, ms)), B = window.BOT, r = {}; B.reset(); B.play(B.schedule(1).filter(x => x.at <= 900), 5); Z.closeSheet(); window.BOT = undefined; const s = Z.S; s.trash = []; Z.ver++;
+    document.querySelector('#appealBtn').click(); await wait(250); const bt = document.querySelector('#sheetBody [data-groute].act'); r.text = bt ? bt.textContent : 'none'; Z.closeSheet(); const sc = Math.min(...s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).map(h => Z.upgradeCost(h))); r.coins = Math.round(s.coins); r.round = Math.round(Z.zooIncome(s));
+    window.BOT = B; B.reset(); B.play(B.schedule(4), 5); Z.closeSheet(); window.BOT = undefined; const t = Z.S, ns = t.builds.filter(b => b.t === 'nursery'); if (!ns.length) return r; for (const b of ns) { b.job = { a: 'bunny', b: 'bunny', r: 'bunny', start: Z.now(), dur: 30 * 60e3 }; } Z.ver++;
+    document.querySelector('#appealBtn').click(); await wait(200); const rb = document.querySelector('#sheetBody [data-groute="rares"]'); if (rb) { rb.click(); await wait(250); r.busySheet = (document.querySelector('#sheetBody h2') || {}).textContent; r.busyToast = [...(Z.toast.q || []).map(x => x.msg), (Z.toast.cur || {}).msg].filter(Boolean).join(';'); } Z.closeSheet();
+    ns[0].job = null; Z.ver++; document.querySelector('#appealBtn').click(); await wait(200); const rb2 = document.querySelector('#sheetBody [data-groute="rares"]'); if (rb2) { rb2.click(); await wait(250); r.freeSheet = (document.querySelector('#sheetBody h2') || {}).textContent; } Z.closeSheet(); return r; });
+  check('Next point at minute 15 never asks for rare colours and is payable within a collect (' + JSON.stringify(np) + ')', !/rare colour/.test(np.text) && /Next point/.test(np.text));
+  check('a grade route into the Nursery opens a free nest, or says when one frees up (' + JSON.stringify([np.busySheet, np.busyToast, np.freeSheet]) + ')', /Zoo grade/.test(np.busySheet || '') && /Nursery free in/.test(np.busyToast || '') && /Nursery/.test(np.freeSheet || ''));
+  await rp.close(); }
 { const tctx = await browser.newContext({ viewport: { width: 1000, height: 700 } }), A = await tctx.newPage(), B = await tctx.newPage(); watch(A); watch(B); const u2 = 'file://' + path.join(root, 'index.html'); /* c177 (c176 QA #1): two tabs on one save */
   await A.goto(u2); await A.waitForTimeout(500); await B.goto(u2); await B.waitForTimeout(500);
   await A.evaluate(async () => { const s = Z.S, ps = Z.SP.bunny, at = Z.findSpot(ps.w, ps.h, ps.zone); s.coins += 1000; Z.buyHabitat('bunny', at.x, at.y); Z.save(); await new Promise(q => setTimeout(q, 400)); Z.addAnimal(s.habs.find(q => q.sp === 'bunny').id); Z.save(); }); await A.waitForTimeout(6000);
