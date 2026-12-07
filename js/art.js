@@ -53,10 +53,11 @@
   const INKS = new WeakMap(), lum = h => { if (typeof h !== 'string' || h[0] !== '#' || h.length !== 7) return 1; const n = parseInt(h.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; };
   const lift = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, k = Math.max(0, .26 - (.299 * r + .587 * g + .114 * b) / 255) * 255; return '#' + [r, g, b].map(v => Math.min(255, Math.round(v + k)).toString(16).padStart(2, '0')).join(''); };
   const inkSafe = art => { let o = INKS.get(art); if (o) return o; o = art; const ks = ['b', 'a', 'face'].filter(k => lum(art[k]) < .26); if (ks.length) { o = Object.assign({}, art); for (const k of ks) o[k] = lift(art[k]); } INKS.set(art, o); return o; };
+  let SHR = 0; A.SHEAR = .25;
   A.animal = (c, art, x, y, size, t, dir, moving) => {
     const u = size * art.s; L = Math.max(.9, Math.min(u * .042, 1.9)); /* c108: thinner inner lines, the baked silhouette stays heavy (varied line weight) */ // one ink weight: big single animals no longer get heavy outlines (c29 Art Style)
-    c.save(); c.translate(x, y); c.scale(dir || 1, 1); DIR = dir < 0 ? -1 : 1;
-    const f = A['d_' + art.t]; try { if (f) f(c, inkSafe(art), u, t, moving); } finally { DIR = 1; } c.restore();
+    c.save(); c.translate(x, y); c.scale(dir || 1, 1); DIR = dir < 0 ? -1 : 1; SHR = art.t === 'quad' ? A.SHEAR : 0; if (SHR) c.transform(1, SHR, 0, 1, 0, 0); /* c154 (c152 Style #1): quads stand on the iso diagonal (vertical shear: legs stay upright, the head end comes toward the viewer) */
+    const f = A['d_' + art.t]; try { if (f) f(c, inkSafe(art), u, t, moving); } finally { DIR = 1; SHR = 0; } c.restore();
   };
 
   // live spout over a cached whale sprite (same geometry as the vector draw)
@@ -127,7 +128,7 @@
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
       e = { cv: out, ox: u * 2.3 - x0 / sc, oy: u * 3.5 - y0 / sc, w: cw / sc, h: ch / sc, sh: shB }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
     }
-    if (e.sh) { const k = Math.max(.55, 1 - lift / Math.max(1, size * .9)); c.fillStyle = 'rgba(40,30,20,' + (.28 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y + lift + (e.sh[2] || 0) * k, e.sh[0] * k, e.sh[1] * k, 0, 0, 7); c.fill(); } /* stays on the ground and shrinks while the animal is in the air */
+    if (e.sh) { const k = Math.max(.55, 1 - lift / Math.max(1, size * .9)); c.fillStyle = 'rgba(40,30,20,' + (.28 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y + lift + (e.sh[2] || 0) * k, e.sh[0] * k, e.sh[1] * k, art.t === 'quad' ? Math.atan(A.SHEAR) * (dir < 0 ? -1 : 1) : 0, 0, 7); c.fill(); } /* c154: a quad's shadow follows its sheared body */ /* stays on the ground and shrinks while the animal is in the air */
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 
@@ -203,6 +204,7 @@
       if (a.spots) [[.62, -.55], [.8, -.95], [.72, -1.25]].forEach(([sx, sy]) => ellNo(c, sx * u, by + sy * u, u * .08, u * .07, a.spots));
       if (!cam) { c.strokeStyle = a.a; c.lineWidth = u * .08; c.beginPath(); c.moveTo(hx - u * .2, hy + u * .1); c.lineTo(u * .38, by - u * .3); c.stroke(); }
     }
+    c.save(); if (SHR) c.transform(1, -SHR, 0, 1, 0, SHR * hx); /* c154: the head is drawn unsheared (round face), moved with its neck */
     if (a.mane === 'lion') { const mc = A.shade(a.a, -.1), lob = []; for (let k = 0; k < 11; k++) { const an = k / 11 * Math.PI * 2 + .2; lob.push([hx - u * .05 + Math.cos(an) * u * .42, hy + Math.sin(an) * u * .42, u * (.17 + (k % 3) * .015)]); } /* c83 Style #3: soft scalloped lobes, not a 44-point gear */
       for (const [lx, ly, lr] of lob) ell(c, lx, ly, lr, lr, mc); for (const [lx, ly, lr] of lob) ellNo(c, lx, ly, lr - L * .6, lr - L * .6, mc); ellNo(c, hx - u * .05, hy, u * .44, u * .44, mc); ellNo(c, hx - u * .05, hy, u * .36, u * .36, a.a); }
     if (a.mane === 'small') ell(c, hx - u * .05, hy, u * .44, u * .44, a.a);
@@ -248,6 +250,7 @@
     if (a.rpanda) { ellNo(c, hx + hr * .36, hy - hr * .5, hr * .14, hr * .09, '#fbf4ea'); poly(c, [hx + hr * .3, hy - hr * .02, hx + hr * .44, hy - hr * .02, hx + hr * .32, hy + hr * .55], A.shade(a.b, -.32), false); } /* c147: white brow spot and the red panda's tear mark */
     if (!a.bear) ellNo(c, hx + hr * .25, hy + hr * .35, hr * .14, hr * .08, 'rgba(255,120,140,.35)');
     if (!a.trunk && !a.muzzle) { const nx = hx + hr * (a.snout === 'wedge' ? 1.15 : a.ears === 'donkey' || a.horn === 'nose' ? 1.05 : .9), ny = hy + hr * .32; c.save(); c.strokeStyle = 'rgba(38,26,20,.75)'; c.lineWidth = Math.max(.9, hr * .06); c.lineCap = 'round'; c.beginPath(); c.moveTo(nx - hr * .22, ny - hr * .02); c.quadraticCurveTo(nx - hr * .08, ny + hr * .12, nx + hr * .04, ny + hr * .01); c.stroke(); c.restore(); } /* c109: a small smile (Tap Zoo-like friendly faces) */
+    c.restore(); /* c154: head block */
     c.restore();
   };
 
