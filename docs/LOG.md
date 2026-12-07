@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 169 — 2026-12-07 — council c168 fixes: tab sync, Next point by the point, the grade goal later, the lesson piece on a walkway
+- QA #1 (c168), two bugs:
+  - An unreadable save written by another tab during a visit fell through to Z.load() and replaced the zoo with an empty one. Now the save is parsed first; if it can't be read, this tab stops saving and says so, and keeps its zoo.
+  - stats.seen changed every frame, so two open tabs reloaded each other every ~5 s and closed each other's panels. seen now moves once a minute, and a save that differs only in seen is ignored. Two idle tabs: 0 events in 20 s, the Shop stays open.
+- QA #2 / FTUE #1 / Econ #3 (c168): Next point counts appeal to the next point, not to the full row. Bunny + duck + 1 tree reads "1 appeal" (was "28 appeal"), and 28/30 no longer offers appeal. Options are ranked by coin price: appeal × cheapest decor per appeal, the cheapest new pens, stars × the cheapest star. The Appeal route pulses the cheapest decor card. The "wait" line names the next level with a new animal (an Animals point), not any unlock.
+- FTUE #2 / Econ #1 (c168): "Reach Bronze II" comes after the Sheep (level 3), when 5 animals make it 0–1 points away, and pays coins only. On phones it never holds the card while its next point can't be paid. Seeds 12345/777/4242: final L25/L25/L25 (seed 4242 was L26 with the +10 XP).
+- QA #3 / Art #1 (c168): the litter lesson piece goes on a walkway near the view, never on a baked lawn bush (R.lawnProp, the bake rule) or under a guest. It is the red-striped cup, not the paper ball that read as a pebble. A piece out of view moves into view (at most every 10 s); there is still only one piece.
+- 3 smoke tests updated/added (30).
+- Metrics, 14 days (c168 → c169): 19/19 PASS. No js errors. Smoke 29 → 30/30. level10_h 13 → 24, ocean 27 → 30 h, whale_h 177 → 180, final level 25, late_unspent 1.83M → 1.76M. fps 54 → 59, fps_z1 38 → 42. Slop 32/70/60, toasts/session 2.9 → 3.1.
+
 ## Cycle 168 — 2026-12-07 — a first grade goal; the litter lesson is one marked piece
 - FTUE #1 (c165): a new goal after the litter goal, "Reach Bronze II" (11/15, +100 coins, +10 XP; reached by best points). Tapping it opens the grade sheet with Next point pulsing.
 - FTUE #2 (c165): the first litter lesson adds one piece near the middle of the screen only when the island has none, and marks it with the ring and marker (the piece nearest the screen's middle). It used to add a piece every time the camera moved away, up to 3.

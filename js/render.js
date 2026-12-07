@@ -362,6 +362,7 @@
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
     R.paved = paved; // c78: guests walk the paths
     paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
+    R.lawnProp = (x, y) => Z.unlocked(x, y) && paved.wild(x, y) && hash(x * 7 + 3, y * 5 + 1) < (cellK(x, y) < .25 ? .8 : cellK(x, y) < .45 ? .5 : .05); /* c169 (c168 Art #1): the same rule that bakes a lawn bush or tree on a tile */
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
     { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs, pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; if (Z.SP[pk.o.sp].zone !== 'ocean') R.flip[pk.o.id] = n2 + 2000; /* c112 Art #2: sea animals get idle beats too (no turn) */ const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */

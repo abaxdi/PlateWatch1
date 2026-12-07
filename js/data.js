@@ -218,7 +218,6 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Duck habitat', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g5b', text: 'Reach Bronze II', chk: s => Z.gradeBest(s) >= 1, prog: s => [Math.min(Z.GRADE_AT[1], Math.max(s.gradePts || 0, Z.gradePoints(s))), Z.GRADE_AT[1]], r: { coins: 100, xp: 10 } }, /* c168 (c165 FTUE #1): the grade gets a first goal */
     { id: 'g6', text: 'Add a star to your Bunny habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), r: { coins: 120, xp: 10 } }, /* c113 tried 'Add a 2nd Bunny': whale_h 147 (fail), reverted */
     { id: 'g37', text: 'Build a Donkey habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
@@ -230,6 +229,7 @@ window.Z = window.Z || {};
     { id: 'g11', lvl: 4, text: 'Breed a baby animal', chk: s => s.stats.bred >= 1, r: { coins: 400, gems: 2 } },
     { id: 'g12a', lvl: 2, text: 'Build a Goat habitat', chk: s => Z.count(s, 'goat') >= 1, r: { coins: 150, xp: 20 } },
     { id: 'g12b', lvl: 3, text: 'Build a Sheep habitat', chk: s => Z.count(s, 'sheep') >= 1, r: { coins: 250, xp: 25 } },
+    { id: 'g5b', text: 'Reach Bronze II', chk: s => Z.gradeBest(s) >= 1, prog: s => [Math.min(Z.GRADE_AT[1], Math.max(s.gradePts || 0, Z.gradePoints(s))), Z.GRADE_AT[1]], lvl: 3, r: { coins: 100 } }, /* c168 (c165 FTUE #1): the grade gets a first goal; c169 (c168 FTUE #2 / Econ #1): after the Sheep, when 5 animals make it 0–1 points away; coins only (the +10 XP put seed 4242 at L26) */
     { id: 'g12', lvl: 5, text: 'Build a Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
     { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },

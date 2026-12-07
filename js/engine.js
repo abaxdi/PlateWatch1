@@ -340,7 +340,7 @@
   Z.spawnTrash = () => { spawnTrash0(); Z.sweep(); }; /* c157: the carts sweep after new litter lands, so what they catch up on counts */
   const spawnTrash0 = () => {
     const s = Z.S, now = Z.now();
-    { const st = s.stats, d = Math.floor(now / 864e5); if (st.playDays == null) { const old = (st.spent || 0) > 0 && now - (s.created || now) > 864e5; st.playDays = old ? Math.max(1, Math.ceil((now - (s.created || now)) / 864e5)) : 1; st.returns = old ? st.playDays * 6 : 0; st.today = 0; st.seen = now; st.lastPlayDay = d; } if (st.lastPlayDay !== d) { if (st.lastPlayDay != null) st.playDays++; st.lastPlayDay = d; st.today = 0; } if (now - (st.seen || 0) > 2 * 3600e3) { st.returns = (st.returns || 0) + 1; st.today = (st.today || 0) + 1; } st.seen = now; } /* c166 (c165 QA #2 / Econ #2): a new zoo starts at 0 check-ins */ /* c163 (c162 Advocate #1 / Econ #1): days you played and check-ins (≥2 h apart), for the neighbours' pace */
+    { const st = s.stats, d = Math.floor(now / 864e5); if (st.playDays == null) { const old = (st.spent || 0) > 0 && now - (s.created || now) > 864e5; st.playDays = old ? Math.max(1, Math.ceil((now - (s.created || now)) / 864e5)) : 1; st.returns = old ? st.playDays * 6 : 0; st.today = 0; st.seen = now; st.lastPlayDay = d; } if (st.lastPlayDay !== d) { if (st.lastPlayDay != null) st.playDays++; st.lastPlayDay = d; st.today = 0; } if (now - (st.seen || 0) > 2 * 3600e3) { st.returns = (st.returns || 0) + 1; st.today = (st.today || 0) + 1; } if (!(Math.abs(now - (st.seen || 0)) < 60e3)) st.seen = now; } /* c169 (c168 QA #1): seen moves once a minute, so an idle tab's saves stay the same and don't wake the other tab */ /* c166 (c165 QA #2 / Econ #2): a new zoo starts at 0 check-ins */ /* c163 (c162 Advocate #1 / Econ #1): days you played and check-ins (≥2 h apart), for the neighbours' pace */
     const tut = !s.goals.includes('g5'), nh = s.habs.length, every = (tut ? C.trashEverySec : Math.max(240, C.trashEveryLate - 20 * nh)) * 1000, max = tut ? C.trashMax : Math.max(1, Math.min(10, C.trashMaxLate + Math.floor(nh / 3)) - 2 * s.decor.filter(d => d.t === 'sweeper').length); /* c161 (c159 Econ #1): bins only block their area */ // c156 (owner): guests litter all game, more as the zoo grows (every 15 min → 4 min, up to 10 pieces); c157 (c156 Econ #2): bins (−1 per 2) and carts (−2 each) lower the cap
     let n = Math.floor((now - s.lastTrash) / every);
     if (n <= 0) return;
@@ -368,11 +368,13 @@
       if (away && s.trash.length) { const tr = s.trash.slice().sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0], r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, coins: r.coins }); k--; } /* c161 (c159 Econ #1): after time away each cart has fetched one piece from anywhere on the island */
       while (k-- > 0) { const tr = s.trash.filter(t => Math.abs(t.x - d.x) <= 4 && Math.abs(t.y - d.y) <= 4).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; if (!tr) break; const r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, coins: r.coins }); } } };
   // drop one piece of litter on a free tile near (cx, cy) — used when the litter goal appears, so it can be done right away
-  Z.spawnTrashNear = (cx, cy) => {
-    const s = Z.S;
-    for (const strict of [1, 0]) for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { // strict: 1 tile clear of everything; else any free tile
+  Z.spawnTrashNear = (cx, cy) => { /* c169 (c168 Art #1 / QA #3): the lesson piece goes on a walkway near the view, never on a baked bush or under a guest, and is the red-striped cup */
+    const s = Z.S, RR = Z.R || {}, free = (x, y) => !Z.objectAt(x, y) && Z.unlocked(x, y), ok = (x, y) => x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && !Z.objectAt(x, y);
+    const guest = (x, y) => (RR.visitors || []).some(v => Math.abs(v.x / 64 - (x + .5)) < .6 && Math.abs(v.y / 64 - (y + .5)) < .6), clear = (x, y) => [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)));
+    const tests = [(x, y) => Z.onPath(x, y) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => free(x + a, y + b)) && !guest(x, y), (x, y) => clear(x, y) && !(RR.lawnProp && RR.lawnProp(x, y)) && !guest(x, y), clear, () => true];
+    for (const t of tests) for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const x = Math.round(cx) + dx, y = Math.round(cy) + 2 + dy; // a bit in front of the screen centre
-      if (x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && (strict ? [-1, 0, 1] : [0]).every(a => (strict ? [-1, 0, 1] : [0]).every(b => !Z.objectAt(x + a, y + b)))) /* on open grass, never under a pen coin bubble */ { s.trash.push({ id: s.nextId++, x, y, k: 0 }); Z.emit('trash'); return true; }
+      if (ok(x, y) && t(x, y)) { s.trash.push({ id: s.nextId++, x, y, k: 1 }); Z.emit('trash'); return true; }
     }
     return false;
   };
