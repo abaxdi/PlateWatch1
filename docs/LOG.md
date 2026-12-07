@@ -21,6 +21,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Seen for the council: on a level-1 zoo Next point says "30 appeal" (appeal comes first even when it is the costly way to a point).
 - 2 new smoke tests (29).
 - Metrics, 14 days (c167 → c168): 19/19 PASS. The first run read fps_z1 29 (host; this cycle has no render change); the second read 38. No js errors. Smoke 27 → 29/29. level10_h 24 → 13 (the goal's 100 coins move level 10 to the day-1 evening check-in), ocean 30 → 27 h, whale_h 177, final level 25, late_unspent 1.78M → 1.83M. fps 51 → 54, fps_z1 31 → 38. Slop 32/70/60, toasts/session 3.1 → 2.9.
+- Council c168: Econ 7, Loop 8, Art 9, FTUE 7, QA 6, Advocate 7, Style 7, Slop 7. Average 7.25 (c165: 7.19). Up: coins and gems fly home with one chip (Art 9, Slop 7), the HUD grade bar. Fixed in c169: a bad save from another tab wiped the zoo and two tabs reloaded each other; Next point asked for the whole appeal row; Bronze II held the phone card and its +10 XP put seed 4242 at L26; the lesson piece was off-screen or on a bush. Queued: items behind a glass tank drawn on its water; the neighbour ranking runs backwards then freezes; job cards are 43% of toasts; social has no goal, bot pass or collection reward; flights and litter off-style.
 
 ## Cycle 167 — 2026-12-07 — coins and gems fly home instead of toasts; a grade bar on the HUD
 - Slop #1 / Art #1 (c165):
