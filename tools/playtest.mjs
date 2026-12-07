@@ -187,6 +187,15 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
       } finally { Z.S = S0; Z.ver++; window.BOT = B0; document.body.classList.remove('placing'); Z.R.placing = null; }
       return r; });
     check('the tree goal\'s first and "Another" previews start outside the pens\' front rings (' + JSON.stringify(c192) + ')', c192.first && !c192.first[2] && c192.second && !c192.second[2]);
+    const c194 = await qp.evaluate(async () => { const S0 = Z.S, B0 = window.BOT, fr = k => new Promise(q => { let i = 0; const f = () => ++i >= k ? q() : requestAnimationFrame(f); requestAnimationFrame(f); }), r = { depth: [] }; /* c194 (c191 QA #2, #3 / Slop #1) */
+      try { window.BOT = undefined; Z.closeSheet(); const key = () => Z.S.chunks.join(';'); const nb = await Z.social.neighbours();
+        for (const n of nb.filter(z => !z.me).slice(0, 3)) { await Z.social.visit(n.id); await fr(2); r.depth.push(String(Z.R.depthKey).split('|')[0] === key() ? 1 : 0); await Z.social.leave(); await fr(2); r.depth.push(String(Z.R.depthKey).split('|')[0] === key() ? 1 : 0); }
+        Z.S = Z.newState(); const s = Z.S; s.lvl = 30; Z.ver++; for (let i = 0; i < 21; i++) s.habs.push({ id: 9000 + i, sp: Z.SPECIES[i].id, x: 0, y: 0, n: 4, rare: 4, stars: 0, last: Z.now() }); s.trash = [];
+        document.querySelector('#appealBtn').click(); await new Promise(q => setTimeout(q, 250)); const row = [...document.querySelectorAll('#sheetBody .gpart')].find(e => /families/.test(e.textContent)); r.fam = row ? row.querySelector('b').textContent : 'none'; Z.closeSheet();
+      } finally { Z.S = S0; Z.ver++; window.BOT = B0; }
+      return r; });
+    check('the shallows follow the zoo on screen across 3 visits and Backs (' + c194.depth.join('') + ')', c194.depth.length === 6 && c194.depth.every(x => x === 1));
+    check('a full grade row reads ✓, not 21/20 (' + c194.fam + ')', c194.fam === '✓');
     const alb = await qp.evaluate(async () => { const S0 = Z.S, ag = Z.activeGoals; let r = 'none'; /* c182 (c180 FTUE #1) */
       try { Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; s.lvl = 4; s.coins = 1e5; for (const sp of ['bunny', 'duck', 'goat', 'donkey', 'sheep', 'penguin']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) Z.buyHabitat(sp, at.x, at.y); } s.coins = 5000; Z.ver++;
         Z.activeGoals = () => [Z.GOALS.find(g => g.id === 'g25')]; await new Promise(q => setTimeout(q, 400)); const el = document.querySelector('#goals [data-goal="g25"]'); if (el) { el.click(); await new Promise(q => setTimeout(q, 250)); const c = document.querySelector('#sheetBody .card.pulse [data-buy-sp]'); r = c ? c.dataset.buySp : 'no pulse: ' + ((document.querySelector('#sheetBody h2') || {}).textContent || 'no sheet'); } Z.closeSheet();

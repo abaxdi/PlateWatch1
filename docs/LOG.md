@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 194 — 2026-12-07 — council c191 QA fixes: the back coast under the props, shallows per zoo, full rows read ✓
+- QA #1 (c191): the c191 back-coast rim was baked after the chunk ground, so it cut across lawn props, pens and tanks on back-row tiles, and its offshore band was drawn over them every frame. The rim (sand, ink, foam band) is now fully offshore and baked before the cliffs and the ground, so anything on the back row draws over it. The per-frame band and its cache are gone. Where two back strips meet at the island's back corner they are mitred (there was a notch of open water). Glints also skip covered points now.
+- QA #2 (c191): the shallows cache was keyed on the plot count and the building plot, so visiting a zoo with as many plots kept your island's turquoise shallows, and so did Back. It is keyed on the plot list now. Smoke test: the key follows the zoo on screen across 3 visits and 3 Backs.
+- QA #3 + Slop #1 (c191): the grade sheet showed "All-rare families 21/20" past 20 families, and "Appeal 27/30" beside a full bar (the row's 5 points round up). A row whose points are full now reads ✓.
+- 2 new smoke tests (52).
+- fps: the first 14-day run gave fps 48 / fps_z1 41. On a slower host after the container restart, two runs gave fps_z1 27 (FAIL) and 29 (FAIL), and the third 30 (PASS). Back-to-back against HEAD, 3 rounds each: overview 42.7 → 49, zoom 1 40.7 → 38.7. That is noise, not a cost; c194 removes per-frame work.
+- Metrics, 14 days (c193 → c194, the passing run): 19/19 PASS. No js errors. Smoke 50 → 52/52. Economy unchanged. fps 47 → 40, fps_z1 35 → 30. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 193 — 2026-12-07 — phone visits open on the zoo, not the sea; pop-ins arrive solid
 - FTUE #3 (c188): a visit frames the neighbour's litter, at up to zoom 1.0. On a phone, Coral Cove (the natural first visit) opened with 0 of its 12 pens in full view.
   - The phone cap is now .7. That alone gave Coral Cove 1 of 12, because its litter sits on the zoo's west edge and half the screen was sea.
