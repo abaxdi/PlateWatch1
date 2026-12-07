@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 171 — 2026-12-07 — a neighbour ranking you climb and never fall back in; litter that reads as litter
+- Loop #1 / FTUE #3 (c168), the neighbour ranking: each neighbour starts a little ahead (+14 to +18 points), and the lead closes by a set day (1, 4, 8, 14 and 24). After that it grows a bit slower than the usual player (.8–.97). Its points never go backwards. A neighbour you pass (a tie counts, since you are listed first) stays below your best. The toast says your place ("You passed Lantern Isle! · 1st of 6"). Levels follow points. Default zoo names no longer use neighbour words (Coral, Maple, Pebble, Bay, Hollow, Isle).
+  - Replayed on the bot's 28 days: 6th at the start, 5th by h10, 4th d3, 3rd d7, 2nd d11, 1st d21. The place never got worse (it went 1st → 2nd once on a tie before ties counted as passing).
+- Style #3 (c168), litter:
+  - The paper is a crumpled sheet with a jagged inked outline, a shaded facet, fold lines and a blue print stripe; the c163 kraft ball read as a pebble.
+  - The banana is a banana on its side with three flaps peeled back; it read as a yellow flower.
+  - Two inked flies circle each piece instead of faint grey curls, so it reads at zoom .55.
+- Metrics, 14 days (c170 → c171): 19/19 PASS. No js errors. Smoke 31/31. Economy unchanged (level10_h 24, whale_h 180, final L25, late_unspent 1.76M). fps 54 → 57, fps_z1 46 → 40. Slop 32/70/60, toasts/session 1.7.
+
 ## Cycle 170 — 2026-12-07 — nothing stands on a tank's water; job cards pay with a flight, not a toast
 - Style #1 (c168), bug: glass tanks were baked into the ground layer, so guests, carts, benches and litter on the walkway behind a tank were drawn on its raised water. Tanks are now drawn with the upright things in depth order. Anything on a tank's back ring is drawn before the tank, so it hides under the rim and shows above it. Anything on its front ring is drawn after, and the tank's animal always after its tank. Checked at zoom 1.8: a bench and a guest behind a seal tank sit behind the glass; a guest in front stays in front.
 - Slop #1 (c168): a finished job card ("Breed a Tiger") no longer toasts its own text. Its coins and gems fly from the card to the pills, with one summed chip (two cards at once: "+50k", "+2"). Chips that add up are now formatted ("+50k", not "+50000").
