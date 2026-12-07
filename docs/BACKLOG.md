@@ -9,8 +9,6 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 COUNCIL c165 (bugs first):
-- [high/S] (c165 Slop #1 / Art #1) End of a visit: one message — drop the after-Back toast, fly the coins to the coin pill instead; coin/gem flights for claim and grade gems; Gift gets a pop
-- [high/S] (c165 Loop #1) A thin progress bar under the HUD grade name (best points to the next step), pop + "+N" on gradepts
 - [high/S] (c165 FTUE #1) Goal after g5: "Reach Bronze II" routing to the grade sheet with Next point pulsing
 - [med/S] (c165 Advocate #1) While offline, neighbours are presented as island keepers ("Pebble Point · Keeper Juno", "Island keepers' zoos"); their all-rare families capped near yours
 - [med/S] (c165 Loop #2) Toast only a new best place ("You're 2nd of 6!"); the two fast neighbours slow over time so 1st is reachable

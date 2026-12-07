@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 167 — 2026-12-07 — coins and gems fly home instead of toasts; a grade bar on the HUD
+- Slop #1 / Art #1 (c165):
+  - The end of a visit is one message: the coins fly from mid-screen to the coin pill and a "+3.3k" chip shows on the pill's edge. The "Cleaned 5 for X · +3.3k" toast after Back is gone, and a "Thanks from X!" toast still waiting is dropped.
+  - Claim in Neighbours: the coins fly from the button. A toast only when litter was cleaned for you.
+  - A grade step inside a metal: the gems fly from the medal to the gem pill (they dip under the HUD) with a "+3" chip. The "Bronze II · +3 gems" toast is gone; the pill already shows the new name.
+  - Gift pops.
+  - Flights and chips are one helper (R.flyTo / R.pillFloat); chips from a burst add up into one number.
+- Loop #1 (c165): a thin bar under the HUD grade name fills with your best points toward the next step. Each grade point pops the medal pill and shows "+N" on its edge.
+- Caught in testing:
+  - Calling hud() on each grade point also ran the HUD's litter-lesson spawn in the middle of engine work. The bot got extra early litter: level2_min 0.58 → 0.17 FAIL, stuck 2 → 6. Removed; the 200 ms HUD tick draws the bar. Bot run identical to c166 again.
+  - A 45° CSS rotation on the gem turned its flight path too (gems flew off the top). The gem is now an unrotated clip-path diamond.
+  - The "+N" text landed on the goal card's words on phones; it is now a gold chip on the pill's edge.
+- 1 new smoke test (27).
+- Metrics, 14 days (c166 → c167): 19/19 PASS. No js errors. Smoke 26 → 27/27. whale_h 177, final level 25, late_unspent 1.78M (economy unchanged). fps 43 → 51, fps_z1 36 → 31 (cold 25; host). Slop 32/70/60, toasts/session 3.1.
+
 ## Cycle 166 — 2026-12-07 — council c165 fixes: another tab's save during a visit, neighbour pace, Next point, litter ring
 - QA #1 (c165): when another tab saves during a visit, that tab's zoo (read with the same checks as a load, Z.parseSave) becomes the zoo that Back returns to and saves. The visit stays open. A broken save ends the visit and keeps your zoo. A celebration queued just before a Visit tap waits and shows after Back (was swallowed).
 - QA #2 / Econ #2 (c165): a new zoo starts at 0 check-ins. The old playDays×6 seed now applies only to old saves. The neighbours' pace counts today's check-ins (min(1, today/6)) instead of the share of the UTC day, so zoos made at 00:30 and 23:00 UTC get the same neighbour points.

@@ -100,7 +100,9 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
       const room = () => ({ buy: Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).length, rare: [...new Set(s.habs.map(h => h.sp))].filter(sp => Z.RARE[sp] && !(s.rares || []).includes(sp)).length, star: s.habs.reduce((k, h) => k + Math.max(0, Z.maxStars(h) - (h.stars || 0)), 0) });
       s.trash = []; s.rares = [...new Set([...(s.rares || []), ...s.habs.map(h => h.sp).filter(sp => Z.RARE[sp])])]; for (const h of s.habs) h.stars = Z.maxStars(h); for (const p of Z.SPECIES) if (!p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)) s.lvl = Math.min(s.lvl, p.lvl - 1);
       const [t, n] = await read(), m = room(); if (/rare colour/.test(t) && n > m.rare || /new animal/.test(t) && n > m.buy || /★/.test(t) && n > m.star) bad.push(t); return { t, ok: !bad.length && /^Next point: (Lv \d+ · |\d)/.test(t) }; });
-    check('Next point never offers what cannot be done now (' + np.t + ')', np.ok); }
+    check('Next point never offers what cannot be done now (' + np.t + ')', np.ok); 
+    const gb = await qp.evaluate(async () => { Z.checkGrade(); await new Promise(q => setTimeout(q, 1200)); const s = Z.S, gi = Z.gradeBest(s), A = Z.GRADE_AT, want = gi + 1 < A.length ? Math.round(Math.max(0, Math.min(1, (Math.max(s.gradePts || 0, A[gi]) - A[gi]) / (A[gi + 1] - A[gi]))) * 100) + '%' : '100%', el = document.querySelector('#gbarFill'); return { got: el ? el.style.width : 'none', want }; }); /* c167 (c165 Loop #1) */
+    check('the HUD grade bar shows best points to the next step (' + gb.got + ' / ' + gb.want + ')', gb.got === gb.want); }
   await qp.close(); }
 await page.waitForTimeout(150);
 

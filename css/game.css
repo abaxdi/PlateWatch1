@@ -144,7 +144,14 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 
 /* collect payoff: coins fly to the pill, the pill bumps (c23) */
 .flycoin { position: fixed; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3a6, #ffd23f 45%, #e0a012 80%); border: 2px solid #8a5a0a; z-index: 9; pointer-events: none; }
-#coinPill.bump { animation: pillbump .22s ease-out; }
+#coinPill.bump, #gemPill.bump { animation: pillbump .22s ease-out; }
+.flygem { position: fixed; width: 20px; height: 20px; margin: -10px 0 0 -10px; background: #1b4f7a; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); z-index: 9; pointer-events: none; }
+.flygem::before { content: ''; position: absolute; inset: 3px; background: linear-gradient(135deg, #e9fbff, #6fd6ff 45%, #2a8fd6); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } /* c167: grade gems fly */
+.pillfloat { position: fixed; z-index: 9; pointer-events: none; font-weight: 700; font-size: 14px; line-height: 20px; padding: 0 8px; color: #3b2a1a; background: #ffd23f; border: 2px solid #3b2a1a; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.2); } /* c167: a chip on the pill's edge, not text over the goal card */
+#appealBtn { position: relative; }
+#appealBtn .gbar { position: absolute; left: 34px; right: 14px; bottom: 5px; height: 4px; border-radius: 2px; background: rgba(59,42,26,.15); overflow: hidden; }
+#appealBtn .gbar i { display: block; height: 100%; width: 0; background: #f0a020; border-radius: 2px; transition: width .5s ease-out; } /* c167 (c165 Loop #1): best points to the next step */
+#visitBar button.pop { animation: gpop .45s ease-out; }
 @keyframes pillbump { 50% { transform: scale(1.15); } }
 
 /* phones: while a sheet or the place bar is open, toasts sit below the goal cards (c26 FTUE) */
