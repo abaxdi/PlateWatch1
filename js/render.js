@@ -45,11 +45,14 @@
     floatIso(b.x, b.y - 22, '+' + fmt(coins), '#ffd23f', 'coin'); if (xp && xp >= Z.xpNeed(Z.S.lvl) * .005) floatIso(b.x, b.y - 50, '+' + fmt(xp) + ' XP', '#7fe3ff', null, 220); /* c143 Slop #2: formatted, and only when it is a visible share of the level */ /* c89 Art #3: rewards start above the timer pill */
     R.flyCoins((b.x - R.cam.x) * R.cam.z, (b.y - R.cam.y) * R.cam.z, coins > 0 ? 4 : 0); };
   // collect payoff: a few coins fly from the bubble to the coin pill, which bumps when they land (c22 Art #2). Capped per burst.
+  const ellNoR = (x, y, rx, ry, fill) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), 0, 0, 7); c.fill(); };
+  R.cleanFx = (tr, w, coins) => { const now = performance.now(), q = P((tr.x + .5) * T, (tr.y + .5) * T), pq = P(w.x, w.y); R.pops.push({ scoop: tr.k || 0, x: q.x, y: q.y, t0: now }, { x: pq.x, y: pq.y - T * .2, t0: now + 60 }); R.float(w.x, w.y, '+' + fmt(coins), '#ffd23f', 'coin'); const sp = R.toScreen(w.x, w.y); R.flyCoins(sp.x, sp.y, 2); }; /* c172 (c168 Art #2): your own clean scoops the piece up and two coins fly home */
   R.flyCoins = (sx, sy, n) => { const cv = document.getElementById('world').getBoundingClientRect(); R.flyTo('coinPill', 'flycoin', cv.left + sx, cv.top + sy, n); };
   R.flyTo = (id, cls, px, py, n) => { const pill = document.getElementById(id); if (!pill || !n) return; const now = performance.now(), F = R.flyQ || (R.flyQ = {}), f = F[id] || (F[id] = { t: 0, n: 0 }); /* c167 (c165 Slop #1 / Art #1): coins and gems fly from any point on screen */
     if (now - f.t > 400) { f.t = now; f.n = 0; } const k = Math.min(n, 12 - f.n); if (k <= 0) return; f.n += k;
     const r = pill.getBoundingClientRect(), tx = r.left + 18, ty = r.top + r.height / 2;
-    for (let i = 0; i < k; i++) { const el = document.createElement('div'); el.className = cls; const x0 = px + (Math.random() - .5) * 24, y0 = py + (Math.random() - .5) * 16;
+    const img = (R.flyImg || (R.flyImg = {}))[cls] || (R.flyImg[cls] = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 48; const g = cv.getContext('2d'); if (cls === 'flygem') Z.art.gem(g, 24, 24, 19); else Z.art.coin(g, 24, 24, 19); return 'url(' + cv.toDataURL() + ')'; })()); /* c172 (c168 Style #2): the HUD's own inked coin and gem fly */
+    for (let i = 0; i < k; i++) { const el = document.createElement('div'); el.className = cls; el.style.backgroundImage = img; const x0 = px + (Math.random() - .5) * 24, y0 = py + (Math.random() - .5) * 16;
       el.style.left = x0 + 'px'; el.style.top = y0 + 'px'; document.body.appendChild(el);
       const a = el.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${(tx - x0) * .45}px,${(ty - y0) * .45 + (ty < y0 - 80 ? -60 : 50)}px) scale(1.15)`, offset: .45 } /* c167: a flight along the HUD dips down, not off the screen */, { transform: `translate(${tx - x0}px,${ty - y0}px) scale(.7)` }], { duration: 520, delay: i * 45, easing: 'ease-in', fill: 'forwards' });
       a.onfinish = () => { el.remove(); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }; } };
@@ -558,9 +561,9 @@
         const a = P(h.fx, h.fy), b = P(h.tx, h.ty), x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - Math.abs(Math.sin(k * Math.PI * 3)) * T * .55; Z.art.animalCached(c, h.art, x, y, T * .62 * ANI * .55 * (h.art.s || 1), b.x >= a.x ? 1 : -1, R.cam.z * dpr, 0, 1, 0); return true; }); } /* c153 (c152 QA #2): dry — a sea baby crossing land has no waterline or foam ring */
     R.pops = R.pops.filter(p => now - p.t0 < 300);
     const kb = R.bubK(); // c137 (c134 Art #2): sparks and floats keep their screen size when zoomed out, like the bubbles they pay off
-    for (const p of R.pops) { if (now < p.t0) continue; const k = (now - p.t0) / 300; /* c77: delayed pops wait */ c.globalAlpha = 1 - k;
-      for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = (10 + k * 30) * kb; c.fillStyle = j % 2 ? '#ffd23f' : '#fff6c2'; c.beginPath(); c.arc(p.x + Math.cos(an) * r, p.y + Math.sin(an) * r, (5 * (1 - k) + 1) * kb, 0, 7); c.fill(); }
-      c.globalAlpha = 1; }
+    for (const p of R.pops) { if (now < p.t0) continue; const k = (now - p.t0) / 300; /* c77: delayed pops wait */
+      if (p.scoop != null) { const s = Math.max(0, 1 - k * 1.4); if (s > 0) { c.save(); c.translate(p.x, p.y); c.scale(s, s); Z.art.trash(c, p.scoop, -T / 2, -T * .62, T, 0); c.restore(); } c.globalAlpha = Math.max(0, 1 - k); for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = (6 + k * 24) * kb; ellNoR(p.x + Math.cos(an) * r * 1.3, p.y + T * .04 + Math.sin(an) * r * .6, (5 - 3 * k) * kb, (3.5 - 2 * k) * kb, 'rgba(214,200,170,.9)'); } c.globalAlpha = 1; continue; } /* c172 (c168 Art #2): the piece is scooped up into a dust ring */
+      for (let j = 0; j < 4; j++) { const an = j / 4 * Math.PI * 2 + .4, r = (10 + k * 26) * kb, sx = p.x + Math.cos(an) * r, sy = p.y + Math.sin(an) * r * .8, sr = (11 * (1 - k) + 2) * kb; c.beginPath(); for (let q = 0; q < 8; q++) { const rr2 = q % 2 ? sr * .38 : sr, aa = q / 8 * Math.PI * 2; c.lineTo(sx + Math.cos(aa) * rr2, sy + Math.sin(aa) * rr2); } c.closePath(); c.fillStyle = '#ffd23f'; c.fill(); c.lineWidth = 1.3 * kb; c.strokeStyle = '#3b2a1a'; c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(sx, sy, sr * .22, 0, 7); c.fill(); } } /* c172 (c168 Style #2): inked 4-point stars that shrink, like the game's sparkles (were soft dots) */
     R.fx = R.fx.filter(f => now - f.t0 < 1400);
     for (const f of R.fx) {
       if (now < f.t0) continue;
@@ -626,7 +629,7 @@
     if (Z.visiting) { const tr = Z.S.trash.find(q => q.x === gx && q.y === gy) || Z.S.trash.find(q => Math.abs(q.x - gx) <= 1 && Math.abs(q.y - gy) <= 1); if (tr && Z.social.tapLitter(tr) && !Z.S.trash.includes(tr)) { const pq = P((tr.x + .5) * T, (tr.y + .5) * T); R.pops.push({ x: pq.x, y: pq.y - T * .2, t0: performance.now() }); } return; } /* c158: visiting — help clean, nothing else */
     if (R.placing && R.placing.again && R.placing.again.x === R.placing.x && R.placing.again.y === R.placing.y /* c85 QA #1: only while it reads Placed ✓ */ && (gx < R.placing.x - 1 || gy < R.placing.y - 1 || gx > R.placing.x + R.placing.w || gy > R.placing.y + R.placing.h)) Z.emit('ui:placedone'); /* c82 FTUE #1: after a placement, a tap away ends it and is handled normally */
     if (R.placing) { hoverPlace(sx, sy); Z.emit('ui:placemoved'); return; }
-    { const tr0 = Z.S.trash.find(q => q.x === gx && q.y === gy); if (tr0) { const r = Z.cleanTrash(tr0.id); if (r.ok) { R.float(w.x, w.y, '+' + fmt(r.coins), '#ffd23f', 'coin'); { const pq = P(w.x, w.y); R.pops.push({ x: pq.x, y: pq.y - T * .2, t0: performance.now() }); } R.litterHint = null; } return; } } /* c104 FTUE #1: litter under a coin bubble still takes the tap on its own tile */
+    { const tr0 = Z.S.trash.find(q => q.x === gx && q.y === gy); if (tr0) { const r = Z.cleanTrash(tr0.id); if (r.ok) { R.cleanFx(tr0, w, r.coins); R.litterHint = null; } return; } } /* c104 FTUE #1: litter under a coin bubble still takes the tap on its own tile */
     // coin bubbles float above their pen: hit-test them first (iso px)
     const ip = toIso(sx, sy);
     if (R.signAt && R.signAt.pin && Z.S.habs.length && R.signHit(ip)) { Z.emit('ui:chunk', R.signAt.k); return; } // c125: drawn on top of everything, so it wins the tap
@@ -645,7 +648,7 @@
     }).filter(b => ip.x >= b.x0 && ip.x <= b.x1 && ip.y >= b.y0 && ip.y <= b.y1).sort((a, b) => b.q.y - a.q.y)[0];
     const hitObj = up && up.o;
     const tr = Z.S.trash.find(q => q.x === gx && q.y === gy);
-    if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) { R.float(w.x, w.y, '+' + fmt(r.coins), '#ffd23f', 'coin'); { const pq = P(w.x, w.y); R.pops.push({ x: pq.x, y: pq.y - T * .2, t0: performance.now() }); } R.litterHint = null; } return; }
+    if (tr) { const r = Z.cleanTrash(tr.id); if (r.ok) { R.cleanFx(tr, w, r.coins); R.litterHint = null; } return; }
     // tanks are drawn raised by TANK_H: a tap on the visible water belongs to that tank, frontmost first
     const tw = R.toWorld(sx, sy + TANK_H * R.cam.z), tx = tw.x / T, ty = tw.y / T;
     const tk = Z.S.habs.filter(h => Z.SP[h.sp].zone === 'ocean' && tx >= h.x && tx < h.x + Z.SP[h.sp].w && ty >= h.y && ty < h.y + Z.SP[h.sp].h).sort((a, b) => (b.x + b.y) - (a.x + a.y))[0];

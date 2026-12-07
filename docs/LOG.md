@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 172 — 2026-12-07 — rewards in the game's own sprites; cleaning scoops; a Red Panda you can see
+- Style #2 (c168): coin and gem flights use the HUD's own inked coin ($) and gem, drawn once to images; before, they were a gradient disc and a sky-blue diamond. The tap sparks are 4 inked yellow 4-point stars with a white core that shrink out; before, they were six soft dots.
+- Art #2 (c168): tapping your own litter scoops the piece up (it shrinks into a ring of dust) and two coins fly to the pill, with the "+N" float. A Sweeper Cart's pick-up gets the scoop without the flight.
+- Art #3 (c168): the Red Panda (L33) was the smallest animal on screen. Its size is .6 → .85, and its ringed tail is fuller (u·.15 → u·.22), so it is bigger than the Bunny and Fox beside it and the rings read.
+- Metrics, 14 days (c171 → c172): 19/19 PASS. No js errors. Smoke 31/31. Economy unchanged (level10_h 24, whale_h 180, final L25, late_unspent 1.76M). fps 57 → 59, fps_z1 40 → 36. Slop 32/70/60, toasts/session 1.7.
+
 ## Cycle 171 — 2026-12-07 — a neighbour ranking you climb and never fall back in; litter that reads as litter
 - Loop #1 / FTUE #3 (c168), the neighbour ranking: each neighbour starts a little ahead (+14 to +18 points), and the lead closes by a set day (1, 4, 8, 14 and 24). After that it grows a bit slower than the usual player (.8–.97). Its points never go backwards. A neighbour you pass (a tie counts, since you are listed first) stays below your best. The toast says your place ("You passed Lantern Isle! · 1st of 6"). Levels follow points. Default zoo names no longer use neighbour words (Coral, Maple, Pebble, Bay, Hollow, Isle).
   - Replayed on the bot's 28 days: 6th at the start, 5th by h10, 4th d3, 3rd d7, 2nd d11, 1st d21. The place never got worse (it went 1st → 2nd once on a tie before ties counted as passing).

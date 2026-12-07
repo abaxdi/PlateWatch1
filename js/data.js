@@ -121,7 +121,7 @@ window.Z = window.Z || {};
     { id: 'bison', name: 'Bison', zone: 'land', lvl: 31, cost: 560000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'savanna',
       art: { real: 1.15, t: 'quad', bison: 1, b: '#7a5636', l: '#a07c58', a: '#2e1f14', ears: 'round', chunky: 1, tail: 'tuft', s: 1.12 } },
     { id: 'redpanda', name: 'Red Panda', zone: 'land', lvl: 33, cost: 650000, w: 3, h: 3, cap: 1, herd: 2, cyc: 9000, cyc0: 21600, payMul: .75, inc: 0, xp: 0, ground: 'bamboo',
-      art: { real: 0.6, t: 'quad', rpanda: 1, b: '#c4552a', l: '#fbf4ea', a: '#3a2418', ears: 'round', tail: 'brush', tipC: '#6e2c14', s: 0.7 } },
+      art: { real: 0.85 /* c172 (c168 Art #3): was .6, the smallest animal on screen */, t: 'quad', rpanda: 1, b: '#c4552a', l: '#fbf4ea', a: '#3a2418', ears: 'round', tail: 'brush', tipC: '#6e2c14', s: 0.7 } },
   ];
   Z.SP = {}; Z.SPECIES.forEach(s => (Z.SP[s.id] = s));
   // income per cycle comes from a payback-time curve: bigger animals pay back slower per coin
