@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 174 — 2026-12-07 — perf: no sprite re-bake storms; adaptive resolution that does not lock for good
+- Profile (14-day zoo, z1, this host): 70% of a frame is the browser's own raster ("(program)"); JS is 28%. After a load or a zoom change the sprite cache warmed about one sprite per frame, since each bake took more than the 6 ms allowance on this host. Meanwhile every missing animal was drawn live from vector paths (4.6 a frame). Fresh page: fps 8 → 43 over 12 s.
+- Fixes:
+  - Sprites and floors are baked at the device ratio, not the adaptive one. A resolution step no longer throws away and re-bakes every sprite; it did before, which is why the step "did not help".
+  - The adaptive resolution makes no decision in a window where sprites were baking. A step that did not help locks it for 30 s, not for the rest of the session.
+  - A sprite's crop box is mirrored for the other facing, and a sea sprite's waterline rows are cached per pose, so pixel readbacks are halved.
+  - Tried and reverted: a 10 ms bake allowance (fps_z1 23, fps_z15 10).
+- Measured on the playtest's own zoom path: z1 reaches 42 fps in the 2nd second (was 15 → 17 → 30 over 3 s) and holds 37–41 at .75 resolution. At full resolution the steady state is ~24–33 on this host, and that is where fps_z1 is measured.
+- Metrics, 14 days (c173 → c174): 18/19, fps_z1 26 FAIL (another run: 33 PASS). This host reads the unchanged c172 code at 26. No js errors. Smoke 32/32. Economy unchanged. fps 42 → 40. Slop 32/70/60, toasts/session 1.7.
+
 ## Cycle 173 — 2026-12-07 — council c172 bug fixes; tanks back in the ground bake
 - QA #1 (c172): from level 10 Next point priced appeal with the Rainbow Arch (gems, 0 coins) and pulsed a card you couldn't buy. Only coin decor counts now, priced in whole pieces. At L10/L16 it pulses the Oak Tree. Smoke test at L12.
 - QA #2 (c172): a finished job's coins and gems flew from the screen corner on phones, because the hidden card's rect is zeros. The flight now starts from a visible card, else the coin pill. Gem and coin chips in one burst add up (a job's +2 and a grade step's +3 read "+5"). The claim and visit-end chips add up too.

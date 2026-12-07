@@ -4,7 +4,7 @@
   const HALF = { ape: 1.05, quad: 1.15, hopper: .9, bird: .7, seal: 1.1, turtle: .9, cetacean: 1.3, shark: 1.15, whale: 1.2 /* c125 Art #3: the 168h trophy reads big (was 1.6) */ };
   const rnd = Math.random.bind(Math); // render's own randomness: never consumes the seeded game/bot RNG (keeps playtests deterministic)
   const R = Z.R = { cam: { x: 0, y: 0, z: 1 }, fx: [], visitors: [], placing: null, hover: null, bump: {}, pops: [] };
-  let cv, c, W = 0, H = 0, dpr = 1;
+  let cv, c, W = 0, H = 0, dpr = 1, dpr0 = 1; /* c174 (perf): dpr0 is the device's ratio without the adaptive scale, used for every baked sprite and floor, so a resolution step does not re-bake them all */
 
   // isometric projection: game logic stays on the square grid (world px = grid * T); the screen shows it as 2:1 diamonds
   const K1 = .75, K2 = .375, ANI = 1.25; // iso tile = 96 x 48 px; animals drawn 25% larger than on the old flat map
@@ -12,7 +12,7 @@
   const unP = (ix, iy) => ({ x: (ix / K1 + iy / K2) / 2, y: (iy / K2 - ix / K1) / 2 });
   R.init = canvas => {
     cv = canvas; c = cv.getContext('2d');
-    const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2) * (R.rs || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
+    const fit = () => { dpr0 = Math.min(window.devicePixelRatio || 1, 2); dpr = dpr0 * (R.rs || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R.clampCam(); };
     new ResizeObserver(fit).observe(cv); fit(); R.refit = fit;
     R.cam.z = 1; R.centerOn(10 * T, 10 * T); // phones too: the first animals must be readable; pinch out to see more
     if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
@@ -102,7 +102,8 @@
   R.frames = 0;
   function loop(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now; R.frames++;
-    { const a = R.fpsAcc || (R.fpsAcc = { t: now, f: 0 }); a.f++; if (now - a.t > 3000) { const fps = a.f * 1000 / (now - a.t); a.t = now; a.f = 0; const rs = R.rs || 1; if (R.rsTry && fps < R.rsTry + 4) { R.rs = Math.min(1, rs + .125); R.rsLock = 1; R.rsTry = 0; R.refit && R.refit(); } /* c76 QA #3: undo only the step that didn't help, then stay */ /* c73 QA #3: clear the try, or it refits every 3 s */ else if (!R.rsLock && fps < 36 && rs > .75) { R.rsTry = fps; R.rs = rs - .125; R.refit && R.refit(); } else if (!R.rsLock && fps > 48 && rs < 1) { R.rs = rs + .125; R.refit && R.refit(); } if (R.rsTry && fps >= R.rsTry + 4) R.rsTry = 0; /* c70 QA #3: undo a step that didn't help (30 Hz caps), climb back from 48 fps */ } } /* c68: adaptive resolution: a slow device draws the world a little softer instead of stuttering */
+    { const a = R.fpsAcc || (R.fpsAcc = { t: now, f: 0, b: 0 }); a.f++; if (Z.art.baked > 0) a.b = (a.b || 0) + 1; if (now - a.t > 3000) { const fps = a.f * 1000 / (now - a.t), busy = (a.b || 0) > a.f * .15; a.t = now; a.f = 0; a.b = 0; const rs = R.rs || 1, locked = R.rsLock && now < R.rsLock; /* c174 (perf): no decision while sprites are still baking (it measured the bake, not the step), and a failed step locks for 30 s, not for good */
+      if (!busy) { if (R.rsTry && fps < R.rsTry + 4) { R.rs = Math.min(1, rs + .125); R.rsLock = now + 30000; R.rsTry = 0; R.refit && R.refit(); } else if (!locked && fps < 36 && rs > .75) { R.rsTry = fps; R.rs = rs - .125; R.refit && R.refit(); } else if (!locked && fps > 48 && rs < 1) { R.rs = rs + .125; R.refit && R.refit(); } if (R.rsTry && fps >= R.rsTry + 4) R.rsTry = 0; } } } /* c68: adaptive resolution: a slow device draws the world a little softer instead of stuttering */
     try { Z.tick(); tickVisitors(dt); draw(now / 1000); } catch (e) { console.error(e); }
     requestAnimationFrame(loop);
   }
@@ -162,7 +163,7 @@
   // three big mostly-transparent images per tank cost ~10 fps at zoom 1
   const TKC = new Map();
   function tankFull(sp, o) {
-    const sc = Z.art.step(R.cam.z * dpr), k = o.o.id + '|' + sp.id + '|' + o.w + '|' + o.h + '|' + sc, m = T * .2, top = TANK_H + T * .3;
+    const sc = Z.art.step(R.cam.z * dpr0), k = o.o.id + '|' + sp.id + '|' + o.w + '|' + o.h + '|' + sc, m = T * .2, top = TANK_H + T * .3;
     const ox = o.h * T * K1 + m, oy = top + m, bw = (o.w + o.h) * T * K1 + m * 2, bh = (o.w + o.h) * T * K2 + top + m * 2;
     let e = TKC.get(k);
     if (!e) {
@@ -191,7 +192,7 @@
   const capTier = h => { const st = h.stars || 0, mx = Z.maxStars(h); return st > 0 && st >= mx ? '#ffd23f' : st >= 6 ? '#dfe6ee' : st >= 3 ? '#f4a24e' : null; };
   const penTier = h => { const st = h.stars || 0; return st >= 12 ? [3, '#ffd23f'] : st >= 9 ? [2, '#dfe6ee'] : st >= 6 ? [1, '#f4a24e'] : null; }; /* c154 (c152 Advocate #2): pennants count stars (★6 bronze, ★9 two silver, ★12 three gold), so ★6–★13 pens look different */
   function fenceCached(o, side, xr) {
-    const ct = capTier(o.o), pn = penTier(o.o), sc = Z.art.step(R.cam.z * dpr), k = o.o.id + '|' + o.w + '|' + o.h + '|' + side + '|' + sc + '|' + (R.cam.z >= .6) + '|' + ct + '|' + (pn ? pn[0] : 0);
+    const ct = capTier(o.o), pn = penTier(o.o), sc = Z.art.step(R.cam.z * dpr0), k = o.o.id + '|' + o.w + '|' + o.h + '|' + side + '|' + sc + '|' + (R.cam.z >= .6) + '|' + ct + '|' + (pn ? pn[0] : 0);
     const pl = penCorners(0, 0, o.w, o.h), mx = T * .3, top = T * .34 + T * .15 + (side === 'back' && pn ? T * .55 : 0) /* c143: room for the pennant */, x0 = pl.left.x - mx, x1 = pl.right.x + mx, y0 = (side === 'back' ? pl.top.y : Math.min(pl.left.y, pl.right.y)) - top, y1 = (side === 'back' ? Math.max(pl.left.y, pl.right.y) : pl.bottom.y) + T * .12;
     let e = FNC.get(k);
     if (!e && (bakeBudget <= 0 || Z.art.over())) e = FNC.get(o.o.id + '|' + side + '|any');
@@ -224,7 +225,7 @@
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
   const anySet = (k, cv) => { ANY.delete(k); ANY.set(k, cv); if (ANY.size > 120) ANY.delete(ANY.keys().next().value); }; // latest canvas per chunk / pen only
   function isoHab(sp, x, y, w, h, seed) {
-    const sc = Z.art.step(R.cam.z * dpr), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
+    const sc = Z.art.step(R.cam.z * dpr0), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
     let cv = HIC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('h' + seed);
       if (!cv) { const a = P(x * T, y * T), b = P((x + w) * T, y * T), d = P((x + w) * T, (y + h) * T), e = P(x * T, (y + h) * T); // flat placeholder for one frame
@@ -242,7 +243,7 @@
   const cellK = (gx, gy) => hash(((gx / 3) | 0) * 7 + 3, ((gy / 3) | 0) * 5 + 1); // c144: the lawn character of a 3×3 cell
   R.hcap = (art, room, sz0) => { const tu = art.capU || Z.art.topU(art); if (!tu || room <= 0) return 1; const k = room / (tu * sz0 * art.s); return k >= 1 ? 1 : Math.max(.72, k); }; // shrink (to 72% at most) when the sprite top would pass the back corner
   function chunkGround(cx, cy, paved) {
-    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
+    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr0), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
     const pck = cx + ',' + cy + '|' + un + bld; let pce = PVC.get(pck); // c132: pv and the neighbour ring are recomputed only when the state changes (Z.ver), not every frame (~140 paved() calls per chunk)
     if (!pce || pce.v !== Z.ver) { let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < (cellK(gx, gy) < .25 ? .8 : cellK(gx, gy) < .45 ? .5 : .05) ? 2 : 0; /* c144 (c143 Style #1): decided per 3×3 cell: groves, meadows, open lawn (was an even 42% scatter) */ } // 2 = unused lawn that gets a bush, flowers or a rock
@@ -489,10 +490,10 @@
         if (o.o.starPaid > 0) { const fr = Math.min(1, o.o.starPaid / Math.max(1, Z.upgradeCost(o.o))); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(bx - w / 2 + 4, by + 7, w - 8, 3); c.fillStyle = '#ffd23f'; c.fillRect(bx - w / 2 + 4, by + 7, (w - 8) * fr, 3); } /* c102 Loop #1 (c100): coins put in show on the map */ c.fillStyle = mx ? '#5a3a1a' : '#ffd23f'; c.font = 'bold 13px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★' + st /* c97 Slop #2: one format everywhere, like the far pill */, bx, by + 1);
       } });
       const prop = Z.art.PROPS[sp.ground];
-      if (prop && !oc) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr) }); }
-      const prop3 = R.cam.z >= .6 && (o.o.stars || 0) >= 4 && Z.art.PROPS3[sp.ground]; /* c143: not drawn when zoomed out (too small to read; the pennant shows the cap) */ if (prop3 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .25 : .8)) * T, (o.y + o.h * (side ? .8 : .25)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop3, q.x, q.y, T * .72, R.cam.z * dpr) }); } /* c143 (c140 Advocate #1): from ★4 a pen gets a third prop, so a star buy shows on the map */
+      if (prop && !oc) { const q = P((o.x + o.w * .22) * T, (o.y + o.h * .22) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop, q.x, q.y, T * .8, R.cam.z * dpr0) }); }
+      const prop3 = R.cam.z >= .6 && (o.o.stars || 0) >= 4 && Z.art.PROPS3[sp.ground]; /* c143: not drawn when zoomed out (too small to read; the pennant shows the cap) */ if (prop3 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .25 : .8)) * T, (o.y + o.h * (side ? .8 : .25)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop3, q.x, q.y, T * .72, R.cam.z * dpr0) }); } /* c143 (c140 Advocate #1): from ★4 a pen gets a third prop, so a star buy shows on the map */
       const prop2 = Z.art.PROPS2[sp.ground];
-      if (prop2 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr) }); }
+      if (prop2 && !oc) { const side = o.o.id % 2, q = P((o.x + o.w * (side ? .8 : .25)) * T, (o.y + o.h * (side ? .25 : .8)) * T); items.push({ y: inPen(q.y), f: () => Z.art.propCached(c, prop2, q.x, q.y, T * .6, R.cam.z * dpr0) }); }
       for (let i = 0; i < 1; i++) { // one big animal is drawn; a ×N badge shows how many live here (genre classic)
         const seed = o.o.id * 31 + i * 17, sw = oc ? .5 : 1;
         const half = T * .62 * ANI * sp.art.s * (sp.art.half || HALF[sp.art.t] || 1.1) + (sp.art.trunk ? T * .25 : 0), isoW = (o.w + o.h) * T * K1;
@@ -518,7 +519,7 @@
         const moving = Math.abs(Math.cos(ph) * Math.cos(seed)) > .35 && !oc && ((ph % 7) < 5), dir = ((oc ? svx : vx) >= 0 ? 1 : -1) * ((R.flip && R.flip[o.o.id] || 0) > performance.now() ? -1 : 1);
         const live = false /* c58 QA #2: hops use the baked sprite too (live drawing flickered thin ink) */ /* c55: a selected animal keeps its baked bold look */ /* c45 QA #1: tank animals always use the baked sprite (it carries the waterline) */ /* cached sprites at every zoom: live paths at z>=1.2 halved fps */, bob = R.cam.z >= .6 ? Math.abs(Math.sin(t * 3 + seed)) * T * .04 * (moving ? 1 : .4) : 0;
         const art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art; // rare colours are the newest animals (so a rare baby is the small one)
-        const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0, 0, oc ? 0 : hop + bh + bob), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
+        const draw = () => live ? Z.art.animal(c, art, ax, ay, sizeA, t + seed, dir, moving) : (Z.art.animalCached(c, art, ax, ay - bob, sizeA, dir, R.cam.z * dpr0, moving && R.cam.z >= .6 ? (Math.sin((t + seed) * 10) > 0 ? 1 : 2) : 0, 0, oc ? 0 : hop + bh + bob), Z.art.spout(c, art, ax, ay - bob, sizeA, t + seed, dir));
         const sq = bk > 0 && bk < 1 ? (() => { const e = bk < .18 ? 1 - bk / .18 : bk > .82 ? (bk - .82) / .18 : 0, sy = 1 + .1 * Math.sin(bk * Math.PI) - .16 * e; return [1 + (1 - sy) * .8, sy]; })() : null; /* c112 Art #2: squash on take-off and landing, stretch in the air */
         const drawS = () => { if (!sq) return draw(); c.save(); c.translate(ax, ay); c.scale(sq[0], sq[1]); c.translate(-ax, -ay); draw(); c.restore(); };
         if (!oc) { items.push({ y: inPen(q.y), f: drawS }); continue; }
@@ -529,10 +530,10 @@
     }
 
     const DS = 1.2, at = (o, dy) => { const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T); return { x: q.x, y: q.y + (dy || 0) }; };
-    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, tt: [o.x + o.w - 1, o.y + o.h - 1], f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k], tp = R.top && R.top[k]; const big = d.h > 1 || o.o.t === 'lighthouse', top = q.y - TT * (big ? 2.2 : 1.3), aTop = tp == null ? ap.y - TT : tp, aw = (ap.y - aTop) * .45; if (!(ap.y < q.y - 4 && ap.y > q.y - TT * (big ? 2.2 : 1.1))) return false; const ox = Math.min(q.x + hw, ap.x + aw) - Math.max(q.x - hw, ap.x - aw), oy = Math.min(q.y, ap.y) - Math.max(top, aTop); return ox > 0 && oy > 0 && ox * oy > .25 * (2 * aw) * (ap.y - aTop); }); /* c116 QA #2: fade when the piece really covers a quarter of the animal's box */ /* c113 QA #1: arches and the lighthouse are taller, so their window is bigger */ /* c97 Art #1: only when the animal sits right behind the crown */ /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .7; const db = R.dbump && R.dbump.id === o.o.id ? (performance.now() - R.dbump.t0) / 320 : 1, dy = db > 0 && db < 1 ? -Math.sin(db * Math.PI) * TT * .12 : 0; if (dy) c.translate(0, dy); Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr); if (dy) c.translate(0, -dy); if (fade) c.globalAlpha = 1; } }); }
-    for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, tt: [o.x + o.w - 1, o.y + o.h - 1], f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr) }); }
+    for (const o of objs.filter(o => o.k === 'decor')) { const q = at(o), d = Z.DC[o.o.t], TT = T * DS; items.push({ y: q.y, tt: [o.x + o.w - 1, o.y + o.h - 1], f: () => { const tall = TALL.has(o.o.t), hw = d.w * TT * .5, fade = tall && R.apos && Object.keys(R.apos).some(k => { const ap = R.apos[k], tp = R.top && R.top[k]; const big = d.h > 1 || o.o.t === 'lighthouse', top = q.y - TT * (big ? 2.2 : 1.3), aTop = tp == null ? ap.y - TT : tp, aw = (ap.y - aTop) * .45; if (!(ap.y < q.y - 4 && ap.y > q.y - TT * (big ? 2.2 : 1.1))) return false; const ox = Math.min(q.x + hw, ap.x + aw) - Math.max(q.x - hw, ap.x - aw), oy = Math.min(q.y, ap.y) - Math.max(top, aTop); return ox > 0 && oy > 0 && ox * oy > .25 * (2 * aw) * (ap.y - aTop); }); /* c116 QA #2: fade when the piece really covers a quarter of the animal's box */ /* c113 QA #1: arches and the lighthouse are taller, so their window is bigger */ /* c97 Art #1: only when the animal sits right behind the crown */ /* c94 Art #3 (c91): tall decor in front of an animal turns see-through */ if (fade) c.globalAlpha = .7; const db = R.dbump && R.dbump.id === o.o.id ? (performance.now() - R.dbump.t0) / 320 : 1, dy = db > 0 && db < 1 ? -Math.sin(db * Math.PI) * TT * .12 : 0; if (dy) c.translate(0, dy); Z.art.decorCached(c, o.o.t + (VARD.has(o.o.t) ? ':' + o.o.id % 3 : o.o.g ? ':' + o.o.g : '') /* c82: wild pieces grow in stages */, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t, R.cam.z * dpr0); if (dy) c.translate(0, -dy); if (fade) c.globalAlpha = 1; } }); }
+    for (const o of objs.filter(o => o.k === 'build')) { const q = at(o), TT = T * DS; items.push({ y: q.y, tt: [o.x + o.w - 1, o.y + o.h - 1], f: () => Z.art.buildingCached(c, o.o.t, q.x - TT, q.y - TT * 1.6, TT, t, o.o.job ? o.o.job.r : null, R.cam.z * dpr0) }); }
     for (const tr of Z.S.trash) { const q = P((tr.x + .5) * T, (tr.y + .5) * T), hint = (Z.visiting && !Z.visiting.done && Z.visiting.cleaned < (Z.visiting.n || 5)) || (R.litterHint && R.litterHint.x === tr.x && R.litterHint.y === tr.y); /* c160: in a visit every piece is marked (c163: not once done) */ items.push({ y: q.y + T * .3, tt: [tr.x, tr.y] /* c157: over the guests on its tile */, f: () => { if (hint) { const pu = .25 + .2 * Math.abs(Math.sin(t * 4)); c.strokeStyle = 'rgba(255,200,40,' + (pu + .3).toFixed(2) + ')'; c.lineWidth = Math.max(2, 3 / R.cam.z); c.beginPath(); c.ellipse(q.x, q.y - T * .04, T * .42, T * .2, 0, 0, 7); c.stroke(); } /* c166 (c165 Style #1): a ring under the piece, not a wash over it */ Z.art.trash(c, tr.k, q.x - T / 2, q.y - T * .62, T, t); } }); if (hint) ovl.push(() => { const b = Math.abs(Math.sin(t * 5)) * T * .12, mk = Math.min(T * .13, Math.max(T * .09, 6 / R.cam.z)); c.fillStyle = '#ffd23f'; c.strokeStyle = '#3b2a1a'; c.lineWidth = Math.max(2, 2 / R.cam.z); c.beginPath(); c.moveTo(q.x, q.y - T * .34 - b); c.lineTo(q.x - mk, q.y - T * .34 - b - mk * 1.6); c.lineTo(q.x + mk, q.y - T * .34 - b - mk * 1.6); c.closePath(); c.fill(); c.stroke(); }); } /* c166: the arrow just above the piece, no bigger than it */ /* c163 (c162 Art #1): the marker and a glowing ring draw over every pen and keep ≥18 px on phones */ /* c157 (c156 FTUE #1): the Clean row's bouncing marker */
-    { const nw = performance.now(); for (const v of R.visitors) { const q = P(v.x, v.y), al = Math.min(1, v.born ? (nw - v.born) / 400 : 1, v.gone ? Math.max(0, 1 - (nw - v.gone) / 300) : 1); if (al <= 0) continue; items.push({ y: q.y, tt: [Math.floor(v.x / T), Math.floor(v.y / T)], f: () => { if (al < 1) c.globalAlpha = al; Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr); c.globalAlpha = 1; } }); } } /* c140 (c137 Art #3): guests fade in and out */
+    { const nw = performance.now(); for (const v of R.visitors) { const q = P(v.x, v.y), al = Math.min(1, v.born ? (nw - v.born) / 400 : 1, v.gone ? Math.max(0, 1 - (nw - v.gone) / 300) : 1); if (al <= 0) continue; items.push({ y: q.y, tt: [Math.floor(v.x / T), Math.floor(v.y / T)], f: () => { if (al < 1) c.globalAlpha = al; Z.art.visitorCached(c, v, q.x, q.y, T * 1.15, t, R.cam.z * dpr0); c.globalAlpha = 1; } }); } } /* c140 (c137 Art #3): guests fade in and out */
     if (PL && PL.x != null) { const q = P((PL.x + PL.w / 2) * T, (PL.y + PL.h / 2) * T); items.push({ y: 1e9, f: () => {
       c.globalAlpha = .8;
       if (PL.sp) { const pc = penCorners(PL.x, PL.y, PL.w, PL.h), oc = PL.zone === 'ocean'; FGROUND = Z.SP[PL.sp].ground; try { fenceEdge(pc.left, pc.top, PL.h, oc); fenceEdge(pc.top, pc.right, PL.w, oc); Z.art.animal(c, Z.SP[PL.sp].art, q.x, q.y + 8, T * .62 * ANI, t, 1, false); fenceEdge(pc.left, pc.bottom, PL.w, oc); fenceEdge(pc.bottom, pc.right, PL.h, oc); } finally { FGROUND = null; } } /* c144 (c143 QA #3): the ghost shows the fence the pen will get */
@@ -560,7 +561,7 @@
     // floating text and sparks (iso px)
     const now = performance.now();
     if (R.hops && R.hops.length) { R.hops = R.hops.filter(h => { const k = (now - h.t0) / 900; if (k >= 1) { R.bump[h.hid] = now; return false; } /* c141: the baby lands and the pen hops */
-        const a = P(h.fx, h.fy), b = P(h.tx, h.ty), x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - Math.abs(Math.sin(k * Math.PI * 3)) * T * .55; Z.art.animalCached(c, h.art, x, y, T * .62 * ANI * .55 * (h.art.s || 1), b.x >= a.x ? 1 : -1, R.cam.z * dpr, 0, 1, 0); return true; }); } /* c153 (c152 QA #2): dry — a sea baby crossing land has no waterline or foam ring */
+        const a = P(h.fx, h.fy), b = P(h.tx, h.ty), x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - Math.abs(Math.sin(k * Math.PI * 3)) * T * .55; Z.art.animalCached(c, h.art, x, y, T * .62 * ANI * .55 * (h.art.s || 1), b.x >= a.x ? 1 : -1, R.cam.z * dpr0, 0, 1, 0); return true; }); } /* c153 (c152 QA #2): dry — a sea baby crossing land has no waterline or foam ring */
     R.pops = R.pops.filter(p => now - p.t0 < 300);
     const kb = R.bubK(); // c137 (c134 Art #2): sparks and floats keep their screen size when zoomed out, like the bubbles they pay off
     for (const p of R.pops) { if (now < p.t0) continue; const k = (now - p.t0) / 300; /* c77: delayed pops wait */
