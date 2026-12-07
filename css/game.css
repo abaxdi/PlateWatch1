@@ -21,6 +21,8 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .xpbar { width: 70px; height: 10px; border-radius: 5px; background: #e6dcc8; overflow: hidden; }
 .xpbar i { display: block; height: 100%; width: 0; background: linear-gradient(#7fe3ff, #2bb6e8); transition: width .3s; }
 .appeal { margin-left: auto; }
+.gpart { gap: 8px; align-items: center; } .gpart span:first-child { width: 120px; } .gbar { flex: 1; height: 8px; border-radius: 4px; background: #eadfcd; overflow: hidden; } .gbar i { display: block; height: 100%; background: #f4b63f; } .gpart b { width: 40px; text-align: right; } /* c155 zoo grade */
+.pill.pop { animation: gpop .45s ease-out; } @keyframes gpop { 40% { transform: scale(1.18); } }
 
 #goals { position: fixed; left: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 54px); display: flex; flex-direction: column; gap: 6px; z-index: 4; width: min(240px, 60vw); }
 .goal { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; background: rgba(255,248,234,.94); border-radius: 14px; padding: 8px 10px; font-size: 14px; line-height: 1.25; box-shadow: 0 2px 0 rgba(0,0,0,.15); border-left: 5px solid var(--gold); }

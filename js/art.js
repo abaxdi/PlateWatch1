@@ -739,6 +739,10 @@
     poly(c, [x - r, y - r * .3, x - r * .5, y - r * .9, x + r * .5, y - r * .9, x + r, y - r * .3, x, y + r], '#3ee0b5');
     poly(c, [x - r * .5, y - r * .3, x, y - r * .9, x + r * .5, y - r * .3, x, y + r * .7], '#8ff5d8', false);
   };
+  A.medal = (c, x, y, r, tier) => { const col = { bronze: ['#e0995a', '#a8642c'], silver: ['#e3e9f0', '#98a5b3'], gold: ['#ffd23f', '#c99512'], platinum: ['#bff3ee', '#5fb3ac'], diamond: ['#9fe2ff', '#3f8fd0'] }[tier] || ['#e0995a', '#a8642c'];
+    c.fillStyle = '#e8545a'; c.beginPath(); c.moveTo(x - r * .55, y - r * 1.05); c.lineTo(x - r * .1, y - r * .2); c.lineTo(x + r * .1, y - r * .2); c.lineTo(x + r * .55, y - r * 1.05); c.lineTo(x + r * .2, y - r * 1.05); c.lineTo(x, y - r * .55); c.lineTo(x - r * .2, y - r * 1.05); c.closePath(); c.fill();
+    c.fillStyle = col[1]; c.beginPath(); c.arc(x, y + r * .15, r * .78, 0, 7); c.fill(); c.fillStyle = col[0]; c.beginPath(); c.arc(x, y + r * .15, r * .6, 0, 7); c.fill();
+    c.fillStyle = col[1]; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .17 : r * .38; c.lineTo(x + Math.cos(a) * rr, y + r * .15 + Math.sin(a) * rr); } c.closePath(); c.fill(); }; /* c155: zoo grade medal (ribbon, rim, star) */
   A.heart = (c, x, y, r) => {
     c.fillStyle = '#ff5c8a'; c.beginPath(); c.moveTo(x, y + r * .8);
     c.bezierCurveTo(x - r * 1.4, y - r * .2, x - r * .6, y - r * 1.2, x, y - r * .4);

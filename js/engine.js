@@ -436,6 +436,18 @@
     }
     return vis().concat(s.jobs.map(jobGoal)).slice(0, 3);
   };
+  /* c155 (owner 2026-12-07): the zoo grade — Bronze I … Diamond, from what the zoo has collected and how it looks */
+  Z.GRADES = ['Bronze I', 'Bronze II', 'Bronze III', 'Silver I', 'Silver II', 'Silver III', 'Gold I', 'Gold II', 'Gold III', 'Platinum I', 'Platinum II', 'Platinum III', 'Diamond'];
+  Z.GRADE_AT = [0, 15, 22, 30, 37, 44, 51, 58, 65, 72, 80, 88, 95];
+  Z.gradeTier = i => ['bronze', 'silver', 'gold', 'platinum', 'diamond'][Math.min(4, Math.floor(i / 3))];
+  Z.cleanliness = s => Math.max(0, 1 - (s.trash || []).length / 8); /* the litter loop refines this */
+  let STARCAP = 0;
+  Z.gradeParts = (s = Z.S) => { if (!STARCAP) STARCAP = Z.starCapAt(45); const N = Z.SPECIES.length, fam = s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length;
+    return [['Animals', s.album.length / N, .25], ['Rare colours', (s.rares || []).length / Object.keys(Z.RARE).length, .2], ['Stars', Math.min(1, Z.totalStars(s) / STARCAP), .3], ['All-rare families', fam / N, .1], ['Appeal', Math.min(1, Z.appeal(s) / Math.max(1, Z.appealNeed(s))), .05], ['Clean', Z.cleanliness(s), .1]]; };
+  Z.gradePoints = (s = Z.S) => Math.round(100 * Z.gradeParts(s).reduce((n, [, v, w]) => n + Math.min(1, v) * w, 0));
+  Z.gradeIdx = p => { let i = 0; while (i + 1 < Z.GRADE_AT.length && p >= Z.GRADE_AT[i + 1]) i++; return i; };
+  Z.gradeGems = i => 2 + i;
+  Z.checkGrade = () => { const s = Z.S, g = Z.gradeIdx(Z.gradePoints(s)); if (!Number.isInteger(s.grade)) { s.grade = g; return; } if (g <= s.grade) return; let gems = 0; for (let k = s.grade + 1; k <= g; k++) gems += Z.gradeGems(k); s.gems += gems; const from = s.grade; s.grade = g; Z.emit('grade', { g, from, gems }); }; /* rewards once per grade: s.grade is the best reached */
   Z.checkGoals = () => {
     const s0 = Z.S, act = Z.activeGoals(), hidden = s0.lvl < 18 ? [] : Z.GOALS.filter(g => !s0.goals.includes(g.id) && (!g.lvl || s0.lvl >= g.lvl) && (!g.after || s0.goals.includes(g.after)) && !act.includes(g)); // c34: met goals pay even when not on screen
     for (const g of act.concat(hidden)) if (g.chk(Z.S)) {
@@ -444,6 +456,7 @@
       if (r.xp) Z.addXp(r.xp);
       Z.emit('goal', { g });
     }
+    Z.checkGrade();
   };
 
   /* ---------- save ---------- */

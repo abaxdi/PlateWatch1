@@ -13,7 +13,7 @@
       const d = window.devicePixelRatio || 1, w = cv.clientWidth || 24, h = cv.clientHeight || 24;
       cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
       const r = Math.min(w, h) * .42, k = cv.dataset.ic;
-      if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9);
+      if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9); if (k === 'medal') Z.art.medal(c, w / 2, h / 2, r, cv.dataset.tier);
     });
     (root || document).querySelectorAll('canvas[data-pv]').forEach(cv => { const [k, id, v] = cv.dataset.pv.split(':'); Z.art.preview(cv, k, id, +v || 0); });
   }
@@ -28,7 +28,7 @@
     $('#xpfill').style.width = Math.min(100, s.xp / Z.xpNeed(s.lvl) * 100) + '%';
     if (s.trash.length < 3 && Z.activeGoals().some(g => g.id === 'g5') && !s.trash.some(q => { const p = R.toScreen((q.x + .5) * T, (q.y + .5) * T); return p.x > 40 && p.x < innerWidth - 40 && p.y > 120 && p.y < innerHeight - 140; })) { const w = R.toWorld(innerWidth / 2, innerHeight / 2); Z.spawnTrashNear(w.x / T, w.y / T); } // the litter goal can be done right away, on screen
     { const sp = Z.spotOpen(s) && Z.spotlight(s), b = $('#spotBtn'); b.hidden = !sp; const ph = innerWidth < 600, key = sp + (ph ? '|p' : ''); if (sp && b.dataset.sp !== key) { b.dataset.sp = key; b.textContent = ph ? '☀ ' + Z.SP[sp].name /* c127 (c125 FTUE #2): short on phones, off the goal card */ : '☀ Today: ' + Z.SP[sp].name + (Z.spotStar() ? ' · star −20%' : ' · +' + fmt(Z.spotBonus(Z.S.habs.find(q => q.sp === sp)))); /* c105 Slop #3: a sun for today's bonus animal, not a star */ } } // c72: today's Spotlight
-    { const pc = Math.round((Z.incomeMult(s) - 1) * 100); $('#appeal').textContent = !pc ? '' : '+' + pc + '%'; /* c128 Slop #3: one wording at every width (the toast says 'Appeal full') */ } // heart only until decor adds something // what appeal does, not a half-full bar (Advocate c14)
+    { const gi = Z.gradeIdx(Z.gradePoints(s)), nm = Z.GRADES[gi], tier = Z.gradeTier(gi), ic = $('#appealBtn canvas'); if (shown.grade !== nm) { $('#appeal').textContent = nm; shown.grade = nm; } if (ic.dataset.tier !== tier) { ic.dataset.tier = tier; paintIcons($('#appealBtn')); } } /* c155 (owner): the HUD pill is the zoo grade (appeal is one of its parts, in the sheet) */
     const ready = s.habs.length >= (innerWidth < 600 ? 3 : 6) && s.habs.some(Z.habReady);
     $('#collectBtn').hidden = !ready;
     $('#shopBtn').classList.toggle('nudge', !s.habs.length && !R.placing);
@@ -146,6 +146,7 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); else if (r.grew) { toast(Z.DC[r.grew.t].name + ' grows'); } return wildPanel(); }
     if (d.menu) return menu();
+    if (d.grade) return gradePanel();
     if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (Z.count(Z.S, d.hunt) < 2) { const own = Z.S.habs.find(h => h.sp === d.hunt); if (own) { R.selected = own; { habPanel(own); showPen(own); return; } } const p = Z.SP[d.hunt]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + d.hunt + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; } /* c64 QA #2: build or fill first */ if (!n) return toast('Nursery busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
     if (d.sound) { Z.sfx.set(!Z.sfx.on); return menu(); }
     if (d.collectAll) { $('#collectBtn').onclick(); return sheetRefresh && sheetRefresh(); }
@@ -264,6 +265,13 @@
     }
     open(`<h2>Nursery</h2>${body}<div class="row"><button class="ghost" data-move="build:${n.id}">Move</button></div>`, () => nursery(n));
   }
+  function gradePanel() { /* c155 (owner): what the zoo grade is made of, and how far the next one is */
+    const s = Z.S, p = Z.gradePoints(s), gi = Z.gradeIdx(p), nx = Z.GRADE_AT[gi + 1], pct = v => Math.round(Math.min(1, v) * 100);
+    open(`<h2>Zoo grade · ${Z.GRADES[gi]}</h2><div class="row" style="justify-content:center"><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(gi)}" style="width:64px;height:64px"></canvas></div>
+      ${nx != null ? `<p class="hint" style="text-align:center">${p}/${nx} to ${Z.GRADES[gi + 1]} · +${gemIc}${Z.gradeGems(gi + 1)}</p>` : ''}
+      ${Z.gradeParts(s).map(([n, v]) => `<div class="row gpart"><span>${n}</span><span class="gbar"><i style="width:${pct(v)}%"></i></span><b>${pct(v)}%</b></div>`).join('')}
+      <div class="row">${Z.appeal(s) < Z.appealNeed(s) ? '<button class="act" data-go-shop="decor">Decor</button>' : ''}<button class="ghost" data-close>Close</button></div>`, gradePanel);
+  }
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
@@ -303,6 +311,7 @@
   const confetti = () => `<div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff6b8b', '#4fb3ff', '#6bd66b', '#b084f5'][i % 5]};animation-delay:${(i % 6) * .05}s"></i>`).join('')}</div>`;
   function flushLevel() {
     if (!pendingLvl && pendingCele && !(Z.noSave && window.BOT) && $('#sheet').hidden && !R.placing) { const g = pendingCele; pendingCele = null; const [c, n] = g.prog ? g.prog(Z.S) : [0, 0];
+      if (g.grade != null) { open(`<div class="levelup">${confetti()}<h2>${esc(Z.GRADES[g.grade].split(' ')[0])} zoo!</h2><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(g.grade)}" style="width:96px;height:96px"></canvas><p>Zoo grade · ${Z.GRADES[g.grade]} · +${gemIc}${g.gems}</p><div class="row" style="justify-content:center"><button class="act" data-grade="1">See grade</button><button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.level && Z.sfx.level(); return; } /* c155: new metal */
       if (g.trophy) { const d = Z.DC['gs_' + g.trophy], c = Z.decorCost(d), have = Z.S.decor.some(q => q.t === d.id); open(`<div class="levelup">${confetti()}<h2>${esc(d.name)}!</h2><canvas data-pv="decor:${d.id}" style="width:120px;height:120px"></canvas><p>Every ${esc(Z.SP[g.trophy].name)} is a rare colour</p><div class="row" style="justify-content:center">${have ? '' : `<button class="act" data-buy-decor="${d.id}" ${c > Z.S.coins ? 'disabled' : ''}>Place it · ${coinIc}${fmt(c)}</button>`}<button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.level && Z.sfx.level(); return; } /* c153: the trophy sheet */
       open(`<div class="levelup">${confetti()}<h2>${g.id === 'g30b' ? 'Album complete!' : 'Every rare colour!'}</h2><div class="num">${n}/${n}</div><p>+${coinIc}${fmt(g.r.coins || 0)}${g.r.gems ? ' · +' + gemIc + g.r.gems : ''}</p><div class="row" style="justify-content:center"><button class="act" data-menu="1">${g.id === 'g30b' ? 'See the album' : 'See your rare colours'}</button><button class="ghost" data-close>Keep playing</button></div></div>`); Z.sfx && Z.sfx.build && Z.sfx.build(); return; }
     if (!pendingLvl || Z.noSave && window.BOT) return;
@@ -371,6 +380,7 @@
     }
     if (t === 'goal' && (d.g.id === 'g30b' || d.g.id === 'g44')) { pendingCele = d.g; setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
+    if (t === 'grade') { if (Z.gradeTier(d.g) !== Z.gradeTier(d.from)) { pendingCele = { grade: d.g, gems: d.gems }; setTimeout(flushLevel, 700); } else toast('Zoo grade · ' + Z.GRADES[d.g] + ' · +' + d.gems + ' gems', 'gold'); const ic = $('#appealBtn'); ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop'); } /* c155: a new metal is a moment, a step a toast */
     /* c137 Slop #2: no toast for a common baby sent to a partner zoo (the coin pill rises) */
     if (t === 'released' && d.bred && d.rare) { const pz = Z.S.stats.pz || (Z.S.stats.pz = {}); if (!pz[d.sp]) { pz[d.sp] = 1; toast('✨ ' + Z.RARE[d.sp].name + ' · +' + fmt(d.coins) + ' to a partner zoo', 'gold', 'rare'); Z.sfx.level(); } else { const nb = Z.S.builds.find(b => b.t === 'nursery'), bd = nb && Z.BD[nb.t]; if (nb) R.float((nb.x + (bd.w || 2) / 2) * T, nb.y * T, '+' + fmt(d.coins), '#ffd23f', null, 0, true); } } /* c140 QA #2: a rare one still has its moment; c150 (c149 Slop #1): only the first time per animal (41% of week 3–4 toasts were this line), then a quiet coin float over the Nursery */
     if (t === 'baby') { if (d.placed && d.hab && Z.SP[d.hab.sp] && R.claimFrom && performance.now() - R.claimFrom.t < 1000) { const f = R.claimFrom, p = Z.SP[d.hab.sp]; (R.hops || (R.hops = [])).push({ fx: f.x, fy: f.y, tx: (d.hab.x + p.w / 2) * T, ty: (d.hab.y + p.h / 2) * T, art: d.rare ? Z.rareArt(d.sp) : Z.SP[d.sp].art, hid: d.hab.id, t0: performance.now() }); R.claimFrom = null; } /* c141 (c140 Advocate #2): the baby hops from the Nursery to its pen */ }
@@ -423,7 +433,7 @@
   });
   $('#menuBtn').onclick = menu;
   $('#spotBtn').onclick = () => { const sp = Z.spotlight(), h = sp && Z.S.habs.find(q => q.sp === sp); if (!h) return; const ps = Z.SP[h.sp]; R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); if (Z.spotStar()) habPanel(h); };
-  $('#appealBtn').onclick = () => { const s = Z.S, need = Z.appealNeed(s); toast(Z.appeal(s) >= need ? 'Appeal full · +50% coins' : 'Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); /* c64 Slop #2 */ shop('decor'); };
+  $('#appealBtn').onclick = () => gradePanel(); const appealOld = () => { const s = Z.S, need = Z.appealNeed(s); toast(Z.appeal(s) >= need ? 'Appeal full · +50% coins' : 'Appeal ' + Math.round(Z.appeal(s)) + '/' + need + ' · decor = more coins', 'good', 'appeal'); /* c64 Slop #2 */ shop('decor'); };
   $('#lvlBtn').onclick = () => toast('Level ' + Z.S.lvl + ' · ' + fmt(Z.S.xp) + '/' + fmt(Z.xpNeed(Z.S.lvl)) + ' XP'); /* c128 Slop #3: same 'have/need' shape as goal cards */
 
   /* ---------- boot ---------- */
