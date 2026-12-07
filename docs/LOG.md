@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 190 — 2026-12-07 — the sea stays off the land; trees go see-through only when they hide an animal
+- Style #1 (c188): wave crests, glints, swells and the foam band were drawn over the land and the brown cliffs (crests are drawn at land height, and the cliff hangs over the first row of sea tiles). Each sea mark now checks whether the land top or a cliff face covers it, using a small land grid (the land top pushed down by the cliff's depth), and skips it if so. The foam band breaks where the diagonal-front plot is owned. The same grid replaced a string lookup per sea tile.
+  - Smoke test, exact cliff and plot shapes, 10 cliff views of the 14-day zoo: 0 of 642 crests on land. The same test with the check switched off: 12 / 63 / 75 crests on land at days 0 / 5 / 14.
+- Style #2 + Art #1 (c188): trees faded to 70% whenever an animal's box overlapped the tree's whole rectangle, air beside the trunk included, so every zoo shot had ghost trees with nothing behind them. Leafy pieces (tree, mangrove, palm, palm grove) now test their crown ellipse against the animal minus its feet and fade only at 40% cover. The fade eases over 120 ms. Arches and the lighthouse keep the old rule.
+  - Day-3 zoo: 3 ghost trees before, 0 after (06-day1 by the Duck pen is solid). 12 trees around a bunny pen: 0 fade. An animal behind one crown: that tree eases 1 → 0.92 → 0.70, others stay solid, and it returns to 1 when the animal leaves.
+- 3 new smoke tests (48).
+- Metrics, 14 days (c189 → c190): 19/19 PASS. No js errors. Smoke 45 → 48/48. Economy unchanged. fps 50 → 47, fps_z1 38 → 39 (noise on this host). Slop 32/70/55, toasts/session 0.7 (c189's log said 0.6; its report read 0.7).
+
 ## Cycle 189 — 2026-12-07 — council c188 QA fixes: goal pins, guests after Back, the coin pill
 - QA #1 (c188): the c186 goal pin kept any goal with progress in its slot, and a Build or Expand goal always has some (its coins). At L21 with only g44/g46/g54 left the new 7★ goal never showed, and a goal pinned twice in a save could show twice. Now:
   - a goal is pinned only if its own progress rose while it was on the list (pin entries are {id, progress when first listed});
