@@ -13,6 +13,18 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - QA extra (b): the back-coast strips stuck out past the island's side corners as square stubs (only the back apex was mitred). Where a back edge ends at a side corner, the sand, ink and foam taper into the corner.
 - 3 new smoke tests (59); the phone visit test is stricter.
 - Metrics, 14 days (c198 → c199): 19/19 PASS. No js errors. Smoke 56 → 59/59. Economy unchanged (3 seeds identical). fps 47 → 49, fps_z1 31 → 36. Slop 32/70/55, toasts/session 0.7.
+- Council c197 (it ran during c197–c199): Econ 8, Loop 9, Art 9.5, FTUE 8.5, QA 6.5, Advocate 7.5, Style 9.5, Slop 9. Average 8.44 (c191: 8.38). Up: FTUE (phone card and visits) and Slop (✓ rows, toasts off sheet titles). Down: QA, for edge cases in c194–c197; all five of its bugs were fixed in c199. Queued:
+  - social pays nothing a collector wants (a rare try per full visit and per grade step);
+  - the phone card hides the job that finishes this check-in;
+  - the slowest Pizzly pair and its hidden sure try;
+  - Next point suggesting rares at minute 15;
+  - the dead "Reach level" card;
+  - grade routes that end on "Finish now";
+  - families hidden until L33;
+  - neighbour zoos that look like car parks;
+  - the flat shark fin;
+  - the baby "+1" over the new count;
+  - "New plot ready" toasts.
 
 ## Cycle 198 — 2026-12-07 — the off-screen plot chip points home; toasts stay off sheet titles
 - Art #3 (c191 = c146 Art #3): a building plot off screen shows a timer chip pinned 70 px in from the edge, over whatever pen was there, so it read as that pen's timer.
