@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 213 — 2026-12-07 — sheets join the ink kit; the rare-try strings get short and use the Nursery's words
+- Style #1 (c209): c207 inked only the HUD, so any open sheet still showed the soft, un-inked kit. Sheet buttons (.go, .ghost, .act), the close ×, tabs, cards and the panel's top edge now carry the 2 px ink line (each button keeps its own drop colour). On a 390 px phone the 4 shop tabs and × still sit on one row.
+- Slop #1 (c209): the rare-try strings overflowed or read as symbol soup, and "next is ✨" was a second wording for "next baby".
+  - The family card is now "Breed Orangutan ✨ 1/4 · sure in 3" (was "Breed an Orangutan · ✨ 1/4 · sure in 3"), with "next baby" at the last try, so it fits one phone line. "Breed" stays first, because the tap route reads it.
+  - The Neighbours line shows what the clean gives: "✨ Clean a zoo · Black Goat sure in 2". "✓ ✨ today" is gone.
+- Flaky check: the first run failed c189's coin count-up check (one 18k step, a frame hitch). The next two runs passed (largest step 4k).
+- Metrics, 14 days (c212 → c213, the last run): 19/19 PASS. No js errors. Smoke 75/75. Economy unchanged. fps 48 → 46, fps_z1 35 → 34. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 212 — 2026-12-07 — the acacia goes behind the animal; no palms in front of neighbours' pens; seal whiskers inside the face
 - Art #1 (c209): c208 moved the savanna acacia to a side corner, where it then covered the face of an animal turned that way. The acacia now sorts at the back of its pen (inPen(pc.top.y)), so the animal always draws over it, and the side offset keeps it off the animal's spine.
 - Style #2 (c209): c200's junction greenery put tall palms and trees on walkway junctions right in front of pens and tanks, covering the glass and carrying the pen's pill on a trunk. In a pen's or building's front ring a junction now gets only a low bush; trees go only on junctions behind pens; palms stay in the lawn clumps. Still no random draw. New smoke test: 0 tall junction props in any front ring across the 5 neighbours (HEAD's code: 4/3/3/4/3, FAIL).

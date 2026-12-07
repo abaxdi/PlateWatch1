@@ -16,15 +16,15 @@ Simulated 14 days. Final level 25, 1619085 coins, 84 goals done.
 | sessions_without_progress_after_day3_pct | 2 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1764445 | –2000000 | PASS |
-| fps | 48 | 30– | PASS |
+| fps | 46 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 35 | 30– | PASS |
+| fps_z1 | 34 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 3 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 28 · fps_z15 26 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 27 · fps_z15 20 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 105.00h · L20: 123.00h · L21: 135.00h · L22: 177.00h · L23: 216.00h · L24: 255.00h · L25: 300.00h
@@ -75,8 +75,8 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS the tree goal's first and "Another" previews start outside the pens' front rings ({"first":[8,10,false],"second":[7,10,false]})
 - PASS the shallows follow the zoo on screen across 3 visits and Backs (111111)
 - PASS a full grade row reads ✓, not 21/20 (✓)
-- PASS no litter is placed behind a baked lawn bush, at the same rate (0 of 150 in 50 rounds; visits 0/0 0/5 0/5 0/5 0/5)
-- PASS tutorial litter never lands on or behind a lawn bush (0 of 371)
+- PASS no litter is placed behind a baked lawn bush, at the same rate (0 of 152 in 51 rounds; visits 0/0 0/5 0/5 0/5 0/5)
+- PASS tutorial litter never lands on or behind a lawn bush (0 of 375)
 - PASS a Nursery baby pops its pen pill when it lands, not at the claim, and a stale pop adds no +1 (false,true,0)
 - PASS grade rows read ✓ only when really full (44/45 / 19/20 / ✓)
 - PASS neighbour zoos have a landmark and green walkway junctions (Lantern Isle L12 1/6, Pebble Point L11 1/5, Sunfin Bay L11 1/5, Maple Hollow L10 1/5, Coral Cove L9 1/4)
@@ -93,14 +93,14 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow
 - PASS mobile: a shop card you cannot pay says how long the wait is, and fits ({"t":"Need 19 · ~2m","fit":true})
-- PASS the family Breed card says when its rare is sure (["Breed an Orangutan · ✨ 1/4 · sure in 3",3])
+- PASS the family Breed card says when its rare is sure (["Breed Orangutan ✨ 1/4 · sure in 3",3])
 - PASS mobile, late: a family breed that cannot finish now never holds the card over a payable job (["orangutan","g44","j169","star:fam"])
-- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,358,390])
+- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,297,390])
 - PASS mobile: a guest standing in front of a pen takes the tap (hops, opens nothing) ({"hop":true,"sheet":false})
 - PASS mobile, late: a job that can finish now takes the one card from a multi-day goal ({"before":"g48f","after":"j99","isJob":true,"lvl":24,"another":"Another · 35"})
 - PASS the appeal route's tree offers "Another" while the appeal goal is open (Another · 35)
 - PASS mobile: a tapped guest hops (and opens nothing) ({"hop":true,"sheet":false})
-- PASS mobile: a toast never covers an open Menu or Shop sheet, and a pinned building chip sits flush on the screen edge ({"#menuBtn":13,"#shopBtn":77,"chip":50})
+- PASS mobile: a toast never covers an open Menu or Shop sheet, and a pinned building chip sits flush on the screen edge ({"#menuBtn":13,"#shopBtn":75,"chip":50})
 - PASS mobile: an affordable Build beats a sticky "Reach 30 appeal" card; the appeal goal opens with one card pulsing ({"before":"g13","after":"g8","pulse":1,"pop":true,"bigFloat":0})
 - PASS a baby that joins its pen pops the pen pill, with no big ×N float (true, 0)
 - PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.57 5/5 5, Pebble Point 0.48 5/5 7, Sunfin Bay 0.7 5/5 3, Maple Hollow 0.52 5/5 7, Coral Cove 0.7 5/5 4)
