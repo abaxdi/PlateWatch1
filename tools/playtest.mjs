@@ -122,8 +122,8 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
         document.querySelector('#appealBtn').click(); await wait(150); const b = document.querySelector('#sheetBody [data-groute].act'); if (b && b.dataset.groute === 'appeal') { b.click(); await wait(200); const c = document.querySelector('#sheetBody .card.pulse [data-buy-decor]'); r = c ? c.dataset.buyDecor : 'no pulse'; } else r = b ? b.dataset.groute : 'none'; Z.closeSheet();
       } finally { Z.S = S0; Z.ver++; } return r; });
     check('Next point at level 12 never points at gem decor (' + g12 + ')', g12 !== 'none' && g12 !== 'no pulse' && !['rainbow', 'gstatue'].includes(g12));
-    const jt = await qp.evaluate(async () => { const n0 = (Z.toastLog || []).length; Z.emit('goal', { g: { id: 'jx', job: 1, text: 'Breed a Test', r: { coins: 10, gems: 1 } } }); await new Promise(q => setTimeout(q, 50)); return (Z.toastLog || []).length - n0; }); /* c170 (c168 Slop #1) */
-    check('a finished job card pays with a flight, not a toast (' + jt + ' toasts)', jt === 0); }
+    const jt = await qp.evaluate(async () => { const n0 = (Z.toastLog || []).length; Z.emit('goal', { g: { id: 'jx', job: 1, text: 'Breed a Test', r: { coins: 10, gems: 1 } } }); Z.emit('goal', { g: { id: 'gx', text: 'Plant a test', r: { coins: 5 } } }); /* c175: a plain goal too */ await new Promise(q => setTimeout(q, 50)); return (Z.toastLog || []).length - n0; }); /* c170 (c168 Slop #1) */
+    check('a finished goal or job card pays with a flight, not a toast (' + jt + ' toasts)', jt === 0); }
   await qp.close(); }
 await page.waitForTimeout(150);
 

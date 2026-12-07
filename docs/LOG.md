@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 175 — 2026-12-07 — every goal pays with a flight; the phone card stays on what you save for; inked world text
+- FTUE #1 (c172): on phones the single goal card flipped from "Expand 191/300" to "Reach level 3", and that card's Add pulse spent the savings. Now, while a Build or Expand goal on the list is open at your level but not yet paid for, "Reach level" is blocked on phones, so the card stays on "Expand 208/300". Its route toasts "Saving for Expand · 208/300" instead of pulsing a buy that would spend the savings.
+- Slop #1 (c172): every finished goal pays with the c170 flight from its card and one summed chip, not a toast repeating its text (56% of toasts). Album and every-rare celebrations stay. The dead "✓ N goals done" folding and baby-toast branches are gone. Smoke test: a plain goal and a job card add 0 toasts.
+- Style #1 (c172): world floats are solid until their last quarter and inked #3b2a1a (they were see-through for half their life with a faint grey edge). Word floats ("New plot!", "Built!") are an inked yellow chip like the HUD chips.
+- Metrics, 14 days (c174 → c175): 19/19 PASS (fps_z1 26 → 32 on this host). No js errors. Smoke 32/32. Economy unchanged. fps 40 → 47. Slop 32/70/60 → 32/70/55, toasts/session 1.7 → 0.7.
+
 ## Cycle 174 — 2026-12-07 — perf: no sprite re-bake storms; adaptive resolution that does not lock for good
 - Profile (14-day zoo, z1, this host): 70% of a frame is the browser's own raster ("(program)"); JS is 28%. After a load or a zoom change the sprite cache warmed about one sprite per frame, since each bake took more than the 6 ms allowance on this host. Meanwhile every missing animal was drawn live from vector paths (4.6 a frame). Fresh page: fps 8 → 43 over 12 s.
 - Fixes:

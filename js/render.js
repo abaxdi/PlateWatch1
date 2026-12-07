@@ -571,8 +571,9 @@
     for (const f of R.fx) {
       if (now < f.t0) continue;
       const k = (now - f.t0) / 1400, y = f.wy - k * 50 * kb, pop = 1 + .45 * Math.max(0, 1 - k * 6);
-      c.globalAlpha = 1 - k * k; c.font = 'bold ' + Math.round(22 * pop * (f.big ? 1.3 : 1) * kb) + 'px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.lineWidth = (f.big ? 9 : 5) * kb; c.strokeStyle = f.big ? '#5a3a1a' : 'rgba(0,0,0,.45)'; if (f.big) { c.strokeText(f.text, f.wx + 10, y); c.lineWidth = 4 * kb; c.strokeStyle = '#fff'; } /* c74 Art #2: dark outer ink + white inner edge, readable under the panel scrim */ c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
+      c.globalAlpha = k < .75 ? 1 : Math.max(0, (1 - k) / .25); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; /* c175 (c172 Style #1): solid until the last quarter, inked like every sprite (was see-through for half its life) */
+      if (/[A-Za-z]{2,}/.test(f.text) && !/^[+−-]/.test(f.text)) { const fs = Math.round(17 * pop * kb), w = (c.font = 'bold ' + fs + 'px Fredoka, sans-serif', c.measureText(f.text).width) + 16 * kb, h = fs + 10 * kb, x0 = f.wx + 10 - w / 2; c.beginPath(); c.roundRect(x0, y - h / 2, w, h, h / 2); c.fillStyle = '#ffd23f'; c.fill(); c.lineWidth = 2 * kb; c.strokeStyle = '#3b2a1a'; c.stroke(); c.fillStyle = '#3b2a1a'; c.fillText(f.text, f.wx + 10, y + kb); c.globalAlpha = 1; continue; } /* word floats ("New plot!", "Built!") are an inked chip, like the HUD chips */
+      c.font = 'bold ' + Math.round(22 * pop * (f.big ? 1.3 : 1) * kb) + 'px Fredoka, sans-serif'; c.lineWidth = (f.big ? 7 : 5) * kb; c.strokeStyle = '#3b2a1a'; c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
       if (f.icon === 'coin') Z.art.coin(c, f.wx - c.measureText(f.text).width / 2 - 6 * kb, y, 10 * kb);
       c.globalAlpha = 1;
     }
