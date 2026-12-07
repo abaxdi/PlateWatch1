@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 210 — 2026-12-07 — the daily rare try shows before you visit; "Album" means one thing
+- Loop #2 + Advocate #2 (c203): c202's daily rare try could not be seen before a visit (only a 1.1 s chip after Back), so a player found it by accident.
+  - Z.social.rarePick() now names today's family with no side effects; rareTry() applies it.
+  - While it is open: a gold ✨ on the Menu button (not the red inbox count), a Neighbours line "✨ Clean a zoo · Black Goat sure in 3 → 2" ("✓ ✨ today" once used), and "Clean 0/5 · ✨" on the visit bar.
+  - The chip after Back uses the Nursery's wording: "✨ Black Goat · sure in 2" (c203 Slop #3).
+- c197 Slop #1: "Animals" meant three numbers. The grade row is renamed "Album" (41/45, as the Menu's "Animal album · 41/45"), and the Menu's Collected / Babies / Animals stat row is gone, since no goal or row used those numbers.
+- 1 new smoke test (73): the pick is pure (pity and tryDay unchanged) and the visit bar shows ✨ before the clean.
+- fps_z1 read 29 (FAIL) with council c209 driving Playwright here (load average 4.7). This cycle changed only DOM and text, plus a cheap rarePick() in the 200 ms HUD tick. To re-run when the council finishes.
+- Metrics, 14 days (c209 → c210): 18/19 PASS (fps_z1 29 under load, see above). No js errors. Smoke 72 → 73/73. Economy unchanged. fps 54 → 42. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 209 — 2026-12-07 — the family card counts down to its sure rare; one short busy-nest reply
 - Loop #1 rest + c197 Loop #2 (c203): the family Breed card showed only "✨ 1/4", so a breed or a visit's rare try moved nothing on it. It now reads "Breed an Orangutan · ✨ 1/4 · sure in 3" ("· next is ✨" at 1), the same numbers as the Nursery. The goal card key now includes the text, so the card redraws when only that changes.
 - Slop #2 (c203): the c204 busy-nest toast was 45 chars ("Nursery free in 30m · Cinnamon Bear sure in 2") and a second wording for the odds. It is now "All nests busy · 30m". Tap replies (this one and the grade-route replies) use key 'reply': they show at once, and a visit drops them instead of holding them for Back.
