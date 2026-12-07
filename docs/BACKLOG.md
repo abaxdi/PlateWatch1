@@ -9,7 +9,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
-COUNCIL c203 (bugs first; done in c205: QA #1 = Loop #1 family job on the phone card (fin part), QA #2 chips vs HUD, QA #3 guest taps in front of pens + c199 spark check):
+COUNCIL c203 (bugs first; done in c205: QA #1 = Loop #1 family job on the phone card (fin part), QA #2 chips vs HUD, QA #3 guest taps in front of pens + c199 spark check; done in c206: Art #1 + Style #1 sea lion head, Art #2 dolphin/shark dive):
 - [high/S] (c203 Econ #1) The late grade is tuned on a bot that sells 57–89% of late babies (bot.js fallback breeds the richest full pen): with an "open family first" tie-break (d1–15 identical), Diamond lands d25 on 3 seeds. Ship the bot tie-break, re-baseline 28 days, Diamond 95 → 97, rebuild social PTS. REVERT if new-bot Diamond < d28 or > d31, or any 14-day target moves
 - [high/S] (c203 Econ #2) Next point never offers families (cheapest point by far: Bunny/Duck families 765 coins vs 100M for a stars point): add a 'families' option, go['All-rare families'] = 'families', route to a nest with the cheapest open family picked. Ship with Econ #1
 - [med/S] (c203 Econ #3 + Loop #3 = c191/c197 Econ #3) d28 report: playtest 28 writes reports/d28.md/json (3 seeds, family bot + daily social pass), per-day columns, card_same_pct_d14_28, diamond_day, unused_rare_tries; run before each council
@@ -17,8 +17,6 @@ COUNCIL c203 (bugs first; done in c205: QA #1 = Loop #1 family job on the phone 
 - [med/S] (c203 Loop #2 + Advocate #2) The rare try is invisible before a visit: split rareTry into pick()/apply(); Menu ✨ mark, Neighbours line "✨ First clean today · Black Goat sure in 3 → 2", visit bar "Clean 0/5 · ✨"; the chip reads "✨ Black Goat · sure in 2" (Slop #3)
 - [high/S] (c203 Advocate #1) All-rare families have no card for ~3 weeks: on odd jobN rarePick returns the family that got today's try, else the full pen with fewest commons
 - [med/S] (c203 Advocate #3) Late litter lands off screen on phones (5% on screen): spawn first at pen fronts inside the view
-- [high/S] (c203 Art #1 + Style #1) Sea Lion / Golden Sea Lion head cut flat by the tank's back clip: clip only at the front glass (or loop factor .35 + headroom); smoke: sprite top below clip at 8 loop phases
-- [med/S] (c203 Art #2) Every 16 s dolphins and sharks dive back to a lone fin: cap the dip for cetacean/shark at .15 × tuS × sizeA × s, with a splash ring
 - [med/S] (c203 Art #3) Savanna acacia trunk grows out of the animal's spine: draw it at the ★4 prop's corner, hay to (.22,.22)
 - [med/S] (c203 Style #2) Two UI kits: HUD pills, goal cards, buttons and the visit bar get the 2 px ink border and hard shadow of the world chips and toasts (CSS only)
 - [med/S] (c203 Style #3) Every visit has the same Rainbow Arch: landmark = allowed[hash(id) % n]; no junction props in the landmark's ring; junction kind by hash

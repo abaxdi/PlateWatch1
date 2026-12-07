@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 206 — 2026-12-07 — the Sea Lion keeps its head; dolphins and sharks bob instead of diving to a fin
+- Art #1 + Style #1 (c203): the Sea Lion and Golden Sea Lion sit upright, so at the back of their swim loop the head rose above the tank's clip (0.35 tile over the back rail) and was cut flat. In 11-late-animals the Golden Sea Lion read as a headless neck.
+  - The tank clip now has no back ceiling, only the front and side glass. The back rail is drawn earlier, so a raised head overlaps it, as something standing in front should.
+  - The sea lion also swims the tighter mid-tank loop (.35, like the whale).
+  - Checked over 4 frames 13 s apart (its loop is about 52 s): the head is whole in each. In 11-late-animals the Golden Sea Lion now shows its head, eye and muzzle.
+- Art #2 (c203): every 16 s a tank's animal dipped 0.12 tile, which put the dolphin and the shark back under the surface as a lone fin (undoing c186/c200). Dolphins, orcas and sharks now dip 0.04 tile, a bob that keeps the eye up. Seals, turtles and the beluga keep the full dive.
+- Metrics, 14 days (c205 → c206): 19/19 PASS. No js errors. Smoke 70/70. Economy unchanged. fps 50 → 46, fps_z1 33 → 37. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 205 — 2026-12-07 — council c203 QA fixes (taken from the QA seat while the council runs)
 - QA #1 (c203): c203's late phone card put up a family Breed job ("Breed an Orangutan 1/4", a 2h24m breed with its rare not yet sure) as soon as a nest was free, then kept it over a payable star job (a card that was already a job was never replaced). Now:
   - a family job (rare already found) counts as finishable only when a ready nest holds that pair and its rare is sure (pity ≥ pityFor − 1);
