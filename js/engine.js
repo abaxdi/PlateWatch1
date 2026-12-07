@@ -337,20 +337,22 @@
   function clearTrashUnder(x, y, w, h) {
     Z.S.trash = Z.S.trash.filter(t => !(t.x >= x && t.y >= y && t.x < x + w && t.y < y + h));
   }
-  Z.spawnTrash = () => {
-    const s = Z.S, now = Z.now(); Z.sweep && Z.sweep();
-    const tut = !s.goals.includes('g5'), nh = s.habs.length, every = (tut ? C.trashEverySec : Math.max(240, C.trashEveryLate - 20 * nh)) * 1000, max = tut ? C.trashMax : Math.min(10, C.trashMaxLate + Math.floor(nh / 3)); // c156 (owner): guests litter all game, more as the zoo grows (every 15 min → 4 min, up to 10 pieces)
+  Z.spawnTrash = () => { spawnTrash0(); Z.sweep(); }; /* c157: the carts sweep after new litter lands, so what they catch up on counts */
+  const spawnTrash0 = () => {
+    const s = Z.S, now = Z.now();
+    const tut = !s.goals.includes('g5'), nh = s.habs.length, every = (tut ? C.trashEverySec : Math.max(240, C.trashEveryLate - 20 * nh)) * 1000, max = tut ? C.trashMax : Math.max(1, Math.min(10, C.trashMaxLate + Math.floor(nh / 3)) - Math.floor(s.decor.filter(d => d.t === 'bin').length / 2) - 2 * s.decor.filter(d => d.t === 'sweeper').length); // c156 (owner): guests litter all game, more as the zoo grows (every 15 min → 4 min, up to 10 pieces); c157 (c156 Econ #2): bins (−1 per 2) and carts (−2 each) lower the cap
     let n = Math.floor((now - s.lastTrash) / every);
     if (n <= 0) return;
     s.lastTrash += n * every;
     if (tut && s.trash.length) return; // while the litter goal teaches: one piece at most (the HUD adds one on screen if it is out of view)
-    if (tut) n = 1;
+    if (tut) n = 1; else n = Math.min(n, 3); /* c157 (c156 council): at most 3 new pieces while the zoo was closed, so a return is not a downgrade */
     n = Math.min(n, max - s.trash.length);
     for (let k = 0; k < n; k++) {
       for (let tries = 0; tries < 40; tries++) {
         const x = Math.floor(Z.rand() * C.oceanX), y = Math.floor(Z.rand() * C.mapH);
-        let x0 = x, y0 = y; if (!tut && s.habs.length && tries < 30) { const h = s.habs[Math.floor(Z.rand() * s.habs.length)], p = Z.SP[h.sp], side = Z.rand() < .5; x0 = side ? h.x + p.w + Math.floor(Z.rand() * 2) : h.x + Math.floor(Z.rand() * p.w); y0 = side ? h.y + Math.floor(Z.rand() * p.h) : h.y + p.h + Math.floor(Z.rand() * 2); } /* c156: where the guests are, along a pen's front sides (never behind a tank) */
-        if (!tut && s.decor.some(d => d.t === 'bin' && Math.abs(d.x - x0) <= 2 && Math.abs(d.y - y0) <= 2)) continue; /* a bin keeps its corner clean */
+        let x0 = x, y0 = y; if (!tut && s.habs.length) { const h = s.habs[Math.floor(Z.rand() * s.habs.length)], p = Z.SP[h.sp], side = Z.rand() < .5; x0 = side ? h.x + p.w + Math.floor(Z.rand() * 2) : h.x + Math.floor(Z.rand() * p.w); y0 = side ? h.y + Math.floor(Z.rand() * p.h) : h.y + p.h + Math.floor(Z.rand() * 2); } /* c156: where the guests are, along a pen's front sides (never behind a tank) */
+        if (!tut && s.decor.some(d => d.t === 'bin' && Math.abs(d.x - x0) <= 2 && Math.abs(d.y - y0) <= 2)) continue; /* a bin keeps its corner clean (c157: no fallback to open lawn) */
+        if (!tut && Z.R && Z.R.paved && !Z.R.paved(x0, y0)) continue; /* c157 (c156 Art/Style): only on the paths, never on a baked lawn bush or tree */
         if (!tut && x0 < C.oceanX && y0 < C.mapH && Z.unlocked(x0, y0) && !s.trash.some(t => t.x === x0 && t.y === y0) && !Z.objectAt(x0, y0) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => Z.unlocked(x0 + a, y0 + b) && !Z.objectAt(x0 + a, y0 + b))) { /* open in front too, so no fence or coin bubble hides it */ s.trash.push({ id: s.nextId++, x: x0, y: y0, k: Math.floor(Z.rand() * 3) }); break; }
         if (!tut) continue;
         if (Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)))) { // open grass: not behind a tank rim or under a coin bubble
@@ -359,8 +361,9 @@
       }
     }
   };
-  Z.sweep = () => { /* c156 (owner): each Sweeper Cart picks up the nearest litter within 4 tiles every 2 minutes */ const s = Z.S, now = Z.now();
-    for (const d of s.decor) { if (d.t !== 'sweeper' || now - (d.sw || 0) < 120000) continue; const tr = s.trash.filter(t => Math.abs(t.x - d.x) <= 4 && Math.abs(t.y - d.y) <= 4).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; d.sw = now; if (tr) { const r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, coins: r.coins }); } } };
+  Z.sweep = () => { /* c156 (owner): each Sweeper Cart picks up litter within 4 tiles, one piece per 2 minutes; c157: it catches up on time away (up to 5) */ const s = Z.S, now = Z.now();
+    for (const d of s.decor) { if (d.t !== 'sweeper') continue; if (!d.sw) { d.sw = now; continue; } let k = Math.min(5, Math.floor((now - d.sw) / 120000)); if (k <= 0) continue; d.sw = now;
+      while (k-- > 0) { const tr = s.trash.filter(t => Math.abs(t.x - d.x) <= 4 && Math.abs(t.y - d.y) <= 4).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; if (!tr) break; const r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, coins: r.coins }); } } };
   // drop one piece of litter on a free tile near (cx, cy) — used when the litter goal appears, so it can be done right away
   Z.spawnTrashNear = (cx, cy) => {
     const s = Z.S;
@@ -450,10 +453,11 @@
   let STARCAP = 0;
   Z.gradeParts = (s = Z.S) => { if (!STARCAP) STARCAP = Z.starCapAt(45); const N = Z.SPECIES.length, fam = s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length;
     return [['Animals', s.album.length / N, .25], ['Rare colours', (s.rares || []).length / Object.keys(Z.RARE).length, .2], ['Stars', Math.min(1, Z.totalStars(s) / STARCAP), .3], ['All-rare families', fam / N, .1], ['Appeal', Math.min(1, Z.appeal(s) / Math.max(1, Z.appealNeed(s))), .05], ['Clean', Z.cleanliness(s), .1]]; };
-  Z.gradePoints = (s = Z.S) => Math.round(100 * Z.gradeParts(s).reduce((n, [, v, w]) => n + Math.min(1, v) * w, 0));
+  Z.gradePoints = (s = Z.S) => Z.gradeParts(s).reduce((n, [, v, w]) => n + Math.round(Math.min(1, v) * w * 100), 0); /* c157 (c156 Slop #1): the sum of the rows as shown */
+  Z.gradeBest = (s = Z.S) => Number.isInteger(s.grade) ? Math.max(s.grade, Z.gradeIdx(Z.gradePoints(s))) : Z.gradeIdx(Z.gradePoints(s)); /* c157 (c156 council): what the HUD shows — the best grade reached; it never drops */
   Z.gradeIdx = p => { let i = 0; while (i + 1 < Z.GRADE_AT.length && p >= Z.GRADE_AT[i + 1]) i++; return i; };
   Z.gradeGems = i => 2 + i;
-  Z.checkGrade = () => { const s = Z.S, g = Z.gradeIdx(Z.gradePoints(s)); if (!Number.isInteger(s.grade)) { s.grade = g; return; } if (g <= s.grade) return; let gems = 0; for (let k = s.grade + 1; k <= g; k++) gems += Z.gradeGems(k); s.gems += gems; const from = s.grade; s.grade = g; Z.emit('grade', { g, from, gems }); }; /* rewards once per grade: s.grade is the best reached */
+  Z.checkGrade = () => { const s = Z.S, p = Z.gradePoints(s), g = Z.gradeIdx(p); if (!(s.gradePts >= p)) s.gradePts = p; /* best points, for the ranking */ if (!Number.isInteger(s.grade)) { s.grade = g; return; } if (g <= s.grade) return; let gems = 0; for (let k = s.grade + 1; k <= g; k++) gems += Z.gradeGems(k); s.gems += gems; const from = s.grade; s.grade = g; Z.emit('grade', { g, from, gems }); }; /* rewards once per grade: s.grade is the best reached */
   Z.checkGoals = () => {
     const s0 = Z.S, act = Z.activeGoals(), hidden = s0.lvl < 18 ? [] : Z.GOALS.filter(g => !s0.goals.includes(g.id) && (!g.lvl || s0.lvl >= g.lvl) && (!g.after || s0.goals.includes(g.after)) && !act.includes(g)); // c34: met goals pay even when not on screen
     for (const g of act.concat(hidden)) if (g.chk(Z.S)) {

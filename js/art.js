@@ -701,13 +701,13 @@
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
     A.curPx = px; if (id === 'nursery') { if (busy) A.building(c, 'nursery:baby', x, y, T, t, busy); A.buildingCached(c, 'nursery:front', x, y, T, t, null, px); } /* c142: baby between the back and front fences */
   };
-  A.trash = (c, k, x, y, T, t) => {
-    L = Math.max(1, T * .025); const cx = x + T / 2, cy = y + T * .62, b = Math.sin(t * 3 + k) * T * .02;
-    ellNo(c, cx, cy + T * .12, T * .2, T * .06, 'rgba(0,0,0,.15)');
-    if (k === 0) { poly(c, [cx - T * .16, cy + b, cx + T * .12, cy - T * .08 + b, cx + T * .18, cy + T * .1 + b, cx - T * .1, cy + T * .12 + b], '#4fb3ff'); } /* c49 FTUE #3: litter in bright colours, never rock-grey */
-    if (k === 1) { rr(c, cx - T * .07, cy - T * .14 + b, T * .14, T * .26, 3, '#e74c3c'); rr(c, cx - T * .07, cy - T * .06 + b, T * .14, T * .06, 0, '#fff', false); }
-    if (k === 2) { ell(c, cx, cy + b, T * .16, T * .12, '#b36ad9'); poly(c, [cx - T * .04, cy - T * .12 + b, cx + T * .04, cy - T * .12 + b, cx, cy - T * .02 + b], '#b36ad9'); }
-    c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(cx + T * .2, cy - T * .2 + b, T * .04, 0, 7); c.fill();
+  A.trash = (c, k, x, y, T, t) => { /* c157 (c156 Art #1 / Style #1): litter in colours no guest wears and no flower has: a crumpled paper ball, a striped cup on its side, a banana peel; a ground smudge and two stink curls so it reads at zoom .55 */
+    L = Math.max(1, T * .03); const cx = x + T / 2, cy = y + T * .66, u = T * .28;
+    ellNo(c, cx, cy + u * .35, u * 1.1, u * .38, 'rgba(90,60,20,.25)');
+    if (k === 0) { ell(c, cx, cy, u * .62, u * .5, '#f4f0e6'); c.strokeStyle = '#a59e91'; c.lineWidth = Math.max(1, u * .08); c.beginPath(); c.moveTo(cx - u * .35, cy - u * .1); c.lineTo(cx - u * .05, cy + u * .12); c.lineTo(cx + u * .25, cy - u * .2); c.moveTo(cx - u * .1, cy - u * .35); c.lineTo(cx + u * .05, cy - u * .05); c.stroke(); ellNo(c, cx - u * .2, cy - u * .22, u * .16, u * .1, '#ffffff'); }
+    if (k === 1) { c.save(); c.translate(cx, cy); c.rotate(-.35); rr(c, -u * .7, -u * .32, u * 1.2, u * .64, u * .12, '#ffffff'); c.save(); c.beginPath(); c.rect(-u * .7, -u * .32, u * 1.2, u * .64); c.clip(); c.fillStyle = '#e8545a'; for (const sx of [-.5, -.1, .3]) c.fillRect(sx * u, -u * .4, u * .18, u * .8); c.restore(); c.strokeStyle = OUT; c.lineWidth = L; c.beginPath(); c.roundRect(-u * .7, -u * .32, u * 1.2, u * .64, u * .12); c.stroke(); ell(c, u * .5, 0, u * .14, u * .32, '#f4f0e6'); c.strokeStyle = '#3f9a5a'; c.lineWidth = Math.max(1, u * .1); c.beginPath(); c.moveTo(-u * .7, -u * .1); c.lineTo(-u * 1.05, -u * .3); c.stroke(); c.restore(); }
+    if (k === 2) { for (const [a, l] of [[-2.3, 1], [-.85, 1], [-1.6, .8]]) { c.save(); c.translate(cx, cy); c.rotate(a); ell(c, u * .38 * l, 0, u * .42 * l, u * .16, '#ffd84a'); ellNo(c, u * .76 * l, 0, u * .07, u * .07, '#7a5a2a'); c.restore(); } ell(c, cx, cy, u * .18, u * .16, '#f0c330'); }
+    c.strokeStyle = 'rgba(110,110,90,.7)'; c.lineWidth = Math.max(1, T * .018); c.lineCap = 'round'; for (const d of [-1, 1]) { const ph = (t * .8 + (d + 1) * .25 + k * .3) % 1, sx = cx + d * u * .35, sy = cy - u * .6 - ph * u * 1.2; c.globalAlpha = 1 - ph; c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(sx + u * .2, sy - u * .15, sx, sy - u * .3); c.quadraticCurveTo(sx - u * .2, sy - u * .45, sx, sy - u * .6); c.stroke(); } c.globalAlpha = 1;
   };
   A.visitor = (c, v, x, y, T, t, stq) => { // chibi guest: big outlined head, short body, arm stubs, same ink as decor (c35 Art Style)
     L = Math.min(2.2, Math.max(1.2, T * .03)); const s = T * .3, st = (stq != null ? stq : Math.sin(t * 9 + v.seed)) * s * .18;

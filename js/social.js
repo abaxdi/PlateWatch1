@@ -11,7 +11,7 @@
   const roundOf = s => Math.max(1000, Math.round(Z.zooIncome(s)));
 
   /* ---------- my public snapshot (what a visitor may see; no coins, gems, goals or save internals) ---------- */
-  Z.snapshot = s => ({ v: 1, name: (s.social && s.social.name) || 'My Zoo', grade: Z.gradeIdx(Z.gradePoints(s)), pts: Z.gradePoints(s), lvl: s.lvl, chunks: s.chunks.slice(),
+  Z.snapshot = s => ({ v: 1, name: (s.social && s.social.name) || 'My Zoo', grade: Z.gradeBest(s), pts: Math.max(s.gradePts || 0, Z.gradePoints(s)) /* c157: the best grade, so being away costs no rank */, lvl: s.lvl, chunks: s.chunks.slice(),
     habs: s.habs.map(h => [h.sp, h.x, h.y, h.n, h.stars || 0, h.rare || 0]), decor: s.decor.map(d => [d.t, d.x, d.y]), builds: s.builds.map(b => [b.t, b.x, b.y]), trash: s.trash.map(t => [t.x, t.y, t.k]) });
 
   /* ---------- local adapter: five neighbour zoos that grow with you ---------- */
@@ -22,7 +22,7 @@
     async publish() { return { ok: true }; },
     async neighbours() { const L = (Z.visiting ? Z.visiting.real : Z.S).lvl, mine = Z.visiting ? Z.visiting.real : Z.S;
       const list = NB.map(([id, name, d]) => { const lvl = Math.max(2, Math.min(60, L + d)), pts = ptsAt(lvl); return { id, name, lvl, pts, grade: Z.gradeIdx(pts), animals: Math.min(Z.SPECIES.length, Math.round(lvl * 1.3)) }; });
-      list.push({ id: 'me', name: me().name, lvl: mine.lvl, pts: Z.gradePoints(mine), grade: Z.gradeIdx(Z.gradePoints(mine)), animals: mine.album.length, me: true });
+      list.push({ id: 'me', name: me().name, lvl: mine.lvl, pts: Math.max(mine.gradePts || 0, Z.gradePoints(mine)), grade: Z.gradeBest(mine), animals: mine.album.length, me: true });
       return list.sort((a, b) => b.pts - a.pts); },
     async zoo(id) { const n = NB.find(q => q[0] === id); if (!n) return null; const nb = (await local.neighbours()).find(q => q.id === id); return { id, name: n[1], grade: nb.grade, pts: nb.pts, snap: genZoo(id, nb.lvl, n[1]) }; },
     async help(id, k) { const m = me(); if (m.helped[id] === today()) return { ok: false, err: 'Already helped today' }; m.helped[id] = today(); return { ok: true, n: k }; },

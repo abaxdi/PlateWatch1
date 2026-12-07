@@ -62,9 +62,10 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
     const capAt = L => { const S0 = Z.S; Z.S = { lvl: L }; try { return Z.SPECIES.filter(p => { const hy = p.hybrid && Z.HYBRIDS.find(x => x.r === p.id); return (hy ? Math.max(Z.SP[hy.a].lvl, Z.SP[hy.b].lvl) : p.lvl) <= L; }).reduce((n, p) => n + Z.maxStars({ sp: p.id }), 0); } finally { Z.S = S0; } }, early = Z.GOALS.filter(g => /^g48s\d+$/.test(g.id)).filter(g => capAt(g.lvl || 18) < +g.id.slice(4)) /* an ungated step can open from L18 */.map(g => g.id + '@L' + (g.lvl || '-')); /* c153 QA #1: the cap at the step's own level */
     let dry = null; { const f0 = Z.art.animalCached; Z.art.animalCached = function (...a) { if (a[1] === Z.SP.orca.art) dry = a[8]; return f0.apply(this, a); }; const nb = S.habs[0]; (Z.R.hops || (Z.R.hops = [])).push({ fx: 5 * 64, fy: 5 * 64, tx: 9 * 64, ty: 9 * 64, art: Z.SP.orca.art, hid: nb.id, t0: performance.now() }); await new Promise(r => setTimeout(r, 300)); Z.art.animalCached = f0; } /* c153 QA #2 */
     let trophy = 'no sheet'; { const h = S.habs.find(q => q.sp === 'lion'); h.n = 4; h.rare = 4; Z.emit('baby', { sp: 'lion', rare: 1, placed: true, hab: h }); for (let k = 0; k < 5 && trophy !== 'Lion Trophy!'; k++) { await new Promise(r => setTimeout(r, 1200)); const t = document.querySelector('#sheet:not([hidden]) .levelup h2'); if (t) trophy = t.textContent; if (trophy !== 'Lion Trophy!') { const x = document.querySelector('#sheet [data-close], #sheet .x'); if (x) x.click(); } } } /* c155: other queued moments (a new grade metal) may come first */ /* c153 Loop #1 */
-    S.trash = []; S.lastTrash = Z.now() - 3 * 3600e3; Z.spawnTrash(); const litter = S.trash.length; let swept = -1; if (litter) { const t = S.trash[0]; S.decor.push({ id: S.nextId++, t: 'sweeper', x: t.x + 1, y: t.y, sw: 0 }); const n0 = S.trash.length; Z.sweep(); swept = n0 - S.trash.length; } /* c156 owner: litter all game; the cart picks it up */
+    S.trash = []; S.lastTrash = Z.now() - 3 * 3600e3; Z.spawnTrash(); const litter = S.trash.length; let swept = -1; if (litter) { const t = S.trash[0]; S.decor.push({ id: S.nextId++, t: 'sweeper', x: t.x + 1, y: t.y, sw: Z.now() - 125000 }); const n0 = S.trash.length; Z.sweep(); swept = n0 - S.trash.length; }
+    S.decor = S.decor.filter(d => d.t !== 'sweeper'); Z.checkGrade(); await new Promise(r => setTimeout(r, 300)); const hud0 = document.querySelector('#appeal').textContent, nt0 = S.trash.length; S.lastTrash = Z.now() - 3 * 3600e3; Z.spawnTrash(); await new Promise(r => setTimeout(r, 400)); const away = { added: S.trash.length - nt0, same: document.querySelector('#appeal').textContent === hud0, hud0 }; /* c157 (c156 council) */ /* c156 owner: litter all game; the cart picks it up */
     const pill = (document.querySelector('#appeal') || {}).textContent, gradeOk = Z.GRADES.includes(pill) && Number.isInteger(S.grade) && Z.gradePoints() >= 0; /* c155 owner: zoo grade */
-    return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk, litter, swept }; });
+    return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk, litter, swept, away }; });
   check('star-total goals are reachable (cap ' + q.cap + (q.over.length ? '; over: ' + q.over.join(',') : '') + ')', q.over.length === 0);
   check('Sea Lion / Red Panda goals open their own pen' + (q.wrong.length ? ' (' + q.wrong.join('; ') + ')' : ''), q.placed.length === 4 && q.wrong.length === 0);
   check('album finale button is "See the album" (' + q.album + ')', q.album === 'See the album');
@@ -73,6 +74,7 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   check('a family turning all rare shows its trophy (' + q.trophy + ')', q.trophy === 'Lion Trophy!');
   check('the HUD shows the zoo grade (' + q.pill + ')', q.gradeOk);
   check('guests litter after the tutorial and a Sweeper Cart picks it up (' + q.litter + ' pieces, swept ' + q.swept + ')', q.litter >= 2 && q.swept === 1);
+  check('3 hours away adds at most 3 litter and the HUD grade stays (' + q.away.added + ' added, ' + q.away.hud0 + ')', q.away.added <= 3 && q.away.same);
   await qp.close(); }
 await page.waitForTimeout(150);
 
@@ -177,7 +179,10 @@ const m = {
   'late_unspent_coins': Math.max(sum.coins - ((sum.sessions[sum.sessions.length - 1] || {}).saving || 0) /* c85: the end balance minus its save-up target too */, ...sum.sessions.filter(s => s.at >= 9 * 86400).map(s => s.coins - (s.saving || 0))), /* c46 Econ #3: minus the next animal it is saving for */
   'late_unspent_rounds': +Math.max(0, ...sum.sessions.filter(s => s.at >= 9 * 86400 && s.round).map(s => (s.coins - (s.saving || 0)) / s.round)).toFixed(2), /* c151: the same leftover in collect rounds (late income is 10× day 14, so coins alone overstate it) */
   'statues': sum.sessions.reduce((n, s) => n + (s.statues || 0), 0),
-  ...Object.fromEntries([1, 3, 7, 14, 21, 28].map(d => { const ss = sum.sessions.filter(s => s.at <= d * 86400 && s.gp != null), v = ss.length ? ss[ss.length - 1].gp : null; return ['grade_d' + d, v]; })), /* c155: zoo grade points by day (Bronze I 0 … Diamond 95) */
+  'litter_at_return_d10_14': (a => a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : null)(sum.sessions.filter(s => s.at >= 10 * 86400 && s.at < 14 * 86400 && s.lit0 != null).map(s => s.lit0)), /* c157 */
+  'hud_grade_drops_on_return': sum.sessions.filter(s => s.at >= 3 * 86400 && s.hudDrop > 0).length, /* c157: must stay 0 (the HUD shows the best grade) */
+  'live_steps_below_best_d10_14': (a => a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : null)(sum.sessions.filter(s => s.at >= 10 * 86400 && s.at < 14 * 86400 && s.liveBelow != null).map(s => s.liveBelow)),
+  ...Object.fromEntries([1, 3, 7, 14, 21, 28].map(d => { const ss = sum.sessions.filter(s => s.at <= d * 86400 && s.gp != null), v = ss.length && d <= days ? ss[ss.length - 1].gp : null; return ['grade_d' + d, v]; })), /* c157: null past the run's end */ /* c155: zoo grade points by day (Bronze I 0 … Diamond 95) */
   'album_pct': Math.round(sum.album / sum.albumMax * 100),
   'fps': fps,
   'fps_z1': fpsZ1,
@@ -198,7 +203,7 @@ fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(report, null, 1))
 const md = ['# Playtest report', '', `Simulated ${days} days. Final level ${sum.lvl}, ${sum.coins} coins, ${sum.goalsDone} goals done.`, '',
   '| Metric | Value | Target | |', '|---|---|---|---|',
   ...rows.map(r => `| ${r.k} | ${r.v ?? 'never'} | ${r.t.min ?? ''}–${r.t.max ?? ''} | ${r.pass === true ? 'PASS' : r.pass === false ? 'FAIL' : 'n/a'} |`),
-  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_buy_sessions_d10_14_pct', 'late_buys_avg_d10_14', 'later_sessions_buys_avg', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold', 'fps_z15', 'slop_words_start', 'slop_words_shop', 'slop_words_panel', 'toasts_per_session', 'toast_avg_chars', 'late_unspent_rounds', 'statues', 'grade_d1', 'grade_d3', 'grade_d7', 'grade_d14', 'grade_d21', 'grade_d28'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
+  '', 'Report-only: ' + ['stuck_no_buy_strict', 'zero_buy_sessions_d10_14_pct', 'late_buys_avg_d10_14', 'later_sessions_buys_avg', 'jobs_done', 'later_sessions_busy_pct', 'album', 'rares', 'fixed_goals_out_h', 'fps_z1_cold', 'fps_z15', 'slop_words_start', 'slop_words_shop', 'slop_words_panel', 'toasts_per_session', 'toast_avg_chars', 'late_unspent_rounds', 'statues', 'litter_at_return_d10_14', 'hud_grade_drops_on_return', 'live_steps_below_best_d10_14', 'grade_d1', 'grade_d3', 'grade_d7', 'grade_d14', 'grade_d21', 'grade_d28'].map(k => k + ' ' + m[k]).join(' · '), '', '## Level reached at (hours)', Object.entries(lv).map(([k, v]) => `L${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Firsts (hours)', Object.entries(f).map(([k, v]) => `${k}: ${(v / 3600).toFixed(2)}h`).join(' · '),
   '', '## Smoke tests', ...smoke.map(s => `- ${s.pass ? 'PASS' : 'FAIL'} ${s.name}`),
   '', '## Errors', errors.length ? errors.map(e => '- ' + e).join('\n') : 'none'].join('\n');
