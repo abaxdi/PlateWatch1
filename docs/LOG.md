@@ -6,6 +6,7 @@ Branch: `claude/brave-meitner-3vvsnb`
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
 ## Cycle 159 — 2026-12-07 — fps profile; council c159 (grade, litter, social)
+- Council c159: Econ 6.5, Loop 7, Art 7.5, FTUE 6.5, QA 6 (−.5), Advocate 6.5, Style 6.5, Slop 6. Average 6.56 (c156: 6.63). QA found that a second visit or another tab's save mid-visit could overwrite the player's save — fixed the same cycle (f8cdb43, smoke-tested). Main asks: neighbours pinned to the player's level (last for a week, never climb), social hidden in the Menu and one-way, visit litter hard to find, visited zoos look like car parks, visit bar answers with red errors, online adapter not started and its RLS gameable, bins/carts change nothing until the full kit.
 - fps (c158 item): a CPU profile of 3 s at zoom 1 on the day-14 zoo: 73% native canvas work, drawImage 8%, all game JS about 20% (draw 2.2%, animalCached 2.1%). A/B against cycle 151 (git worktree, 3 pairs) settles at parity: z1 43/45/45 now vs 35/43/49 then; both dip to ~20–33 in the first 1.5 s after a zoom change (sprite re-bakes), which is the window the playtest's fps_z1 catches on this slower host. No code regression; no change made.
 - Council c159 started on the owner's three features.
 

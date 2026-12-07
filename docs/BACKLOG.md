@@ -8,6 +8,17 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
+SOCIAL / GRADE FOLLOW-UPS (council c159), before other council items:
+- [high/S] (c159 Loop #1 / Econ #2 / Advocate #1) Neighbours on their own curves by days since the zoo began (bot grade curve × .7/.85/.95/1.1/1.25, cap 94), not the player's level; "You passed Maple Hollow!"; "Pass X · N pts" line routing to the cheapest grade row; report-only rank_d1/d7/d14
+- [high/S] (c159 Art #1 / FTUE #1 / Advocate #2) Visits open on the litter: centre on the litter centroid, fit all pieces on phones, bouncing arrow on every piece, 5–7 pieces on path tiles in front of pens, counter "Clean 0/N" with N = min(5, pieces), "+♥" float per tap
+- [med/S] (c159 Slop #1/#2) Visit bar shows state (✓ Gift after sending, ✓ Helped), no red error toasts; inbox line counts gifts and help separately; default zoo name from a word list
+- [high/M] (c159 Loop #2 / FTUE #2) Social reachable: Menu badge when the inbox has items or a neighbour is not helped today; Neighbours near the top of the Menu on phones; goal at L6 "Help a neighbour clean"; reciprocal neighbours (a gift or help you send comes back next day); bot visits 2 neighbours a day (report-only social metrics)
+- [high/M] (c159 Style #1) Neighbour zoos laid out like a real zoo (shared walkways, benches/lamps on paths, tree clumps on lawn); playtest shot 12-visit.png
+- [high/M] (c159 QA #2) Online adapter: init + publish at boot and every 5 min, own zoo id from the upsert, refresh token, claimed=is.false on claim + button disabled in flight, security-definer RPCs for help/gift/claim (server sets day, flips claimed once), revoke direct insert/update; panel shows an error state
+- [high/S] (c159 Econ #1 / Loop #3) Carts each remove one piece of the litter that landed while away (anywhere); drop the bin term from the cap (bins still block); cart price max(20k, .25 round); smoke test 3 h away with 2 carts ≤ 1 piece
+- [med/S] (c159 Econ #3) All-rare families scored out of 15 (each trophy +.67), Diamond still after day 28
+- [med/S] (c159 Art #2) Medal inked like every sprite, five distinct tiers (platinum vs silver, a diamond gem), bigger in the HUD
+- [med/S] (c159 FTUE) Grade rows at L1 lead to a locked Nursery; Stars with no pen gives no feedback; 360px HUD cuts "Platinum III"
 - [med/S] (c156 FTUE #2) Phones hide the litter lesson card; (c156 Art #2 rest) the Sweeper Cart could animate
 3. [done c158, offline] Social: Neighbours, visit, help clean, gift, inbox, ranking (docs/SOCIAL.md). Online backend waits for the owner's go-ahead.
 - [low/M] (c159 profile) zoom-1 frames are 73% native canvas raster on this host (no code regression vs c151): fewer drawImage calls per frame or a cheaper re-bake right after a zoom change would lift the playtest's fps_z1 window
