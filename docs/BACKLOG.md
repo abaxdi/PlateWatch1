@@ -9,6 +9,25 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
+COUNCIL c176 (bugs first; done in c177: QA #1 two-tab undo after a load, QA #2 pen fence on a tank's water, QA #3 real Next gap):
+- [high/S] (c176 Loop #1) Base the neighbours on your best points at the start of the play day (so.nbDay = {d, b}; day 1 live), so N more points today close the gap by N; smoke: same play day, best +2 → gap −2. REVERT if the place ever gets worse or two passes land on one check-in (paces .75–1.1)
+- [high/S] (c176 Slop #1) Collect all pays with the pill chip, not "+408k coins"; the bot presses #collectBtn so toasts_per_session counts the real path
+- [med/S] (c176 Slop #2) Delete "Thanks from X!" and its four /^Thanks from/ branches (the bar, the heart and "♥ All clean" carry the moment)
+- [med/S] (c176 Slop #3) "Next: X · N pts" → "Pass X · N points"; the "Saving for Expand" toast must not open a pen panel
+- [high/S] (c176 Art #1) The Orca reads as a shark (only the fin above water): show the white eye patch and flank above the waterline (wl), check 08/10/11 shots
+- [med/S] (c176 Art #2) The visit heart is an un-inked pink blob: ink it like the HUD sprites; give the finish its colour back
+- [med/S] (c176 Art #3) A baby's ×N float sits over the next pen and stacks old/new counts: anchor at the pen's centre top, one float per pen (replace)
+- [med/S] (c176 Style #1) No world sprite below alpha 1: fill the crowd in one tick on load/visit/Back (no per-frame spawn break when empty); spawn/despawn pop from the feet (scale), not fade; tall decor stays opaque (x-ray silhouette queued)
+- [med/S] (c176 Style #3) The paper litter is a white 7-point star: a lumpy wad (11 hashed radii .52–.62u, no alternation), facet/highlight/3 creases, keep the stripe; litter u .28 → .34; genZoo k = trash.length % 3
+- [med/S] (c176 FTUE #1) Next point names actions that add no point when Bronze II is the only phone card (litter already counted in best): skip Clean when live < best
+- [med/S] (c176 FTUE #2) On phones a tapped pen is not framed by its panel/placement: centre x too, not only the y lift
+- [med/S] (c176 FTUE #3) The phone card hides the tap lessons (Collect, Plant) while they are on screen
+- [med/S] (c176 Econ #1) The grade's last step is a 10–13-day wall with no Next point at the end: GRADE_AT last 95 → 93; a 'families' Next point option. REVERT if Diamond before day 28 on any of 3 seeds or grade_d14 changes
+- [high/M] (c176 Econ #2) One "rare try" token (pity +1 for a full pen not yet all-rare) from each grade step, a 5/5 clean and each claimed gift, max 3 a day. REVERT if rares_d14 > 36, final_level ≠ 25 or Diamond before day 28
+- [med/S] (c176 Econ #3) Past the 12th wild piece each project grows an existing piece a stage (×1.2, 3 stages)
+- [med/M] (c176 Loop #2) 1st place ends the social game (fast players by day 9): a new island moves in; keep the Next line
+- [med/S] (c176 Loop #3) Daily rules use the UTC day: use the player's local day
+- [high/M] (c176 Advocate #1/#2/#3) Visits: tap a pen → what you can get and how; one asking neighbour a day; offline neighbours labelled as island keepers
 COUNCIL c172 (bugs first; done in c173: QA #1 gem decor in Next point, QA #2 job flight origin on phones + summed chips, QA #3 lesson piece hops, two visible tabs losing the last seconds; plus tanks back in the ground bake, redrawn only with something behind them):
 - [high/S] (c172 Advocate #1) In a visit, pens of species you don't own get the shop's red "New" chip on the ×N badge; tapping a pen shows one line ("Rhino · yours at Lv 12", "✨ Giraffe · yours 0/2 · Nursery"). No reward change
 - [high/M] (c172 Econ #1) Late XP has no slack (a +3% income bonus puts 2 seeds at L26): from L21 scale XP for coins spent by min(1, 1.8M / zooIncome), xpLate 1.9 → 1.0, xpCap 1.6e7 → 1.1e7 (3 seeds: d14 L25, L26 at 342–351 h, whale 168–174). Then the clean bonus. REVERT if final_level ≠ 25 or whale_h < 150 on any of 3 seeds, or late_unspent > 2M
