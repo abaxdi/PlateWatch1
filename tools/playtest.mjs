@@ -233,6 +233,15 @@ await mp.touchscreen.tap(mh.x, mh.y); await mp.waitForTimeout(600);
 check('mobile: touch-tap habitat keeps its panel open', await mp.isVisible('#sheet') && /Bunny/.test(await mp.textContent('#sheetBody')) && !(await mp.isVisible('[data-buy-sp]')));
 await mp.screenshot({ path: path.join(shots, '05b-mobile-panel.png') });
 check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+{ const fg = await mp.evaluate(async () => { const S0 = Z.S, B0 = window.BOT, wait = ms => new Promise(q => setTimeout(q, ms)), r = {}; /* c197 (c191 FTUE #1, Art #2) */
+    try { window.BOT = undefined; Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; s.lvl = 3; s.coins = 1e5; for (const sp of ['bunny', 'duck']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); Z.buyHabitat(sp, at.x, at.y); }
+      const iA = Z.GOALS.findIndex(g => g.id === 'g13'); s.goals = Z.GOALS.filter((g, i) => i < iA && g.id !== 'g8').map(g => g.id); s.coins = 20; Z.ver++; await wait(450);
+      const vis = () => [...document.querySelectorAll('#goals [data-goal]')].filter(e => e.offsetParent).map(e => e.dataset.goal).join(','); r.before = vis(); s.coins = 1e5; Z.ver++; await wait(450); r.after = vis();
+      const ap = document.querySelector('#goals [data-goal="g13"]') || (() => { s.goals.push('g8'); Z.ver++; return null; })(); if (!ap) { await wait(450); } const ap2 = document.querySelector('#goals [data-goal="g13"]'); if (ap2) { ap2.click(); await wait(300); r.pulse = document.querySelectorAll('#sheetBody .card.pulse').length; Z.closeSheet(); }
+      const h = s.habs[0]; h.n = 3; Z.ver++; const fx0 = Z.R.fx.length; Z.emit('baby', { sp: h.sp, placed: true, hab: h }); r.pop = !!(Z.R.pillPop && Z.R.pillPop[h.id]); r.bigFloat = Z.R.fx.slice(fx0).filter(f => /×/.test(f.text || f.t || '')).length;
+    } finally { Z.S = S0; Z.ver++; window.BOT = B0; } return r; });
+  check('mobile: an affordable Build beats a sticky "Reach 30 appeal" card; the appeal goal opens with one card pulsing (' + JSON.stringify(fg) + ')', fg.before === 'g13' && fg.after === 'g8' && fg.pulse === 1);
+  check('a baby that joins its pen pops the pen pill, with no big ×N float (' + fg.pop + ', ' + fg.bigFloat + ')', fg.pop && fg.bigFloat === 0); }
 { const vz = await mp.evaluate(async () => { const B0 = window.BOT; window.BOT = undefined; Z.closeSheet(); const nb = await Z.social.neighbours(), res = []; /* c193 (c188 FTUE #3) */
     try { for (const n of nb.filter(z => !z.me)) { await Z.social.visit(n.id); await new Promise(r => setTimeout(r, 150)); const R = Z.R, T = 64, on = q => q.x >= 0 && q.x <= innerWidth && q.y >= 110 && q.y <= innerHeight - 120;
       const lit = Z.S.trash.filter(t => on(R.toScreen((t.x + .5) * T, (t.y + .5) * T))).length, pens = Z.S.habs.filter(h => { const ps = Z.SP[h.sp]; return [[h.x, h.y], [h.x + ps.w, h.y], [h.x, h.y + ps.h], [h.x + ps.w, h.y + ps.h]].every(([x, y]) => on(R.toScreen(x * T, y * T))); }).length;

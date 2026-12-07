@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 197 — 2026-12-07 — a baby pops its pen's pill; the phone card moves on to a Build you can pay
+- Art #2 (c191): a baby joining its pen floated a big yellow "×N" up through the animal's head, repeating the number already on the pen's white pill. Now the pill itself pops (scale 1 → 1.35 → 1 over 300 ms), turns gold for 1 s, and a small "+1" rises from it.
+- FTUE #1 (c191 = c188 FTUE #1 a/b): on phones, the one goal card stayed on "Reach N/30 appeal" while an affordable "Build a Penguin habitat" waited under "2 more goals". Tapping the appeal card opened Decor with no card highlighted.
+  - The sticky-card rule only gave way to a payable Build for "Reach level", and now does for any "Reach …" card.
+  - An appeal goal routes through gradeRoute('appeal'), so the cheapest appeal card pulses.
+  - Phone replay (L3, Bunny + Duck, Penguin goal open): the card switched to the Penguin as soon as it was affordable (HEAD stayed on the appeal card). An appeal tap leaves exactly 1 card pulsing.
+- 2 new smoke tests (55).
+- Metrics, 14 days (c196 → c197): 19/19 PASS. No js errors. Smoke 53 → 55/55. Economy unchanged. fps 42, fps_z1 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 196 — 2026-12-07 — a lawn with three kinds of shrub; inked toasts
 - Style #2 (c191 = c152 Style #2 / c180 Style #3): the late lawn was one round bush stamped at tile centres, so diagonal rows of matching bushes ran across 11-late-animals.
   - Baked lawn bushes now shift sideways (±0.2 tile) and only down (up to 0.1 tile, so c195's walkway rule still holds), and scale 0.85–1.1.
