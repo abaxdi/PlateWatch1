@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 205 — 2026-12-07 — council c203 QA fixes (taken from the QA seat while the council runs)
+- QA #1 (c203): c203's late phone card put up a family Breed job ("Breed an Orangutan 1/4", a 2h24m breed with its rare not yet sure) as soon as a nest was free, then kept it over a payable star job (a card that was already a job was never replaced). Now:
+  - a family job (rare already found) counts as finishable only when a ready nest holds that pair and its rare is sure (pity ≥ pityFor − 1);
+  - a job that can no longer finish gives up the card.
+  - Day-20 zoo: free nest → the card stays on the goal; nests busy + star payable → the star job.
+- QA #2 (c203): the building chip pinned at the top edge sat under the goal cards, where a tap opened the goal. It is pushed below the goal cards when they overlap. A long pill chip (the c202 "+1 try · Snow Leopard") ran off a phone's right edge; pill chips now clamp to the screen.
+- QA #3 (c203): guest taps were tested after pens, tanks and decor, so a guest on the walkway in front of a fence or glass opened that pen (8–12 of 40 guests). Guests are now checked first and win when their feet are in front of the object's centre. The c199 "stale pop" check counted only "+1" text, and since c201 the pop is a spark, so it could not fail; it counts new sparks too.
+- 3 new smoke tests (70). Each was run against HEAD's game code: all 3 FAIL there and PASS now.
+- fps: fps_z1 read 27 on a run while council c203 was still driving Playwright here (load average 3.2), and 33 on the final run.
+- Metrics, 14 days (c204 → c205): 19/19 PASS (final run). No js errors. Smoke 67 → 70/70. Economy unchanged. fps 46 → 50, fps_z1 29 → 33. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 204 — 2026-12-07 — Next point plans a point at a time; grade routes never end on a busy Nursery
 - FTUE #1 (c197): when the next grade step needed several points, Next point priced one row for all of them. Its rare-colour estimate was always cheap, so at minute 15 it said "2 rare colours" (hours of breeding), and "1 rare colour" on days 1 and 9.
   - The plan is now built a point at a time from the cheapest row, and the first two rows are joined (e.g. "3 appeal + 1 new animal"). Rare colours count only when no other row can cover a point.
