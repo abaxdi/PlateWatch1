@@ -5,7 +5,7 @@ Format: [impact/effort] item — source/evidence
 Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
 OWNER PRIORITY (2026-12-07), in this order, before council items:
-1. [owner/M] Zoo grade: a zoo rating (Bronze → Silver → Gold → Platinum → Diamond, sub-steps) from animals, rares, stars, decor/appeal, cleanliness; shown on the HUD; each grade-up is a moment with a reward
+1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
 2. [owner/M] Litter that matters: guests drop litter near paths and busy pens all game long; it lowers cleanliness (grade, guest mood/income); tap to clean; bins (decor) and a sweeper (building) keep areas clean
 3. [owner/L] Social infrastructure: js/social.js with an adapter (offline simulated neighbours + an online backend adapter), schema and API docs; visit a zoo, help clean, gift, ranking; ask the owner before creating a project on any outside service
 

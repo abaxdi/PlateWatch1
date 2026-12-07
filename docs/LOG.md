@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 155 — 2026-12-07 — the zoo grade (owner priority 1)
+- Zoo grade, 13 steps Bronze I → Diamond (points 0/15/22/30/37/44/51/58/65/72/80/88/95), from Animals 25%, Rare colours 20%, Stars 30% (of the most a zoo can hold, 487), All-rare families 10%, Appeal 5%, Clean 10% (litter; the litter loop refines it). The HUD's heart pill is now the grade medal (bronze/silver/gold/platinum/diamond) with its name; tapping it opens the grade sheet: medal, "68/72 to Platinum I · +11 gems", a bar per part, Decor button while appeal is short. Each new grade pays 2 + step gems once (best grade kept); a step is a gold toast, a new metal a sheet ("Gold zoo!").
+- Pacing (bot): day 1 24 Bronze III, day 3 36 Silver I, day 7 45 Silver III, day 14 69 Gold III, day 21 81 Platinum II, day 28 90 Platinum III; Diamond needs most families all rare (long-term).
+- Bug the smoke tests caught: one celebration slot, so the album finale and a new grade metal at once lost one; now a queue.
+- Smoke: the HUD shows the grade (19 smoke tests). Slop meter +2 words (the grade name on the HUD: 30/68/58 → 32/70/60).
+- Metrics 14 days (c154 → c155): 19/19 PASS. No js errors. Smoke 18 → 19/19. L2 0.58 min, L5 16 min, whale_h 177, final level 25. fps 48 → 45, fps_z1 31 → 31 (one run read 26 on the slow host). 28-day: final level 38, trophies 14, late_unspent 0.34 rounds, no js errors.
+- Council moved to after the litter loop (owner priority), so it reviews grade + litter together.
+
 ## Cycle 154 — 2026-12-07 — land animals stand on the iso diagonal; pennants count stars; owner sets the next three big items
 - Style #1 (c152): four-legged animals get a vertical shear (1, .25) in A.animal: legs stay upright, the head end comes toward the viewer, so a right-facing animal follows one pen edge and a left-facing one the other; the head is drawn unsheared (round face) and moved with its neck; the live shadow rotates with the body. Baked, no per-frame cost.
 - Advocate #2 / Loop #2 (c152): pennants count stars instead of marking "at cap": one bronze at ★6, two silver at ★9, three gold at ★12 (gold pill rim stays the at-cap sign).
