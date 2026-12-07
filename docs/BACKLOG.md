@@ -9,6 +9,24 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
+COUNCIL c184 (bugs first; done in c185: QA #1 check-in spacing, QA #2 + Art #1 coin pill, QA #3 sold species):
+- [high/S] (c184 FTUE #1) A goal being worked on drops off the list at a level-up and never pays (activeGoals keeps the first 3 open in GOALS order; L3 unlocks three earlier goals): a goal with progress > 0 that was shown keeps its slot until done
+- [high/S] (c184 Econ #1 + Loop #2 + c180 Econ #1) Late grade wall: GRADE_AT tail [72,80,88,95] → [72,78,84,91] and/or families row min(1, fam/20) × 10; move the neighbours' PTS tail to match. REVERT if Diamond before day 28 on any of 3 seeds or grade_d14 changes
+- [high/M] (c184 Loop #1 + c180 Loop #2) The neighbour ladder runs out (4 passes in 10.5 days, 1 in 17.5, none after day 21): Lantern Isle closes by day 16 (24 → 16); after a full zoo day at 1st a new island replaces the lowest row (best + 6, closes over 5 play days). REVERT if a replay at .6–1.25 gives two passes < 3 days apart or on one check-in, or the place ever gets worse
+- [med/S] (c184 Art #2) Dolphin and Wholphin read as sharks late (no wl, default .55): give them a waterline like the Orca's
+- [med/S] (c184 Art #3) The DOM "+N" pill chip still fades through grey-yellow: shrink it out instead
+- [med/S] (c184 Style #1) Guests stand pasted on grove bushes/trees baked into the ground: freeLand skips grove tiles, or groves become depth-sorted items
+- [med/S] (c184 Style #2) The construction plot is a flat sand slab with pancake mounds: draw mounds/crates upright with height
+- [med/S] (c184 Style #3) The expansion sandbank's foam ring cuts across its side like a layer cake: draw the foam at the waterline
+- [med/S] (c184 FTUE #2) On phones an unaffordable Build card leads to a disabled "Need 257 more" for minutes: show the wait time, or block it while a cheaper action pays toward it
+- [med/S] (c184 FTUE #3) The first grade step is not explained (Bronze II came at L2 from flower beds): a one-time grade sheet or chip at the first step
+- [high/S] (c184 Econ #2) A finished 5/5 clean adds +1 pity (capped pityFor − 1) to the owned pen with the fewest non-rare animals, max 2 a zoo day; chip "+1 rare try · Lion"; bot social pass + fam_d21 report-only. REVERT if Diamond before day 27 or rares_d14 > 36
+- [med/S] (c184 Econ #3 + Loop #3) sweep.mjs 'grade' mode (day-by-day grade rows, step days); rebuild reports/d28.md each council; rank/pass metrics
+- [med/S] (c184 Slop #1) Grade sheet right-hand numbers are points that contradict other screens: show the player's own counts
+- [med/S] (c184 Slop #2) "New plot ready" is the most common toast and names a place you can't see; with the rare "· +N" they are 71% of toasts: a sign chip on the plot instead; rare toast without the number
+- [med/S] (c184 Slop #3) The slop meters see only three minute-one screens: add the Menu, grade sheet and Neighbours list
+- [high/S] (c184 Advocate #1/#2/#3) visit pen taps, coins-only social, dead families row (see above)
+- [med/S] (queued c185) The Spotlight still rolls at UTC midnight (moving it to the zoo day shifted the bot's discounts: late_unspent 1.76M → 1.96M); revisit with a seed sweep
 COUNCIL c180 (bugs first; done in c181: QA #1 day base set by the engine, QA #2 Next point covers the full gap, QA #3 Saving guard knows affordable):
 - [high/S] (c180 Econ #1) Late grade wall: GRADE_AT tail [72,80,88,95] → [72,78,84,91] (Diamond ~day 29–30 on 3 seeds); a 'families' Next point option. REVERT if Diamond before day 28 on any of 3 seeds or grade_d14 changes
 - [med/S] (c180 Slop #2) Rare toast "✨ Golden Bunny · +24": toast only the name; released-common coins via the pill chip; "· 1 in the Shop"
