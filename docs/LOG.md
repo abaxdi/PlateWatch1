@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 189 — 2026-12-07 — council c188 QA fixes: goal pins, guests after Back, the coin pill
+- QA #1 (c188): the c186 goal pin kept any goal with progress in its slot, and a Build or Expand goal always has some (its coins). At L21 with only g44/g46/g54 left the new 7★ goal never showed, and a goal pinned twice in a save could show twice. Now:
+  - a goal is pinned only if its own progress rose while it was on the list (pin entries are {id, progress when first listed});
+  - Build, Expand and job goals are never pinned, and nothing is pinned from L18;
+  - the save keeps known ids only, once each, at most 3.
+  - This also covers FTUE #1(c) (a "Reach 6/30 appeal" card stuck on phones).
+  - The bot's goal order is back near pre-c186: late_unspent 1.27M → 1.76M (cap 2M), ocean 33 → 30 h, no_star_no_buy 0 → 3%. 3 seeds: final L25 / L25 / L25, whale 180 / 174 / 177 h.
+- QA #2 (c188): the guests' lawn map (paths, groves) was rebuilt only in draw, so the first guest tick after a load or Back used the old zoo's map. It is now one cached map (R._lm, keyed on the save and Z.ver), built at the top of the guest tick too. A guest left standing on a grove walks off it instead of fading, and guests no longer spawn on a boxed-in tile (they faded on their first step). After 3 visits and Backs: 0 of 40 guests on a grove, 0 fading (was 4).
+- QA #3 (c188): a second coin flight during a count-up restarted it from the old total (the pill jumped back). The count-up now starts from the number on screen, and the coin hold re-arms with a 150 ms grace (was 400). Two flights 0.8 s apart: largest step 4k of a 50k gain, no falls.
+- 4 new smoke tests (45). The coin-pill test first passed without measuring anything (a 1.6M total hides a 50k count-up). It now starts from 40k.
+- Metrics, 14 days (c188 → c189): 19/19 PASS. No js errors. Smoke 41 → 45/45. fps 52 → 50, fps_z1 40 → 38. Slop 32/70/55, toasts/session 0.6.
+- Council c188: Econ 8, Loop 9, Art 9.5, FTUE 8, QA 6.5, Advocate 7.5, Style 9, Slop 8.5. Average 8.25 (c184: 8.06). Up: Diamond on day 29, goals you work on keep their slot, guests off the groves, upright mounds. QA's three bugs fixed in c189. Queued: sea foam painted over land and cliffs, see-through trees with no animal behind them, the 10-day race for 1st, family goals that ignore the families row, grade sheet counts.
+
 ## Cycle 188 — 2026-12-07 — the late grade wall comes down; dirt mounds with height on a plot being built
 - Econ #1 / Loop #2 / Advocate #3 (c184), the late grade wall: the All-rare families row scored against all 45 species, so it read 3/10 on day 28 and Diamond never came. It now fills at 20 families (×10 points).
   - 32-day runs on seeds 4242 / 12345 / 777: grade on day 21 is 83 / 83 / 84, on day 28 94 / 93 / 94. Diamond lands on day 29.0 / 29.1 / 29.0 (revert rule: not before day 28). Platinum I/II/III on days ~16.4 / 19.2 / 23.3.

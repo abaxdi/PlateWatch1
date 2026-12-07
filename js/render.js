@@ -48,7 +48,7 @@
   const ellNoR = (x, y, rx, ry, fill) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), 0, 0, 7); c.fill(); };
   R.cleanFx = (tr, w, coins) => { const now = performance.now(), q = P((tr.x + .5) * T, (tr.y + .5) * T); if (coins != null) R.coinHold = now + 720; /* c185 (c184 QA #2): the pill waits for these coins too */ R.pops.push({ scoop: tr.k || 0, x: q.x, y: q.y, t0: now }, { x: q.x, y: q.y - T * .2, t0: now + 200 }); if (coins != null) { R.float((tr.x + .5) * T, (tr.y + .5) * T, '+' + fmt(coins), '#ffd23f', 'coin', 200); const sp = R.toScreen((tr.x + .5) * T, (tr.y + .5) * T); setTimeout(() => R.flyCoins(sp.x, sp.y, 2), 200); } }; /* c176 (c172 Art #1): the scoop is seen first; the sparks, float and coins come 200 ms later, from the piece */ /* c172 (c168 Art #2): your own clean scoops the piece up and two coins fly home */
   R.flyCoins = (sx, sy, n) => { const cv = document.getElementById('world').getBoundingClientRect(); R.flyTo('coinPill', 'flycoin', cv.left + sx, cv.top + sy, n); };
-  R.flyTo = (id, cls, px, py, n) => { const pill = document.getElementById(id); if (!pill || !n) return; if (id === 'coinPill' && !(performance.now() < (R.coinHold || 0) + 400)) R.coinHold = performance.now() + 520; /* c184: the pill's number waits for the first coin of a burst (later flights in the same burst do not push it back) */ const now = performance.now(), F = R.flyQ || (R.flyQ = {}), f = F[id] || (F[id] = { t: 0, n: 0 }); /* c167 (c165 Slop #1 / Art #1): coins and gems fly from any point on screen */
+  R.flyTo = (id, cls, px, py, n) => { const pill = document.getElementById(id); if (!pill || !n) return; if (id === 'coinPill' && !(performance.now() < (R.coinHold || 0) + 150)) R.coinHold = performance.now() + 520; /* c184: the pill's number waits for the first coin of a burst (later flights in the same burst do not push it back) */ const now = performance.now(), F = R.flyQ || (R.flyQ = {}), f = F[id] || (F[id] = { t: 0, n: 0 }); /* c167 (c165 Slop #1 / Art #1): coins and gems fly from any point on screen */
     if (now - f.t > 400) { f.t = now; f.n = 0; } const k = Math.min(n, 12 - f.n); if (k <= 0) return; f.n += k;
     const r = pill.getBoundingClientRect(), tx = r.left + 18, ty = r.top + r.height / 2;
     const img = (R.flyImg || (R.flyImg = {}))[cls] || (R.flyImg[cls] = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 48; const g = cv.getContext('2d'); if (cls === 'flygem') Z.art.gem(g, 24, 24, 19); else if (cls === 'flyheart') Z.art.heart(g, 24, 24, 17); else Z.art.coin(g, 24, 24, 19); return 'url(' + cv.toDataURL() + ')'; })()); /* c172 (c168 Style #2): the HUD's own inked coin and gem fly */
@@ -62,13 +62,23 @@
   const SHIRTS = ['#e74c3c', '#3498db', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22', '#ff6fa7'];
   const SKINS = ['#f5d0b5', '#e0ac85', '#c68863', '#8d5a3b', '#f1c8a8'];
   const HAIR = ['#2c1e14', '#6b4226', '#e2b65b', '#1b1b1b', '#a0522d'];
+  function lawnMap() { if (R._lm && R._lm.s === Z.S && R._lm.v === Z.ver) return R._lm; /* c189: shared by draw and the guest tick, so a fresh crowd never reads the last zoo's map */
+    const occ = new Int8Array(C.mapW * C.mapH); // 1 = pen/building, 2 = paving-friendly decor, 3 = other decor
+    for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
+    const paved = (x, y) => { const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || x >= C.oceanX || !Z.unlocked(x, y)) return false;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
+    R.paved = paved; // c78: guests walk the paths
+    paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
+    R.lawnProp = (x, y) => Z.unlocked(x, y) && paved.wild(x, y) && hash(x * 7 + 3, y * 5 + 1) < (cellK(x, y) < .25 ? .8 : cellK(x, y) < .45 ? .5 : .05); /* c169 (c168 Art #1): the same rule that bakes a lawn bush or tree on a tile */
+    R._lm = { s: Z.S, v: Z.ver, paved }; return R._lm; }
   function freeLand(x, y) { return Z.unlocked(x, y) && !Z.isWater(x) && !Z.objectAt(x, y) && !(R.lawnProp && R.lawnProp(x, y)); } /* c187 (c184 Style #1): not a tile with a baked bush or tree (guests stood pasted on them) */
   function tickVisitors(dt) {
+    lawnMap();
     const want = Math.min(4 + Z.S.habs.length * 2 + Math.floor(Z.appeal(Z.S) / 10), 40), empty = R.visitors.length === 0; let guard = 0; /* c179 (c176 Style #1): an empty zoo (load, visit, Back) fills in one tick, already there */
     while (R.visitors.length < want && guard++ < want * 2) {
       for (let k = 0; k < 30; k++) {
         const x = Math.floor(rnd() * C.oceanX), y = Math.floor(rnd() * C.mapH);
-        if (freeLand(x, y) && (k > 20 || !R.paved || R.paved(x, y))) { /* c78 Style #3: guests start on paths */
+        if (freeLand(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => freeLand(x + a, y + b)) && (k > 20 || !R.paved || R.paved(x, y))) { /* c78 Style #3: guests start on paths */ /* c189 (c188 QA #2): never on a boxed-in tile (they faded out on the first step) */
           const r = n => n[Math.floor(rnd() * n.length)];
           R.visitors.push({ x: (x + .5) * T, y: (y + .7) * T, tx: null, seed: rnd() * 9, shirt: r(SHIRTS), pants: r(['#34495e', '#2c3e50', '#7f8c8d', '#5d4037']), skin: r(SKINS), hair: r(HAIR), balloon: rnd() < .2 ? r(SHIRTS) : null, wait: 0, dir: 1, born: empty ? 0 : performance.now() }); /* c140 (c137 Art #3): fades in */
           break;
@@ -81,7 +91,7 @@
       if (v.gone) continue;
       { const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T); if (!v.out && !freeLand(gx, gy)) { /* c140 (c137 Art #3): a pen was just built on this guest: walk off it, or fade out */
         v.wait = 0; let best = null; for (let r = 1; r <= 3 && !best; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== r || !freeLand(gx + a, gy + b)) continue; const pv = R.paved && R.paved(gx + a, gy + b); if (!best || (pv && !best.pv)) best = { x: gx + a, y: gy + b, pv }; }
-        v.gone = performance.now(); void best; } } /* c140 Art #2: fade out at once under the build burst (walking out took 2-3 s, longer than the 'Built!' moment) */
+        if (best && !Z.objectAt(gx, gy)) { v.tx = (best.x + .5) * T; v.ty = (best.y + .7) * T; v.out = true; } else v.gone = performance.now(); } } /* c189 (c188 QA #2): on a baked bush or tree it walks off to the nearest free tile; under a new building it still pops out */ /* c140 Art #2: fade out at once under the build burst (walking out took 2-3 s, longer than the 'Built!' moment) */
       if (v.wait > 0) { v.wait -= dt; continue; }
       if (v.tx == null || Math.hypot(v.tx - v.x, v.ty - v.y) < 3) {
         v.out = false; const gx = Math.floor(v.x / T), gy = Math.floor(v.y / T), opts = [];
@@ -360,13 +370,7 @@
     // ground (drawn on the grid, shown as diamonds)
     ground();
     // walkways: free land (or a flower bed / bench / lamp) next to a pen or building is paved; baked into the chunk ground cache
-    const occ = new Int8Array(C.mapW * C.mapH); // 1 = pen/building, 2 = paving-friendly decor, 3 = other decor
-    for (const o of Z.objects()) { const v = o.k === 'decor' ? (/^(flowers|bench|lamp)$/.test(o.o.t) ? 2 : 3) : 1; for (let yy = o.y; yy < o.y + o.h; yy++) for (let xx = o.x; xx < o.x + o.w; xx++) if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH) occ[yy * C.mapW + xx] = v; }
-    const paved = (x, y) => { const v = occ[y * C.mapW + x]; if (v === 1 || v === 3 || x >= C.oceanX || !Z.unlocked(x, y)) return false;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
-    R.paved = paved; // c78: guests walk the paths
-    paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
-    R.lawnProp = (x, y) => Z.unlocked(x, y) && paved.wild(x, y) && hash(x * 7 + 3, y * 5 + 1) < (cellK(x, y) < .25 ? .8 : cellK(x, y) < .45 ? .5 : .05); /* c169 (c168 Art #1): the same rule that bakes a lawn bush or tree on a tile */
+    const paved = lawnMap().paved; /* c189 (c188 QA #2): the path/prop map is built once per zoo state, before the guest tick reads it */
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
     { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs, pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; if (Z.SP[pk.o.sp].zone !== 'ocean') R.flip[pk.o.id] = n2 + 2000; /* c112 Art #2: sea animals get idle beats too (no turn) */ const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */

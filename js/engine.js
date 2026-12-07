@@ -430,12 +430,13 @@
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp, grew });
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
+  const gfrac = g => { try { const [c, n] = g.prog(Z.S); return n ? c / n : 0; } catch (e) { return 0; } }, pinnable = g => !!g.prog && !g.job && !/^(build|expand)/i.test(g.text);
   Z.activeGoals = () => {
     const s = Z.S, ld = Z.landDone(s) || (s.lvl >= 18 && (Z._fsv === Z.ver ? Z._fs : (Z._fsv = Z.ver, Z._fs = !!Z.findSpot(5, 4, 'land') /* c106 QA #2: the whale tank is 5×4 */))) /* c103 Loop #2: plot goals only when land is short */, fixed = Z.GOALS.filter(g => !(ld && /plots/.test(g.text)) && !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after)))
       .map((g, i) => ({ g, i, f: s.lvl >= 18 ? (g.chk(s) ? 2 : Math.max(g.prog ? (([c, n]) => n ? c / n : 0)(g.prog(s)) : .5, (g.lvl || 0) >= s.lvl - 1 ? 1.5 : 0)) /* c61 Loop #1: fresh goals show even with a counter */ /* c46 Loop #1: a fresh goal with no counter shows; an old one beats barely-started ones */ : 0 })).sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.g) // late: nearly-done goals first, so a stalled long goal never holds the slots (c29 Loop)
-      .reduce((acc, g, i, all) => { if (i === 0) { const pin = (Array.isArray(s.stats.goalPin) ? s.stats.goalPin : []).map(id => all.find(q => q.id === id)).filter(q => q && q.prog && q.prog(s)[0] > 0); acc.push(...pin, ...all.filter(q => !pin.includes(q))); } return acc; }, []) /* c186 (c184 FTUE #1): a goal you were working on keeps its slot when a level-up unlocks earlier goals (it dropped off and never paid) */
+      .reduce((acc, g, i, all) => { if (i === 0) { const pin = s.lvl >= 18 ? [] : [...new Set((Array.isArray(s.stats.goalPin) ? s.stats.goalPin : []).filter(e => e && typeof e.id === 'string').map(e => ({ g: all.find(q => q.id === e.id), p0: +e.p0 || 0 })).filter(x => x.g && pinnable(x.g) && gfrac(x.g) > x.p0).map(x => x.g))]; acc.push(...pin, ...all.filter(q => !pin.includes(q))); } return acc; }, []) /* c186 (c184 FTUE #1): a goal you were working on keeps its slot when a level-up unlocks earlier goals; c189 (c188 QA #1): below L18 only, only goals whose own counter has risen since they were first shown (not Build/Expand, whose counter is your coins) */
       .slice(0, s.lvl >= 18 ? 2 : 3);
-    s.stats.goalPin = fixed.filter(g => g.prog && g.prog(s)[0] > 0).map(g => g.id); // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
+    { const old = Array.isArray(s.stats.goalPin) ? s.stats.goalPin : []; s.stats.goalPin = s.lvl >= 18 ? [] : fixed.filter(pinnable).map(g => { const e = old.find(q => q && q.id === g.id); return { id: g.id, p0: e ? +e.p0 || 0 : gfrac(g) }; }); } // from L18 one slot is always a short zoo job (long late goals filled all 3 for days) // goals you can't start yet don't block slots: zoo jobs fill them
     Z._fundShown = fixed.some(g => /^Fund \d+ wild/.test(g.text));
     if (!Array.isArray(s.jobs)) s.jobs = [];
     s.jobs = s.jobs.filter(j => { const d = j && JOBS.find(d => d.k === j.k); return d && (!d.ok || d.ok(s) || d.stat(s, j) - j.base > 0); }); /* c94 QA #2: a started job is kept even if it no longer applies */ /* retired kinds and kinds that no longer apply drop out, but a finished job is kept until it pays */
@@ -534,6 +535,7 @@
       S.stats = Object.assign(fresh.stats, s.stats && typeof s.stats === 'object' ? s.stats : {});
       S.stats.wildPlaced = Math.max(+S.stats.wildPlaced || 0, (Array.isArray(S.decor) ? S.decor : []).filter(d => d && Z.DC[d.t] && Z.DC[d.t].wild).length); /* c67 QA #2: old saves keep their cap */
       S.pity = S.pity && typeof S.pity === 'object' ? Object.fromEntries(Object.entries(S.pity).filter(([k, v]) => has(Z.RARE, k) && int(v) && v >= 0).map(([k, v]) => [k, Math.min(v, Z.PITY)])) : {};
+      { const seen = new Set(); S.stats.goalPin = (Array.isArray(S.stats.goalPin) ? S.stats.goalPin : []).filter(e => e && typeof e.id === 'string' && Z.GOALS.some(g => g.id === e.id) && !seen.has(e.id) && seen.add(e.id)).slice(0, 3).map(e => ({ id: e.id, p0: num(+e.p0) ? Math.max(0, Math.min(1, +e.p0)) : 0 })); } /* c189 (c188 QA #1): known ids, once each, at most 3 */
       S.stats.fund = Math.max(0, Math.floor(+S.stats.fund || 0)); S.stats.fundCoins = Math.max(0, +S.stats.fundCoins || 0);
       Z.clampClocks();
       if (!dry) try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded

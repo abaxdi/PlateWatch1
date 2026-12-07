@@ -9,6 +9,27 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
+COUNCIL c188 (bugs first; done in c189: QA #1 goal pins, QA #2 guests after Back, QA #3 coin pill, FTUE #1(c)):
+- [high/S] (c188 Style #1) Sea foam, crests, glints and swells are painted over owned land and cliffs (01-start: white ticks on the brown cliff; foam across a visit's kangaroo pen): clip the sea layer to R.seaMask (owned chunk tops + front cliffs), or draw a crest only when its neighbours are sea too. CHECK fps_z1 within noise
+- [high/S] (c188 Style #2 + Art #1) Trees fade to 70% when no animal is behind them (every zoo shot): test the crown ellipse against the animal box minus its feet, fade only at ≥40% cover, ease alpha per decor id over 120 ms
+- [high/S] (c188 Loop #1) The race from 2nd to 1st is a 10-day treadmill (the Pass line resets every morning): at rollover the row above moves at most half the points you gained since the last day base. REVERT if two passes on one check-in at 0.6–1.25× pace or 5th pass before day 14
+- [high/S] (c188 Advocate #1) Family goals don't count the families the grade row asks for; an impossible goal holds a slot 9 days: g45f1.after = 'g53a'; add g44a "Find 41 rare colours" (lvl 25); g44 lvl 33. REVERT if final_level ≠ 25, Diamond before day 28 or late_unspent > 2M on 3 seeds
+- [high/S] (c188 Econ #1, smaller c184 Econ #2) A finished 5/5 clean adds +1 pity to the full family with the fewest non-rare animals, 1 per zoo day; chip "+1 rare try · Lion"; bot makes one 5/5 visit a day
+- [high/S] (c188 Slop #1 = c184 Slop #1) Grade sheet rows: show the player's own counts ("Animals 41/45", "Stars ★214", "Clean ✓" or "3 litter"); points only in the header
+- [med/S] (c188 FTUE #1 a/b) Build/Expand beats any sticky "Reach …" card (ui.js:38 /^reach /i); appeal goals route through gradeRoute('appeal')
+- [med/S] (c188 FTUE #2) The second "Plant 2 trees" preview starts on the Duck pen's front corner: findSpot for decor skips pens' front ring
+- [med/S] (c188 FTUE #3) Phones: a visit opens at zoom 1.0 (Coral Cove 0/12 pens in view): cap the visit zoom at .7 when innerWidth < 600
+- [med/S] (c188 Loop #2) Four meters end in the same week (1st d21.5, album d23, rares d24, Diamond d29): Diamond pips at 96–100 points with gems; each neighbour its own long-run cap (94 − 2 × row) so rows don't tie
+- [med/S] (c188 Loop #3 + Econ #3) Report: place and gap per session in bot.js, pass_days, max_days_at_place, gap_rose_after_gain; sweep.mjs grade mode (prototype /tmp/claude-0/s/414077632206/scratchpad/c188/days.mjs); d28 targets block
+- [med/M] (c188 Econ #2) Grade steps pay token gems (14 for a 5.5-day step): the first step of each metal opens a coin-priced 2×2 landmark (appeal only). REVERT if final_level ≠ 25, whale < 150 or late_unspent_rounds rises
+- [med/S] (c188 Advocate #2) Neighbour zoos show rare collections you can't have: cap all-rare pens by points; a tap on a neighbour pen floats "Okapi · yours at Lv 22"
+- [med/S] (c188 Advocate #3) The red Menu badge counts up for players who never use social: inbox only answers what you did yesterday; claim on opening Neighbours
+- [med/S] (c188 Art #2) The building plot is a still life for 40 min–6 h; the shovel reads as a grey arrowhead: bury the blade, D-grip, rock ±.12 rad, dirt clods every 3 s (on screen only)
+- [med/S] (c188 Style #3) The island's back coast has no ink (green sticker on blue): sand lip + ink line on back edges, lapping band inside the sea mask
+- [med/S] (c188 Slop #2) Menu is the wordiest screen and unmeasured: the "sure in N" hint only on the soonest chip; slop_words_menu/grade/neighbours report-only
+- [med/S] (c188 Slop #3) Litter Bin card says "No litter nearby" (reads as status): tip "Stops litter nearby", shown in the panel too
+- [low/S] (c188 Art #3) Pop-ins fade from opacity 0 (washed-out ghosts in frames): pop keyframes scale only, solid
+- [low/S] (seen c189) The level-up sheet lists every unlock since the last sheet; after a multi-level jump it fills the phone: cap at ~8 names + "& N more"
 COUNCIL c184 (bugs first; done in c185: QA #1 check-in spacing, QA #2 + Art #1 coin pill, QA #3 sold species):
 - [high/M] (c184 Loop #1 + c180 Loop #2) The neighbour ladder runs out (4 passes in 10.5 days, 1 in 17.5, none after day 21): Lantern Isle closes by day 16 (24 → 16); after a full zoo day at 1st a new island replaces the lowest row (best + 6, closes over 5 play days). REVERT if a replay at .6–1.25 gives two passes < 3 days apart or on one check-in, or the place ever gets worse
 - [med/S] (c184 FTUE #2) On phones an unaffordable Build card leads to a disabled "Need 257 more" for minutes: show the wait time, or block it while a cheaper action pays toward it
