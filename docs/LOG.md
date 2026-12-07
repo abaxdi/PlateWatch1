@@ -15,6 +15,18 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - 3 new smoke tests (70). Each was run against HEAD's game code: all 3 FAIL there and PASS now.
 - fps: fps_z1 read 27 on a run while council c203 was still driving Playwright here (load average 3.2), and 33 on the final run.
 - Metrics, 14 days (c204 → c205): 19/19 PASS (final run). No js errors. Smoke 67 → 70/70. Economy unchanged. fps 46 → 50, fps_z1 29 → 33. Slop 32/70/55, toasts/session 0.7.
+- Council c203 (it ran during c203–c205): Econ 8, Loop 9, Art 9.5, FTUE 9, QA 6.5, Advocate 8, Style 9.5, Slop 9. Average 8.56 (c197: 8.44).
+  - Up: FTUE (phone card, appeal Another, Reach level) and Advocate (social now pays a rare try).
+  - Loop #1 is the family-job card QA also raised, fixed in c205. Its "sure in N" card text is still open.
+  - Queued:
+    - the late grade is tuned on a bot that sells late babies, so Diamond is day 25 for a family-breeding player (bot tie-break + Diamond 97);
+    - Next point never offers families;
+    - a d28 report;
+    - the rare try is invisible before a visit;
+    - Sea Lion heads clipped by the tank;
+    - dolphins and sharks diving to a lone fin;
+    - two UI kits (HUD without ink);
+    - "Orca tank to 0/3 stars".
 
 ## Cycle 204 — 2026-12-07 — Next point plans a point at a time; grade routes never end on a busy Nursery
 - FTUE #1 (c197): when the next grade step needed several points, Next point priced one row for all of them. Its rare-colour estimate was always cheap, so at minute 15 it said "2 rare colours" (hours of breeding), and "1 rare colour" on days 1 and 9.
