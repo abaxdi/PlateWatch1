@@ -131,6 +131,11 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
     check('the neighbour gap closes 1:1 with points earned in the same block, opened or not (' + c181.day.join(' → ') + ')', c181.day[1] === c181.day[0] - 2);
     check('Next point with only litter left to win back names what adds the new point (' + c181.np + ')', / \+ /.test(c181.np));
     check('with savings complete, Reach level does not pulse an Add that spends them (' + JSON.stringify(c181.save) + ')', c181.save.same && !c181.save.addPulse);
+    const zday = await qp.evaluate(() => { const gp = Z.gradePoints, now0 = Z.now; let r = null; Z.gradePoints = () => 0; /* c183 (c180 Loop #1) */
+      try { const d0 = Date.UTC(2026, 11, 10, 9), s = { created: d0 - 9 * 864e5, stats: { playDays: 10, returns: 56, today: 0 }, gradePts: 55, social: { passed: {}, nb: {} } }; let t = d0; Z.now = () => t; Z.socialDay(s, 55);
+        const up = Z.socialRankSync(s).filter(q => q.pts > 55).sort((a, b) => a.pts - b.pts)[0]; const g1 = Z.socialGap(s, up.id); t = d0 + 6 * 3600e3; s.stats.returns += 2; s.stats.today = 2; Z.socialDay(s, 55); const g2 = Z.socialGap(s, up.id); t = d0 + 864e5; s.stats.returns += 4; s.stats.playDays++; Z.socialDay(s, 55); r = [g1, g2, Z.socialGap(s, up.id)];
+      } finally { Z.gradePoints = gp; Z.now = now0; } return r; });
+    check('two check-ins on one zoo day with no new points give the same gap; it moves overnight (' + zday.join(' → ') + ')', zday[0] === zday[1]);
     const alb = await qp.evaluate(async () => { const S0 = Z.S, ag = Z.activeGoals; let r = 'none'; /* c182 (c180 FTUE #1) */
       try { Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; s.lvl = 4; s.coins = 1e5; for (const sp of ['bunny', 'duck', 'goat', 'donkey', 'sheep', 'penguin']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) Z.buyHabitat(sp, at.x, at.y); } s.coins = 5000; Z.ver++;
         Z.activeGoals = () => [Z.GOALS.find(g => g.id === 'g25')]; await new Promise(q => setTimeout(q, 400)); const el = document.querySelector('#goals [data-goal="g25"]'); if (el) { el.click(); await new Promise(q => setTimeout(q, 250)); const c = document.querySelector('#sheetBody .card.pulse [data-buy-sp]'); r = c ? c.dataset.buySp : 'no pulse: ' + ((document.querySelector('#sheetBody h2') || {}).textContent || 'no sheet'); } Z.closeSheet();

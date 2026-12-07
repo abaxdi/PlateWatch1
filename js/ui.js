@@ -323,8 +323,8 @@
       <details><summary>Your zoo's name</summary><div class="row"><input id="zooName" maxlength="20" value="${esc(m.name)}"><button class="ghost" data-rename="1">Save</button></div></details>`, socialPanel);
   }
   function visitBar(v) { const b = $('#visitBar'); if (!v) { b.hidden = true; document.body.classList.remove('visiting'); return; }
-    document.body.classList.add('visiting'); b.hidden = false; const helped = (Z.social.me().helped || {})[v.id] === Math.floor(Z.now() / 864e5);
-    const gifted = (Z.social.me().gifted || {})[v.id] === Math.floor(Z.now() / 864e5), done = helped || v.cleaned >= (v.n || 5);
+    document.body.classList.add('visiting'); b.hidden = false; const helped = (Z.social.me().helped || {})[v.id] === Z.zooDay();
+    const gifted = (Z.social.me().gifted || {})[v.id] === Z.zooDay(), done = helped || v.cleaned >= (v.n || 5);
     b.innerHTML = `<canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(v.grade)}"></canvas><b class="vn">${esc(v.name)}</b><span class="vc" id="visitCount">${done ? '✓ Helped' : 'Clean ' + v.cleaned + '/' + (v.n || 5)}</span><button class="ghost" data-gift="${esc(v.id)}" ${gifted ? 'disabled' : ''}>${gifted ? '✓ Gift' : 'Gift'}</button><button class="act" data-back="1">Back</button>`; paintIcons(b); } /* c160 (c159 Slop #1): the bar shows state */
   $('#visitBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.back) Z.social.leave();

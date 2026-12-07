@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 183 — 2026-12-07 — neighbours stand still through your own zoo day
+- Loop #1 (c180) / Loop #3 (c176): there is one zoo day, Z.zooDay(): the local date, rolling over at 04:00, not UTC midnight (19:00 in UTC−5). It drives the neighbour base and the daily help/gift marks.
+  - Neighbours are frozen for the whole zoo day at your best and play days at its start, projected half a day ahead at your own pace. Only your own points move "Pass X · N points"; the neighbours move on overnight.
+  - The first zoo day stays live.
+  - The c178 blocks of 6 check-ins rolled over mid-day, and the gap rose 11 times in 14 days with no change in your points.
+- Replay on the bot's daily schedule at 0.6–1.25 of its pace:
+  - No same-day gap rises, no place ever worse, no two passes on one check-in, five passes at every pace.
+  - 5th pass on day 22.4 / 20.4 / 20.4 / 20.4 / 17.6 / 9.4. Passes moved ≤ 0.9 day at paces 1 and 1.25, and up to 1.6 days earlier at 0.6–0.75.
+  - Tried first and dropped: freezing at the day's start (passes a day early), then at the end of the usual player's day (slow players a day late). Half a day at your own pace sits between.
+- 1 new smoke test (38): two check-ins on one zoo day with no new points give the same gap.
+- Metrics, 14 days (c182 → c183): 19/19 PASS. No js errors. Smoke 37 → 38/38. Economy unchanged. fps 52 → 50, fps_z1 32 → 33. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 182 — 2026-12-07 — floats shrink instead of going olive; the Album card leads somewhere; one points count on the grade sheet
 - Style #1 (c180): world floats (coins, ×N, word chips) stay fully solid and shrink away over their last fifth. Before, the ink and the yellow faded together and turned olive, about a quarter of a Collect all burst at any time. In this run's 07-day3 shot: no olive numbers.
 - FTUE #1 (c180): the "Album: N animals" card opened the Menu and led nowhere. Now it opens the shop with the cheapest new animal you can have pulsing. The Menu is the fallback when none is open. On phones the card waits while no new animal can be bought. Smoke test at L4 with 6 species.

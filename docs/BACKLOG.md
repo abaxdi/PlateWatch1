@@ -10,7 +10,6 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 COUNCIL c180 (bugs first; done in c181: QA #1 day base set by the engine, QA #2 Next point covers the full gap, QA #3 Saving guard knows affordable):
-- [high/S] (c180 Loop #1 + c176 Loop #3) Neighbour gap still rises overnight with no point change (6-check-in blocks fall mid-day; dp uses live d): one Z.zooDay() (local date, rolls over 04:00) drives the neighbour base (freeze d and dp in so.nbDay), help/gift/inbox and Spotlight; on the first Neighbours open of a day the rival row shows its overnight "+N" chip. Smoke: two check-ins on one day with no point change give the same gap. REVERT if pass days at .6/.75/1/1.25 move > 1 day
 - [high/S] (c180 Econ #1) Late grade wall: GRADE_AT tail [72,80,88,95] → [72,78,84,91] (Diamond ~day 29–30 on 3 seeds); a 'families' Next point option. REVERT if Diamond before day 28 on any of 3 seeds or grade_d14 changes
 - [med/S] (c180 Slop #2) Rare toast "✨ Golden Bunny · +24": toast only the name; released-common coins via the pill chip; "· 1 in the Shop"
 - [med/S] (c180 Slop #3) Nouns: "2 gifts · 2 cleans"; "✨ rare by baby 10"; odds only on the soonest Menu chip; one "✨ Your next baby is rare" hint under the first-rare rule
@@ -30,7 +29,6 @@ COUNCIL c176 (bugs first; done in c177: QA #1 two-tab undo after a load, QA #2 p
 - [high/M] (c176 Econ #2) One "rare try" token (pity +1 for a full pen not yet all-rare) from each grade step, a 5/5 clean and each claimed gift, max 3 a day. REVERT if rares_d14 > 36, final_level ≠ 25 or Diamond before day 28
 - [med/S] (c176 Econ #3) Past the 12th wild piece each project grows an existing piece a stage (×1.2, 3 stages)
 - [med/M] (c176 Loop #2) 1st place ends the social game (fast players by day 9): a new island moves in; keep the Next line
-- [med/S] (c176 Loop #3) Daily rules use the UTC day: use the player's local day
 - [high/M] (c176 Advocate #1/#2/#3) Visits: tap a pen → what you can get and how; one asking neighbour a day; offline neighbours labelled as island keepers
 COUNCIL c172 (bugs first; done in c173: QA #1 gem decor in Next point, QA #2 job flight origin on phones + summed chips, QA #3 lesson piece hops, two visible tabs losing the last seconds; plus tanks back in the ground bake, redrawn only with something behind them):
 - [high/S] (c172 Advocate #1) In a visit, pens of species you don't own get the shop's red "New" chip on the ×N badge; tapping a pen shows one line ("Rhino · yours at Lv 12", "✨ Giraffe · yours 0/2 · Nursery"). No reward change
