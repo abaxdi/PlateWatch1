@@ -368,13 +368,13 @@
       if (away && s.trash.length) { const tr = s.trash.slice().sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0], r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, k: tr.k, coins: r.coins }); k--; } /* c161 (c159 Econ #1): after time away each cart has fetched one piece from anywhere on the island */
       while (k-- > 0) { const tr = s.trash.filter(t => Math.abs(t.x - d.x) <= 4 && Math.abs(t.y - d.y) <= 4).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; if (!tr) break; const r = Z.cleanTrash(tr.id, true); if (r.ok) Z.emit('swept', { x: tr.x, y: tr.y, k: tr.k, coins: r.coins }); } } };
   // drop one piece of litter on a free tile near (cx, cy) — used when the litter goal appears, so it can be done right away
-  Z.spawnTrashNear = (cx, cy) => { /* c169 (c168 Art #1 / QA #3): the lesson piece goes on a walkway near the view, never on a baked bush or under a guest, and is the red-striped cup */
+  Z.spawnTrashNear = (cx, cy, inView) => { /* c173 (c172 QA #3): inView limits it to tiles on screen; no 'trash' event (that is the clean sound) */ /* c169 (c168 Art #1 / QA #3): the lesson piece goes on a walkway near the view, never on a baked bush or under a guest, and is the red-striped cup */
     const s = Z.S, RR = Z.R || {}, free = (x, y) => !Z.objectAt(x, y) && Z.unlocked(x, y), ok = (x, y) => x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && !Z.objectAt(x, y);
     const guest = (x, y) => (RR.visitors || []).some(v => Math.abs(v.x / 64 - (x + .5)) < .6 && Math.abs(v.y / 64 - (y + .5)) < .6), clear = (x, y) => [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)));
     const tests = [(x, y) => Z.onPath(x, y) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => free(x + a, y + b)) && !guest(x, y), (x, y) => clear(x, y) && !(RR.lawnProp && RR.lawnProp(x, y)) && !guest(x, y), clear, () => true];
     for (const t of tests) for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const x = Math.round(cx) + dx, y = Math.round(cy) + 2 + dy; // a bit in front of the screen centre
-      if (ok(x, y) && t(x, y)) { s.trash.push({ id: s.nextId++, x, y, k: 1 }); Z.emit('trash'); return true; }
+      if (ok(x, y) && t(x, y) && (!inView || inView(x, y))) { s.trash.push({ id: s.nextId++, x, y, k: 1 }); Z.ver++; return true; }
     }
     return false;
   };
@@ -477,13 +477,13 @@
 
   /* ---------- save ---------- */
   Z.noSave = false;
-  Z.save = () => { if (Z.noSave) return; try { localStorage.setItem(Z.SAVE_KEY, JSON.stringify(Z.visiting ? Z.visiting.real : Z.S)); } catch (e) {} }; /* c158: during a visit, the player's own zoo is what is saved */
+  Z.save = () => { if (Z.noSave) return; try { const j = JSON.stringify(Z.visiting ? Z.visiting.real : Z.S); localStorage.setItem(Z.SAVE_KEY, j); Z.lastSaved = j; } catch (e) {} }; /* c173: what this tab last wrote, to tell its own unsaved changes */ /* c158: during a visit, the player's own zoo is what is saved */
   Z.loadFailed = false;
   Z.parseSave = raw => { /* c166 (c165 QA #1): the same checks as a load, without touching the running zoo */ const S0 = Z.S, ns = Z.noSave, lf = Z.loadFailed; let ok = false, out = null; try { ok = loadRaw(raw, true); out = Z.S; } finally { Z.S = S0; Z.noSave = ns; Z.loadFailed = lf; } return ok ? out : null; };
   Z.load = () => {
     let raw = null;
     try { raw = localStorage.getItem(Z.SAVE_KEY); } catch (e) { return false; }
-    return loadRaw(raw, false);
+    const ok = loadRaw(raw, false); if (ok) Z.lastSaved = raw; return ok;
   };
   const loadRaw = (raw, dry) => {
     if (!raw) return false;

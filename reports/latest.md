@@ -16,15 +16,15 @@ Simulated 14 days. Final level 25, 1619085 coins, 84 goals done.
 | sessions_without_progress_after_day3_pct | 2 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1764445 | –2000000 | PASS |
-| fps | 59 | 30– | PASS |
+| fps | 42 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 36 | 30– | PASS |
+| fps_z1 | 28 | 30– | FAIL |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 3 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 15 · fps_z15 31 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 60 · toasts_per_session 1.7 · toast_avg_chars 21 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 23 · fps_z15 23 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 60 · toasts_per_session 1.7 · toast_avg_chars 21 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 105.00h · L20: 123.00h · L21: 135.00h · L22: 177.00h · L23: 216.00h · L24: 255.00h · L25: 300.00h
@@ -57,6 +57,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS the first litter lesson is one marked piece that stays one when you pan ({"first":1,"hint":true,"panned":1,"card":true,"sheet":"Zoo grade · Bronze I","pulse":true})
 - PASS "Reach Bronze II" follows the litter goal and opens the grade sheet with Next point pulsing
 - PASS Next point counts appeal to the next point and its pulsing card adds one ({"t":"Next point: 1 appeal","card":"tree","gain":1,"t2":"Next point: 2 appeal at 25/30","ap2":4})
+- PASS Next point at level 12 never points at gem decor (tree)
 - PASS a finished job card pays with a flight, not a toast (0 toasts)
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow

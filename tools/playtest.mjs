@@ -117,6 +117,11 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
         for (let i = 0; i < 12; i++) { const at = Z.findSpot(1, 1, 'land'); s.coins += 100; Z.buyDecor(i < 11 ? 'tree' : 'flowers', at.x, at.y); } document.querySelector('#appealBtn').click(); await wait(150); const b2 = document.querySelector('#sheetBody [data-groute].act'); r.t2 = (b2 ? b2.textContent : 'none') + ' at ' + Z.appeal(s) + '/' + Z.appealNeed(s); r.ap2 = Math.round(5 * Math.min(1, Z.appeal(s) / Z.appealNeed(s))); Z.closeSheet();
       } finally { Z.S = S0; Z.ver++; } return r; });
     check('Next point counts appeal to the next point and its pulsing card adds one (' + JSON.stringify(ap) + ')', ap.t === 'Next point: 1 appeal' && ap.card !== 'none' && ap.gain >= 1 && (ap.ap2 < 5 || !/appeal/.test(ap.t2))); 
+    const g12 = await qp.evaluate(async () => { const S0 = Z.S, wait = ms => new Promise(q => setTimeout(q, ms)); Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; let r = 'none'; /* c173 (c172 QA #1) */
+      try { s.lvl = 12; s.coins = 1e6; for (const sp of ['bunny', 'duck', 'goat', 'donkey', 'sheep', 'penguin']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) Z.buyHabitat(sp, at.x, at.y); } s.coins = 3000; s.gems = 5; s.goals = Z.GOALS.map(g => g.id); s.trash = []; Z.ver++;
+        document.querySelector('#appealBtn').click(); await wait(150); const b = document.querySelector('#sheetBody [data-groute].act'); if (b && b.dataset.groute === 'appeal') { b.click(); await wait(200); const c = document.querySelector('#sheetBody .card.pulse [data-buy-decor]'); r = c ? c.dataset.buyDecor : 'no pulse'; } else r = b ? b.dataset.groute : 'none'; Z.closeSheet();
+      } finally { Z.S = S0; Z.ver++; } return r; });
+    check('Next point at level 12 never points at gem decor (' + g12 + ')', g12 !== 'none' && g12 !== 'no pulse' && !['rainbow', 'gstatue'].includes(g12));
     const jt = await qp.evaluate(async () => { const n0 = (Z.toastLog || []).length; Z.emit('goal', { g: { id: 'jx', job: 1, text: 'Breed a Test', r: { coins: 10, gems: 1 } } }); await new Promise(q => setTimeout(q, 50)); return (Z.toastLog || []).length - n0; }); /* c170 (c168 Slop #1) */
     check('a finished job card pays with a flight, not a toast (' + jt + ' toasts)', jt === 0); }
   await qp.close(); }

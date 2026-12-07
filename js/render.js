@@ -399,7 +399,7 @@
     upright();
     for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved);
     ground();
-    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone !== 'ocean') isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground(); /* c170 (c168 Style #1): tanks are drawn with the upright things, in depth order */ // floors baked; a tank is one image with its walls
+    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); else isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground(); // floors baked; a tank is one image with its walls (c173: back in the bake; it is drawn again in depth order only when something stands behind it) // floors baked; a tank is one image with its walls
     for (const o of objs.filter(o => o.k !== 'hab')) { c.fillStyle = 'rgba(0,0,0,.07)'; c.beginPath(); c.roundRect(o.x * T + 6, o.y * T + 6, o.w * T - 12, o.h * T - 12, 14); c.fill(); }
         } finally { c = prev; }
         R.gsig = R.fell ? '' : sig; } // a frame that used a placeholder or another resolution is redrawn next frame
@@ -539,8 +539,10 @@
       else if (PL.decor) { const d = Z.DC[PL.decor], TT = T * DS; Z.art.decor(c, PL.decor, q.x - d.w * TT / 2, q.y - (d.h === 1 ? TT * .85 : TT * (d.h * .5 + .9)) + TT * (d.h === 1 ? 0 : .35), TT, t); }
       else if (PL.build) { const TT = T * DS; Z.art.building(c, PL.build, q.x - TT, q.y - TT * 1.6, TT, t); }
       c.globalAlpha = 1; } }); }
-    { const tk = []; for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone !== 'ocean') continue; const Kt = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T).y; tk.push({ y: Kt, f: () => tankFull(sp, o) }); /* c170 (c168 Style #1): a tank is an upright thing; what stands on its back ring draws before it (hidden under the rim), its front ring after */
-        for (const it of items) if (it.tt) { const [gx, gy] = it.tt; if ((gx === o.x - 1 && gy >= o.y - 1 && gy < o.y + o.h) || (gy === o.y - 1 && gx >= o.x - 1 && gx < o.x + o.w)) it.y = Math.min(it.y, Kt - 1); else if ((gx === o.x + o.w && gy >= o.y && gy <= o.y + o.h) || (gy === o.y + o.h && gx >= o.x && gx <= o.x + o.w)) it.y = Math.max(it.y, Kt + 1); } }
+    { const tk = []; for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone !== 'ocean') continue; const Kt = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T).y; /* c170 (c168 Style #1): what stands on a tank's back ring draws before the tank (hidden under the rim), its front ring after */
+        const back = items.filter(it => it.tt && ((it.tt[0] === o.x - 1 && it.tt[1] >= o.y - 1 && it.tt[1] < o.y + o.h) || (it.tt[1] === o.y - 1 && it.tt[0] >= o.x - 1 && it.tt[0] < o.x + o.w))); if (!back.length) continue; /* c173 (perf): the baked tank is enough when nothing stands behind it (drawing every tank every frame cost ~10% fps) */
+        for (const it of back) it.y = Math.min(it.y, Kt - 1); for (const it of items) if (it.tt) { const [gx, gy] = it.tt; if ((gx === o.x + o.w && gy >= o.y && gy <= o.y + o.h) || (gy === o.y + o.h && gx >= o.x && gx <= o.x + o.w)) it.y = Math.max(it.y, Kt + 1); }
+        tk.push({ y: Kt, f: () => tankFull(sp, o) }); }
       items.push(...tk); }
     items.sort((a, b) => a.y - b.y).forEach(i => i.f()); ovl.forEach(f => f());
     // bubbles and timers on top
