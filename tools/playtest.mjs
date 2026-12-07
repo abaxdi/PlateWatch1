@@ -68,6 +68,7 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
       await Z.social.visit(id); soc.inVisit = !!Z.visiting && Z.S !== real; const nt = Z.S.trash.length; Z.tick(); soc.still = Z.S.trash.length === nt; if (nt) Z.social.tapLitter(Z.S.trash[0]); soc.cleaned = Z.visiting ? Z.visiting.cleaned : -1; const g1 = await Z.social.gift(id), g2 = await Z.social.gift(id); soc.giftOnce = g1.ok && !g2.ok;
       await Z.social.leave(); soc.back = Z.S === real && !Z.visiting; soc.paid = S.coins > c0;
       await Z.social.visit(id); if (Z.S.trash.length) Z.social.tapLitter(Z.S.trash[0]); soc.helpOnce = Z.visiting.cleaned === 0; await Z.social.leave();
+      { const ids = nb.filter(z => !z.me).map(z => z.id); await Z.social.visit(ids[1]); await Z.social.visit(ids[2]); await Z.social.leave(); soc.twoVisits = Z.S === real && !Z.visiting; await Z.social.visit(ids[3]); Z.social.abort(); soc.abort = Z.S === real && !Z.visiting; } /* c159 QA #1 */
       const ib = await Z.social.inbox(), c1 = S.coins, r = await Z.social.claim(ib.map(q => q.id)); soc.inbox = ib.length; soc.claimed = !ib.length || (S.coins > c1 && (await Z.social.inbox()).length === 0); }
     const pill = (document.querySelector('#appeal') || {}).textContent, gradeOk = Z.GRADES.includes(pill) && Number.isInteger(S.grade) && Z.gradePoints() >= 0; /* c155 owner: zoo grade */
     return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk, litter, swept, away, soc }; });
@@ -80,7 +81,7 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   check('the HUD shows the zoo grade (' + q.pill + ')', q.gradeOk);
   check('guests litter after the tutorial and a Sweeper Cart picks it up (' + q.litter + ' pieces, swept ' + q.swept + ')', q.litter >= 2 && q.swept === 1);
   check('3 hours away adds at most 3 litter and the HUD grade stays (' + q.away.added + ' added, ' + q.away.hud0 + ')', q.away.added <= 3 && q.away.same);
-  check('neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim (' + JSON.stringify(q.soc) + ')', q.soc.list >= 6 && q.soc.me && q.soc.inVisit && q.soc.still && q.soc.cleaned === 1 && q.soc.giftOnce && q.soc.back && q.soc.paid && q.soc.helpOnce && q.soc.claimed);
+  check('neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim (' + JSON.stringify(q.soc) + ')', q.soc.list >= 6 && q.soc.me && q.soc.inVisit && q.soc.still && q.soc.cleaned === 1 && q.soc.giftOnce && q.soc.back && q.soc.paid && q.soc.helpOnce && q.soc.claimed && q.soc.twoVisits && q.soc.abort);
   await qp.close(); }
 await page.waitForTimeout(150);
 

@@ -20,7 +20,7 @@ Simulated 14 days. Final level 25, 785390 coins, 84 goals done.
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 30 | 30– | PASS |
+| fps_z1 | 33 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 0 | –15 | PASS |
 
@@ -48,7 +48,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS the HUD shows the zoo grade (Silver I)
 - PASS guests litter after the tutorial and a Sweeper Cart picks it up (3 pieces, swept 1)
 - PASS 3 hours away adds at most 3 litter and the HUD grade stays (1 added, Silver I)
-- PASS neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim ({"list":6,"me":true,"inVisit":true,"still":true,"cleaned":1,"giftOnce":true,"back":true,"paid":true,"helpOnce":true,"inbox":1,"claimed":true})
+- PASS neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim ({"list":6,"me":true,"inVisit":true,"still":true,"cleaned":1,"giftOnce":true,"back":true,"paid":true,"helpOnce":true,"twoVisits":true,"abort":true,"inbox":1,"claimed":true})
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow
 - PASS mobile: a plot being built gives the top card to the Nursery (Build the Nursery+300 · +20 XP)

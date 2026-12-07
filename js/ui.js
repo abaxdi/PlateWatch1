@@ -147,7 +147,7 @@
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); else if (r.grew) { toast(Z.DC[r.grew.t].name + ' grows'); } return wildPanel(); }
     if (d.menu) return menu();
     if (d.social) return socialPanel();
-    if (d.visit) { close(); Z.social.visit(d.visit).then(r => { if (!r.ok) toast(r.err, 'bad'); }); return; }
+    if (d.visit) { if (Z.social.loading) return; close(); document.body.classList.add('visiting'); Z.social.visit(d.visit).then(r => { if (!r.ok) { toast(r.err, 'bad'); if (!Z.visiting) document.body.classList.remove('visiting'); } }); return; } /* c159 QA #1: the bar hides at once, so no second Visit can start while one loads */
     if (d.claim2) { Z.social.inbox().then(l => Z.social.claim(l.map(q => q.id))).then(r => { if (r.n) toast('+' + fmt(r.coins) + (r.cleaned ? ' · ' + r.cleaned + ' litter cleaned for you' : ''), 'gold'); hud(); socialPanel(); }); return; }
     if (d.rename) { const v = $('#zooName') && $('#zooName').value, r = Z.social.rename(v); toast(r.ok ? 'Renamed' : r.err, r.ok ? 'good' : 'bad'); return socialPanel(); }
     if (d.grade) return gradePanel();
@@ -471,7 +471,7 @@
   paintIcons();
   setInterval(() => { hud(); liveTick(); }, 1000);
   // another tab saved newer progress: adopt it instead of overwriting it
-  addEventListener('storage', e => { if (e.key === Z.SAVE_KEY && e.newValue && !Z.noSave) { Z.load(); R.visitors = []; close(); hud(); } });
+  addEventListener('storage', e => { if (e.key === Z.SAVE_KEY && e.newValue && !Z.noSave) { if (Z.visiting) Z.social.abort(); /* c159 QA #1: end a visit before taking the other tab's newer save */ Z.load(); R.visitors = []; close(); hud(); } });
   setInterval(hud, 200);
   setInterval(Z.save, 5000);
   document.addEventListener('visibilitychange', Z.save);

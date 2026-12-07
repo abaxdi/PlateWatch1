@@ -71,13 +71,13 @@
 
   /* ---------- visiting a zoo: its snapshot is drawn read-only; only litter can be tapped (help clean) ---------- */
   const enter = (z) => {
-    const real = Z.S, st = Z.newState(), sn = z.snap, now = Z.now(); let id = 1e6;
+    const prev = Z.visiting, real = prev ? prev.real : Z.S /* c159 QA #1: a second visit keeps the player's own zoo as the one to go back to */, st = Z.newState(), sn = z.snap, now = Z.now(); let id = 1e6;
     st.chunks = sn.chunks.slice(); st.lvl = sn.lvl;
     st.habs = sn.habs.filter(([sp]) => Z.SP[sp]).map(([sp, x, y, n, stars, rare]) => ({ id: id++, sp, x, y, n, stars, rare, paid: 0, last: now }));
     st.decor = sn.decor.filter(([t]) => Z.DC[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.builds = sn.builds.filter(([t]) => Z.BD[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.trash = sn.trash.map(([x, y, k]) => ({ id: id++, x, y, k })); st.lastTrash = Infinity;
-    Z.visiting = { id: z.id, name: z.name, grade: z.grade, real, cleaned: 0, cam: { ...Z.R.cam } }; Z.S = st; Z.ver++; Z.R.visitors = [];
+    Z.visiting = { id: z.id, name: z.name, grade: z.grade, real, cleaned: 0, cam: prev ? prev.cam : { ...Z.R.cam } }; Z.S = st; Z.ver++; Z.R.visitors = [];
     const h = st.habs[0] || { x: 15, y: 10 }; Z.R.centerOn((h.x + 2) * 64, (h.y + 2) * 64); Z.emit('ui:visit', Z.visiting);
   };
   Z.social = {
@@ -86,14 +86,16 @@
     init: () => A.init(),
     publish: () => (Z.visiting ? null : A.publish(Z.snapshot(Z.S))),
     neighbours: () => A.neighbours(),
-    async visit(id) { const z = await A.zoo(id); if (!z || !z.snap || !z.snap.chunks) return { ok: false, err: 'Zoo not found' }; enter(z); return { ok: true }; },
+    loading: false,
+    async visit(id) { if (Z.social.loading) return { ok: false, err: 'Loading…' }; Z.social.loading = true; try { const z = await A.zoo(id); if (!z || !z.snap || !z.snap.chunks) return { ok: false, err: 'Zoo not found' }; if (Z.visiting && Z.visiting.cleaned) await Z.social.leave(); enter(z); return { ok: true }; } catch (e) { return { ok: false, err: 'Could not reach that zoo' }; } finally { Z.social.loading = false; } }, /* c159 QA #1: one visit at a time */
+    abort() { const v = Z.visiting; if (!v) return; Z.S = v.real; Z.visiting = null; Z.ver++; Z.R.visitors = []; Object.assign(Z.R.cam, v.cam); Z.emit('ui:visitEnd', { name: v.name, cleaned: 0, coins: 0 }); }, /* c159: another tab saved — drop the visit without touching Z.S (the caller loads the newer save) */
     tapLitter(tr) { const v = Z.visiting; if (!v) return false; const m = me(); if (m.helped[v.id] === today()) { Z.emit('ui:hint', 'Already helped today'); return true; } if (v.cleaned >= 5) { Z.emit('ui:hint', 'Thanks! 5 is plenty'); return true; } Z.S.trash = Z.S.trash.filter(q => q !== tr); v.cleaned++; Z.ver++; Z.emit('ui:helped', { tr, n: v.cleaned }); return true; },
     async leave() { const v = Z.visiting; if (!v) return; Z.S = v.real; Z.visiting = null; Z.ver++; Z.R.visitors = []; Object.assign(Z.R.cam, v.cam); Z.R.clampCam && Z.R.clampCam(); let coins = 0;
       if (v.cleaned) { const r = await A.help(v.id, v.cleaned); if (r.ok) { coins = Math.round(roundOf(Z.S) * .0015) * v.cleaned; Z.S.coins += coins; } }
       Z.emit('ui:visitEnd', { name: v.name, cleaned: v.cleaned, coins }); Z.save(); return { coins }; },
-    async gift(id) { const r = await A.gift(id); Z.save(); return r; },
+    async gift(id) { const r = await A.gift(id); Z.save(); return r; }, /* (gift only stamps the player's social block, which lives on the real zoo; Z.save writes the real zoo during a visit) */
     inbox: () => A.inbox(),
-    async claim(ids) { const got = await A.claim(ids), s = Z.S; let coins = 0, cleaned = 0;
+    async claim(ids) { if (Z.visiting) return { coins: 0, cleaned: 0, n: 0 }; /* c159 QA #1: never credit the visited zoo */ const got = await A.claim(ids), s = Z.S; let coins = 0, cleaned = 0;
       for (const g of got) { if (g.kind === 'gift') coins += Math.round(roundOf(s) * .01); else { const k = Math.min(g.n || 1, s.trash.length); s.trash.splice(0, k); cleaned += k; coins += Math.round(roundOf(s) * .0015) * (g.n || 1); } }
       s.coins += coins; Z.save(); Z.checkGrade(); return { coins, cleaned, n: got.length }; },
     rename(name) { const n = String(name || '').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 20); if (n.length < 3) return { ok: false, err: 'Use 3–20 letters or digits' }; me().name = n; Z.save(); return { ok: true, name: n }; },
