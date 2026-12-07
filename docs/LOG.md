@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 209 — 2026-12-07 — the family card counts down to its sure rare; one short busy-nest reply
+- Loop #1 rest + c197 Loop #2 (c203): the family Breed card showed only "✨ 1/4", so a breed or a visit's rare try moved nothing on it. It now reads "Breed an Orangutan · ✨ 1/4 · sure in 3" ("· next is ✨" at 1), the same numbers as the Nursery. The goal card key now includes the text, so the card redraws when only that changes.
+- Slop #2 (c203): the c204 busy-nest toast was 45 chars ("Nursery free in 30m · Cinnamon Bear sure in 2") and a second wording for the odds. It is now "All nests busy · 30m". Tap replies (this one and the grade-route replies) use key 'reply': they show at once, and a visit drops them instead of holding them for Back.
+- Test fix: c201's guest-tap test looked for a guest already in view and failed when none happened to be (guests are random). It now places one when none is.
+- 1 new smoke test (72); c204's busy-nest check reads the new wording.
+- fps: the first run came right after a container restart (fps 35, fps_z1 29, FAIL). The final run: 54 / 31.
+- Metrics, 14 days (c208 → c209, final run): 19/19 PASS. No js errors. Smoke 71 → 72/72. Economy unchanged. fps 53 → 54, fps_z1 37 → 31. Slop 32/70/55, toasts/session 0.7, toast avg 20 chars.
+
 ## Cycle 208 — 2026-12-07 — "Need 3.4k · ~5m": waits say how long; the acacia steps off the animal's back
 - FTUE #1 (c203): on phones the one goal card was a dead end for most of minutes 1–15, because no wait said how long it was.
   - perMin() sums what the zoo's habitats earn a minute. Every "Need N more" (animal, decor and building cards, the Add button, the plot panel) now reads "Need 3.4k · ~5m", or "~1h+" past an hour, and stays "Need N more" when nothing earns yet.
