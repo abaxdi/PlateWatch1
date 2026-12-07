@@ -59,7 +59,9 @@
     return false;
   }
   /* ---------- toasts ---------- */
+  const heldToasts = [];
   function toast(msg, cls, key) {
+    if (Z.visiting && !/^Thanks from/.test(msg)) { if (heldToasts.length < 3) heldToasts.push([msg, cls, key]); return; } /* c165: your own zoo's news waits until you are back */
     // one toast at a time (c18 Slop/Art: three stacked toasts covered the zoo); the rest wait in a short queue, stale ones are dropped
     (Z.toastLog || (Z.toastLog = [])).push(msg.length); // slop meter: every toast the game asks for
     const q = toast.q || (toast.q = []), now = performance.now();
@@ -277,15 +279,24 @@
     const s = Z.S, p = Z.gradePoints(s), gi = Z.gradeBest(s), nx = Z.GRADE_AT[gi + 1], parts = Z.gradePoints && Z.gradeParts(s);
     const go = { 'Animals': 'animals', 'Rare colours': 'rares', 'Stars': 'stars', 'All-rare families': 'rares', 'Appeal': 'appeal', 'Clean': 'clean' };
     open(`<h2>Zoo grade · ${Z.GRADES[gi]}</h2><div class="row" style="justify-content:center"><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(gi)}" style="width:64px;height:64px"></canvas></div>
-      ${nx != null ? `<p class="hint" style="text-align:center">${p}/${nx} to ${Z.GRADES[gi + 1]} · +${gemIc}${Z.gradeGems(gi + 1)}</p>` : ''}
-      ${parts.map(([n, v, w]) => { const got = Math.round(Math.min(1, v) * w * 100), max = Math.round(w * 100), lit = n === 'Clean' && s.trash.length; return `<button class="row gpart" data-groute="${go[n]}"><span>${n}${lit ? ' · ' + s.trash.length + ' litter' : ''}</span><span class="gbar"><i style="width:${Math.round(got / max * 100)}%"></i></span><b>${got}/${max}</b></button>`; }).join('')}`, gradePanel);
+      ${nx != null ? `<p class="hint" style="text-align:center">${p}/${nx} to ${Z.GRADES[gi + 1]} · +${gemIc}${Z.gradeGems(gi + 1)}</p>` : ''}${(n => n ? `<div class="row" style="justify-content:center"><button class="act" data-groute="${n[0]}">Next point: ${n[1]}</button></div>` : '')(nextPoint(s, parts))}
+      ${parts.map(([n, v, w]) => { const got = Math.round(Math.min(1, v) * w * 100), max = Math.round(w * 100), lit = n === 'Clean' && s.trash.length; return `<button class="row gpart" data-groute="${go[n]}"><span>${n}${lit ? ' · ' + s.trash.length + ' litter' : n === 'Stars' ? ' ★' + Z.totalStars(s) : ''}</span><span class="gbar"><i style="width:${Math.round(got / max * 100)}%"></i></span><b>${got}/${max}</b></button>`; }).join('')}`, gradePanel);
+  }
+  function nextPoint(s, parts) { /* c165 (c162 FTUE #1): the cheapest thing that adds a point, in words */
+    const P = Object.fromEntries(parts.map(([n, v, w]) => [n, [Math.round(Math.min(1, v) * w * 100), w * 100]])), need = (n, have, total) => { const [pts, max] = P[n]; return pts >= max ? Infinity : Math.max(1, Math.ceil((pts + .5) * total / max - have)); };
+    if (s.trash.length) return ['clean', 'clean ' + s.trash.length + ' litter'];
+    if (Z.appeal(s) < Z.appealNeed(s)) return ['appeal', Math.ceil(Z.appealNeed(s) - Z.appeal(s)) + ' appeal'];
+    const N = Z.SPECIES.length, a = need('Animals', s.album.length, N), st = need('Stars', Z.totalStars(s), Z.starCapAt(45)), r = need('Rare colours', (s.rares || []).length, Object.keys(Z.RARE).length);
+    const canBuy = Z.SPECIES.some(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id));
+    const opts = [canBuy && a < Infinity ? ['animals', a + (a > 1 ? ' new animals' : ' new animal'), a * 2] : null, st < Infinity && s.habs.length ? ['stars', st + ' more ★', st] : null, r < Infinity && s.builds.some(b => b.t === 'nursery') ? ['rares', r + (r > 1 ? ' rare colours' : ' rare colour'), r * 3] : null].filter(Boolean).sort((x, y) => x[2] - y[2]);
+    return opts[0] || null;
   }
   function gradeRoute(k) { /* c157: a grade row leads to what raises it */
     const s = Z.S;
     if (k === 'clean') { const hs = s.habs, mx = hs.reduce((a, h) => a + h.x, 0) / (hs.length || 1), my = hs.reduce((a, h) => a + h.y, 0) / (hs.length || 1), tr = s.trash.slice().sort((a, b) => (a.x - mx) ** 2 + (a.y - my) ** 2 - ((b.x - mx) ** 2 + (b.y - my) ** 2))[0]; close(); if (tr) { R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); R.litterHint = { x: tr.x, y: tr.y, t0: performance.now() }; } else toast('All clean', 'good'); return; }
     if (k === 'appeal') return shop('decor');
     if (k === 'animals') return shop(Z.SPECIES.some(p => !p.hybrid && p.zone === 'land' && p.lvl <= s.lvl && !Z.count(s, p.id)) ? 'land' : 'ocean');
-    if (k === 'stars') { const h = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).sort((a, b) => Z.upgradeCost(a) - Z.upgradeCost(b))[0]; close(); if (h) { const ps = Z.SP[h.sp]; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); R.selected = h; Z.emit('ui:hab', h); } else toast(s.habs.length ? 'Every habitat has its stars' : 'Build a habitat first', 'good'); return; } /* c162 (c159 FTUE): never a silent close */
+    if (k === 'stars') { const h = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).sort((a, b) => Z.upgradeCost(a) - Z.upgradeCost(b))[0]; close(); if (h) { const ps = Z.SP[h.sp]; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); R.selected = h; Z.emit('ui:hab', h); setTimeout(() => { const u = $('#sheetBody [data-upgrade]'); if (u && !u.disabled) u.classList.add('pulse'); }, 50); /* c165: point at the star */ } else toast(s.habs.length ? 'Every habitat has its stars' : 'Build a habitat first', 'good'); return; } /* c162 (c159 FTUE): never a silent close */
     if (k === 'rares' && !s.builds.some(b => b.t === 'nursery') && s.lvl < Z.BD.nursery.lvl) { toast('Rare colours come from the Nursery · level ' + Z.BD.nursery.lvl, 'good'); return; } /* c162 (c159 FTUE): not a locked card */
     if (k === 'rares') { const ns = s.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) return nursery(n); return shop('build'); }
   }
@@ -303,7 +314,7 @@
   $('#visitBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.back) Z.social.leave();
     if (b.dataset.gift) Z.social.gift(b.dataset.gift).then(() => visitBar(Z.visiting)); });
-  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); if (Z.visiting && d.n >= (Z.visiting.n || 5)) { Z.sfx.level(); for (let k = 0; k < 8; k++) { const a2 = k / 8 * Math.PI * 2; R.pops.push({ x: R.iso((d.tr.x + .5) * T, (d.tr.y + .5) * T).x + Math.cos(a2) * 30, y: R.iso((d.tr.x + .5) * T, (d.tr.y + .5) * T).y - 20 + Math.sin(a2) * 18, t0: performance.now() + k * 40 }); } R.float((d.tr.x + .5) * T, (d.tr.y + .5) * T, '♥ All clean', '#ff7aa8', null, 0, true); toast('Thanks from ' + Z.visiting.name + '!', 'gold'); } /* c164: one float at the end (per-tap floats piled into '♥ 5/51/5') */ else Z.sfx.pop(); /* c164 (c162 Art #2): the last piece is a moment */ } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); setTimeout(flushLevel, 600); /* c163: the moments that waited */ if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
+  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); if (Z.visiting && d.n >= (Z.visiting.n || 5)) { Z.sfx.level(); for (let k = 0; k < 8; k++) { const a2 = k / 8 * Math.PI * 2; R.pops.push({ x: R.iso((d.tr.x + .5) * T, (d.tr.y + .5) * T).x + Math.cos(a2) * 30, y: R.iso((d.tr.x + .5) * T, (d.tr.y + .5) * T).y - 20 + Math.sin(a2) * 18, t0: performance.now() + k * 40 }); } R.float((d.tr.x + .5) * T, (d.tr.y + .5) * T, '♥ All clean', '#ff7aa8', null, 0, true); toast('Thanks from ' + Z.visiting.name + '!', 'gold'); } /* c164: one float at the end (per-tap floats piled into '♥ 5/51/5') */ else Z.sfx.pop(); /* c164 (c162 Art #2): the last piece is a moment */ } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); setTimeout(flushLevel, 600); setTimeout(() => heldToasts.splice(0).forEach(a => toast(...a)), 300); /* c163: the moments that waited */ if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);

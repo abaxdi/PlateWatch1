@@ -9,8 +9,6 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 SOCIAL / GRADE FOLLOW-UPS (council c159), before other council items:
-- [low/S] (c164) Your own zoo's toasts ("New plot ready") show during a visit: hold them until Back
-- [high/S] (c162 FTUE #1) Grade sheet "Next point: <cheapest action>" button; Stars row shows the star count; gradeRoute('stars') pulses Upgrade
 - [high/S] (c162 Econ #2 / Loop #2) Social pays in rare tries (+1 to the Nursery hunt's pity per claimed item / finished help, max 3 a day); help received keeps litter away for n×2 h; answer any help/gift since the last fill + a welcome-back gift after 2+ days away
 - [med/M] (c162 Loop #3) Gift button on each Neighbours row (✓ when sent), ♥ on rows helped today; bot claims, gifts and visits once a day; report-only social metrics
 - [med/S] (c162 Slop #2) One name for the zoo everywhere (Menu title = your zoo's name); no name clash with a neighbour

@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 165 — 2026-12-07 — the grade sheet says the next point; your own news waits during a visit; council c165
+- FTUE #1 (c162): the grade sheet has one button under the progress line, "Next point: <cheapest action>" — clean N litter, N appeal, N new animals, N more ★ or N rare colours (how many it takes to move that row's rounded points by one) — and it routes there; the Stars row shows the star count ("Stars ★24"); the Stars route pulses the Upgrade button. Day 1: "Next point: 1 new animal"; day 3: "1 more ★" → the Zebra habitat with ★ pulsing.
+- Toasts from your own zoo ("New plot ready") wait during a visit and show after Back (up to 3).
+- Metrics 14 days (c164 → c165): 19/19 PASS. No js errors. Smoke 22/22. whale_h 177, final level 25, late_unspent 1.78M. fps 47 → 35, fps_z1 38 → 30 (host). Slop 32/70/60, toasts/session 3.1.
+- Council c165 started.
+
 ## Cycle 164 — 2026-12-07 — bin, cart and lamp in the iso style; the last clean of a visit is a moment
 - Style #1 (c162): the Litter Bin is an inked isometric cylinder (ellipse foot, cel-banded body, rim with a dark opening, lid tipped open, ribs that follow the body); the Sweeper Cart is an iso hopper with a grey sack, wheels on the slant and a broom; the lamp stands on a small iso foot.
 - Art #2 (c162): cleaning the last piece in a visit plays the win sound, bursts eight sparkles, floats "♥ All clean" and toasts "Thanks from Sunfin Bay!". Per-tap "♥ n/5" floats are gone (quick taps piled them into "♥ 5/51/5"); the bar already counts.
