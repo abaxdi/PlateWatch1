@@ -14,8 +14,6 @@ COUNCIL c180 (bugs first; done in c181: QA #1 day base set by the engine, QA #2 
 - [med/S] (c180 Slop #2) Rare toast "✨ Golden Bunny · +24": toast only the name; released-common coins via the pill chip; "· 1 in the Shop"
 - [med/S] (c180 Slop #3) Nouns: "2 gifts · 2 cleans"; "✨ rare by baby 10"; odds only on the soonest Menu chip; one "✨ Your next baby is rare" hint under the first-rare rule
 - [med/S] (c180 Art #1) R.camTo(x, y, ms) with easeOutCubic for the panel lift/side pan (220 ms), close() restore, goal routes (300 ms), visit entry/Back (600 ms); pointerdown cancels; 0 ms under BOT. REVERT if the goal-camera smoke fails or fps_z1 drops > 5
-- [med/S] (c180 Art #2) The coin pill jumps to the total before the coins land: hold the shown number until the first coin lands, then count up over 450 ms
-- [med/S] (c180 Style #2) Visit litter: inked steady ring (stroke ink then yellow, pulse the radius not the alpha); ▼ arrow only for the home lesson piece
 - [med/S] (c180 Style #3) Late lawn reads as placeholder (bushes in diagonal rows at tile centres; mangroves in blue discs): jitter grove props inside the tile, clumps of 1–3, no water discs on land
 - [med/S] (c180 FTUE #2) Bronze II is already met when its goal appears (checkGoals builds the active list once per pass): re-run the pass while goals complete (cap 3); goal becomes "Reach Bronze III"
 - [med/S] (c180 Econ #2) A finished 5/5 clean makes your soonest running Nursery job ready (max 3 a day; the heart flies to the Nursery). Smoke: a 5/5 visit finishes one nest, a 4th that day does not

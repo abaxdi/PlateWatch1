@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 184 — 2026-12-07 — the coin pill counts up as the coins land; an inked ring on visit litter
+- Art #2 (c180): the coin pill holds its number until the first coin of a burst lands (520 ms), then counts up over 450 ms (easeOutQuad). Collect all on day 2: 19k held for ~0.6 s, then 58k → 109k → 138k → 141k. Before, it jumped to the total while the coins were still flying. First try: every pen's flight pushed the hold back, so the pill froze through the whole burst; now only the first flight of a burst sets it.
+- Style #2 (c180): the litter ring is inked and solid (ink stroke under a yellow one) and breathes in size instead of alpha. The ▼ marker shows only on the home lesson piece, not in visits, where it sat on pen fences like a finial.
+- Metrics, 14 days (c183 → c184): 19/19 PASS. No js errors. Smoke 38/38. Economy unchanged. fps 50 → 44, fps_z1 33 → 31. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 183 — 2026-12-07 — neighbours stand still through your own zoo day
 - Loop #1 (c180) / Loop #3 (c176): there is one zoo day, Z.zooDay(): the local date, rolling over at 04:00, not UTC midnight (19:00 in UTC−5). It drives the neighbour base and the daily help/gift marks.
   - Neighbours are frozen for the whole zoo day at your best and play days at its start, projected half a day ahead at your own pace. Only your own points move "Pass X · N points"; the neighbours move on overnight.
