@@ -161,7 +161,7 @@ window.Z = window.Z || {};
     { id: 'turtlenest', name: 'Turtle Nest', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
     { id: 'palmgrove', name: 'Palm Grove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
   ];
-  for (const p of Z.SPECIES) Z.DECOR.push({ id: 'gs_' + p.id, name: 'Gold ' + p.name, lvl: 99, cost: 0, gstat: p.id, w: 1, h: 1, xp: 0, appeal: 0, max: 1 }); /* c151 (c149 Advocate #2): a gold statue for each family made all rare; priced at one collect round, earns nothing (late coin sink) */
+  for (const p of Z.SPECIES) Z.DECOR.push({ id: 'gs_' + p.id, name: p.name + ' Trophy' /* c153 (c152 Slop #2): 'Gold X' clashed with the Golden X rares and the Golden Elephant */, lvl: 99, cost: 0, gstat: p.id, w: 1, h: 1, xp: 0, appeal: 0, max: 1 }); /* c151 (c149 Advocate #2): a gold statue for each family made all rare; priced at one collect round, earns nothing (late coin sink) */
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [

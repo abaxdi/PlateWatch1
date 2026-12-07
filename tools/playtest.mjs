@@ -57,11 +57,18 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
       const x = document.querySelector('#sheet .x'); if (x) x.click(); }
     Z.activeGoals = ag;
     S.goals.push(...Z.GOALS.filter(g => g.id !== 'g30b').map(g => g.id)); S.album = Z.SPECIES.map(p => p.id); Z.checkGoals(); await new Promise(r => setTimeout(r, 1500));
-    const act = document.querySelector('#sheet:not([hidden]) .levelup .act');
-    return { cap, over, placed, wrong, album: act ? act.textContent : 'no sheet' }; });
+    const act = document.querySelector('#sheet:not([hidden]) .levelup .act'), album = act ? act.textContent : 'no sheet';
+    { const x = document.querySelector('#sheet [data-close], #sheet .x'); if (x) x.click(); }
+    const capAt = L => { const S0 = Z.S; Z.S = { lvl: L }; try { return Z.SPECIES.filter(p => { const hy = p.hybrid && Z.HYBRIDS.find(x => x.r === p.id); return (hy ? Math.max(Z.SP[hy.a].lvl, Z.SP[hy.b].lvl) : p.lvl) <= L; }).reduce((n, p) => n + Z.maxStars({ sp: p.id }), 0); } finally { Z.S = S0; } }, early = Z.GOALS.filter(g => /^g48s\d+$/.test(g.id)).filter(g => capAt(g.lvl || 18) < +g.id.slice(4)) /* an ungated step can open from L18 */.map(g => g.id + '@L' + (g.lvl || '-')); /* c153 QA #1: the cap at the step's own level */
+    let dry = null; { const f0 = Z.art.animalCached; Z.art.animalCached = function (...a) { if (a[1] === Z.SP.orca.art) dry = a[8]; return f0.apply(this, a); }; const nb = S.habs[0]; (Z.R.hops || (Z.R.hops = [])).push({ fx: 5 * 64, fy: 5 * 64, tx: 9 * 64, ty: 9 * 64, art: Z.SP.orca.art, hid: nb.id, t0: performance.now() }); await new Promise(r => setTimeout(r, 300)); Z.art.animalCached = f0; } /* c153 QA #2 */
+    let trophy = 'no sheet'; { const h = S.habs.find(q => q.sp === 'lion'); h.n = 4; h.rare = 4; Z.emit('baby', { sp: 'lion', rare: 1, placed: true, hab: h }); await new Promise(r => setTimeout(r, 1600)); const t = document.querySelector('#sheet:not([hidden]) .levelup h2'); if (t) trophy = t.textContent; } /* c153 Loop #1 */
+    return { cap, over, placed, wrong, album, early, dry, trophy }; });
   check('star-total goals are reachable (cap ' + q.cap + (q.over.length ? '; over: ' + q.over.join(',') : '') + ')', q.over.length === 0);
   check('Sea Lion / Red Panda goals open their own pen' + (q.wrong.length ? ' (' + q.wrong.join('; ') + ')' : ''), q.placed.length === 4 && q.wrong.length === 0);
   check('album finale button is "See the album" (' + q.album + ')', q.album === 'See the album');
+  check('every star-total step opens when the zoo can hold it' + (q.early.length ? ' (' + q.early.join(', ') + ')' : ''), q.early.length === 0);
+  check('a sea baby hopping over land uses the dry sprite (dry=' + q.dry + ')', q.dry === 1);
+  check('a family turning all rare shows its trophy (' + q.trophy + ')', q.trophy === 'Lion Trophy!');
   await qp.close(); }
 await page.waitForTimeout(150);
 
