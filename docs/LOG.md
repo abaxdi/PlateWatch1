@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 211 — 2026-12-07 — council c209 QA fixes (taken from the QA seat while the council runs)
+- QA #1 (c209): c206's "dolphins, orcas and sharks only bob" changed nothing on screen. It touched only the anchor; the dive's sink and its waterline clip still ran in both draw passes, leaving a lone fin for 2.6 s of every 16. These species now skip the dive entirely (bobS) and get only the 0.04-tile bob. Seals, turtles and the beluga still dive. 8 frames 2 s apart (a full 16 s cycle): dolphin and shark bodies above water in each.
+- QA #2 (c209): c204's rares route picked the soonest-sure pair across all rares, ignoring which row was tapped and whether the pair was already in a nest. Rare colours opened Orca (already found); a second tap put Fox in a second nest under a second "next baby". pickChainPair(kind) now skips pairs already in a nest. The Rare colours row keeps colours not yet found, and the All-rare families row (now route 'families') keeps found ones. Smoke test: two taps on a day-10 zoo pick Camel, then Wolf, both missing. Against HEAD's code it picks Camel twice and FAILs.
+- QA #3 (c209): c208's wait label used an average per minute, so after Collect all it was 3–6× too short when big pens pay every 2 h ("~5m" for a 30-minute wait). waitFor now steps through each pen's real paydays over the next hour (stacked rounds included, cached per second and per zoo version) and says "~1h+" past that. Minute 2 / day 3 / day 14: "~4m", "~30m", "~1h+ … ~7m".
+- QA extra (a): c207's 2 px ink border took 4 px from each HUD pill, so on a 390 px phone "Platinum II" lost its last letter. Phone pills give 2 px of padding back each side; day-28 zoo, no pill overflows.
+- QA extra (b): c205's push-down moved only the building chip; the pinned "Expand" board still sat under the phone goal card, where a tap opened the goal. The board is pushed below the goal cards too.
+- 1 new smoke test (74).
+- fps: this run (load 2.3) gave 49 / 33 and passes, which also settles c210's fps_z1 29 under council load.
+- Metrics, 14 days (c210 → c211): 19/19 PASS. No js errors. Smoke 73 → 74/74. Economy unchanged. fps 42 → 49, fps_z1 29 → 33. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 210 — 2026-12-07 — the daily rare try shows before you visit; "Album" means one thing
 - Loop #2 + Advocate #2 (c203): c202's daily rare try could not be seen before a visit (only a 1.1 s chip after Back), so a player found it by accident.
   - Z.social.rarePick() now names today's family with no side effects; rareTry() applies it.

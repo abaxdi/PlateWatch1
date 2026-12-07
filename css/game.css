@@ -184,3 +184,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 #visitBar { border: 2px solid var(--ink); box-shadow: 0 3px 0 rgba(59,42,26,.35); }
 .big, .small { border: 2px solid var(--ink); }
 #menuBtn.has-try { position: relative; } #menuBtn.has-try::after { content: '✨'; position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 12px; background: #ffd23f; border: 2px solid var(--ink); font-size: 12px; line-height: 20px; text-align: center; } /* c210 (c203 Loop #2): today's rare try is open (gold, not the red inbox count) */
+@media (max-width: 600px) { .pill { padding: 0 8px 0 4px; } } /* c211 (c209 QA): the c207 ink border took 4 px from each pill; on a 390 px phone "Platinum II" lost its last letter, so phone pills give 2 px of padding back each side */
