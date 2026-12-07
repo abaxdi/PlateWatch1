@@ -11,6 +11,24 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Style #3 (c209): the seal and otter had black bristle brushes sticking out of the muzzle: their whiskers ran past the muzzle pad, and the sprite's ink pass outlined them. Whiskers now end inside the pad as light strokes (Seal, Sea Otter, Golden Otter).
 - 1 new smoke test (75).
 - Metrics, 14 days (c211 → c212): 19/19 PASS. No js errors. Smoke 74 → 75/75. Economy unchanged. fps 49 → 48, fps_z1 33 → 35. Slop 32/70/55, toasts/session 0.7.
+- Council c209 (it ran during c209–c212): Econ 8, Loop 9, Art 9.5, FTUE 9, QA 6, Advocate 8.5, Style 9.5, Slop 8.5. Average 8.50 (c203: 8.56).
+  - Down: QA (five edge-case bugs from c204–c208, all fixed in c211) and Slop (the new rare-try strings).
+  - Art #1, Style #2 and Style #3 fixed in c212.
+  - Queued:
+    - the late dry check-ins (a third pay nothing from day 14);
+    - "sure in N" never on the phone card;
+    - families in Next point plus the bot tie-break (Diamond re-tune);
+    - a d28 report;
+    - the phone card bouncing when every goal is blocked;
+    - timer cards opening gem-only sheets;
+    - nest round trips (Collect all welcomes babies);
+    - the social badge nag;
+    - impossible neighbour rares;
+    - the sheet buttons without ink;
+    - the selected-pen ring cutting through the animal;
+    - the gift with no feedback;
+    - shop cards repeating the price as "Need";
+    - repeat-rare toasts.
 
 ## Cycle 211 — 2026-12-07 — council c209 QA fixes (taken from the QA seat while the council runs)
 - QA #1 (c209): c206's "dolphins, orcas and sharks only bob" changed nothing on screen. It touched only the anchor; the dive's sink and its waterline clip still ran in both draw passes, leaving a lone fin for 2.6 s of every 16. These species now skip the dive entirely (bobS) and get only the 0.04-tile bob. Seals, turtles and the beluga still dive. 8 frames 2 s apart (a full 16 s cycle): dolphin and shark bodies above water in each.
