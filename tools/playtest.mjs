@@ -196,6 +196,13 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
       return r; });
     check('the shallows follow the zoo on screen across 3 visits and Backs (' + c194.depth.join('') + ')', c194.depth.length === 6 && c194.depth.every(x => x === 1));
     check('a full grade row reads ✓, not 21/20 (' + c194.fam + ')', c194.fam === '✓');
+    const c195 = await qp.evaluate(async () => { const S0 = Z.S, B0 = window.BOT, R = Z.R, keep = JSON.stringify(Z.S), r = { vis: [] }; /* c195 (c191 Art #1 / Style #1) */
+      const behind = t => R.lawnProp(t.x, t.y) || [[1, 0], [0, 1], [1, 1]].some(([a, b]) => R.lawnTall(t.x + a, t.y + b));
+      try { const s = Z.S, t0 = s.trash.slice(), lt = s.lastTrash; let tot = 0, bad = 0, rounds = 0; for (; tot < 150 && rounds < 200; rounds++) { s.trash = []; s.lastTrash = Z.now() - 3600e3; Z.spawnTrash(); R.lawnMap(); for (const t of s.trash) { tot++; if (behind(t)) bad++; } } r.spawn = [bad, tot, rounds]; s.trash = t0; s.lastTrash = lt;
+        window.BOT = undefined; const nb = await Z.social.neighbours(); for (const n of nb.filter(z => !z.me)) { await Z.social.visit(n.id); R.lawnMap(); r.vis.push(Z.S.trash.filter(behind).length + '/' + Z.S.trash.length); await Z.social.leave(); }
+      } finally { window.BOT = B0; if (Z.S !== S0) Z.S = S0; Z.ver++; }
+      return r; });
+    check('no litter is placed behind a baked lawn bush, at the same rate (' + c195.spawn[0] + ' of ' + c195.spawn[1] + ' in ' + c195.spawn[2] + ' rounds; visits ' + c195.vis.join(' ') + ')', c195.spawn[0] === 0 && c195.spawn[1] >= 150 && c195.vis.length >= 4 && c195.vis.every(v => v.startsWith('0/')));
     const alb = await qp.evaluate(async () => { const S0 = Z.S, ag = Z.activeGoals; let r = 'none'; /* c182 (c180 FTUE #1) */
       try { Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; s.lvl = 4; s.coins = 1e5; for (const sp of ['bunny', 'duck', 'goat', 'donkey', 'sheep', 'penguin']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) Z.buyHabitat(sp, at.x, at.y); } s.coins = 5000; Z.ver++;
         Z.activeGoals = () => [Z.GOALS.find(g => g.id === 'g25')]; await new Promise(q => setTimeout(q, 400)); const el = document.querySelector('#goals [data-goal="g25"]'); if (el) { el.click(); await new Promise(q => setTimeout(q, 250)); const c = document.querySelector('#sheetBody .card.pulse [data-buy-sp]'); r = c ? c.dataset.buySp : 'no pulse: ' + ((document.querySelector('#sheetBody h2') || {}).textContent || 'no sheet'); } Z.closeSheet();

@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 195 — 2026-12-07 — nothing on a walkway stands behind a lawn bush
+- Art #1 + Style #1 (c191): lawn bushes and trees are baked into the ground, so litter (and its yellow ring) on a walkway was drawn on top of a bush standing in front of it, at home and in visits. On a day-7 zoo, 136 of 300 spawned pieces had a bush on or in front of them, and so did 6 of 25 visit pieces.
+  - A lawn tile right in front of a walkway (walkway at x−1, y−1 or the diagonal) now bakes a low bush at 0.55 size, and never a grove-centre tree. A low bush can't hide what stands on the walkway behind it. The full bushes start one tile further out, so the green hedge along paths stays.
+  - R.lawnTall (prop tall enough to hide the tile behind) is split from R.lawnProp (something stands on the tile; guests still keep off).
+  - The engine, the lesson piece and visited zoos refresh the lawn map (R.lawnMap) and skip any spot behind a tall prop.
+  - A blocked spawn steps to the nearest open tile without a new random draw. A first try rejected and re-rolled, which shifted the bot's whole run (seed 12345: coins 1.62M → 0.31M, whale 180 → 177 h).
+  - A visit piece moves to the nearest open walkway within 8 tiles, or goes (at least 1 stays).
+  - The first try (a grass tuft instead of any bush in front of a walkway) bared the hedge row under the tanks; replaced by the low bush.
+- Results: 0 of 300 spawns behind a bush, at the same rate as before (300 pieces in 105 rounds before and after). All 5 visits clean with 5 pieces each. 3 seeds identical to c189 (L25, whale 180 / 174 / 177 h, same coins).
+- 1 new smoke test (53).
+- Metrics, 14 days (c194 → c195): 19/19 PASS. No js errors. Smoke 52 → 53/53. Economy unchanged. fps 40 → 50, fps_z1 30 → 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 194 — 2026-12-07 — council c191 QA fixes: the back coast under the props, shallows per zoo, full rows read ✓
 - QA #1 (c191): the c191 back-coast rim was baked after the chunk ground, so it cut across lawn props, pens and tanks on back-row tiles, and its offshore band was drawn over them every frame. The rim (sand, ink, foam band) is now fully offshore and baked before the cliffs and the ground, so anything on the back row draws over it. The per-frame band and its cache are gone. Where two back strips meet at the island's back corner they are mitred (there was a notch of open water). Glints also skip covered points now.
 - QA #2 (c191): the shallows cache was keyed on the plot count and the building plot, so visiting a zoo with as many plots kept your island's turquoise shallows, and so did Back. It is keyed on the plot list now. Smoke test: the key follows the zoo on screen across 3 visits and 3 Backs.

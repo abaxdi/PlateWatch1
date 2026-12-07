@@ -349,12 +349,15 @@
     if (tut && s.trash.length) return; // while the litter goal teaches: one piece at most (the HUD adds one on screen if it is out of view)
     if (tut) n = 1; else n = Math.min(n, 3); /* c157 (c156 council): at most 3 new pieces while the zoo was closed, so a return is not a downgrade */
     n = Math.min(n, max - s.trash.length);
+    const RR = Z.R, lm = n > 0 && RR && RR.lawnMap ? RR.lawnMap() : null, onProp = (x, y) => !!(lm && RR.lawnProp(x, y)), grove = (x, y) => !!(lm && RR.lawnTall(x, y)); /* c195: the lawn map of this zoo, fresh */
     for (let k = 0; k < n; k++) {
       for (let tries = 0; tries < 40; tries++) {
         const x = Math.floor(Z.rand() * C.oceanX), y = Math.floor(Z.rand() * C.mapH);
         let x0 = x, y0 = y; if (!tut && s.habs.length) { const h = s.habs[Math.floor(Z.rand() * s.habs.length)], p = Z.SP[h.sp], side = Z.rand() < .5; x0 = side ? h.x + p.w + Math.floor(Z.rand() * 2) : h.x + Math.floor(Z.rand() * p.w); y0 = side ? h.y + Math.floor(Z.rand() * p.h) : h.y + p.h + Math.floor(Z.rand() * 2); } /* c156: where the guests are, along a pen's front sides (never behind a tank) */
         if (!tut && s.decor.some(d => d.t === 'bin' && Math.abs(d.x - x0) <= 2 && Math.abs(d.y - y0) <= 2)) continue; /* a bin keeps its corner clean (c157: no fallback to open lawn) */
         if (!tut && !Z.onPath(x0, y0)) continue; /* c157 (c156 Art/Style): only on the paths (a free tile next to a pen or building), never on a baked lawn bush or tree */
+        const behind = (x, y) => onProp(x, y) || grove(x + 1, y) || grove(x, y + 1) || grove(x + 1, y + 1), fits = (x, y) => x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && !Z.objectAt(x, y) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => Z.unlocked(x + a, y + b) && !Z.objectAt(x + a, y + b)) && (tut || Z.onPath(x, y)) && !behind(x, y);
+        if (behind(x0, y0)) { let best = null; for (let r = 1; r <= 3 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r && !best; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === r && fits(x0 + dx, y0 + dy)) best = [x0 + dx, y0 + dy]; if (!best) continue; [x0, y0] = best; } /* c195 (c191 Art #1 / Style #1): never behind a baked lawn bush or tree (the piece and its ring were drawn over it): step to the nearest open tile, without a new random draw */
         if (!tut && x0 < C.oceanX && y0 < C.mapH && Z.unlocked(x0, y0) && !s.trash.some(t => t.x === x0 && t.y === y0) && !Z.objectAt(x0, y0) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => Z.unlocked(x0 + a, y0 + b) && !Z.objectAt(x0 + a, y0 + b))) { /* open in front too, so no fence or coin bubble hides it */ s.trash.push({ id: s.nextId++, x: x0, y: y0, k: Math.floor(Z.rand() * 3) }); break; }
         if (!tut) continue;
         if (Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)))) { // open grass: not behind a tank rim or under a coin bubble
@@ -372,7 +375,8 @@
   Z.spawnTrashNear = (cx, cy, inView) => { /* c173 (c172 QA #3): inView limits it to tiles on screen; no 'trash' event (that is the clean sound) */ /* c169 (c168 Art #1 / QA #3): the lesson piece goes on a walkway near the view, never on a baked bush or under a guest, and is the red-striped cup */
     const s = Z.S, RR = Z.R || {}, free = (x, y) => !Z.objectAt(x, y) && Z.unlocked(x, y), ok = (x, y) => x >= 0 && y >= 0 && x < C.oceanX && y < C.mapH && Z.unlocked(x, y) && !s.trash.some(t => t.x === x && t.y === y) && !Z.objectAt(x, y);
     const guest = (x, y) => (RR.visitors || []).some(v => Math.abs(v.x / 64 - (x + .5)) < .6 && Math.abs(v.y / 64 - (y + .5)) < .6), clear = (x, y) => [-1, 0, 1].every(a => [-1, 0, 1].every(b => !Z.objectAt(x + a, y + b)));
-    const tests = [(x, y) => Z.onPath(x, y) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => free(x + a, y + b)) && !guest(x, y), (x, y) => clear(x, y) && !(RR.lawnProp && RR.lawnProp(x, y)) && !guest(x, y), clear, () => true];
+    if (RR.lawnMap) RR.lawnMap(); const grove = (x, y) => !!(RR.lawnTall && RR.lawnTall(x, y)), behind = (x, y) => !!(RR.lawnProp && RR.lawnProp(x, y)) || [[1, 0], [0, 1], [1, 1]].some(([a, b]) => grove(x + a, y + b)); /* c195 (c191 Art #1): not behind a baked bush */
+    const tests = [(x, y) => Z.onPath(x, y) && [[1, 0], [0, 1], [1, 1]].every(([a, b]) => free(x + a, y + b)) && !guest(x, y) && !behind(x, y), (x, y) => clear(x, y) && !behind(x, y) && !guest(x, y), clear, () => true];
     for (const t of tests) for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const x = Math.round(cx) + dx, y = Math.round(cy) + 2 + dy; // a bit in front of the screen centre
       if (ok(x, y) && t(x, y) && (!inView || inView(x, y))) { s.trash.push({ id: s.nextId++, x, y, k: 1 }); Z.ver++; return true; }

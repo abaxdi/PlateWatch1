@@ -69,8 +69,10 @@
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < C.mapW && yy < C.mapH && occ[yy * C.mapW + xx] === 1) return true; } return false; };
     R.paved = paved; // c78: guests walk the paths
     paved.wild = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && !occ[y * C.mapW + x] && !paved(x, y);
-    R.lawnProp = (x, y) => Z.unlocked(x, y) && paved.wild(x, y) && hash(x * 7 + 3, y * 5 + 1) < (cellK(x, y) < .25 ? .8 : cellK(x, y) < .45 ? .5 : .05); /* c169 (c168 Art #1): the same rule that bakes a lawn bush or tree on a tile */
+    const pin = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && paved(x, y); R.pathBehind = (x, y) => pin(x - 1, y) || pin(x, y - 1) || pin(x - 1, y - 1); /* c195 (c191 Style #1 / Art #1): a lawn tile right in front of a walkway gets a low bush, never a tall one or a tree, so nothing on the walkway stands behind one */
+    R.lawnProp = (x, y) => Z.unlocked(x, y) && paved.wild(x, y) && hash(x * 7 + 3, y * 5 + 1) < (cellK(x, y) < .25 ? .8 : cellK(x, y) < .45 ? .5 : .05); R.lawnTall = (x, y) => R.lawnProp(x, y) && !R.pathBehind(x, y); /* c195: lawnProp = something stands on the tile (guests keep off); lawnTall = it is tall enough to hide the tile behind */ /* c169 (c168 Art #1): the same rule that bakes a lawn bush or tree on a tile */
     R._lm = { s: Z.S, v: Z.ver, paved }; return R._lm; }
+  R.lawnMap = lawnMap; /* c195: the engine refreshes it before placing litter */
   function freeLand(x, y) { return Z.unlocked(x, y) && !Z.isWater(x) && !Z.objectAt(x, y) && !(R.lawnProp && R.lawnProp(x, y)); } /* c187 (c184 Style #1): not a tile with a baked bush or tree (guests stood pasted on them) */
   function tickVisitors(dt) {
     lawnMap();
@@ -309,9 +311,10 @@
         g.save(); g.setTransform(sc, 0, 0, sc, (n * T * K1 + M) * sc, (M + TM) * sc);
         const spots = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pv[y * n + x] === '2') spots.push([x, y, hash(cx * n + x + 11, cy * n + y + 29)]);
         spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
-        for (const [x, y, hv0] of spots) { const ck = cellK(cx * n + x, cy * n + y), hv = ck < .25 ? hv0 * .45 : ck < .45 ? .45 + hv0 * .3 : .75 + hv0 * .25 /* c144: a grove cell grows bushes, a meadow cell flowers, open lawn a tuft or a rock */, q = P((x + .5) * T, (y + .5) * T), TT = T * (ck < .25 ? 1 + hv0 * .4 : .8 + hv0 * .3);
-          if (ck < .25 && ((cx * n + x) % 3 === 1) && ((cy * n + y) % 3 === 1)) { Z.art.decor(g, 'tree', q.x - TT / 2, q.y - TT * 1.1, TT * 1.05, 0, (hv0 * 97 | 0) % 3); continue; } /* the grove's centre tile has a tree */
-          if (hv < .45) { const mir = (hv * 1e4 | 0) & 1; if (mir) { g.save(); g.translate(q.x, 0); g.scale(-1, 1); g.translate(-q.x, 0); } Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0, (hv * 97 | 0) % 3); if (mir) g.restore(); }
+        const pin = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && paved(x, y);
+        for (const [x, y, hv0] of spots) { const gx = cx * n + x, gy = cy * n + y, fp = pin(gx - 1, gy) || pin(gx, gy - 1) || pin(gx - 1, gy - 1), ck = cellK(gx, gy), hv = ck < .25 ? hv0 * .45 : ck < .45 ? .45 + hv0 * .3 : .75 + hv0 * .25 /* c144: a grove cell grows bushes, a meadow cell flowers, open lawn a tuft or a rock */, q = P((x + .5) * T, (y + .5) * T), TT = T * (ck < .25 ? 1 + hv0 * .4 : .8 + hv0 * .3) * (fp && hv < .45 ? .55 : 1); /* c195: a bush right in front of a walkway is a low one (about half height) */
+          if (ck < .25 && !fp && ((cx * n + x) % 3 === 1) && ((cy * n + y) % 3 === 1)) { /* a grove-centre tree, unless it would stand in front of a walkway (then the low bush below) */ Z.art.decor(g, 'tree', q.x - TT / 2, q.y - TT * 1.1, TT * 1.05, 0, (hv0 * 97 | 0) % 3); continue; } /* the grove's centre tile has a tree */
+          if (hv < .45) { const mir = (hv * 1e4 | 0) & 1; if (mir) { g.save(); g.translate(q.x, 0); g.scale(-1, 1); g.translate(-q.x, 0); } Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85 + (fp ? T * .08 : 0), TT, 0, (hv * 97 | 0) % 3); if (mir) g.restore(); }
           else if (hv < .75) { for (let j = 0; j < 12; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; g.fillStyle = ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4]; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill(); g.fillStyle = '#5a9e3a'; g.fillRect(fx - .8, fy + 2, 1.6, 4); } }
           else if (hv < .85) { g.strokeStyle = '#4f8f32'; g.lineWidth = 2; g.lineCap = 'round'; for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(q.x + j * 3, q.y); g.quadraticCurveTo(q.x + j * 5, q.y - 7, q.x + j * 8, q.y - 11 + Math.abs(j) * 2); g.stroke(); } } /* grass tuft */ else Z.art.prop(g, 'rock', q.x, q.y, T * .5, 0); } /* c144: no logs on open lawn (they read as litter) */
         g.restore();
