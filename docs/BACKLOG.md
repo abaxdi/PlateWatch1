@@ -10,10 +10,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 COUNCIL c176 (bugs first; done in c177: QA #1 two-tab undo after a load, QA #2 pen fence on a tank's water, QA #3 real Next gap):
-- [med/S] (c176 Art #2) The visit heart is an un-inked pink blob: ink it like the HUD sprites; give the finish its colour back
 - [med/S] (c176 Art #3) A baby's ×N float sits over the next pen and stacks old/new counts: anchor at the pen's centre top, one float per pen (replace)
-- [med/S] (c176 Style #1) No world sprite below alpha 1: fill the crowd in one tick on load/visit/Back (no per-frame spawn break when empty); spawn/despawn pop from the feet (scale), not fade; tall decor stays opaque (x-ray silhouette queued)
-- [med/S] (c176 Style #3) The paper litter is a white 7-point star: a lumpy wad (11 hashed radii .52–.62u, no alternation), facet/highlight/3 creases, keep the stripe; litter u .28 → .34; genZoo k = trash.length % 3
 - [med/S] (c176 FTUE #1) Next point names actions that add no point when Bronze II is the only phone card (litter already counted in best): skip Clean when live < best
 - [med/S] (c176 FTUE #2) On phones a tapped pen is not framed by its panel/placement: centre x too, not only the y lift
 - [med/S] (c176 FTUE #3) The phone card hides the tap lessons (Collect, Plant) while they are on screen
@@ -29,7 +26,6 @@ COUNCIL c172 (bugs first; done in c173: QA #1 gem decor in Next point, QA #2 job
 - [high/M] (c172 Econ #2 + c168 Loop #3) Grade steps pay gems with no use: the first step of each metal opens a gem landmark (Silver Gate 60, Gold Fountain 120, Platinum Tower 200, Diamond Monument 300; 2×2, no income), steps pay 4+2i gems, sheet line "Gold Fountain · 85/120💎", bot buys a landmark before Sea reserve. REVERT on 3 seeds
 - [med/S] (c172 Econ #3) Social pays gems: a finished 5/5 clean +2, each claimed gift +1 (max 12 a day); rare try only while an owned species lacks its rare; bot daily pass with report-only social_gems_d10_14
 - [med/S] (c172 Art #2) A visit opens on the whole neighbour island and glides 900 ms to the litter framing (R.camTo, easeInOutCubic; a tap jumps to the end)
-- [med/S] (c172 Art #3) Flies read as googly eyes: dark .11u×.06u body drawn last, pale tilted wings above/behind, second fly .3u higher; per-piece phase t + x·1.7 + y·2.9
 - [med/M] (c172 Style #2) Tall decor in front of an animal stays opaque; the hidden animal shows as an ink silhouette at .35 (x-ray), not a see-through tree
 - [med/S] (c172 Style #3, re-raises c134 Style #2) Sea foam runs onto owned land at inner coast corners and in visits: clip R.foam to outside the owned diamonds + cliff faces (evenodd)
 - [med/S] (c172 FTUE #2) "Reach N/30 appeal" goal tap pulses cheapAppeal's card; the Appeal row shows raw appeal ("Appeal 10")

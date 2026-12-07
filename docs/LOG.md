@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 179 — 2026-12-07 — no see-through guests; litter that reads; an inked heart
+- Style #1 (c176):
+  - An empty zoo (load, a visit, Back) now fills its whole crowd in one tick, already standing (it added one guest per frame, each fading in, so a visit opened on an empty island and Back on ghost heads).
+  - Guests who arrive or leave during play pop up from their feet (easeOutBack, 220 ms) and shrink away (180 ms) instead of fading.
+  - 120 ms after entering a visit and after Back: 40/40 guests, none fading.
+- Style #3 (c176): the paper litter is a lumpy crumpled wad (11 uneven radii, a shaded facet, a highlight, three creases, the blue stripe). It used to be a white 7-point star that matched the ★ and the white flowers. Litter is a little bigger (u .28 → .34), and a visit's pieces cycle paper, cup, banana, so each visit shows all three.
+- Art #3 (c172): the flies are a dark body with small pale wings above and behind it (they read as googly eyes), each piece on its own beat.
+- Art #2 (c176): the heart (visit flight, Nursery bubble) is inked with a highlight, like the coin and gem.
+- Perf: the main canvas and the ground layer are opaque (every frame paints all of it). No measurable fps change in a 4-sample A/B, kept as harmless.
+- Metrics, 14 days (c178 → c179): 19/19 PASS (an earlier run of this build read fps_z1 28). No js errors. Smoke 33/33. Economy unchanged. fps 47 → 46, fps_z1 26 → 35. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 178 — 2026-12-07 — neighbours stand still within a day; the last reward toasts go; an orca that reads as an orca
 - Loop #1 (c176): after the first block of 6 check-ins, neighbours stand on your best points at the start of each block (6 check-ins = a day, so the UTC hour a zoo started still does not matter). Points earned today now close the gap one for one: on one day, +2 points takes "Pass Sunfin Bay · 4 points" to 2. Replay at 0.6–1.25 of the bot's pace: five passes at every pace (the 5th on day 23.8 / 22 / 20.8 / 19.5 / 16.8 / 8.8), the place never got worse, and no check-in gave two passes. First try keyed the day on UTC play days; the 00:30/23:00 smoke test caught it.
 - Slop #1 (c176): Collect all pays with the coin pill chip, not the "+408k coins" toast, like every other reward.

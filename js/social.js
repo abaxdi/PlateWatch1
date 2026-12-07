@@ -69,7 +69,7 @@
     const ok = front.filter(([x, y]) => openFront(x, y)), win = h => ok.filter(([x, y]) => Math.abs(x - h[1]) <= 3 && Math.abs(y - h[2]) <= 3);
     const hub = habs.slice().sort((a, b) => win(b).length - win(a).length || Math.hypot(a[1] - mx, a[2] - my) - Math.hypot(b[1] - mx, b[2] - my))[0]; /* c163 (c162 QA #1): the pen with the most open walkway near it, so one screen holds every piece */
     const pool = hub && win(hub).length >= 3 ? win(hub) : ok.length ? ok : front.filter(([x, y]) => isFree(x, y));
-    for (let k = 0; k < 80 && trash.length < 5 && pool.length; k++) { const [x, y] = pool[Math.floor(r() * pool.length)]; if (!trash.some(t => t[0] === x && t[1] === y)) trash.push([x, y, Math.floor(r() * 3)]); } /* 3–5 pieces, all of them cleanable */
+    for (let k = 0; k < 80 && trash.length < 5 && pool.length; k++) { const [x, y] = pool[Math.floor(r() * pool.length)]; if (!trash.some(t => t[0] === x && t[1] === y)) trash.push([x, y, trash.length % 3]); } /* 3–5 pieces, all of them cleanable; c179 (c176 Style #3): paper, cup and banana each */
     return { v: 1, name, grade: Z.gradeIdx(pts), pts, lvl, chunks, habs, decor, builds, trash };
   }
 
