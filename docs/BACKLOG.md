@@ -6,7 +6,7 @@ Tested-failed, do not retry: late sinks that add stars (c150: star slots from wi
 
 OWNER PRIORITY (2026-12-07), in this order, before council items:
 1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
-2. [owner/M] Litter that matters: guests drop litter near paths and busy pens all game long; it lowers cleanliness (grade, guest mood/income); tap to clean; bins (decor) and a sweeper (building) keep areas clean
+2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 3. [owner/L] Social infrastructure: js/social.js with an adapter (offline simulated neighbours + an online backend adapter), schema and API docs; visit a zoo, help clean, gift, ranking; ask the owner before creating a project on any outside service
 
 - [med/S] (c152 Loop #1 rest) "· trophy" on the 3/4 rare card; Menu line "Trophies N/45"

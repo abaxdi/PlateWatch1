@@ -372,7 +372,7 @@
   };
   Z.cleanTrash = (id, quiet) => {
     const s = Z.S, i = s.trash.findIndex(t => t.id === id); if (i < 0) return no('Gone');
-    s.trash.splice(i, 1); const c = Math.max(5 + s.lvl * 3, Math.round(zooIncome(s) * .003)); /* c156: worth a tap late too (0.3% of a collect round) */
+    s.trash.splice(i, 1); const c = Math.max(5 + s.lvl * 3, Math.round(zooIncome(s) * .0015)); /* c156: worth a tap late too (0.15% of a collect round; 0.3% pushed day 14 to L26) */
     s.coins += c; s.stats.trash++; Z.addXp(1);
     if (!quiet) Z.emit('trash', { coins: c }); Z.checkGoals(); return ok({ coins: c });
   };

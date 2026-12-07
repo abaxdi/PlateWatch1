@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 156 — 2026-12-07 — litter that matters (owner priority 2)
+- After the tutorial, guests keep littering all game: a piece every 15 min shrinking to every 4 min as the zoo grows (−20 s per habitat), up to 2 + habitats/3 pieces (max 10), dropped along a pen's front sides where the guests are, only where the tiles in front are open (no fence or coin bubble hides it). Litter is the Clean part of the zoo grade (10 pieces = 0%).
+- Tapping a piece pays 0.15% of a collect round (was 5 + 3×level; 0.3% pushed day 14 to L26) and 1 XP.
+- Litter Bin (L4, 150, max 12): no litter within 2 tiles. Sweeper Cart (L12, 20k, max 3): picks up the nearest piece within 4 tiles every 2 minutes, with a coin float.
+- Smoke test: after the tutorial, 3 hours give litter and a cart picks one up (20 smoke tests).
+- Metrics 14 days (c155 → c156): 19/19 PASS. No js errors. Smoke 19 → 20/20. L5 16 → 16.7 min, whale_h 177 → 174, final level 25, late_unspent 1.51M → 1.76M (0.23 rounds). fps 45 → 47, fps_z1 31 → 36 (an earlier run read 23; micro A/B at parity). Slop 32/70/60. Grade: d7 46, d14 68.
+- 28-day: final level 38, jobs 227, trophies 14, grade d21 81, d28 89, no js errors.
+
 ## Cycle 155 — 2026-12-07 — the zoo grade (owner priority 1)
 - Zoo grade, 13 steps Bronze I → Diamond (points 0/15/22/30/37/44/51/58/65/72/80/88/95), from Animals 25%, Rare colours 20%, Stars 30% (of the most a zoo can hold, 487), All-rare families 10%, Appeal 5%, Clean 10% (litter; the litter loop refines it). The HUD's heart pill is now the grade medal (bronze/silver/gold/platinum/diamond) with its name; tapping it opens the grade sheet: medal, "68/72 to Platinum I · +11 gems", a bar per part, Decor button while appeal is short. Each new grade pays 2 + step gems once (best grade kept); a step is a gold toast, a new metal a sheet ("Gold zoo!").
 - Pacing (bot): day 1 24 Bronze III, day 3 36 Silver I, day 7 45 Silver III, day 14 69 Gold III, day 21 81 Platinum II, day 28 90 Platinum III; Diamond needs most families all rare (long-term).
