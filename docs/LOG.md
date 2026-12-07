@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 207 — 2026-12-07 — one ink UI kit; each neighbour gets its own landmark; "Give the Orca tank 3 stars"
+- Style #2 (c203): two UI kits on one screen. The world chips, the edge chip, pill chips and toasts have a 2 px #3b2a1a ink border and a hard shadow; the HUD pills, goal cards, Shop/Collect buttons and the visit bar had soft grey shadows and no ink. They now share the ink border and hard shadow. The goal card's gold stripe is an inset shadow inside the border, and "N more goals" keeps its tan stripe. CSS only; sizes are unchanged (border-box).
+- Style #3 (c203): 4 of 5 neighbours had the same Rainbow Arch, boxed in by junction props. The landmark is now chosen from the ones the level allows by hash(zoo id): Lantern Isle rainbow, Pebble Point arch, Sunfin Bay fountain, Maple Hollow statue, Coral Cove rainbow. Junction greenery skips the landmark's ring, and its kind comes from a hash of the tile, so a diagonal doesn't repeat. Still no random draw.
+- Slop #1 (c203): "Orca tank to 0/3 stars" became "Give the Orca tank 0/3 stars" (and the Blue Whale goal likewise).
+- fps: the first 14-day run gave fps_z1 29 right after a container restart (FAIL). Back to back against HEAD, 3 rounds: zoom 1 45.7 vs 45.7. The re-run passed at 33.
+- Metrics, 14 days (c206 → c207, the passing run): 19/19 PASS. No js errors. Smoke 70/70. Economy unchanged. fps 46 → 50, fps_z1 37 → 33. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 206 — 2026-12-07 — the Sea Lion keeps its head; dolphins and sharks bob instead of diving to a fin
 - Art #1 + Style #1 (c203): the Sea Lion and Golden Sea Lion sit upright, so at the back of their swim loop the head rose above the tank's clip (0.35 tile over the back rail) and was cut flat. In 11-late-animals the Golden Sea Lion read as a headless neck.
   - The tank clip now has no back ceiling, only the front and side glass. The back rail is drawn earlier, so a raised head overlaps it, as something standing in front should.

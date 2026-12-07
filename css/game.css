@@ -177,3 +177,9 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 @media (max-width: 600px) { #hud { flex-wrap: nowrap; } .spot { max-width: calc(40vw - 36px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 #sheet.hab { pointer-events: none; } #sheet.hab .panel { pointer-events: auto; } /* c128 QA #1: taps reach the world (a bubble collects, a pen opens its panel, empty ground closes) */ #sheet.hab .scrim { background: transparent; } #sheet.hab .panel { box-shadow: 0 -8px 24px rgba(40,30,20,.2); } /* c127 (c125 Art #2) */
 .levelup p .ic { width: 20px; height: 20px; display: inline-block; vertical-align: -4px; margin: 0 2px; } /* c134: reward icons on the text line in the celebration sheet */
+/* c207 (c203 Style #2): one UI kit: HUD pills, goal cards, buttons and the visit bar get the world chips' 2 px ink border and hard shadow (the gold goal stripe is an inset shadow) */
+.pill { border: 2px solid var(--ink); box-shadow: 0 3px 0 rgba(59,42,26,.35); }
+.goal { border: 2px solid var(--ink); box-shadow: inset 5px 0 0 var(--gold), 0 3px 0 rgba(59,42,26,.35); }
+.goal.more { border-left-color: var(--ink); box-shadow: inset 5px 0 0 #cdbb98, 0 3px 0 rgba(59,42,26,.35); }
+#visitBar { border: 2px solid var(--ink); box-shadow: 0 3px 0 rgba(59,42,26,.35); }
+.big, .small { border: 2px solid var(--ink); }
