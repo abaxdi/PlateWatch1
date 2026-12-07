@@ -8,6 +8,18 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
+COUNCIL c165 (bugs first):
+- [high/S] (c165 QA #1) Storage event during a visit: replace Z.visiting.real with the other tab's parsed save (Z.parseSave), keep the visit; a Visit tap must not flush/lose a queued celebration; 2 smoke tests
+- [med/S] (c165 QA #2 / Econ #2) New zoos start at 0 check-ins (the playDays×6 seed only for old saves), seen = now at init; replace the UTC-day fraction with today's check-ins (min(1, today/6)); smoke test: zoos made at 00:30 and 23:00 UTC give the same neighbour points
+- [high/S] (c165 Econ #1 / QA #3) Next point only offers what can be done now (rares ≤ owned animals missing their rare, animals ≤ buyable, stars only if a pen can take one); fallback "Lv 27 · Sea Lion"; smoke test
+- [high/S] (c165 Style #1) Visit hint under the litter (ring before the sprite), marker just above the piece and smaller than it on phones; inked sparkle burst
+- [high/S] (c165 Slop #1 / Art #1) End of a visit: one message — drop the after-Back toast, fly the coins to the coin pill instead; coin/gem flights for claim and grade gems; Gift gets a pop
+- [high/S] (c165 Loop #1) A thin progress bar under the HUD grade name (best points to the next step), pop + "+N" on gradepts
+- [high/S] (c165 FTUE #1) Goal after g5: "Reach Bronze II" routing to the grade sheet with Next point pulsing
+- [med/S] (c165 Advocate #1) While offline, neighbours are presented as island keepers ("Pebble Point · Keeper Juno", "Island keepers' zoos"); their all-rare families capped near yours
+- [med/S] (c165 Loop #2) Toast only a new best place ("You're 2nd of 6!"); the two fast neighbours slow over time so 1st is reachable
+- [med/S] (c165 Econ #3) A clean island pays +3% on Collect all (REVERT if final_level > 25 / whale_h < 150 / late_unspent > 2M)
+- [med/S] (c165 FTUE #2) The first litter lesson gets the marker and stops adding pieces on phones
 SOCIAL / GRADE FOLLOW-UPS (council c159), before other council items:
 - [high/S] (c162 Econ #2 / Loop #2) Social pays in rare tries (+1 to the Nursery hunt's pity per claimed item / finished help, max 3 a day); help received keeps litter away for n×2 h; answer any help/gift since the last fill + a welcome-back gift after 2+ days away
 - [med/M] (c162 Loop #3) Gift button on each Neighbours row (✓ when sent), ♥ on rows helped today; bot claims, gifts and visits once a day; report-only social metrics
