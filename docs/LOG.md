@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 180 — 2026-12-07 — Next point is honest about litter; tapped pens come into view; one baby float per pen
+- FTUE #1 (c176) / Slop #2 (c172): litter counts only as far as it lifts you above your best. Next point says "clean N litter" with the N that really adds a point. When cleaning only wins back points you had, it says both steps: "clean 2 litter, then 3 appeal". Before, it said "clean 1 litter" at 14/15, and that added nothing toward Bronze II.
+- FTUE #2 (c176): on phones a tapped pen near the side of the screen is brought to the middle when its panel opens (x 30 → 195 in the check), not only lifted above the panel. Closing the panel puts the view back.
+- Art #3 (c176): a baby's "×N" float rises from its own pen's middle and replaces the pen's last one. It was at the pen's top edge, over the next pen, and "×4" stacked on "×3".
+- Metrics, 14 days (c179 → c180): 19/19 PASS. No js errors. Smoke 33/33. Economy unchanged. fps 46 → 41, fps_z1 35 → 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 179 — 2026-12-07 — no see-through guests; litter that reads; an inked heart
 - Style #1 (c176):
   - An empty zoo (load, a visit, Back) now fills its whole crowd in one tick, already standing (it added one guest per frame, each fading in, so a visit opened on an empty island and Back on ghost heads).

@@ -10,9 +10,6 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 COUNCIL c176 (bugs first; done in c177: QA #1 two-tab undo after a load, QA #2 pen fence on a tank's water, QA #3 real Next gap):
-- [med/S] (c176 Art #3) A baby's ×N float sits over the next pen and stacks old/new counts: anchor at the pen's centre top, one float per pen (replace)
-- [med/S] (c176 FTUE #1) Next point names actions that add no point when Bronze II is the only phone card (litter already counted in best): skip Clean when live < best
-- [med/S] (c176 FTUE #2) On phones a tapped pen is not framed by its panel/placement: centre x too, not only the y lift
 - [med/S] (c176 FTUE #3) The phone card hides the tap lessons (Collect, Plant) while they are on screen
 - [med/S] (c176 Econ #1) The grade's last step is a 10–13-day wall with no Next point at the end: GRADE_AT last 95 → 93; a 'families' Next point option. REVERT if Diamond before day 28 on any of 3 seeds or grade_d14 changes
 - [high/M] (c176 Econ #2) One "rare try" token (pity +1 for a full pen not yet all-rare) from each grade step, a 5/5 clean and each claimed gift, max 3 a day. REVERT if rares_d14 > 36, final_level ≠ 25 or Diamond before day 28
