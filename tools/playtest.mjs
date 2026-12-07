@@ -82,6 +82,25 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   check('guests litter after the tutorial and a Sweeper Cart picks it up (' + q.litter + ' pieces, swept ' + q.swept + ')', q.litter >= 2 && q.swept === 1);
   check('3 hours away adds at most 3 litter and the HUD grade stays (' + q.away.added + ' added, ' + q.away.hud0 + ')', q.away.added <= 3 && q.away.same);
   check('neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim (' + JSON.stringify(q.soc) + ')', q.soc.list >= 6 && q.soc.me && q.soc.inVisit && q.soc.still && q.soc.cleaned === 1 && q.soc.giftOnce && q.soc.back && q.soc.paid && q.soc.helpOnce && q.soc.claimed && q.soc.twoVisits && q.soc.abort);
+  { const v = await qp.evaluate(async () => { const r = {}, real = Z.S, ns = Z.noSave; Z.closeSheet(); Z.noSave = false; /* c166 (c165 QA #1–#3, Econ #1–#2) */
+      try { const nb = await Z.social.neighbours(), id = nb.find(z => !z.me).id; await Z.social.visit(id);
+        const o = JSON.parse(JSON.stringify(real)); o.coins = real.coins + 777; o.decor.push({ id: o.nextId++, t: 'bench', x: 1, y: 1 }); dispatchEvent(new StorageEvent('storage', { key: Z.SAVE_KEY, newValue: JSON.stringify(o) }));
+        r.kept = !!Z.visiting && Z.visiting.real.coins === o.coins; await Z.social.leave(); r.back = !Z.visiting && Z.S.decor.some(d => d.t === 'bench' && d.x === 1 && d.y === 1) && JSON.parse(localStorage.getItem(Z.SAVE_KEY)).coins >= o.coins;
+        const g = Z.S.grade; Z.emit('grade', { g: Math.min(Z.GRADES.length - 1, Math.ceil((g + 1) / 3) * 3), from: g, gems: 3 }); document.querySelector('#menuBtn').click(); await new Promise(q => setTimeout(q, 100)); document.querySelector('#sheetBody [data-social]').click(); await new Promise(q => setTimeout(q, 300));
+        document.querySelector('#sheetBody [data-visit]').click(); await new Promise(q => setTimeout(q, 1200)); r.quiet = !!Z.visiting && document.querySelector('#sheet').hidden; await Z.social.leave(); await new Promise(q => setTimeout(q, 1200));
+        const h = document.querySelector('#sheet:not([hidden]) .levelup h2'); r.moment = h ? h.textContent : 'none'; Z.closeSheet();
+      } finally { Z.noSave = ns; try { localStorage.removeItem(Z.SAVE_KEY); localStorage.removeItem(Z.SAVE_KEY + '-bak'); } catch (e) {} }
+      { const now0 = Z.now, S0 = Z.S, res = []; for (const start of [0.5, 23]) { const t0 = Date.UTC(2026, 11, 1) + start * 3600e3; let t = t0; Z.now = () => t; Z.S = Z.newState(); Z.S.created = t0; Z.S.lastTrash = t0; const pts = [];
+          for (const dt of [0, 2.5, 2.5, 2.5, 20, 3, 3]) { t += dt * 3600e3; Z.spawnTrash(); pts.push(Z.socialRankSync(Z.S).map(q => q.pts).join('/')); } res.push(pts.join('|')); } Z.now = now0; Z.S = S0; r.pace = res[0] === res[1]; }
+      return r; });
+    check('another tab saving during a visit keeps the visit; Back returns to that zoo and saves it (' + JSON.stringify(v) + ')', v.kept && v.back);
+    check('a moment queued before a Visit tap waits and shows after Back (' + v.moment + ')', v.quiet && / zoo!$/.test(v.moment));
+    check('neighbours move the same for a zoo made at 00:30 or 23:00 UTC', v.pace);
+    const np = await qp.evaluate(async () => { const s = Z.S, bad = [], S0 = JSON.stringify(s); const read = async () => { document.querySelector('#appealBtn').click(); await new Promise(q => setTimeout(q, 200)); const b = document.querySelector('#sheetBody [data-groute].act'), t = b ? b.textContent : 'none', n = +(t.match(/(\d+)/) || [0, 0])[1]; Z.closeSheet(); return [t, n]; };
+      const room = () => ({ buy: Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).length, rare: [...new Set(s.habs.map(h => h.sp))].filter(sp => Z.RARE[sp] && !(s.rares || []).includes(sp)).length, star: s.habs.reduce((k, h) => k + Math.max(0, Z.maxStars(h) - (h.stars || 0)), 0) });
+      s.trash = []; s.rares = [...new Set([...(s.rares || []), ...s.habs.map(h => h.sp).filter(sp => Z.RARE[sp])])]; for (const h of s.habs) h.stars = Z.maxStars(h); for (const p of Z.SPECIES) if (!p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)) s.lvl = Math.min(s.lvl, p.lvl - 1);
+      const [t, n] = await read(), m = room(); if (/rare colour/.test(t) && n > m.rare || /new animal/.test(t) && n > m.buy || /★/.test(t) && n > m.star) bad.push(t); return { t, ok: !bad.length && /^Next point: (Lv \d+ · |\d)/.test(t) }; });
+    check('Next point never offers what cannot be done now (' + np.t + ')', np.ok); }
   await qp.close(); }
 await page.waitForTimeout(150);
 

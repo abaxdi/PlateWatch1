@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 166 — 2026-12-07 — council c165 fixes: another tab's save during a visit, neighbour pace, Next point, litter ring
+- QA #1 (c165): when another tab saves during a visit, that tab's zoo (read with the same checks as a load, Z.parseSave) becomes the zoo that Back returns to and saves. The visit stays open. A broken save ends the visit and keeps your zoo. A celebration queued just before a Visit tap waits and shows after Back (was swallowed).
+- QA #2 / Econ #2 (c165): a new zoo starts at 0 check-ins. The old playDays×6 seed now applies only to old saves. The neighbours' pace counts today's check-ins (min(1, today/6)) instead of the share of the UTC day, so zoos made at 00:30 and 23:00 UTC get the same neighbour points.
+- Econ #1 / QA #3 (c165): Next point only offers what can be done now: rare colours only for owned animals still missing theirs, new animals only if one can be bought, and stars only if a pen has room. Otherwise it says what opens next ("Next point: Lv 26 · Nursery 5" → toast "Nursery 5 opens at level 26").
+- Style #1 (c165): the visit hint is a stroked ring drawn under each piece of litter (it was a wash over it). The marker sits just above the piece and is no bigger than it on phones.
+- Found in my own screenshot: a toast queued before a visit ("✓ 49 goals done") showed during it, and coin floats from home appeared on the neighbour's map. Queued toasts now wait with the rest, and floats clear on visit start and end.
+- 4 new smoke tests (26 total).
+- Metrics, 14 days (c165 → c166): 19/19 PASS (the first run read fps_z1 29 (host); the second run read 36). No js errors. Smoke 22 → 26/26. whale_h 177, final level 25, late_unspent 1.78M. fps 35 → 43, fps_z1 30 → 36. Slop 32/70/60, toasts/session 3.1.
+
 ## Cycle 165 — 2026-12-07 — the grade sheet says the next point; your own news waits during a visit; council c165
 - FTUE #1 (c162): the grade sheet has one button under the progress line, "Next point: <cheapest action>" — clean N litter, N appeal, N new animals, N more ★ or N rare colours (how many it takes to move that row's rounded points by one) — and it routes there; the Stars row shows the star count ("Stars ★24"); the Stars route pulses the Upgrade button. Day 1: "Next point: 1 new animal"; day 3: "1 more ★" → the Zebra habitat with ★ pulsing.
 - Toasts from your own zoo ("New plot ready") wait during a visit and show after Back (up to 3).

@@ -20,7 +20,7 @@
   const lerp = (tab, d) => { if (d <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (d <= tab[i][0]) { const [d0, v0] = tab[i - 1], [d1, v1] = tab[i]; return v0 + (v1 - v0) * (d - d0) / (d1 - d0); } return tab[tab.length - 1][1]; };
   const PTS = [[0, 8], [1, 23], [3, 34], [7, 45], [14, 65], [21, 81], [28, 89], [60, 94]], LVL = [[0, 1], [1, 10], [3, 16], [7, 21], [14, 25], [21, 31], [28, 38], [60, 50]];
   const nbAt = (k, days) => { const pts = Math.max(5, Math.min(94, Math.round(lerp(PTS, days * k)))), lvl = Math.max(2, Math.min(60, Math.round(lerp(LVL, days * k)))); return { pts, lvl, grade: Z.gradeIdx(pts), animals: Math.min(Z.SPECIES.length, Math.round(lvl * 1.3)) }; };
-  const daysIn = s => { const st = s.stats || {}; if (st.playDays == null) return Math.max(0, (Z.now() - (s.created || Z.now())) / DAY); const frac = Math.max(0, Math.min(1, (Z.now() - (st.lastPlayDay || 0) * DAY) / DAY)); return Math.max(0, Math.min(st.playDays - 1 + frac, (st.returns || 0) / 6)); }; /* c163: by the days you play and the check-ins you make, not the calendar */
+  const daysIn = s => { const st = s.stats || {}; if (st.playDays == null) return Math.max(0, (Z.now() - (s.created || Z.now())) / DAY); return Math.max(0, Math.min(st.playDays - 1 + Math.min(1, (st.today || 0) / 6), (st.returns || 0) / 6)); }; /* c166: today's check-ins, not the share of the UTC day */ /* c163: by the days you play and the check-ins you make, not the calendar */
   Z.socialRankSync = s => NB.map(([id, name, k]) => ({ id, name, ...nbAt(k, daysIn(s)) })); /* for the 'you passed' check */
   const local = {
     async init() { return { me: { id: 'me', name: me().name } }; },

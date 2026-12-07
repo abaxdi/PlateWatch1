@@ -340,7 +340,7 @@
   Z.spawnTrash = () => { spawnTrash0(); Z.sweep(); }; /* c157: the carts sweep after new litter lands, so what they catch up on counts */
   const spawnTrash0 = () => {
     const s = Z.S, now = Z.now();
-    { const st = s.stats, d = Math.floor(now / 864e5); if (st.playDays == null) { st.playDays = Math.max(1, Math.ceil((now - (s.created || now)) / 864e5)); st.returns = st.playDays * 6; } if (st.lastPlayDay !== d) { if (st.lastPlayDay != null) st.playDays++; st.lastPlayDay = d; } if (now - (st.seen || 0) > 2 * 3600e3) st.returns = (st.returns || 0) + 1; st.seen = now; } /* c163 (c162 Advocate #1 / Econ #1): days you played and check-ins (≥2 h apart), for the neighbours' pace */
+    { const st = s.stats, d = Math.floor(now / 864e5); if (st.playDays == null) { const old = (st.spent || 0) > 0 && now - (s.created || now) > 864e5; st.playDays = old ? Math.max(1, Math.ceil((now - (s.created || now)) / 864e5)) : 1; st.returns = old ? st.playDays * 6 : 0; st.today = 0; st.seen = now; st.lastPlayDay = d; } if (st.lastPlayDay !== d) { if (st.lastPlayDay != null) st.playDays++; st.lastPlayDay = d; st.today = 0; } if (now - (st.seen || 0) > 2 * 3600e3) { st.returns = (st.returns || 0) + 1; st.today = (st.today || 0) + 1; } st.seen = now; } /* c166 (c165 QA #2 / Econ #2): a new zoo starts at 0 check-ins */ /* c163 (c162 Advocate #1 / Econ #1): days you played and check-ins (≥2 h apart), for the neighbours' pace */
     const tut = !s.goals.includes('g5'), nh = s.habs.length, every = (tut ? C.trashEverySec : Math.max(240, C.trashEveryLate - 20 * nh)) * 1000, max = tut ? C.trashMax : Math.max(1, Math.min(10, C.trashMaxLate + Math.floor(nh / 3)) - 2 * s.decor.filter(d => d.t === 'sweeper').length); /* c161 (c159 Econ #1): bins only block their area */ // c156 (owner): guests litter all game, more as the zoo grows (every 15 min → 4 min, up to 10 pieces); c157 (c156 Econ #2): bins (−1 per 2) and carts (−2 each) lower the cap
     let n = Math.floor((now - s.lastTrash) / every);
     if (n <= 0) return;
@@ -477,9 +477,13 @@
   Z.noSave = false;
   Z.save = () => { if (Z.noSave) return; try { localStorage.setItem(Z.SAVE_KEY, JSON.stringify(Z.visiting ? Z.visiting.real : Z.S)); } catch (e) {} }; /* c158: during a visit, the player's own zoo is what is saved */
   Z.loadFailed = false;
+  Z.parseSave = raw => { /* c166 (c165 QA #1): the same checks as a load, without touching the running zoo */ const S0 = Z.S, ns = Z.noSave, lf = Z.loadFailed; let ok = false, out = null; try { ok = loadRaw(raw, true); out = Z.S; } finally { Z.S = S0; Z.noSave = ns; Z.loadFailed = lf; } return ok ? out : null; };
   Z.load = () => {
     let raw = null;
     try { raw = localStorage.getItem(Z.SAVE_KEY); } catch (e) { return false; }
+    return loadRaw(raw, false);
+  };
+  const loadRaw = (raw, dry) => {
     if (!raw) return false;
     const fail = () => { Z.noSave = true; Z.loadFailed = true; Z.S = Z.newState(); return false; }; // never overwrite what we could not read
     let s;
@@ -527,7 +531,7 @@
       S.pity = S.pity && typeof S.pity === 'object' ? Object.fromEntries(Object.entries(S.pity).filter(([k, v]) => has(Z.RARE, k) && int(v) && v >= 0).map(([k, v]) => [k, Math.min(v, Z.PITY)])) : {};
       S.stats.fund = Math.max(0, Math.floor(+S.stats.fund || 0)); S.stats.fundCoins = Math.max(0, +S.stats.fundCoins || 0);
       Z.clampClocks();
-      try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded
+      if (!dry) try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded
       return true;
     } catch (e) { return fail(); }
   };
