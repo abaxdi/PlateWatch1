@@ -9,9 +9,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 SOCIAL / GRADE FOLLOW-UPS (council c159), before other council items:
-- [high/S] (c159 Loop #1 / Econ #2 / Advocate #1) Neighbours on their own curves by days since the zoo began (bot grade curve × .7/.85/.95/1.1/1.25, cap 94), not the player's level; "You passed Maple Hollow!"; "Pass X · N pts" line routing to the cheapest grade row; report-only rank_d1/d7/d14
-- [high/S] (c159 Art #1 / FTUE #1 / Advocate #2) Visits open on the litter: centre on the litter centroid, fit all pieces on phones, bouncing arrow on every piece, 5–7 pieces on path tiles in front of pens, counter "Clean 0/N" with N = min(5, pieces), "+♥" float per tap
-- [med/S] (c159 Slop #1/#2) Visit bar shows state (✓ Gift after sending, ✓ Helped), no red error toasts; inbox line counts gifts and help separately; default zoo name from a word list
+- [med/S] (c159 Loop #1 rest) "Pass X · N pts" line on the Neighbours list routing to the cheapest grade row; report-only rank_d1/d7/d14
 - [high/M] (c159 Loop #2 / FTUE #2) Social reachable: Menu badge when the inbox has items or a neighbour is not helped today; Neighbours near the top of the Menu on phones; goal at L6 "Help a neighbour clean"; reciprocal neighbours (a gift or help you send comes back next day); bot visits 2 neighbours a day (report-only social metrics)
 - [high/M] (c159 Style #1) Neighbour zoos laid out like a real zoo (shared walkways, benches/lamps on paths, tree clumps on lawn); playtest shot 12-visit.png
 - [high/M] (c159 QA #2) Online adapter: init + publish at boot and every 5 min, own zoo id from the upsert, refresh token, claimed=is.false on claim + button disabled in flight, security-definer RPCs for help/gift/claim (server sets day, flips claimed once), revoke direct insert/update; panel shows an error state

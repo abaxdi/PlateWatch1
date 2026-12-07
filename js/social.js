@@ -5,7 +5,7 @@
 (() => {
   const Z = window.Z, C = Z.CFG, cfg = window.WT_SOCIAL || { backend: 'local' };
   const DAY = 864e5, today = () => Math.floor(Z.now() / DAY);
-  const me = () => { const s = Z.visiting ? Z.visiting.real : Z.S; return s.social || (s.social = { name: 'Zoo ' + (1000 + Math.floor(Math.random() * 9000)), helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
+  const me = () => { const s = Z.visiting ? Z.visiting.real : Z.S; return s.social || (s.social = { name: (a => a[Math.floor(Math.random() * a.length)])(['Sunny', 'Breezy', 'Mossy', 'Coral', 'Maple', 'Pebble', 'Willow', 'Tidal']) + ' ' + (a => a[Math.floor(Math.random() * a.length)])(['Paws', 'Grove', 'Bay', 'Hollow', 'Meadow', 'Reef', 'Ridge', 'Isle']) /* c160 (c159 Slop #2): a name, not 'Zoo 6281' */, helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
   const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rng = seed => () => ((seed = (seed + 0x6D2B79F5) | 0, seed = Math.imul(seed ^ (seed >>> 15), seed | 1), seed ^= seed + Math.imul(seed ^ (seed >>> 7), seed | 61), ((seed ^ (seed >>> 14)) >>> 0) / 4294967296));
   const roundOf = s => Math.max(1000, Math.round(Z.zooIncome(s)));
@@ -15,23 +15,28 @@
     habs: s.habs.map(h => [h.sp, h.x, h.y, h.n, h.stars || 0, h.rare || 0]), decor: s.decor.map(d => [d.t, d.x, d.y]), builds: s.builds.map(b => [b.t, b.x, b.y]), trash: s.trash.map(t => [t.x, t.y, t.k]) });
 
   /* ---------- local adapter: five neighbour zoos that grow with you ---------- */
-  const NB = [['n1', 'Coral Cove', -3], ['n2', 'Maple Hollow', -1], ['n3', 'Sunfin Bay', 1], ['n4', 'Pebble Point', 3], ['n5', 'Lantern Isle', 5]];
-  const ptsAt = L => Math.max(5, Math.min(96, Math.round(10 + L * 2.1)));
+  const NB = [['n1', 'Coral Cove', .7], ['n2', 'Maple Hollow', .85], ['n3', 'Sunfin Bay', .95], ['n4', 'Pebble Point', 1.1], ['n5', 'Lantern Isle', 1.25]];
+  /* c160 (c159 Loop #1 / Econ #2 / Advocate #1): each neighbour grows on its own curve by days since your zoo began (the bot's grade and level by day, times its pace), so a player at the usual pace sits mid-table and can climb */
+  const lerp = (tab, d) => { if (d <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (d <= tab[i][0]) { const [d0, v0] = tab[i - 1], [d1, v1] = tab[i]; return v0 + (v1 - v0) * (d - d0) / (d1 - d0); } return tab[tab.length - 1][1]; };
+  const PTS = [[0, 8], [1, 23], [3, 34], [7, 45], [14, 65], [21, 81], [28, 89], [60, 94]], LVL = [[0, 1], [1, 10], [3, 16], [7, 21], [14, 25], [21, 31], [28, 38], [60, 50]];
+  const nbAt = (k, days) => { const pts = Math.max(5, Math.min(94, Math.round(lerp(PTS, days * k)))), lvl = Math.max(2, Math.min(60, Math.round(lerp(LVL, days * k)))); return { pts, lvl, grade: Z.gradeIdx(pts), animals: Math.min(Z.SPECIES.length, Math.round(lvl * 1.3)) }; };
+  const daysIn = s => Math.max(0, (Z.now() - (s.created || Z.now())) / DAY);
+  Z.socialRankSync = s => NB.map(([id, name, k]) => ({ id, name, ...nbAt(k, daysIn(s)) })); /* for the 'you passed' check */
   const local = {
     async init() { return { me: { id: 'me', name: me().name } }; },
     async publish() { return { ok: true }; },
     async neighbours() { const L = (Z.visiting ? Z.visiting.real : Z.S).lvl, mine = Z.visiting ? Z.visiting.real : Z.S;
-      const list = NB.map(([id, name, d]) => { const lvl = Math.max(2, Math.min(60, L + d)), pts = ptsAt(lvl); return { id, name, lvl, pts, grade: Z.gradeIdx(pts), animals: Math.min(Z.SPECIES.length, Math.round(lvl * 1.3)) }; });
+      const list = NB.map(([id, name, k]) => ({ id, name, ...nbAt(k, daysIn(mine)) }));
       list.push({ id: 'me', name: me().name, lvl: mine.lvl, pts: Math.max(mine.gradePts || 0, Z.gradePoints(mine)), grade: Z.gradeBest(mine), animals: mine.album.length, me: true });
       return list.sort((a, b) => b.pts - a.pts); },
-    async zoo(id) { const n = NB.find(q => q[0] === id); if (!n) return null; const nb = (await local.neighbours()).find(q => q.id === id); return { id, name: n[1], grade: nb.grade, pts: nb.pts, snap: genZoo(id, nb.lvl, n[1]) }; },
+    async zoo(id) { const n = NB.find(q => q[0] === id); if (!n) return null; const nb = (await local.neighbours()).find(q => q.id === id); return { id, name: n[1], grade: nb.grade, pts: nb.pts, snap: genZoo(id, nb.lvl, n[1], nb.pts) }; },
     async help(id, k) { const m = me(); if (m.helped[id] === today()) return { ok: false, err: 'Already helped today' }; m.helped[id] = today(); return { ok: true, n: k }; },
     async gift(id) { const m = me(); if (m.gifted[id] === today()) return { ok: false, err: 'Already sent a gift today' }; m.gifted[id] = today(); return { ok: true }; },
-    async inbox() { const m = me(), d = today(); if (m.inboxDay < d) { const r = rng(hash('inbox' + d)); m.inboxDay = d; for (const [id, name] of NB) if (r() < .35 && m.inbox.length < 6) m.inbox.push({ id: id + ':' + d, from: name, kind: r() < .5 ? 'gift' : 'help', n: 1 + Math.floor(r() * 3) }); } return m.inbox.slice(); },
+    async inbox() { const m = me(), d = today(); if (m.inboxDay < d) { const r = rng(hash('inbox' + d)); m.inboxDay = d; for (const [id, name] of NB) { const back = m.helped[id] === d - 1 || m.gifted[id] === d - 1; /* c160 (c159 Loop #2): they answer what you did yesterday */ if ((back ? r() < .85 : r() < .15) && m.inbox.length < 6) m.inbox.push({ id: id + ':' + d, from: name, kind: m.gifted[id] === d - 1 || r() < .5 ? 'gift' : 'help', n: 1 + Math.floor(r() * 3) }); } } return m.inbox.slice(); },
     async claim(ids) { const m = me(), got = m.inbox.filter(q => ids.includes(q.id)); m.inbox = m.inbox.filter(q => !ids.includes(q.id)); return got; },
   };
   // a neighbour's zoo, built the same way every time from its id and level: island plots, pens of the animals it has reached, a nursery, decor, a little litter
-  function genZoo(id, lvl, name) {
+  function genZoo(id, lvl, name, pts) {
     const r = rng(hash(id + ':' + lvl)), n = Math.min(56, 4 + Math.floor(lvl * 1.2)), set = new Set(C.startChunks);
     while (set.size < n) { const fr = []; for (const k of set) { const [cx, cy] = k.split(',').map(Number); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = cx + a, y = cy + b, kk = x + ',' + y; if (x >= 0 && y >= 0 && x * C.chunk < C.oceanX && y * C.chunk < C.mapH && !set.has(kk)) fr.push(kk); } } if (!fr.length) break; fr.sort(); set.add(fr[Math.floor(r() * fr.length)]); }
     const chunks = [...set], occ = new Set(), own = (x, y) => set.has(Math.floor(x / C.chunk) + ',' + Math.floor(y / C.chunk)) && x < C.oceanX;
@@ -43,8 +48,10 @@
     const builds = []; { const at = spot(2, 2); if (at) { take(at[0], at[1], 2, 2); builds.push(['nursery', at[0], at[1]]); } }
     const decor = [], kinds = ['tree', 'flowers', 'bush', 'bench', 'lamp', 'palm'].filter(t => Z.DC[t] && Z.DC[t].lvl <= lvl);
     for (let k = 0; k < Math.min(30, 6 + lvl); k++) { const t = kinds[Math.floor(r() * kinds.length)], at = spot(1, 1); if (at) { occ.add(at[0] + ',' + at[1]); decor.push([t, at[0], at[1]]); } }
-    const trash = []; for (let k = 0; k < 3 + Math.floor(r() * 4); k++) { const at = spot(1, 1); if (at) { occ.add(at[0] + ',' + at[1]); trash.push([at[0], at[1], Math.floor(r() * 3)]); } }
-    return { v: 1, name, grade: Z.gradeIdx(ptsAt(lvl)), pts: ptsAt(lvl), lvl, chunks, habs, decor, builds, trash };
+    const trash = [], front = []; for (const [sp, x, y] of habs) { const p = Z.SP[sp]; for (let i = 0; i < p.w; i++) front.push([x + i, y + p.h]); for (let j = 0; j < p.h; j++) front.push([x + p.w, y + j]); } /* c160 (c159 Art #1): on the walkway in front of a pen, like the player's own litter */
+    const isFree = (x, y) => own(x, y) && !habs.some(([sp, hx, hy]) => { const p = Z.SP[sp]; return x >= hx && y >= hy && x < hx + p.w && y < hy + p.h; }) && !builds.some(([, bx, by]) => x >= bx && y >= by && x < bx + 2 && y < by + 2) && !decor.some(([, dx, dy]) => dx === x && dy === y);
+    for (let k = 0, want = 5 + Math.floor(r() * 3); k < 60 && trash.length < want && front.length; k++) { const [x, y] = front[Math.floor(r() * front.length)]; if (isFree(x, y) && !trash.some(t => t[0] === x && t[1] === y)) trash.push([x, y, Math.floor(r() * 3)]); }
+    return { v: 1, name, grade: Z.gradeIdx(pts), pts, lvl, chunks, habs, decor, builds, trash };
   }
 
   /* ---------- online adapter (server/schema.sql); not used until js/config.js points at a backend ---------- */
@@ -78,7 +85,8 @@
     st.builds = sn.builds.filter(([t]) => Z.BD[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.trash = sn.trash.map(([x, y, k]) => ({ id: id++, x, y, k })); st.lastTrash = Infinity;
     Z.visiting = { id: z.id, name: z.name, grade: z.grade, real, cleaned: 0, cam: prev ? prev.cam : { ...Z.R.cam } }; Z.S = st; Z.ver++; Z.R.visitors = [];
-    const h = st.habs[0] || { x: 15, y: 10 }; Z.R.centerOn((h.x + 2) * 64, (h.y + 2) * 64); Z.emit('ui:visit', Z.visiting);
+    Z.visiting.n = Math.min(5, st.trash.length); { const tr = st.trash, P = (x, y) => ({ x: (x - y) * 64 * .75, y: (x + y) * 64 * .375 }); if (tr.length) { const ps = tr.map(t => P(t.x + .5, t.y + .5)), x0 = Math.min(...ps.map(p => p.x)), x1 = Math.max(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)), y1 = Math.max(...ps.map(p => p.y)); Z.R.cam.z = Math.max(.6, Math.min(1, (innerWidth - 80) / Math.max(1, x1 - x0 + 160), (innerHeight - 260) / Math.max(1, y1 - y0 + 160))); const cx = tr.reduce((a, t) => a + t.x + .5, 0) / tr.length, cy = tr.reduce((a, t) => a + t.y + .5, 0) / tr.length; Z.R.centerOn(cx * 64, cy * 64); } else { const h = st.habs[0] || { x: 15, y: 10 }; Z.R.centerOn((h.x + 2) * 64, (h.y + 2) * 64); } } /* c160 (c159 FTUE #1 / Art #1): open on the litter, all of it on screen */
+    Z.emit('ui:visit', Z.visiting);
   };
   Z.social = {
     backend: A === online ? 'online' : 'local',
@@ -87,9 +95,9 @@
     publish: () => (Z.visiting ? null : A.publish(Z.snapshot(Z.S))),
     neighbours: () => A.neighbours(),
     loading: false,
-    async visit(id) { if (Z.social.loading) return { ok: false, err: 'Loading…' }; Z.social.loading = true; try { const z = await A.zoo(id); if (!z || !z.snap || !z.snap.chunks) return { ok: false, err: 'Zoo not found' }; if (Z.visiting && Z.visiting.cleaned) await Z.social.leave(); enter(z); return { ok: true }; } catch (e) { return { ok: false, err: 'Could not reach that zoo' }; } finally { Z.social.loading = false; } }, /* c159 QA #1: one visit at a time */
+    async visit(id) { if (Z.social.loading) return { ok: false, err: 'Loading…' }; Z.social.loading = true; try { const z = await A.zoo(id); if (!z || !z.snap || !z.snap.chunks) return { ok: false, err: 'Zoo not found' }; if (Z.visiting && Z.visiting.cleaned) await Z.social.leave(); enter(z); return { ok: true }; } catch (e) { console.error(e); return { ok: false, err: 'Could not reach that zoo' }; } finally { Z.social.loading = false; } }, /* c159 QA #1: one visit at a time */
     abort() { const v = Z.visiting; if (!v) return; Z.S = v.real; Z.visiting = null; Z.ver++; Z.R.visitors = []; Object.assign(Z.R.cam, v.cam); Z.emit('ui:visitEnd', { name: v.name, cleaned: 0, coins: 0 }); }, /* c159: another tab saved — drop the visit without touching Z.S (the caller loads the newer save) */
-    tapLitter(tr) { const v = Z.visiting; if (!v) return false; const m = me(); if (m.helped[v.id] === today()) { Z.emit('ui:hint', 'Already helped today'); return true; } if (v.cleaned >= 5) { Z.emit('ui:hint', 'Thanks! 5 is plenty'); return true; } Z.S.trash = Z.S.trash.filter(q => q !== tr); v.cleaned++; Z.ver++; Z.emit('ui:helped', { tr, n: v.cleaned }); return true; },
+    tapLitter(tr) { const v = Z.visiting; if (!v) return false; const m = me(); if (m.helped[v.id] === today() || v.cleaned >= (v.n || 5)) return true; /* c160 (c159 Slop #1): the bar says ✓ Helped; no error toasts */ Z.S.trash = Z.S.trash.filter(q => q !== tr); v.cleaned++; Z.ver++; Z.emit('ui:helped', { tr, n: v.cleaned }); return true; },
     async leave() { const v = Z.visiting; if (!v) return; Z.S = v.real; Z.visiting = null; Z.ver++; Z.R.visitors = []; Object.assign(Z.R.cam, v.cam); Z.R.clampCam && Z.R.clampCam(); let coins = 0;
       if (v.cleaned) { const r = await A.help(v.id, v.cleaned); if (r.ok) { coins = Math.round(roundOf(Z.S) * .0015) * v.cleaned; Z.S.coins += coins; } }
       Z.emit('ui:visitEnd', { name: v.name, cleaned: v.cleaned, coins }); Z.save(); return { coins }; },

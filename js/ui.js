@@ -288,17 +288,18 @@
   async function socialPanel() { /* c158 (owner): neighbours, ranking, inbox — docs/SOCIAL.md */
     const [list, inbox] = await Promise.all([Z.social.neighbours(), Z.social.inbox()]), m = Z.social.me();
     open(`<h2>Neighbours</h2>
-      ${inbox.length ? `<div class="row"><span>${inbox.length === 1 ? inbox[0].from + (inbox[0].kind === 'gift' ? ' sent a gift' : ' helped clean') : inbox.length + ' gifts and help'}</span><button class="act" data-claim2="1">Claim</button></div>` : ''}
+      ${inbox.length ? `<div class="row"><span>${inbox.length === 1 ? inbox[0].from + (inbox[0].kind === 'gift' ? ' sent a gift' : ' helped clean') : (g => [g ? g + (g > 1 ? ' gifts' : ' gift') : '', inbox.length - g ? (inbox.length - g) + ' help' : ''].filter(Boolean).join(' · '))(inbox.filter(q => q.kind === 'gift').length)}</span><button class="act" data-claim2="1">Claim</button></div>` : ''}
       ${list.map((z, i) => `<div class="row nrow${z.me ? ' me' : ''}"><b class="rk">${i + 1}</b><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(z.grade)}"></canvas><span class="nm">${esc(z.name)}<small>${Z.GRADES[z.grade]} · Lv ${z.lvl}</small></span>${z.me ? '' : `<button class="ghost" data-visit="${esc(z.id)}">Visit</button>`}</div>`).join('')}
       <details><summary>Your zoo's name</summary><div class="row"><input id="zooName" maxlength="20" value="${esc(m.name)}"><button class="ghost" data-rename="1">Save</button></div></details>`, socialPanel);
   }
   function visitBar(v) { const b = $('#visitBar'); if (!v) { b.hidden = true; document.body.classList.remove('visiting'); return; }
     document.body.classList.add('visiting'); b.hidden = false; const helped = (Z.social.me().helped || {})[v.id] === Math.floor(Z.now() / 864e5);
-    b.innerHTML = `<canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(v.grade)}"></canvas><b>${esc(v.name)}</b><span class="vc">${helped ? 'Helped today' : 'Litter ' + v.cleaned + '/5'}</span><button class="ghost" data-gift="${esc(v.id)}">Gift</button><button class="act" data-back="1">Back</button>`; paintIcons(b); }
+    const gifted = (Z.social.me().gifted || {})[v.id] === Math.floor(Z.now() / 864e5), done = helped || v.cleaned >= (v.n || 5);
+    b.innerHTML = `<canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(v.grade)}"></canvas><b class="vn">${esc(v.name)}</b><span class="vc">${done ? '✓ Helped' : 'Clean ' + v.cleaned + '/' + (v.n || 5)}</span><button class="ghost" data-gift="${esc(v.id)}" ${gifted ? 'disabled' : ''}>${gifted ? '✓ Gift' : 'Gift'}</button><button class="act" data-back="1">Back</button>`; paintIcons(b); } /* c160 (c159 Slop #1): the bar shows state */
   $('#visitBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.back) Z.social.leave();
-    if (b.dataset.gift) Z.social.gift(b.dataset.gift).then(r => toast(r.ok ? 'Gift sent' : r.err, r.ok ? 'good' : 'bad')); });
-  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); Z.sfx.pop(); } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
+    if (b.dataset.gift) Z.social.gift(b.dataset.gift).then(() => visitBar(Z.visiting)); });
+  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); Z.sfx.pop(); if (d.tr) R.float((d.tr.x + .5) * T, (d.tr.y + .5) * T, '♥ ' + d.n + '/' + (Z.visiting.n || 5), '#ff7aa8', null, 0, true); } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
@@ -407,6 +408,7 @@
     }
     if (t === 'goal' && (d.g.id === 'g30b' || d.g.id === 'g44')) { celeQ.push(d.g); setTimeout(flushLevel, 700); } else if (t === 'goal') toast('✓ ' + d.g.text, 'gold'); /* c116 Slop #1: one shape (the short form dropped rewards; reverted) */
     if (t === 'ui:hint') toast(d, 'good');
+    if (t === 'gradepts' && Z.socialRankSync && Z.S.lvl >= 4) { const z = Z.socialRankSync(Z.S).filter(q => q.pts >= d.old && q.pts < d.p).sort((a, b) => b.pts - a.pts)[0]; if (z) toast('You passed ' + z.name + '!', 'gold'); } /* c160 (c159 Advocate #1) */
     if (t === 'swept') R.float((d.x + .5) * T, (d.y + .5) * T, '+' + fmt(d.coins), '#ffd23f', null, 0, false); /* c156: the cart picked one up (c157 Art #2: the small float; your own tap gets the pop) */
     if (t === 'trash') Z.sfx.pop(); /* c157 (c156 Art #2): cleaning has a sound */
     if (t === 'grade') { if (Z.gradeTier(d.g) !== Z.gradeTier(d.from)) { celeQ.push({ grade: d.g, gems: d.gems }); setTimeout(flushLevel, 700); } else toast(Z.GRADES[d.g] + ' · +' + d.gems + ' gems', 'gold'); /* c157 Slop #1: short */ const ic = $('#appealBtn'); ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop'); } /* c155: a new metal is a moment, a step a toast */

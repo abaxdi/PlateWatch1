@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 160 — 2026-12-07 — neighbours you can climb past; visits open on the litter
+- Neighbours (c159 Loop #1 / Econ #2 / Advocate #1) no longer track your level: each grows on its own curve by days since your zoo began (the bot's grade and level by day × pace .7/.85/.95/1.1/1.25, capped at 94, so none reaches Diamond first). At the bot's pace you rank 3rd of 6 on day 14 (was last for the first week); "You passed Coral Cove!" when your best points overtake one.
+- Inbox (c159 Loop #2): a neighbour you helped or gifted yesterday answers today (85%); otherwise a little random help (15%). The line counts "1 gift · 2 help".
+- Visits (c159 Art #1 / FTUE #1): a neighbour's zoo has 5–7 pieces of litter on the walkway in front of its pens; the visit opens centred on them, zoomed out (to .6) to fit; every piece carries the bouncing marker until you are done; the bar counts "Clean 0/5" (N = min(5, pieces)) and turns into "✓ Helped"; each tap floats "♥ 1/5". Gift turns into a disabled "✓ Gift" — no red "Already…" toasts (c159 Slop #1). Default zoo names come from a word list ("Pebble Meadow", not "Zoo 6281").
+- Bug caught by my own test before commit: genZoo still called the removed ptsAt, so every visit failed; visit errors now go to the console.
+- Metrics 14 days (c159 → c160): 19/19 PASS. No js errors. Smoke 22/22. whale_h 177, final level 25, late_unspent 1.83M. fps 39 → 48, fps_z1 33 → 38. Slop 32/70/60, toasts/session 3.1 → 3.4 (the "You passed" toasts).
+
 ## Cycle 159 — 2026-12-07 — fps profile; council c159 (grade, litter, social)
 - Council c159: Econ 6.5, Loop 7, Art 7.5, FTUE 6.5, QA 6 (−.5), Advocate 6.5, Style 6.5, Slop 6. Average 6.56 (c156: 6.63). QA found that a second visit or another tab's save mid-visit could overwrite the player's save — fixed the same cycle (f8cdb43, smoke-tested). Main asks: neighbours pinned to the player's level (last for a week, never climb), social hidden in the Menu and one-way, visit litter hard to find, visited zoos look like car parks, visit bar answers with red errors, online adapter not started and its RLS gameable, bins/carts change nothing until the full kit.
 - fps (c158 item): a CPU profile of 3 s at zoom 1 on the day-14 zoo: 73% native canvas work, drawImage 8%, all game JS about 20% (draw 2.2%, animalCached 2.1%). A/B against cycle 151 (git worktree, 3 pairs) settles at parity: z1 43/45/45 now vs 35/43/49 then; both dip to ~20–33 in the first 1.5 s after a zoom change (sprite re-bakes), which is the window the playtest's fps_z1 catches on this slower host. No code regression; no change made.
