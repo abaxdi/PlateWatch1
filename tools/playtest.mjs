@@ -127,6 +127,12 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   await qp.close(); }
 await page.waitForTimeout(150);
 
+{ const tctx = await browser.newContext({ viewport: { width: 1000, height: 700 } }), A = await tctx.newPage(), B = await tctx.newPage(); watch(A); watch(B); const u2 = 'file://' + path.join(root, 'index.html'); /* c177 (c176 QA #1): two tabs on one save */
+  await A.goto(u2); await A.waitForTimeout(500); await B.goto(u2); await B.waitForTimeout(500);
+  await A.evaluate(async () => { const s = Z.S, ps = Z.SP.bunny, at = Z.findSpot(ps.w, ps.h, ps.zone); s.coins += 1000; Z.buyHabitat('bunny', at.x, at.y); Z.save(); await new Promise(q => setTimeout(q, 400)); Z.addAnimal(s.habs.find(q => q.sp === 'bunny').id); Z.save(); }); await A.waitForTimeout(6000);
+  const nn = [await A.evaluate(() => Z.S.habs.find(q => q.sp === 'bunny').n), await B.evaluate(() => (Z.S.habs.find(q => q.sp === 'bunny') || {}).n), await A.evaluate(() => JSON.parse(localStorage.getItem(Z.SAVE_KEY)).habs.find(q => q.sp === 'bunny').n)];
+  check('two tabs: an Add right after the other tab loads is kept in both tabs and the save (' + nn.join('/') + ')', nn.every(n => n === 2)); await tctx.close(); }
+
 // ---------- 2. mobile layout ----------
 const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
 const mp = await mctx.newPage(); watch(mp);

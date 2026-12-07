@@ -483,7 +483,7 @@
   Z.load = () => {
     let raw = null;
     try { raw = localStorage.getItem(Z.SAVE_KEY); } catch (e) { return false; }
-    const ok = loadRaw(raw, false); if (ok) Z.lastSaved = raw; return ok;
+    const ok = loadRaw(raw, false); if (ok) Z.lastSaved = JSON.stringify(Z.S); return ok; /* c177 (c176 QA #1): the zoo as loaded (loading fills in fields), so a fresh load is not 'changed since saved' */
   };
   const loadRaw = (raw, dry) => {
     if (!raw) return false;

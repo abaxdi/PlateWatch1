@@ -27,6 +27,7 @@
     const nbm = so ? (so.nb || (so.nb = {})) : {}; return NB.map(n => { const r = nbAt(n, dp, null, d), up = Math.max(r.pts, nbm[n[0]] || 0); nbm[n[0]] = up; const pts = ps[n[0]] ? Math.max(5, Math.min(up, b - 1)) : up; return { id: n[0], name: n[1], ...r, pts, grade: Z.gradeIdx(pts), lvl: Math.max(2, Math.min(60, Math.round(lerp(LVL, inv(PTS, pts))))) }; }); }; /* shown points never go down */
   const daysIn = s => { const st = s.stats || {}; if (st.playDays == null) return Math.max(0, (Z.now() - (s.created || Z.now())) / DAY); return Math.max(0, Math.min(st.playDays - 1 + Math.min(1, (st.today || 0) / 6), (st.returns || 0) / 6)); }; /* c166: today's check-ins, not the share of the UTC day */ /* c163: by the days you play and the check-ins you make, not the calendar */
   Z.socialRankSync = s => rows(s); /* for the 'you passed' check */
+  Z.socialGap = (s, id) => { const n = NB.find(q => q[0] === id); if (!n) return null; const b = bestPts(s), d = daysIn(s), kept = ((s.social && s.social.nb) || {})[id] || 0; for (let k = 1; k <= 60; k++) { const r = nbAt(n, Math.min(1.1 * d, inv(PTS, b + k)), null, d); if (Math.max(r.pts, kept) <= b + k) return k; } return null; }; /* c177 (c176 QA #3 / Loop #1): the points you really need, counting that the neighbour grows as you do */
   Z.socialPlace = s => 1 + rows(s).filter(q => q.pts > bestPts(s)).length; /* ties: you first */
   const local = {
     async init() { return { me: { id: 'me', name: me().name } }; },

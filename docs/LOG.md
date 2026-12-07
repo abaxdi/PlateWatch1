@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 177 — 2026-12-07 — council c176 bug fixes (QA): two tabs, a pen behind a tank, the real gap to the next neighbour
+- QA #1 (c176): with two tabs open, the next action after a load was undone and the open panel closed. Loading fills in fields (rare/starPaid/kids…), so a tab that had just loaded counted as "changed since it last saved", wrote back its older zoo, and the played tab reloaded it. Z.lastSaved is now the zoo as loaded. New two-tab smoke test: an Add right after the other tab loads stays (2/2/2 in A, in B and in the save).
+- QA #2 (c176): a pen whose front edge touches a tank's back drew its fence on the tank's water; c173's bake brought this back. Pen items now carry their pen, and a tank with a pen (or a building or item) on its back ring is drawn again in depth order after it, so the glass covers the fence. Tanks with nothing behind them stay baked.
+- QA #3 / Loop #1 (c176): "Next: X · N pts" showed the gap as if the neighbour stood still, but it grows as you do. Z.socialGap finds the smallest N where earning N points really passes that neighbour. Checked over days 1–14 × 20–60 points: in all 37 states, adding the shown gap passes the zoo.
+- Metrics, 14 days (c176 → c177): 19/19 PASS. No js errors. Smoke 32 → 33/33. Economy unchanged. fps 50 → 41, fps_z1 34 → 30 (a council seat was driving a browser during the run). Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 176 — 2026-12-07 — neighbours at your own pace; a neighbour's litter scoops and sends a heart
 - Loop #1 (c172): a neighbour's base points now follow your own clock, the day the usual player has your points (at most 1.1× your play days), and its head start closes by your play days. A slower or faster player now gets all five passes. Replay at 0.75 / 0.85 / 1 / 1.1 of the bot's points: passes on days 2.25/4.5/7.5/13/22, 1.5/4.25/7.75/12.5/22.75, 1/3.75/7/12.25/22.5 and 1/2.75/5.75/10.25/17.25. The place never got worse; before, 0.75 and 0.85 stalled for 3–4 weeks after the 3rd or 4th pass.
 - Shown points never go down (kept per neighbour in the save, validated on load). The list has one line, "Next: Maple Hollow · 3 pts", that opens the grade sheet with Next point pulsing.
