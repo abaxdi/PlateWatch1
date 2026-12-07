@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 208 — 2026-12-07 — "Need 3.4k · ~5m": waits say how long; the acacia steps off the animal's back
+- FTUE #1 (c203): on phones the one goal card was a dead end for most of minutes 1–15, because no wait said how long it was.
+  - perMin() sums what the zoo's habitats earn a minute. Every "Need N more" (animal, decor and building cards, the Add button, the plot panel) now reads "Need 3.4k · ~5m", or "~1h+" past an hour, and stays "Need N more" when nothing earns yet.
+  - The first try kept "more" ("Need 6.3k more · ~10m"), which overflowed the phone card button. Minute 2 on a phone: "Need 3.4k · ~5m" / "~6m" / "~10m" / "~11m".
+- Art #3 (c203): the savanna pen's acacia stood at the back corner, straight above the animal on screen, so its trunk rose out of the animal's spine. The acacia now stands in the ★4 prop's side corner, opposite the rock, and the ★4 hay takes the back corner, where a low prop does no harm.
+- 1 new smoke test (71): a phone shop card you cannot pay shows the wait and fits its button.
+- Metrics, 14 days (c207 → c208): 19/19 PASS. No js errors. Smoke 70 → 71/71. Economy unchanged. fps 50 → 53, fps_z1 33 → 37. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 207 — 2026-12-07 — one ink UI kit; each neighbour gets its own landmark; "Give the Orca tank 3 stars"
 - Style #2 (c203): two UI kits on one screen. The world chips, the edge chip, pill chips and toasts have a 2 px #3b2a1a ink border and a hard shadow; the HUD pills, goal cards, Shop/Collect buttons and the visit bar had soft grey shadows and no ink. They now share the ink border and hard shadow. The goal card's gold stripe is an inset shadow inside the border, and "N more goals" keeps its tan stripe. CSS only; sizes are unchanged (border-box).
 - Style #3 (c203): 4 of 5 neighbours had the same Rainbow Arch, boxed in by junction props. The landmark is now chosen from the ones the level allows by hash(zoo id): Lantern Isle rainbow, Pebble Point arch, Sunfin Bay fountain, Maple Hollow statue, Coral Cove rainbow. Junction greenery skips the landmark's ring, and its kind comes from a hash of the tile, so a diagonal doesn't repeat. Still no random draw.
