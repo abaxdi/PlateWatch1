@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 153 — 2026-12-07 — trophies have a moment and are gold all over; council c152 bugs fixed with smoke tests
+- Loop #1 / Advocate #1 (c152): when a family turns all rare, a sheet opens: "Fox Trophy!", the gold trophy, "Every Fox is a rare colour", [Place it · 10k] [Keep playing] (once per animal).
+- Art #1 / QA #3 / Slop #2 (c152): trophies are recoloured as a whole (a 'color' composite + metal sheen, baked), so wool, beaks, ape faces, elephant ears and the whale's spout are gold too; the plinth band wraps both faces; named "X Trophy" (not "Gold X", which clashed with the Golden X rares and the Golden Elephant); shop meta "All-rare family", never "+0 appeal".
+- QA #2 (c152 regression): a sea baby hopping from the Nursery to its tank used the in-water sprite (ghost body, foam ring in the air); hops use the dry sprite.
+- QA #1 (c152): star-total steps open at the first level whose zoo can hold them (300 → L29, 340 → L32, 380 → L34, 420 → L37, 460 → L40); 28-day: no step shows before it can be done, jobs 220 → 240.
+- Slop #1 (c152): "Breed Blue Whale + Blue Whale · ✨ 2/4" → "Breed a Blue Whale · ✨ 2/4"; every "Breed …" card routes to the Nursery.
+- Smoke tests (fail on the old code, pass now): star steps reachable at their own level; dry hop sprite; trophy sheet. 18 smoke tests.
+- Metrics 14 days (c152 → c153): 19/19 PASS. No js errors. Smoke 15 → 18/18. whale_h 177, final level 25, late_unspent 1.51M (0.23 rounds). fps 50 → 37, fps_z1 35 → 33 (two runs before read 23/22 on a slow host; micro A/B settled z1 47/45 new vs 33/33 old). Slop 30/68/58, toast avg 19 → 18 chars.
+- 28-day: final level 38, trophies 15, jobs 240, late_unspent 0.23 rounds, goals never run out, no js errors.
+- Seat scores: no council this cycle (next c155; last average 6.63).
+
 ## Cycle 152 — 2026-12-06 — sea animals in the water, not on it; late animals in the evidence pack; council c152
 - Council c152 (8 seats, each told its c149 score; half points): Econ 6.5, Loop 6.5, Art 7.5, FTUE 7, QA 6.5, Advocate 6.5, Style 6.5, Slop 6. Average 6.63 (c149: 6.38). Up: sea animals in the water (Art, Style), c149 QA fixes with smoke tests (QA), c150/c149 text cuts (Slop). Held: statues unlock silently and are not fully gold; ★6–★13 pens look alike; land animals in flat profile.
 - Style #2 (c149): a resting sea animal's body below the waterline is now seen through the water (58% opacity, a stronger water tint) and a foam ring sits where it meets the surface (back half behind the body), all baked into the cached sprite. First try drew each tank animal twice with clips: alternating full playtests showed fps_z1 41 → 31 and the overview 56 → 45, so it was rebuilt as a bake (no per-frame work). Beluga waterline .9 (no fin, it vanished).

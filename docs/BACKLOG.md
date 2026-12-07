@@ -4,12 +4,9 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
-- [high/S] (c152 QA #2) A sea baby hopping from the Nursery uses the in-water sprite over land (58% ghost + foam ring in the air): pass dry=1 for hops; smoke test
-- [med/S] (c152 QA #1) Star-total steps 300/340/380 open before the zoo can reach them (cap 294 at L27, 338 at L30, 370 at L31): gate each step at the first level whose cap ≥ n; smoke test per step; "★9 opens at L31" toast when no pen can take a star
-- [high/S] (c152 Loop #1 / Advocate #1) Gold statues unlock silently: celebration sheet when a family turns all rare ("Gold Bison statue!" · Place it), "· gold statue" on the 3/4 rare card, Menu line "Gold statues N/45"; smoke test
-- [med/S] (c152 Art #1 / QA #3 / Slop #2) Statues not fully gold (white wool, green duck head, ape faces, pink ears): recolour the sprite with 'color' composite + sheen; iso band; name "X Trophy" (Gold X clashes with Golden X rares/Golden Elephant); "All-rare family" meta; never "+0 appeal"
+- [med/S] (c152 Loop #1 rest) "· trophy" on the 3/4 rare card; Menu line "Trophies N/45"
+- [low/S] (c152 Slop #2 rest) A placed trophy's panel shows "+0 appeal" (ui.js decor panel)
 - [high/S] (c152 Advocate #2 / Loop #2) ★6–★13 look alike: pennants by stars at every zoom (bronze ★6, two silver ★9, three gold ★12), gold rim = at cap; "★N" float on every star buy
-- [high/S] (c152 Slop #1) "Breed Blue Whale + Blue Whale · ✨ 2/4" → "Breed a Blue Whale · ✨ 2/4"; route /^breed / to the Nursery
 - [med/S] (c152 Slop #3) Rare toast without "+N" (the coin float shows it); fmt B tier ("1.04B")
 - [med/S] (c152 Art #2) Beluga lies on the water at wl .9: wl .62 with the front half tilted up (spy-hop)
 - [high/S] (c152 FTUE #1) Phone: a sticky "Reach N/30 appeal" card beats an affordable "Build the Nursery": any affordable Build/Expand beats a sticky non-build card; appeal goals pulse the best decor card; smoke test

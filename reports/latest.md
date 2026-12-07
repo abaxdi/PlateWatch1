@@ -16,15 +16,15 @@ Simulated 14 days. Final level 25, 122238 coins, 83 goals done.
 | sessions_without_progress_after_day3_pct | 2 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1505307 | –2000000 | PASS |
-| fps | 50 | 30– | PASS |
+| fps | 37 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 35 | 30– | PASS |
+| fps_z1 | 33 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 0 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 6 · zero_buy_sessions_d10_14_pct 87 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.7 · jobs_done 117 · later_sessions_busy_pct 17 · album 41 · rares 35 · fixed_goals_out_h null · fps_z1_cold 27 · fps_z15 28 · slop_words_start 30 · slop_words_shop 68 · slop_words_panel 58 · toasts_per_session 3 · toast_avg_chars 19 · late_unspent_rounds 0.23 · statues 0
+Report-only: stuck_no_buy_strict 6 · zero_buy_sessions_d10_14_pct 87 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.7 · jobs_done 117 · later_sessions_busy_pct 17 · album 41 · rares 35 · fixed_goals_out_h null · fps_z1_cold 20 · fps_z15 19 · slop_words_start 30 · slop_words_shop 68 · slop_words_panel 58 · toasts_per_session 3 · toast_avg_chars 18 · late_unspent_rounds 0.23 · statues 0
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.00h · L8: 7.00h · L9: 10.07h · L10: 24.00h · L11: 27.00h · L12: 30.00h · L13: 36.00h · L14: 48.00h · L15: 54.00h · L16: 60.07h · L17: 75.00h · L18: 84.00h · L19: 102.00h · L20: 120.00h · L21: 132.00h · L22: 174.00h · L23: 216.00h · L24: 252.00h · L25: 294.00h
@@ -42,6 +42,9 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS star-total goals are reachable (cap 487)
 - PASS Sea Lion / Red Panda goals open their own pen
 - PASS album finale button is "See the album" (See the album)
+- PASS every star-total step opens when the zoo can hold it
+- PASS a sea baby hopping over land uses the dry sprite (dry=1)
+- PASS a family turning all rare shows its trophy (Lion Trophy!)
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow
 - PASS mobile: a plot being built gives the top card to the Nursery (Build the Nursery+300 · +20 XP)
