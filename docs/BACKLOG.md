@@ -4,14 +4,24 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
+- [high/S] (c152 QA #2) A sea baby hopping from the Nursery uses the in-water sprite over land (58% ghost + foam ring in the air): pass dry=1 for hops; smoke test
+- [med/S] (c152 QA #1) Star-total steps 300/340/380 open before the zoo can reach them (cap 294 at L27, 338 at L30, 370 at L31): gate each step at the first level whose cap ≥ n; smoke test per step; "★9 opens at L31" toast when no pen can take a star
+- [high/S] (c152 Loop #1 / Advocate #1) Gold statues unlock silently: celebration sheet when a family turns all rare ("Gold Bison statue!" · Place it), "· gold statue" on the 3/4 rare card, Menu line "Gold statues N/45"; smoke test
+- [med/S] (c152 Art #1 / QA #3 / Slop #2) Statues not fully gold (white wool, green duck head, ape faces, pink ears): recolour the sprite with 'color' composite + sheen; iso band; name "X Trophy" (Gold X clashes with Golden X rares/Golden Elephant); "All-rare family" meta; never "+0 appeal"
+- [high/S] (c152 Advocate #2 / Loop #2) ★6–★13 look alike: pennants by stars at every zoom (bronze ★6, two silver ★9, three gold ★12), gold rim = at cap; "★N" float on every star buy
+- [high/S] (c152 Slop #1) "Breed Blue Whale + Blue Whale · ✨ 2/4" → "Breed a Blue Whale · ✨ 2/4"; route /^breed / to the Nursery
+- [med/S] (c152 Slop #3) Rare toast without "+N" (the coin float shows it); fmt B tier ("1.04B")
+- [med/S] (c152 Art #2) Beluga lies on the water at wl .9: wl .62 with the front half tilted up (spy-hop)
+- [high/S] (c152 FTUE #1) Phone: a sticky "Reach N/30 appeal" card beats an affordable "Build the Nursery": any affordable Build/Expand beats a sticky non-build card; appeal goals pulse the best decor card; smoke test
+- [med/S] (c152 FTUE #2) Small phones: the toast row covers the lifted pen (aim below the toast row)
+- [high/S] (c152 Econ #1) Wild piece cap 12 → 24, each new piece next to one of its kind (96 visible steps cover a 28-day run)
+- [med/S] (c152 Econ #2) Late animals (L27+) cost at least 1.5 collect rounds (A/B: animals 3% → 6% of spend, no progress loss)
+- [med/S] (c152 Econ #3) docs/targets.json d28 block (final 36–40, late_unspent_rounds ≤ .5, Red Panda by 576h)
+- [high/S] (c152 Style #1) Land animals in flat profile: vertical shear (1, .25) in A.animal for quads, counter-shear the head, rotate the shadow (baked, no fps cost)
+- [med/M] (c152 Style #2) Groves are one bush stamped per tile: clumps of 4–6 varied plants per 3×3 cell, three new bush shapes
 - [high/M] (c149 Loop #1) After the 48th wild project nothing changes on screen: sea-edge pieces (reef → kelp → sandbar) round the island (judge by what changes on screen, not by coins: c151 late_unspent is 0.21 rounds)
-- [med/S] (c151) docs/targets.json: late_unspent as rounds (≤ .3) instead of 2M absolute, so 28-day runs read right
-- [high/S] (c149 Advocate #1) Stars ★6–★12 look the same: ★8 draws a second corner prop, ★10 a silver pennant, gold at max
 - [high/S] (c149 FTUE #2) A goal you can act on takes the phone card from the Expand/Build you are saving for and spends the savings (97→61, 92→11, 200→2): stick0 keeps a blocked build/expand top; "Reach level" blocked while one is listed; smoke test
-- [med/S] (c149 FTUE #3) The appeal goal highlights no decor card, so "Another · 35" keeps buying trees after the goal
 - [med/S] (c149 Art #1) HUD coin number jumps before the flying coins land: hold, then count up over 400 ms
-- [med/S] (c149 Econ #3) Late animals (L27+) are bought the check-in they unlock: habCost ×3 for lvl ≥ 27 (about 2 rounds of saving)
-- [high/M] (c149 Style #1) Land animals in flat side profile: skew d_quad (.92,.28) with a counter-skewed head; rotated shadow
 - [med/S] (c149 Style #3) Pen interiors bare while the lawn is lush: grass PROPS key, ground cover band along the back edges
 - [med/M] (c149 Loop #2) Week-4 goals pay 100k (1/40 of a job): Star Monument that gains a stage per goal instead of coins
 - [med/S] (c149 Advocate #3) Each wild project places 3 touching pieces of one kind (patches, not lone pieces); cap 12 → 24
