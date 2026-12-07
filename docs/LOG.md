@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 181 — 2026-12-07 — council c180 QA fixes: the day base, Next point's gap, the Saving guard
+- QA #1 (c180): the day's neighbour base was set the first time the list was read, so a point earned before opening Neighbours did not close the gap. The engine now records it on arriving at a new block of check-ins and before each grade gain (Z.socialDay). +2 points closes "Pass Lantern Isle · 4 points" to 2 whether or not Neighbours was opened.
+- QA #2 (c180): Next point now aims at best + 1. Litter covers what it can; the other rows must cover the rest (need() takes how many points). When nothing can be bought it names the level ("clean 3 litter, then Lv 2 · Donkey"); with a Donkey buyable it reads "clean 3 litter, then 1 new animal". Before, "clean 3 litter" gave no point at all.
+- QA #3 (c180): the Saving guard switched off as soon as the savings were complete, and Reach level then pulsed an Add that spent them. savingFor now returns every open, unpaid Build/Expand goal and whether it can be paid. On phones Reach level is blocked only while it can't. With the money there, the Reach level route opens the Expand panel (or the Build card) instead of the Add.
+- 3 new smoke tests (36).
+- Metrics, 14 days (c180 → c181): 19/19 PASS. No js errors. Smoke 33 → 36/36. Economy unchanged. fps 41 → 54, fps_z1 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 180 — 2026-12-07 — Next point is honest about litter; tapped pens come into view; one baby float per pen
 - FTUE #1 (c176) / Slop #2 (c172): litter counts only as far as it lifts you above your best. Next point says "clean N litter" with the N that really adds a point. When cleaning only wins back points you had, it says both steps: "clean 2 litter, then 3 appeal". Before, it said "clean 1 litter" at 14/15, and that added nothing toward Bronze II.
 - FTUE #2 (c176): on phones a tapped pen near the side of the screen is brought to the middle when its panel opens (x 30 → 195 in the check), not only lifted above the panel. Closing the panel puts the view back.
