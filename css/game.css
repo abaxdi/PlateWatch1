@@ -94,8 +94,8 @@ button.gpart { display: flex; width: 100%; margin-top: 4px; gap: 8px; align-item
 h3 { margin: 16px 0 8px; font-size: 18px; }
 
 #toasts { position: fixed; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 76px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 20; pointer-events: none; width: min(420px, 92vw); }
-.toast { background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 16px; font-size: 15px; box-shadow: 0 4px 12px rgba(0,0,0,.25); animation: pop .25s ease-out; text-align: center; }
-.toast.good { background: var(--green); } .toast.gold { background: #f0a500; } .toast.bad { background: var(--red); }
+.toast { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); font-weight: 700; padding: 9px 16px; border-radius: 16px; font-size: 15px; box-shadow: 0 3px 0 rgba(59,42,26,.35); animation: pop .25s ease-out; text-align: center; }
+.toast.good { background: #bfe8a8; } .toast.gold { background: #ffd23f; } .toast.bad { background: #ffb3a8; } /* c196 (c191 Style #3): inked chips like the world's, dark text on light (were flat dark pills) */
 @keyframes pop { from { transform: scale(.6); } 60% { transform: scale(1.06); } } /* c193 (c188 Art #3): toasts pop in solid, no see-through frames */
 
 .levelup { text-align: center; }

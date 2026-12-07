@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 196 — 2026-12-07 — a lawn with three kinds of shrub; inked toasts
+- Style #2 (c191 = c152 Style #2 / c180 Style #3): the late lawn was one round bush stamped at tile centres, so diagonal rows of matching bushes ran across 11-late-animals.
+  - Baked lawn bushes now shift sideways (±0.2 tile) and only down (up to 0.1 tile, so c195's walkway rule still holds), and scale 0.85–1.1.
+  - Each takes one of three shapes:
+    - the old two-ball bush;
+    - a low three-lobe hedge (also used for the low bushes along walkways);
+    - a tall rounded cypress cone with a highlight, a shaded side and two scallop lines. The first version of the tall shape was two stacked balls and read as a snowman.
+  - The shape rides on the variant number (colour + 3 × shape), so the shop's Round Bush is unchanged. All of it is baked, so there is no per-frame cost.
+- Style #3 (c191): toasts were flat dark pills with white text, the only chips without ink. They are now cream, green, gold or pink with a 2 px ink border, a hard drop shadow and dark bold text, like the world chips and the coin chip.
+- Metrics, 14 days (c195 → c196): 19/19 PASS. No js errors. Smoke 53/53. Economy unchanged. fps 50 → 42 (noise; this cycle changed the bake only), fps_z1 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 195 — 2026-12-07 — nothing on a walkway stands behind a lawn bush
 - Art #1 + Style #1 (c191): lawn bushes and trees are baked into the ground, so litter (and its yellow ring) on a walkway was drawn on top of a bush standing in front of it, at home and in visits. On a day-7 zoo, 136 of 300 spawned pieces had a bush on or in front of them, and so did 6 of 25 visit pieces.
   - A lawn tile right in front of a walkway (walkway at x−1, y−1 or the diagonal) now bakes a low bush at 0.55 size, and never a grove-centre tree. A low bush can't hide what stands on the walkway behind it. The full bushes start one tile further out, so the green hedge along paths stays.
