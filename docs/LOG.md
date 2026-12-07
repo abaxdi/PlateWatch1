@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 202 — 2026-12-07 — a full visit clean gives a rare try; "Reach level" opens what you save for
+- Econ #1 + Loop #3 (c197 = c191 Econ #1 / Advocate #1): social paid only coins, about 0.8% of a day, and nothing a collector wants.
+  - Now, once per zoo day, a full visit clean gives +1 rare try (pity, capped at pityFor − 1, so the next breed of that pair is sure). It goes to today's family Breed job pair, else the full family with the fewest commons whose rare you have found. Only the All-rare families row can move; the rare-colours count cannot.
+  - Back shows a chip "✨ +1 try · Goat" under the grade pill. The day is stored as social.tryDay and validated on load.
+  - 30-day replays with a daily social pass (claim, visit all 5, clean, gift), HEAD vs new:
+    - day-14 level and grade unchanged on all 3 seeds (L25/26/25, 65/69/67);
+    - families on day 28: 14/14/13 → 14/14/13;
+    - Diamond day 29/30/29 → 29/29/29. No revert rule hit.
+  - The 14-day bot still does not visit, so its metrics are unchanged.
+- FTUE #2 (c197 = c191 FTUE #2): tapping "Reach level N" while saving only toasted "Saving for X · a/b". It now opens what you save for, with its "Need N more": the shop with that Build card pulsing, or the plot panel. The camera moves to the plot only when it can be paid (c125). savingFor now picks the cheapest unpaid Build/Expand. New zoo at L3: the tap opens the Shop with the Goat card pulsing.
+- 2 new smoke tests (63).
+- Metrics, 14 days (c201 → c202): 19/19 PASS. No js errors. Smoke 61 → 63/63. Economy unchanged. fps 39 → 50, fps_z1 31 → 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 201 — 2026-12-07 — locked cards keep their ink; a baby sparks; guests answer a tap
 - Style #3 (c197): locked shop cards were the only place a sprite lost its ink. grayscale + opacity .55 turned the dark outline into a pale hairline, so the white Goat looked unpainted. Now grayscale(1) brightness(.92) contrast(1.15) with no opacity: the outline stays dark, and the "Level 2" chip says it is locked (02-shop).
 - Art #2 (c197): c197's "+1" started on the pill, covering its new "×3", then rose through the animal's face. It is now a 4-star spark burst at the pill (the same 300 ms burst as a star buy), so the gold pill shows the new count alone.

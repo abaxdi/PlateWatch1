@@ -127,8 +127,12 @@
     abort() { const v = Z.visiting; if (!v) return; Z.S = v.real; Z.visiting = null; Z.ver++; Z.R.visitors = []; Object.assign(Z.R.cam, v.cam); Z.emit('ui:visitEnd', { name: v.name, cleaned: 0, coins: 0 }); }, /* c159: another tab saved — drop the visit without touching Z.S (the caller loads the newer save) */
     tapLitter(tr) { const v = Z.visiting; if (!v) return false; const m = me(); if (m.helped[v.id] === today() || v.cleaned >= (v.n || 5)) return true; /* c160 (c159 Slop #1): the bar says ✓ Helped; no error toasts */ Z.S.trash = Z.S.trash.filter(q => q !== tr); v.cleaned++; Z.ver++; Z.emit('ui:helped', { tr, n: v.cleaned }); return true; },
     async leave() { const v = Z.visiting; if (!v) return; Z.S = v.real; Z.visiting = null; Z.ver++; Z.R.visitors = []; Object.assign(Z.R.cam, v.cam); Z.R.clampCam && Z.R.clampCam(); let coins = 0;
-      if (v.cleaned) { const r = await A.help(v.id, v.cleaned); if (r.ok) { coins = Math.round(roundOf(Z.S) * .0015) * v.cleaned; Z.S.coins += coins; } }
-      Z.emit('ui:visitEnd', { name: v.name, cleaned: v.cleaned, coins }); Z.save(); return { coins }; },
+      let rareTry = null; if (v.cleaned) { const r = await A.help(v.id, v.cleaned); if (r.ok) { coins = Math.round(roundOf(Z.S) * .0015) * v.cleaned; Z.S.coins += coins; if (v.cleaned >= (v.n || 5)) rareTry = Z.social.rareTry(); } }
+      Z.emit('ui:visitEnd', { name: v.name, cleaned: v.cleaned, coins, rareTry }); Z.save(); return { coins, rareTry }; },
+    rareTry() { /* c202 (c197 Econ #1 / Loop #3, c191 Econ #1 / Advocate #1): once a zoo day, a full visit clean gives +1 rare try (pity) to the family you are finishing: today's family Breed job, else the full family with the fewest commons whose rare you have found. It moves the All-rare families row only */
+      const s = Z.S, m = me(), d = today(); if (m.tryDay === d) return null; const R0 = s.rares || [], pity = s.pity || (s.pity = {}), open = sp => Z.RARE[sp] && R0.includes(sp) && (pity[sp] || 0) < Z.pityFor(sp) - 1 && s.habs.some(h => h.sp === sp && (h.n || 0) >= 4 && (h.rare || 0) < h.n);
+      const j = (s.jobs || []).find(q => q.k === 'rarebreed' && q.sp && open(q.sp)), h = j ? null : s.habs.filter(q => open(q.sp)).sort((a, b) => (a.n - (a.rare || 0)) - (b.n - (b.rare || 0)) || a.id - b.id)[0], sp = j ? j.sp : h && h.sp;
+      if (!sp) return null; pity[sp] = Math.min(Z.pityFor(sp) - 1, (pity[sp] || 0) + 1); m.tryDay = d; return sp; },
     async gift(id) { const r = await A.gift(id); Z.save(); return r; }, /* (gift only stamps the player's social block, which lives on the real zoo; Z.save writes the real zoo during a visit) */
     inbox: () => A.inbox(),
     async claim(ids) { if (Z.visiting) return { coins: 0, cleaned: 0, n: 0 }; /* c159 QA #1: never credit the visited zoo */ const got = await A.claim(ids), s = Z.S; let coins = 0, cleaned = 0;
