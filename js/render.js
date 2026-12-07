@@ -412,7 +412,7 @@
       c.stroke(); for (const [gx, gy, a] of gl) { c.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; c.beginPath(); c.arc(gx, gy, 2.6, 0, 7); c.fill(); }
     }
     const n = C.chunk, signs = [];
-    for (const key of [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built)
+    for (const key of Z.visiting ? [] : [Z.S.land ? Z.S.land.key : Z.nextChunk()].filter(Boolean)) { // only the next plot (or the one being built); c162: none in a zoo you visit
       const [cx, cy] = key.split(',').map(Number);
       if (!Z.S.land) { /* c93 Style #3: an irregular sand bank with a shallow rim and a foam line, not stacked rounded squares */
         const X0 = cx * n * T, Y0 = cy * n * T, W0 = n * T, ccx = X0 + W0 / 2, ccy = Y0 + W0 / 2, sd = cx * 31 + cy * 17;

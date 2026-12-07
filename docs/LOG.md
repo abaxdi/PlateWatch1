@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 162 — 2026-12-07 — neighbour zoos laid out like real zoos; grade-row fixes; council c162
+- Style #1 (c159): a neighbour's zoo packs its pens outward from the island's middle with shared 1-tile walkways (largest pens first), puts benches, lamps and flower beds along the walkways (never two side by side) and trees, bushes and palms in clumps on the lawn; litter stays on the walkway in front of pens. No next-plot sandbank inside a visit.
+- FTUE (c159): the Stars row with no pen says "Build a habitat first" / "Every habitat has its stars" (was a silent close); the Rare colours rows before the Nursery level say "Rare colours come from the Nursery · level 4" (was a locked card); "Platinum III" fits the HUD at 360 px.
+- Metrics 14 days (c161 → c162): 19/19 PASS. No js errors. Smoke 22/22. whale_h 177, final level 25, late_unspent 1.78M. fps 50 → 45, fps_z1 36 → 31. Slop 32/70/60, toasts/session 3.4.
+
 ## Cycle 161 — 2026-12-07 — an inked medal; carts that clean up after time away; Neighbours at the top of the Menu with a badge
 - Art #2 (c159): the grade medal is inked like every sprite (ribbon, rim, star) and the five tiers differ in shape too: platinum gets a laurel rosette, diamond a cut gem instead of the star; drawn as big as the coin in the HUD.
 - Econ #1 (c159): after time away each Sweeper Cart has fetched one piece from anywhere on the island (then sweeps its 4 tiles as before); bins no longer lower the cap, they only block their area; a cart costs max(20k, a quarter round). Litter at return d10–14 3 → 1 with the bot's 2 carts.

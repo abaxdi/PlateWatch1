@@ -9,12 +9,11 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 SOCIAL / GRADE FOLLOW-UPS (council c159), before other council items:
+- [low/S] (c159 Style #1 rest) playtest shot 12-visit.png
 - [med/S] (c159 Loop #1 rest) "Pass X · N pts" line on the Neighbours list routing to the cheapest grade row; report-only rank_d1/d7/d14
 - [med/M] (c159 Loop #2 rest) Goal at L6 "Help a neighbour clean" (needs the bot to visit, or the goal holds a slot in bot runs); report-only social metrics
-- [high/M] (c159 Style #1) Neighbour zoos laid out like a real zoo (shared walkways, benches/lamps on paths, tree clumps on lawn); playtest shot 12-visit.png
 - [high/M] (c159 QA #2) Online adapter: init + publish at boot and every 5 min, own zoo id from the upsert, refresh token, claimed=is.false on claim + button disabled in flight, security-definer RPCs for help/gift/claim (server sets day, flips claimed once), revoke direct insert/update; panel shows an error state
 - [med/S] (c159 Econ #3) All-rare families scored out of 15 (each trophy +.67), Diamond still after day 28
-- [med/S] (c159 FTUE) Grade rows at L1 lead to a locked Nursery; Stars with no pen gives no feedback; 360px HUD cuts "Platinum III"
 - [med/S] (c156 FTUE #2) Phones hide the litter lesson card; (c156 Art #2 rest) the Sweeper Cart could animate
 3. [done c158, offline] Social: Neighbours, visit, help clean, gift, inbox, ranking (docs/SOCIAL.md). Online backend waits for the owner's go-ahead.
 - [low/M] (c159 profile) zoom-1 frames are 73% native canvas raster on this host (no code regression vs c151): fewer drawImage calls per frame or a cheaper re-bake right after a zoom change would lift the playtest's fps_z1 window

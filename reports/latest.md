@@ -16,15 +16,15 @@ Simulated 14 days. Final level 25, 199539 coins, 83 goals done.
 | sessions_without_progress_after_day3_pct | 0 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1782873 | –2000000 | PASS |
-| fps | 50 | 30– | PASS |
+| fps | 45 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 36 | 30– | PASS |
+| fps_z1 | 31 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 0 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 2 · zero_buy_sessions_d10_14_pct 87 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 115 · later_sessions_busy_pct 19 · album 41 · rares 38 · fixed_goals_out_h null · fps_z1_cold 25 · fps_z15 16 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 60 · toasts_per_session 3.4 · toast_avg_chars 18 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 1 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0.3 · grade_d1 23 · grade_d3 34 · grade_d7 47 · grade_d14 68 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 2 · zero_buy_sessions_d10_14_pct 87 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 115 · later_sessions_busy_pct 19 · album 41 · rares 38 · fixed_goals_out_h null · fps_z1_cold 24 · fps_z15 24 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 60 · toasts_per_session 3.4 · toast_avg_chars 18 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 1 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0.3 · grade_d1 23 · grade_d3 34 · grade_d7 47 · grade_d14 68 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.06h · L8: 7.05h · L9: 13.00h · L10: 24.00h · L11: 27.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 63.00h · L17: 75.00h · L18: 84.00h · L19: 102.00h · L20: 120.00h · L21: 135.00h · L22: 174.00h · L23: 216.00h · L24: 252.00h · L25: 294.00h
@@ -46,8 +46,8 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS a sea baby hopping over land uses the dry sprite (dry=1)
 - PASS a family turning all rare shows its trophy (Lion Trophy!)
 - PASS the HUD shows the zoo grade (Silver I)
-- PASS guests litter after the tutorial and a Sweeper Cart picks it up (3 pieces, swept 1)
-- PASS 3 hours away adds at most 3 litter and the HUD grade stays (1 added, Silver I)
+- PASS guests litter after the tutorial and a Sweeper Cart picks it up (2 pieces, swept 1)
+- PASS 3 hours away adds at most 3 litter and the HUD grade stays (2 added, Silver I)
 - PASS neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim ({"list":6,"me":true,"inVisit":true,"still":true,"cleaned":1,"giftOnce":true,"back":true,"paid":true,"helpOnce":true,"twoVisits":true,"abort":true,"inbox":0,"claimed":true})
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow

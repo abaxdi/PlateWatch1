@@ -284,7 +284,8 @@
     if (k === 'clean') { const hs = s.habs, mx = hs.reduce((a, h) => a + h.x, 0) / (hs.length || 1), my = hs.reduce((a, h) => a + h.y, 0) / (hs.length || 1), tr = s.trash.slice().sort((a, b) => (a.x - mx) ** 2 + (a.y - my) ** 2 - ((b.x - mx) ** 2 + (b.y - my) ** 2))[0]; close(); if (tr) { R.centerOn((tr.x + .5) * T, (tr.y + .5) * T); R.litterHint = { x: tr.x, y: tr.y, t0: performance.now() }; } else toast('All clean', 'good'); return; }
     if (k === 'appeal') return shop('decor');
     if (k === 'animals') return shop(Z.SPECIES.some(p => !p.hybrid && p.zone === 'land' && p.lvl <= s.lvl && !Z.count(s, p.id)) ? 'land' : 'ocean');
-    if (k === 'stars') { const h = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).sort((a, b) => Z.upgradeCost(a) - Z.upgradeCost(b))[0]; close(); if (h) { const ps = Z.SP[h.sp]; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); R.selected = h; Z.emit('ui:hab', h); } return; }
+    if (k === 'stars') { const h = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).sort((a, b) => Z.upgradeCost(a) - Z.upgradeCost(b))[0]; close(); if (h) { const ps = Z.SP[h.sp]; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); R.selected = h; Z.emit('ui:hab', h); } else toast(s.habs.length ? 'Every habitat has its stars' : 'Build a habitat first', 'good'); return; } /* c162 (c159 FTUE): never a silent close */
+    if (k === 'rares' && !s.builds.some(b => b.t === 'nursery') && s.lvl < Z.BD.nursery.lvl) { toast('Rare colours come from the Nursery · level ' + Z.BD.nursery.lvl, 'good'); return; } /* c162 (c159 FTUE): not a locked card */
     if (k === 'rares') { const ns = s.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) return nursery(n); return shop('build'); }
   }
   async function socialPanel() { /* c158 (owner): neighbours, ranking, inbox — docs/SOCIAL.md */
