@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 193 — 2026-12-07 — phone visits open on the zoo, not the sea; pop-ins arrive solid
+- FTUE #3 (c188): a visit frames the neighbour's litter, at up to zoom 1.0. On a phone, Coral Cove (the natural first visit) opened with 0 of its 12 pens in full view.
+  - The phone cap is now .7. That alone gave Coral Cove 1 of 12, because its litter sits on the zoo's west edge and half the screen was sea.
+  - The camera now also leans from the litter's middle toward the pens' centre, as far as all litter stays on screen (in 0.1 steps).
+  - 390×844: Lantern Isle .63, 4 whole pens / Pebble Point .63, 6 / Sunfin Bay .70, 4 / Maple Hollow .63, 4 / Coral Cove .70, 3 (was 1.0, 0). All litter is on screen in every visit.
+- Art #3 (c188): toasts and the "+N" pill chip faded in from opacity 0, so captured frames showed washed-out ghosts. The toast pops from scale .6 to 1.06, and the chip grows from scale 0. Both are solid from the first frame.
+- 1 new smoke test (50): on a phone, every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view.
+- Metrics, 14 days (c192 → c193): 19/19 PASS. No js errors. Smoke 49 → 50/50. Economy unchanged. fps 47, fps_z1 32 → 35. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 192 — 2026-12-07 — tree previews start beside pens; a shovel that digs
 - FTUE #2 (c188): on a new zoo, the "Plant 2 trees" preview started in the free tile nearest the map centre. That was the Duck pen's front corner, so the tree covered the pen and read as an unplaced ghost. Tall pieces (trees, palms, arches, lighthouse) now skip the front ring of every pen: the tile row along a pen's two front sides plus its corners. Both the first preview and the "Another" preview do this (R.penFront, findSpot's new skip argument), and the old spot is used only if no other is free. New zoo with Bunny and Duck: the old first spot was (8,9) in the Duck's ring; now (8,10), then (7,10), beside the Bunny pen.
 - Art #2 (c188): the building plot was a still life for its whole 40 min–6 h timer, and the c188 shovel read as a grey arrowhead stuck on a mound.

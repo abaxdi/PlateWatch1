@@ -20,11 +20,11 @@ Simulated 14 days. Final level 25, 1619085 coins, 84 goals done.
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 32 | 30– | PASS |
+| fps_z1 | 35 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 3 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 24 · fps_z15 25 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 25 · fps_z15 23 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 105.00h · L20: 123.00h · L21: 135.00h · L22: 177.00h · L23: 216.00h · L24: 255.00h · L25: 300.00h
@@ -78,6 +78,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS two tabs: an Add right after the other tab loads is kept in both tabs and the save (2/2/2)
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow
+- PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.63 5/5 4, Pebble Point 0.63 5/5 6, Sunfin Bay 0.7 5/5 4, Maple Hollow 0.63 5/5 4, Coral Cove 0.7 4/4 3)
 - PASS mobile: a plot being built gives the top card to the Nursery (Build the Nursery+300 · +20 XP)
 - PASS save: unknown content dropped and refunded, no errors
 - PASS save: unreadable save is never overwritten

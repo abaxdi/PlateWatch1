@@ -96,7 +96,7 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
 #toasts { position: fixed; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 76px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 20; pointer-events: none; width: min(420px, 92vw); }
 .toast { background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 16px; font-size: 15px; box-shadow: 0 4px 12px rgba(0,0,0,.25); animation: pop .25s ease-out; text-align: center; }
 .toast.good { background: var(--green); } .toast.gold { background: #f0a500; } .toast.bad { background: var(--red); }
-@keyframes pop { from { transform: scale(.8); opacity: 0; } }
+@keyframes pop { from { transform: scale(.6); } 60% { transform: scale(1.06); } } /* c193 (c188 Art #3): toasts pop in solid, no see-through frames */
 
 .levelup { text-align: center; }
 .levelup .num { font-size: 72px; font-weight: 700; color: var(--teal); line-height: 1; margin: 8px 0; }

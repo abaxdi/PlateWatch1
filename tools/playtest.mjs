@@ -217,6 +217,11 @@ await mp.touchscreen.tap(mh.x, mh.y); await mp.waitForTimeout(600);
 check('mobile: touch-tap habitat keeps its panel open', await mp.isVisible('#sheet') && /Bunny/.test(await mp.textContent('#sheetBody')) && !(await mp.isVisible('[data-buy-sp]')));
 await mp.screenshot({ path: path.join(shots, '05b-mobile-panel.png') });
 check('mobile: no horizontal overflow', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+{ const vz = await mp.evaluate(async () => { const B0 = window.BOT; window.BOT = undefined; Z.closeSheet(); const nb = await Z.social.neighbours(), res = []; /* c193 (c188 FTUE #3) */
+    try { for (const n of nb.filter(z => !z.me)) { await Z.social.visit(n.id); await new Promise(r => setTimeout(r, 150)); const R = Z.R, T = 64, on = q => q.x >= 0 && q.x <= innerWidth && q.y >= 110 && q.y <= innerHeight - 120;
+      const lit = Z.S.trash.filter(t => on(R.toScreen((t.x + .5) * T, (t.y + .5) * T))).length, pens = Z.S.habs.filter(h => { const ps = Z.SP[h.sp]; return [[h.x, h.y], [h.x + ps.w, h.y], [h.x, h.y + ps.h], [h.x + ps.w, h.y + ps.h]].every(([x, y]) => on(R.toScreen(x * T, y * T))); }).length;
+      res.push({ n: n.name, z: +R.cam.z.toFixed(2), lit, all: Z.S.trash.length, pens }); await Z.social.leave(); } } finally { window.BOT = B0; } return res; });
+  check('mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (' + vz.map(v => v.n + ' ' + v.z + ' ' + v.lit + '/' + v.all + ' ' + v.pens).join(', ') + ')', vz.length >= 4 && vz.every(v => v.z <= .7 && v.lit === v.all && v.pens >= 2)); }
 // c149 (council FTUE #1): while a plot is being built, the phone's one card moves on to a goal the player can do
 { const mq = await mctx.newPage(); watch(mq); await mq.goto(url); await mq.waitForTimeout(500);
   const top = await mq.evaluate(async () => { const S = Z.S; S.lvl = 4; S.coins = 900; S.land = { key: '9,9', end: Z.now() + 9e5, dur: 9e5 };
