@@ -157,6 +157,7 @@
     if (d.menu) return menu();
     if (d.social) return socialPanel();
     if (d.visit) { if (Z.social.loading) return; flushLevel.hold = true; close(); setTimeout(() => { flushLevel.hold = false; }, 0); /* c166: the queued moment waits for Back */ document.body.classList.add('visiting'); Z.social.visit(d.visit).then(r => { if (!r.ok) { toast(r.err, 'bad'); if (!Z.visiting) document.body.classList.remove('visiting'); } }); return; } /* c159 QA #1: the bar hides at once, so no second Visit can start while one loads */
+    if (d.npnext) { close(); gradePanel(); setTimeout(() => { const b = $('#sheetBody [data-groute].act'); if (b) b.classList.add('pulse'); }, 50); return; } /* c176 (c172 Loop #1): the gap to the zoo above you, and the way to close it */
     if (d.claim2) { const br = b.getBoundingClientRect(); Z.social.inbox().then(l => Z.social.claim(l.map(q => q.id))).then(r => { if (r.n) { R.flyTo('coinPill', 'flycoin', br.left + br.width / 2, br.top + br.height / 2, 8); R.pillFloat('coinPill', '+' + fmt(r.coins), 650, r.coins); if (r.cleaned) toast(r.cleaned + ' litter cleaned for you', 'gold'); } hud(); socialPanel(); }); return; } /* c167: coins fly from Claim */
     if (d.rename) { const v = $('#zooName') && $('#zooName').value, r = Z.social.rename(v); toast(r.ok ? 'Renamed' : r.err, r.ok ? 'good' : 'bad'); return socialPanel(); }
     if (d.grade) return gradePanel();
@@ -313,12 +314,13 @@
     open(`<h2>Neighbours</h2>
       ${inbox.length ? `<div class="row"><span>${inbox.length === 1 ? inbox[0].from + (inbox[0].kind === 'gift' ? ' sent a gift' : ' helped clean') : (g => [g ? g + (g > 1 ? ' gifts' : ' gift') : '', inbox.length - g ? (inbox.length - g) + ' help' : ''].filter(Boolean).join(' · '))(inbox.filter(q => q.kind === 'gift').length)}</span><button class="act" data-claim2="1">Claim</button></div>` : ''}
       ${list.map((z, i) => `<div class="row nrow${z.me ? ' me' : ''}"><b class="rk">${i + 1}</b><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(z.grade)}"></canvas><span class="nm">${esc(z.name)}<small>${Z.GRADES[z.grade]} · Lv ${z.lvl}</small></span>${z.me ? '' : `<button class="ghost" data-visit="${esc(z.id)}">Visit</button>`}</div>`).join('')}
+      ${(i => { if (i < 1) return ''; const me = list[i], up = list[i - 1], gap = Math.max(1, up.pts - me.pts); return `<div class="row" style="justify-content:center"><button class="ghost" data-npnext="1">Next: ${esc(up.name)} · ${gap} pt${gap > 1 ? 's' : ''}</button></div>`; })(list.findIndex(z => z.me))} 
       <details><summary>Your zoo's name</summary><div class="row"><input id="zooName" maxlength="20" value="${esc(m.name)}"><button class="ghost" data-rename="1">Save</button></div></details>`, socialPanel);
   }
   function visitBar(v) { const b = $('#visitBar'); if (!v) { b.hidden = true; document.body.classList.remove('visiting'); return; }
     document.body.classList.add('visiting'); b.hidden = false; const helped = (Z.social.me().helped || {})[v.id] === Math.floor(Z.now() / 864e5);
     const gifted = (Z.social.me().gifted || {})[v.id] === Math.floor(Z.now() / 864e5), done = helped || v.cleaned >= (v.n || 5);
-    b.innerHTML = `<canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(v.grade)}"></canvas><b class="vn">${esc(v.name)}</b><span class="vc">${done ? '✓ Helped' : 'Clean ' + v.cleaned + '/' + (v.n || 5)}</span><button class="ghost" data-gift="${esc(v.id)}" ${gifted ? 'disabled' : ''}>${gifted ? '✓ Gift' : 'Gift'}</button><button class="act" data-back="1">Back</button>`; paintIcons(b); } /* c160 (c159 Slop #1): the bar shows state */
+    b.innerHTML = `<canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(v.grade)}"></canvas><b class="vn">${esc(v.name)}</b><span class="vc" id="visitCount">${done ? '✓ Helped' : 'Clean ' + v.cleaned + '/' + (v.n || 5)}</span><button class="ghost" data-gift="${esc(v.id)}" ${gifted ? 'disabled' : ''}>${gifted ? '✓ Gift' : 'Gift'}</button><button class="act" data-back="1">Back</button>`; paintIcons(b); } /* c160 (c159 Slop #1): the bar shows state */
   $('#visitBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.back) Z.social.leave();
     if (b.dataset.gift) Z.social.gift(b.dataset.gift).then(r => { visitBar(Z.visiting); if (r && r.ok) { const g = $('#visitBar [data-gift]'); if (g) { g.classList.add('pop'); } Z.sfx.pop(); } }); }); /* c167: Gift gets a pop */

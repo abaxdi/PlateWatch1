@@ -144,7 +144,9 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 
 /* collect payoff: coins fly to the pill, the pill bumps (c23) */
 .flycoin { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: center / contain no-repeat; z-index: 9; pointer-events: none; } /* c172 (c168 Style #2): the image is the HUD's own coin (set in R.flyTo) */
-#coinPill.bump, #gemPill.bump { animation: pillbump .22s ease-out; }
+#coinPill.bump, #gemPill.bump, #visitCount.bump { animation: pillbump .22s ease-out; }
+#visitCount { display: inline-block; }
+.flyheart { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: center / contain no-repeat; z-index: 21; pointer-events: none; } /* c176: above the visit bar */
 .flygem { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: center / contain no-repeat; z-index: 9; pointer-events: none; }
 .pillfloat { position: fixed; z-index: 9; pointer-events: none; font-weight: 700; font-size: 14px; line-height: 20px; padding: 0 8px; color: #3b2a1a; background: #ffd23f; border: 2px solid #3b2a1a; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.2); } /* c167: a chip on the pill's edge, not text over the goal card */
 #appealBtn { position: relative; }
