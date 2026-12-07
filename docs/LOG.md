@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 201 — 2026-12-07 — locked cards keep their ink; a baby sparks; guests answer a tap
+- Style #3 (c197): locked shop cards were the only place a sprite lost its ink. grayscale + opacity .55 turned the dark outline into a pale hairline, so the white Goat looked unpainted. Now grayscale(1) brightness(.92) contrast(1.15) with no opacity: the outline stays dark, and the "Level 2" chip says it is locked (02-shop).
+- Art #2 (c197): c197's "+1" started on the pill, covering its new "×3", then rose through the animal's face. It is now a 4-star spark burst at the pill (the same 300 ms burst as a star buy), so the gold pill shows the new count alone.
+- Art #3 (c197): guests (up to 40 on screen) ignored taps; a tap fell through to the lawn. tap() now finds the nearest guest under the finger (16 iso px sideways, up to 54 above the feet). It hops (300 ms lift), stops for 1.2 s, and a heart floats up with the pop sound. No coins or XP. The tap opens nothing; it is checked after pens, buildings, decor and plot signs.
+- 1 new smoke test (61): a real touch on a guest makes it hop and opens no sheet.
+- Metrics, 14 days (c200 → c201): 19/19 PASS. No js errors. Smoke 60 → 61/61. Economy unchanged. fps 36 → 39 (49 on the run before the test was added), fps_z1 32 → 31. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 200 — 2026-12-07 — neighbour zoos get a heart and green junctions; a shark that looks like a shark
 - Style #1 (c197): neighbour zoos read as pens set down in a car park. genZoo packed every pen onto one grey walkway ring, with trees only in lawn clumps outside it. Each zoo now gets:
   - a level-gated 2×2 landmark taken first, near the island's middle: fountain from L5, Lion Statue L9, Rainbow Arch L10, Flower Arch L14;
