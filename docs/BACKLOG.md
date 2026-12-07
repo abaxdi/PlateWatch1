@@ -4,9 +4,13 @@ Format: [impact/effort] item — source/evidence
 
 Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
+OWNER PRIORITY (2026-12-07), in this order, before council items:
+1. [owner/M] Zoo grade: a zoo rating (Bronze → Silver → Gold → Platinum → Diamond, sub-steps) from animals, rares, stars, decor/appeal, cleanliness; shown on the HUD; each grade-up is a moment with a reward
+2. [owner/M] Litter that matters: guests drop litter near paths and busy pens all game long; it lowers cleanliness (grade, guest mood/income); tap to clean; bins (decor) and a sweeper (building) keep areas clean
+3. [owner/L] Social infrastructure: js/social.js with an adapter (offline simulated neighbours + an online backend adapter), schema and API docs; visit a zoo, help clean, gift, ranking; ask the owner before creating a project on any outside service
+
 - [med/S] (c152 Loop #1 rest) "· trophy" on the 3/4 rare card; Menu line "Trophies N/45"
 - [low/S] (c152 Slop #2 rest) A placed trophy's panel shows "+0 appeal" (ui.js decor panel)
-- [high/S] (c152 Advocate #2 / Loop #2) ★6–★13 look alike: pennants by stars at every zoom (bronze ★6, two silver ★9, three gold ★12), gold rim = at cap; "★N" float on every star buy
 - [med/S] (c152 Slop #3) Rare toast without "+N" (the coin float shows it); fmt B tier ("1.04B")
 - [med/S] (c152 Art #2) Beluga lies on the water at wl .9: wl .62 with the front half tilted up (spy-hop)
 - [high/S] (c152 FTUE #1) Phone: a sticky "Reach N/30 appeal" card beats an affordable "Build the Nursery": any affordable Build/Expand beats a sticky non-build card; appeal goals pulse the best decor card; smoke test
@@ -14,7 +18,6 @@ Tested-failed, do not retry: late sinks that add stars (c150: star slots from wi
 - [high/S] (c152 Econ #1) Wild piece cap 12 → 24, each new piece next to one of its kind (96 visible steps cover a 28-day run)
 - [med/S] (c152 Econ #2) Late animals (L27+) cost at least 1.5 collect rounds (A/B: animals 3% → 6% of spend, no progress loss)
 - [med/S] (c152 Econ #3) docs/targets.json d28 block (final 36–40, late_unspent_rounds ≤ .5, Red Panda by 576h)
-- [high/S] (c152 Style #1) Land animals in flat profile: vertical shear (1, .25) in A.animal for quads, counter-shear the head, rotate the shadow (baked, no fps cost)
 - [med/M] (c152 Style #2) Groves are one bush stamped per tile: clumps of 4–6 varied plants per 3×3 cell, three new bush shapes
 - [high/M] (c149 Loop #1) After the 48th wild project nothing changes on screen: sea-edge pieces (reef → kelp → sandbar) round the island (judge by what changes on screen, not by coins: c151 late_unspent is 0.21 rounds)
 - [high/S] (c149 FTUE #2) A goal you can act on takes the phone card from the Expand/Build you are saving for and spends the savings (97→61, 92→11, 200→2): stick0 keeps a blocked build/expand top; "Reach level" blocked while one is listed; smoke test

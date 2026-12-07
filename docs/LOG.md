@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 154 — 2026-12-07 — land animals stand on the iso diagonal; pennants count stars; owner sets the next three big items
+- Style #1 (c152): four-legged animals get a vertical shear (1, .25) in A.animal: legs stay upright, the head end comes toward the viewer, so a right-facing animal follows one pen edge and a left-facing one the other; the head is drawn unsheared (round face) and moved with its neck; the live shadow rotates with the body. Baked, no per-frame cost.
+- Advocate #2 / Loop #2 (c152): pennants count stars instead of marking "at cap": one bronze at ★6, two silver at ★9, three gold at ★12 (gold pill rim stays the at-cap sign).
+- Owner (2026-12-07): "Where are grades, trash cleanup, social?" — litter is tutorial-only (tap for 5 + 3×level coins; later at most 2 pieces every 15 min, no effect), there is no zoo grade and no social. Owner: build all three in this order — zoo grade, then a litter loop that matters, then real online social infrastructure (ask before creating anything on an outside service).
+- fps: micro A/B (2 pairs) settled z1 48/41 new vs 45/35 old; one playtest read fps_z1 24 on the slow host, the next 31.
+- Metrics 14 days (c153 → c154): 19/19 PASS. No js errors. Smoke 18/18. whale_h 177, final level 25, late_unspent 1.51M. fps 37 → 48, fps_z1 33 → 31. Slop 30/68/58.
+- Seat scores: no council this cycle (next c155; last average 6.63).
+
 ## Cycle 153 — 2026-12-07 — trophies have a moment and are gold all over; council c152 bugs fixed with smoke tests
 - Loop #1 / Advocate #1 (c152): when a family turns all rare, a sheet opens: "Fox Trophy!", the gold trophy, "Every Fox is a rare colour", [Place it · 10k] [Keep playing] (once per animal).
 - Art #1 / QA #3 / Slop #2 (c152): trophies are recoloured as a whole (a 'color' composite + metal sheen, baked), so wool, beaks, ape faces, elephant ears and the whale's spout are gold too; the plinth band wraps both faces; named "X Trophy" (not "Gold X", which clashed with the Golden X rares and the Golden Elephant); shop meta "All-rare family", never "+0 appeal".
