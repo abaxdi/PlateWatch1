@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 203 — 2026-12-07 — late on phones the card shows the job you can finish; Another for the appeal tree
+- Loop #1 (c197): from L18 the phone's one goal card sat on multi-day meters ("Reach N habitat stars" for 36 check-ins in a row) and repeated the previous check-in's text 51% of the time, while a job that could finish now hid under "2 more goals". On phones from L18, with no Build/Expand listed, the first job that can finish this check-in now takes the card ahead of a sticky non-job goal:
+  - a star job whose star you can pay;
+  - the fund job when a mid project is affordable;
+  - a Breed job when a nest is free or ready.
+  With none, the sticky card stays. Day-12 zoo: the card goes from "Reach 186/200 habitat stars" to "Breed a Gorilla" once a nest is free (all 4 were busy before, so it correctly stayed).
+- FTUE #3 (c197): the appeal route rings the Oak Tree, but the place bar never offered "Another" for it, because the c142 rule only matched tree goals. So the 30-appeal goal took one shop trip per tree. Pieces now keep "Another · price" while an appeal goal is open.
+- 2 new smoke tests (65).
+- Metrics, 14 days (c202 → c203): 19/19 PASS. No js errors. Smoke 63 → 65/65. Economy unchanged. fps 50 → 48, fps_z1 36 → 36. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 202 — 2026-12-07 — a full visit clean gives a rare try; "Reach level" opens what you save for
 - Econ #1 + Loop #3 (c197 = c191 Econ #1 / Advocate #1): social paid only coins, about 0.8% of a day, and nothing a collector wants.
   - Now, once per zoo day, a full visit clean gives +1 rare try (pity, capped at pityFor − 1, so the next breed of that pair is sure). It goes to today's family Breed job pair, else the full family with the fewest commons whose rare you have found. Only the All-rare families row can move; the rare-colours count cannot.
