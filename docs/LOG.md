@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 187 — 2026-12-07 — guests stay off the baked groves; the sandbank's foam sits at the waterline
+- Style #1 (c184): lawn groves (bushes and trees) are painted into the ground layer, so a guest standing on one was drawn pasted on top of it. Guests now treat a tile with a baked lawn prop (R.lawnProp, the bake's own rule) as not free: they don't spawn or walk there, and one caught there walks off.
+- Style #3 (c184): the expansion sandbank's foam ring was stroked just under the top rim, a white stripe across its extruded side like a layer cake. It now sits at the waterline, around the foot of the wet-sand side (01-start).
+- Metrics, 14 days (c186 → c187): 19/19 PASS. No js errors. Smoke 41/41. Economy unchanged. fps 50, fps_z1 43 → 32. Slop 32/70/55, toasts/session 0.6.
+
 ## Cycle 186 — 2026-12-07 — a goal in progress keeps its slot; dolphins that read as dolphins; the pill chip shrinks away
 - FTUE #1 (c184): a goal you were working on dropped off the list when a level-up unlocked earlier goals (activeGoals keeps the first 3 open, in GOALS order), and since only active goals complete, it never paid. Goals with progress now keep their slot (stats.goalPin) until done.
   - The bot now finishes its goals in a different order: late_unspent 1.76M → 1.27M, no_star_no_buy_d10_14 3% → 0%, ocean_open 30 → 33 h, toasts/session 0.7 → 0.6.

@@ -62,7 +62,7 @@
   const SHIRTS = ['#e74c3c', '#3498db', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22', '#ff6fa7'];
   const SKINS = ['#f5d0b5', '#e0ac85', '#c68863', '#8d5a3b', '#f1c8a8'];
   const HAIR = ['#2c1e14', '#6b4226', '#e2b65b', '#1b1b1b', '#a0522d'];
-  function freeLand(x, y) { return Z.unlocked(x, y) && !Z.isWater(x) && !Z.objectAt(x, y); }
+  function freeLand(x, y) { return Z.unlocked(x, y) && !Z.isWater(x) && !Z.objectAt(x, y) && !(R.lawnProp && R.lawnProp(x, y)); } /* c187 (c184 Style #1): not a tile with a baked bush or tree (guests stood pasted on them) */
   function tickVisitors(dt) {
     const want = Math.min(4 + Z.S.habs.length * 2 + Math.floor(Z.appeal(Z.S) / 10), 40), empty = R.visitors.length === 0; let guard = 0; /* c179 (c176 Style #1): an empty zoo (load, visit, Back) fills in one tick, already there */
     while (R.visitors.length < want && guard++ < want * 2) {
@@ -425,7 +425,7 @@
         const X0 = cx * n * T, Y0 = cy * n * T, W0 = n * T, ccx = X0 + W0 / 2, ccy = Y0 + W0 / 2, sd = cx * 31 + cy * 17;
         const blob = (rad, wob, k0) => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, /* c145 (c143 Style #3): 72 steps, no visible facets */ sq = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))) ** .55, r = rad * sq * (1 + wob * (Math.sin(a * 3 + sd) * .5 + Math.sin(a * 5 + sd * 1.7 + k0) * .35)); const px = ccx + Math.cos(a) * r, py = ccy + Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); };
         blob(W0 * .47, .06, 0); c.fillStyle = 'rgba(96,206,214,.45)'; c.fill();
-        for (let k = 6; k >= 1; k--) { c.save(); c.translate(T * .04 * k, T * .04 * k); blob(W0 * .36, .1, 1); c.fillStyle = k === 6 ? '#8f6e3e' : '#a8854e'; c.fill(); if (k === 6) { c.strokeStyle = 'rgba(80,52,26,.75)'; c.lineWidth = 2.5; c.stroke(); } c.restore(); } /* c145 (c143 Style #3): an extruded wet-sand side about .25T thick, inked at the foot, like the island's cliff */ c.save(); c.translate(T * .06, T * .06); blob(W0 * .37, .1, 1); c.strokeStyle = 'rgba(255,255,255,' + (.55 + .2 * Math.sin(t * 1.5)) + ')'; c.lineWidth = 6; c.stroke(); c.restore(); /* the foam line sits just outside the sand */
+        for (let k = 6; k >= 1; k--) { c.save(); c.translate(T * .04 * k, T * .04 * k); blob(W0 * .36, .1, 1); c.fillStyle = k === 6 ? '#8f6e3e' : '#a8854e'; c.fill(); if (k === 6) { c.strokeStyle = 'rgba(80,52,26,.75)'; c.lineWidth = 2.5; c.stroke(); } c.restore(); } /* c145 (c143 Style #3): an extruded wet-sand side about .25T thick, inked at the foot, like the island's cliff */ c.save(); c.translate(T * .24, T * .24); blob(W0 * .38, .1, 1); c.strokeStyle = 'rgba(255,255,255,' + (.55 + .2 * Math.sin(t * 1.5)) + ')'; c.lineWidth = 6; c.stroke(); c.restore(); /* c187 (c184 Style #3): the foam line sits at the waterline, the foot of the wet-sand side (it ran across the side like a layer cake) */
         blob(W0 * .36, .1, 1); c.fillStyle = '#c9ad6e'; c.fill(); c.save(); c.clip(); c.fillStyle = '#e4cc8e'; c.save(); c.translate(-T * .22, -T * .22); blob(W0 * .36, .1, 1); c.restore(); c.fill(); c.restore(); /* c115 Style #3: cel shadow band on the lower edge */
         blob(W0 * .22, .14, 2); c.fillStyle = '#f2e2b4'; c.fill();
         { c.save(); blob(W0 * .36, .1, 1); c.clip(); c.strokeStyle = 'rgba(185,154,94,.6)'; c.lineWidth = T * .1; blob(W0 * .36, .1, 1); c.stroke(); /* c145: a wet band just inside the edge */
