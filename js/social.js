@@ -4,7 +4,7 @@
    - online: REST calls to the backend in server/schema.sql (anonymous sign-in); used only when js/config.js says so */
 (() => {
   const Z = window.Z, C = Z.CFG, cfg = window.WT_SOCIAL || { backend: 'local' };
-  const DAY = 864e5; Z.zooDay = (t = Z.now()) => Math.floor((t - new Date(t).getTimezoneOffset() * 60000 - 4 * 3600e3) / DAY); /* c183 (c180 Loop #1 / c176 Loop #3): the player's own day, rolling over at 04:00 local, not at UTC midnight (19:00 in UTC−5) */
+  const DAY = 864e5; /* c183: Z.zooDay (engine) is the player's own day, rolling over at 04:00 local */
   const today = () => Z.zooDay();
   const me = () => { const s = Z.visiting ? Z.visiting.real : Z.S; return s.social || (s.social = { name: (a => a[Math.floor(Math.random() * a.length)])(['Sunny', 'Breezy', 'Mossy', 'Misty', 'Fern', 'Juniper', 'Willow', 'Tidal']) + ' ' + (a => a[Math.floor(Math.random() * a.length)])(['Paws', 'Grove', 'Glade', 'Haven', 'Meadow', 'Reef', 'Ridge', 'Harbor']) /* c160 (c159 Slop #2): a name, not 'Zoo 6281' */, helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
   const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };

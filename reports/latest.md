@@ -16,15 +16,15 @@ Simulated 14 days. Final level 25, 1619085 coins, 84 goals done.
 | sessions_without_progress_after_day3_pct | 2 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1764445 | –2000000 | PASS |
-| fps | 44 | 30– | PASS |
+| fps | 50 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 31 | 30– | PASS |
+| fps_z1 | 34 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 3 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 21 · fps_z15 25 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 28 · fps_z15 38 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 105.00h · L20: 123.00h · L21: 135.00h · L22: 177.00h · L23: 216.00h · L24: 255.00h · L25: 300.00h
@@ -49,9 +49,9 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS guests litter after the tutorial and a Sweeper Cart picks it up (3 pieces, swept 1)
 - PASS 3 hours away adds at most 3 litter and the HUD grade stays (1 added, Silver I)
 - PASS neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim ({"list":6,"me":true,"inVisit":true,"still":true,"cleaned":1,"giftOnce":true,"back":true,"paid":true,"helpOnce":true,"twoVisits":true,"abort":true,"inbox":0,"claimed":true})
-- PASS another tab saving during a visit keeps the visit; Back returns to that zoo and saves it ({"kept":true,"back":true,"quiet":true,"moment":"Gold zoo!","pace":true})
+- PASS another tab saving during a visit keeps the visit; Back returns to that zoo and saves it ({"kept":true,"back":true,"quiet":true,"moment":"Gold zoo!","paceDiff":0,"pace":true})
 - PASS a moment queued before a Visit tap waits and shows after Back (Gold zoo!)
-- PASS neighbours move the same for a zoo made at 00:30 or 23:00 UTC
+- PASS neighbours move within 3 points for a zoo made at 00:30 or 23:00 (max 0)
 - PASS Next point never offers what cannot be done now (Next point: Lv 1 · Bunny)
 - PASS the HUD grade bar shows best points to the next step (29% / 29%)
 - PASS the first litter lesson is one marked piece that stays one when you pan ({"first":1,"hint":true,"panned":1,"card":true,"sheet":"Zoo grade · Bronze I","pulse":true})
@@ -62,6 +62,9 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS Next point with only litter left to win back names what adds the new point (Next point: clean 3 litter + Lv 2 · Donkey)
 - PASS with savings complete, Reach level does not pulse an Add that spends them ({"same":true,"addPulse":false})
 - PASS two check-ins on one zoo day with no new points give the same gap; it moves overnight (4 → 4 → 4)
+- PASS a spend during the coin count-up leaves the pill on the real total (3k / 3k)
+- PASS a species you sold is not offered as a new animal (ok)
+- PASS check-ins 1 h 55 or 2 h 05 apart give the 5th neighbour pass within a day (14.24 / 14.26)
 - PASS the Album card leads to the next new animal to buy (fox)
 - PASS a finished goal or job card pays with a flight, not a toast (0 toasts)
 - PASS two tabs: an Add right after the other tab loads is kept in both tabs and the save (2/2/2)

@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 185 — 2026-12-07 — council c184 QA fixes: check-in spacing, the coin pill, sold species
+- QA #1 (c184): a check-in counted only after a gap of more than 2 h, so 1 h 55 vs 2 h 05 spacing moved the 5th neighbour pass from day 6.2 to day 14.3. Now a check-in counts after a 45-minute gap, at most 6 per zoo day. The play-day counter follows Z.zooDay() (now in the engine). Engine replay with 4 check-ins a day (New York time): 5th pass on day 14.24 / 14.26 / 14.25 at 1 h 55 / 2 h 05 / 3 h spacing.
+  - Tried moving the Spotlight to the zoo day too: it shifted which species the bot sees discounted (late_unspent 1.76M → 1.96M, whale 180 → 174 h), so the Spotlight keeps the UTC day for now (queued).
+  - Help/gift marks and the inbox day that an older save stored a day ahead (UTC after 19:00 in New York) are clamped to today on load.
+- QA #2 (c184), coin pill:
+  - A spend during the count-up now cancels it; the pill was stuck on the old total.
+  - No count-up at boot or across a visit: the pill counted the whole bank up from the visit's 300 coins after every Back.
+  - The hold also covers your own litter clean, which started counting before its coins flew.
+- QA #3 (c184): Next point, the Album route, the Animals route and the album card's phone rule offered a species you had sold as a "new animal", but the album keeps it. They now use what the album lacks.
+- The 00:30/23:00 smoke test now allows up to 3 points of difference, because days roll over at 04:00 local; it measured 0.
+- 3 new smoke tests (41).
+- Metrics, 14 days (c184 → c185): 19/19 PASS. No js errors. Smoke 38 → 41/41. Economy unchanged. fps 44 → 50, fps_z1 31 → 34. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 184 — 2026-12-07 — the coin pill counts up as the coins land; an inked ring on visit litter
 - Art #2 (c180): the coin pill holds its number until the first coin of a burst lands (520 ms), then counts up over 450 ms (easeOutQuad). Collect all on day 2: 19k held for ~0.6 s, then 58k → 109k → 138k → 141k. Before, it jumped to the total while the coins were still flying. First try: every pen's flight pushed the hold back, so the pill froze through the whole burst; now only the first flight of a burst sets it.
 - Style #2 (c180): the litter ring is inked and solid (ink stroke under a yellow one) and breathes in size instead of alpha. The ▼ marker shows only on the home lesson piece, not in visits, where it sat on pen fences like a finial.
