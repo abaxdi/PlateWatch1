@@ -5,6 +5,10 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 159 — 2026-12-07 — fps profile; council c159 (grade, litter, social)
+- fps (c158 item): a CPU profile of 3 s at zoom 1 on the day-14 zoo: 73% native canvas work, drawImage 8%, all game JS about 20% (draw 2.2%, animalCached 2.1%). A/B against cycle 151 (git worktree, 3 pairs) settles at parity: z1 43/45/45 now vs 35/43/49 then; both dip to ~20–33 in the first 1.5 s after a zoom change (sprite re-bakes), which is the window the playtest's fps_z1 catches on this slower host. No code regression; no change made.
+- Council c159 started on the owner's three features.
+
 ## Cycle 158 — 2026-12-07 — social, wired (owner priority 3)
 - Menu › Neighbours: a ranking by zoo grade (best grade, so being away costs no place) with medals and levels, your zoo highlighted, an inbox line ("2 gifts and help · Claim"), and your zoo's name (3–20 letters/digits).
 - Visit: a neighbour's zoo is drawn read-only from its snapshot with a bar on top (medal, name, "Litter 1/5", Gift, Back). Only litter can be tapped: help clean up to 5 pieces once per neighbour per day (each pays you 0.15% of your round when you go back). Gift once per neighbour per day. Receiving: gifts pay 1% of your round, help removes litter from your zoo and pays a little.
