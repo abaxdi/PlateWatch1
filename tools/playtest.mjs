@@ -179,6 +179,14 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
     check('no sea crest is drawn on the land or a cliff face (' + c190.crest[0] + ' of ' + c190.crest[1] + ')', c190.crest[0] === 0 && c190.crest[1] > 50);
     check('trees round a pen stay solid when their crowns hide no animal (' + c190.idle + ' faded)', c190.idle === 0);
     check('a tree whose crown hides an animal eases to see-through, others stay solid (' + c190.a1.toFixed(2) + ' → ' + c190.a2.toFixed(2) + ', ' + c190.others + ' others)', c190.a1 > .7 && c190.a1 < 1 && Math.abs(c190.a2 - .7) < .01 && c190.others === 0);
+    const c192 = await qp.evaluate(async () => { const S0 = Z.S, B0 = window.BOT, wait = ms => new Promise(q => setTimeout(q, ms)), r = {}; /* c192 (c188 FTUE #2) */
+      try { window.BOT = undefined; Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; Z.ver++; for (const sp of ['bunny', 'duck']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); s.coins += Z.habCost(sp); Z.buyHabitat(sp, at.x, at.y); } s.coins += 500; Z.ver++; await wait(200);
+        const ring = (x, y) => s.habs.some(hb => { const ps = Z.SP[hb.sp], fx = hb.x + ps.w, fy = hb.y + ps.h; return (x === fx && y >= hb.y - 1 && y <= fy) || (y === fy && x >= hb.x - 1 && x <= fx); });
+        Z.R.startPlacing({ kind: 'decor', fromGoal: true, decor: 'tree', w: 1, h: 1, zone: 'land', label: 'Tree' }); document.body.classList.add('placing'); const P = Z.R.placing; r.first = [P.x, P.y, ring(P.x, P.y)];
+        document.querySelector('#placeOk').click(); await wait(600); const P2 = Z.R.placing; r.second = P2 && P2.x != null ? [P2.x, P2.y, ring(P2.x, P2.y)] : null; document.querySelector('#placeCancel').click(); await wait(100);
+      } finally { Z.S = S0; Z.ver++; window.BOT = B0; document.body.classList.remove('placing'); Z.R.placing = null; }
+      return r; });
+    check('the tree goal\'s first and "Another" previews start outside the pens\' front rings (' + JSON.stringify(c192) + ')', c192.first && !c192.first[2] && c192.second && !c192.second[2]);
     const alb = await qp.evaluate(async () => { const S0 = Z.S, ag = Z.activeGoals; let r = 'none'; /* c182 (c180 FTUE #1) */
       try { Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; s.lvl = 4; s.coins = 1e5; for (const sp of ['bunny', 'duck', 'goat', 'donkey', 'sheep', 'penguin']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) Z.buyHabitat(sp, at.x, at.y); } s.coins = 5000; Z.ver++;
         Z.activeGoals = () => [Z.GOALS.find(g => g.id === 'g25')]; await new Promise(q => setTimeout(q, 400)); const el = document.querySelector('#goals [data-goal="g25"]'); if (el) { el.click(); await new Promise(q => setTimeout(q, 250)); const c = document.querySelector('#sheetBody .card.pulse [data-buy-sp]'); r = c ? c.dataset.buySp : 'no pulse: ' + ((document.querySelector('#sheetBody h2') || {}).textContent || 'no sheet'); } Z.closeSheet();

@@ -76,11 +76,11 @@
     return true;
   };
 
-  Z.findSpot = (w, h, zone, near) => {
+  Z.findSpot = (w, h, zone, near, skip) => {
     const cx = near ? near.x : 10, cy = near ? near.y : 10; /* c49 QA #2: optional anchor (next decor goes beside the last one) */ let best = null, bd = 1e9;
     for (let y = 0; y <= C.mapH - h; y++) for (let x = 0; x <= C.mapW - w; x++) {
       const d = Math.abs(x + w / 2 - cx) + Math.abs(y + h / 2 - cy);
-      if (d < bd && Z.canPlace(x, y, w, h, zone)) { bd = d; best = { x, y }; }
+      if (d < bd && Z.canPlace(x, y, w, h, zone) && !(skip && skip(x, y))) { bd = d; best = { x, y }; } /* c192: optional skip(x, y) for the spot's top-left tile */
     }
     return best;
   };

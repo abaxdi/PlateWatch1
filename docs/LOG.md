@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 192 — 2026-12-07 — tree previews start beside pens; a shovel that digs
+- FTUE #2 (c188): on a new zoo, the "Plant 2 trees" preview started in the free tile nearest the map centre. That was the Duck pen's front corner, so the tree covered the pen and read as an unplaced ghost. Tall pieces (trees, palms, arches, lighthouse) now skip the front ring of every pen: the tile row along a pen's two front sides plus its corners. Both the first preview and the "Another" preview do this (R.penFront, findSpot's new skip argument), and the old spot is used only if no other is free. New zoo with Bunny and Duck: the old first spot was (8,9) in the Duck's ring; now (8,10), then (7,10), beside the Bunny pen.
+- Art #2 (c188): the building plot was a still life for its whole 40 min–6 h timer, and the c188 shovel read as a grey arrowhead stuck on a mound.
+  - The shovel is clipped to outside its mound, so only the blade's shoulders show above the dirt, and it has a D-grip.
+  - It rocks ±.12 rad around the buried tip. Every 3 s two inked clods hop off the mound on a 0.4 s arc.
+  - First tries put it in the back mound, against the fence and across a neighbour pen, then in the front mound, where the handle crossed the sign's timer. It now stands in the left mound, leaning away from the sign.
+- 1 new smoke test (49).
+- Metrics, 14 days (c191 → c192): 19/19 PASS. No js errors. Smoke 48 → 49/49. Economy unchanged (the bot places through findSpot without the skip). fps 44 → 47, fps_z1 40 → 32 (this host's run-to-run noise; the c191 A/B ranged 26–48). Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 191 — 2026-12-07 — the back coast gets its ink; the grade sheet shows your own counts
 - Style #3 (c188): the island's back (top-left and top-right) coast was flat grass running into the shallows, with no ink, sand or foam, while the front cliff and the sandbank are inked. Back edges (no owned plot to the north or west) now get, in the ground bake, a sand lip and a #3b2a1a ink line. The ink starts 3 px out, so it covers the grass bake's overdraw (a green sliver showed outside it at first). A lapping white band sits just off them; it wobbles like the front's and is kept off any land by c190's sea check.
 - Slop #1 (c188 = c184 Slop #1): the grade sheet's rows showed points ("12/25") that matched no other screen, and the families row read wrong. Each row now shows your own count, the number other screens show: Animals 35/45, Rare colours 8/45, Stars ★108, All-rare families 0/20, Appeal ✓ (or 25/30), Clean ✓ (or 3 litter). Points stay in the header ("45/51 to Gold I"). The label suffixes (" ★108", " · 3 litter") are gone.
