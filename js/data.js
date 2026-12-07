@@ -94,7 +94,7 @@ window.Z = window.Z || {};
     { id: 'turtle', name: 'Sea Turtle', zone: 'ocean', lvl: 12, cost: 11000, w: 3, h: 3, cap: 1, herd: 3, cyc: 5400, inc: 560, xp: 16, ground: 'water',
       art: { t: 'turtle', b: '#6aa84f', l: '#a8d08d', a: '#7b5a2b', s: 0.95 } },
     { id: 'dolphin', name: 'Dolphin', zone: 'ocean', lvl: 14, cost: 18000, w: 4, h: 3, cap: 1, herd: 3, cyc: 7200, inc: 820, xp: 20, ground: 'water',
-      art: { t: 'cetacean', b: '#8a9bb0', l: '#eef2f6', a: '#5d6e83', beak: 1, s: 1.0 /* c141 (c140 Style #3): dolphin grey, not the tank's own blue */ } },
+      art: { t: 'cetacean', b: '#8a9bb0', l: '#eef2f6', a: '#5d6e83', beak: 1, s: 1.0 /* c141 (c140 Style #3): dolphin grey, not the tank's own blue */, wl: .82 /* c186 (c184 Art #2): head, beak and back above the surface, so it is not a shark fin */ } },
     { id: 'shark', name: 'Shark', zone: 'ocean', lvl: 16, cost: 30000, w: 4, h: 3, cap: 1, herd: 2, cyc: 9000 /* c146 Loop #1: 2h30m, so a player back a little early finds it ready; same collects per day */, inc: 1200, xp: 26, ground: 'deep',
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .62 /* c131 Art #3: belly under the water tint like the other sea animals (was .8) */} },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000 /* c146 Loop #1: 2h30m, so a player back a little early finds it ready; same collects per day */, cyc0: 14400, payMul: .6 /* c140 Econ #2: was .5; a newer animal no longer earns less than an older one */, inc: 1800, xp: 32, ground: 'deep',
@@ -107,7 +107,7 @@ window.Z = window.Z || {};
     { id: 'liger', name: 'Liger', zone: 'land', lvl: 8, cost: 6000, w: 3, h: 3, cap: 1, herd: 3, cyc: 3600, inc: 520, xp: 15, ground: 'savanna', hybrid: 1,
       art: { t: 'quad', b: '#e6a24a', l: '#f8dfb5', a: '#8a521d', ears: 'round', stripes: '#c27a2e', mane: 'small', tail: 'tuft', s: 1.05 } },
     { id: 'wholphin', name: 'Wholphin', zone: 'ocean', lvl: 14, cost: 36000, w: 4, h: 3, cap: 1, herd: 2, cyc: 7200, inc: 1500, xp: 30, ground: 'water', hybrid: 1,
-      art: { t: 'cetacean', b: '#3e4b5a', l: '#c9d6e2', a: '#27313c', beak: 1, s: 1.15 } },
+      art: { t: 'cetacean', b: '#3e4b5a', l: '#c9d6e2', a: '#27313c', beak: 1, s: 1.15, wl: .82 /* c186 */ } },
     /* c90 Loop #2 (c85/c88): two late crossbreeds so week 2 still has something new to breed and place */
     { id: 'pizzly', name: 'Pizzly', zone: 'land', lvl: 24 /* c143 Loop #1 tried L21: final L26 (fail), reverted */, cost: 90000, w: 4, h: 4, cap: 1, herd: 3, cyc: 9000 /* c146 Loop #1: 2h30m, so a player back a little early finds it ready; same collects per day */, cyc0: 12600, payMul: .5, inc: 3000, xp: 40, ground: 'snow', hybrid: 1,
       art: { real: 1.05, t: 'quad', b: '#c9ac80', l: '#efe1c3', a: '#3f2e20', ears: 'round', chunky: 1, bear: 1, s: 1.18 } },

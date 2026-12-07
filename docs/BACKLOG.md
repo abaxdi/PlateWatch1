@@ -10,11 +10,8 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 COUNCIL c184 (bugs first; done in c185: QA #1 check-in spacing, QA #2 + Art #1 coin pill, QA #3 sold species):
-- [high/S] (c184 FTUE #1) A goal being worked on drops off the list at a level-up and never pays (activeGoals keeps the first 3 open in GOALS order; L3 unlocks three earlier goals): a goal with progress > 0 that was shown keeps its slot until done
 - [high/S] (c184 Econ #1 + Loop #2 + c180 Econ #1) Late grade wall: GRADE_AT tail [72,80,88,95] → [72,78,84,91] and/or families row min(1, fam/20) × 10; move the neighbours' PTS tail to match. REVERT if Diamond before day 28 on any of 3 seeds or grade_d14 changes
 - [high/M] (c184 Loop #1 + c180 Loop #2) The neighbour ladder runs out (4 passes in 10.5 days, 1 in 17.5, none after day 21): Lantern Isle closes by day 16 (24 → 16); after a full zoo day at 1st a new island replaces the lowest row (best + 6, closes over 5 play days). REVERT if a replay at .6–1.25 gives two passes < 3 days apart or on one check-in, or the place ever gets worse
-- [med/S] (c184 Art #2) Dolphin and Wholphin read as sharks late (no wl, default .55): give them a waterline like the Orca's
-- [med/S] (c184 Art #3) The DOM "+N" pill chip still fades through grey-yellow: shrink it out instead
 - [med/S] (c184 Style #1) Guests stand pasted on grove bushes/trees baked into the ground: freeLand skips grove tiles, or groves become depth-sorted items
 - [med/S] (c184 Style #2) The construction plot is a flat sand slab with pancake mounds: draw mounds/crates upright with height
 - [med/S] (c184 Style #3) The expansion sandbank's foam ring cuts across its side like a layer cake: draw the foam at the waterline

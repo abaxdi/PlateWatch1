@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 186 — 2026-12-07 — a goal in progress keeps its slot; dolphins that read as dolphins; the pill chip shrinks away
+- FTUE #1 (c184): a goal you were working on dropped off the list when a level-up unlocked earlier goals (activeGoals keeps the first 3 open, in GOALS order), and since only active goals complete, it never paid. Goals with progress now keep their slot (stats.goalPin) until done.
+  - The bot now finishes its goals in a different order: late_unspent 1.76M → 1.27M, no_star_no_buy_d10_14 3% → 0%, ocean_open 30 → 33 h, toasts/session 0.7 → 0.6.
+  - 3 seeds: final L25 / L25 / L25, whale 180 / 177 / 180 h.
+- Art #2 (c184): the Dolphin and Wholphin had the default waterline, so only a fin showed, like the shark. Their waterline is now .82: head, beak and back ride above the surface.
+- Art #3 (c184): the "+N" chip under the HUD pills shrinks away solid instead of fading through grey-yellow.
+- Metrics, 14 days (c185 → c186): 19/19 PASS. No js errors. Smoke 41/41. fps 50, fps_z1 34 → 43. Slop 32/70/55, toasts/session 0.7 → 0.6.
+
 ## Cycle 185 — 2026-12-07 — council c184 QA fixes: check-in spacing, the coin pill, sold species
 - QA #1 (c184): a check-in counted only after a gap of more than 2 h, so 1 h 55 vs 2 h 05 spacing moved the 5th neighbour pass from day 6.2 to day 14.3. Now a check-in counts after a 45-minute gap, at most 6 per zoo day. The play-day counter follows Z.zooDay() (now in the engine). Engine replay with 4 check-ins a day (New York time): 5th pass on day 14.24 / 14.26 / 14.25 at 1 h 55 / 2 h 05 / 3 h spacing.
   - Tried moving the Spotlight to the zoo day too: it shifted which species the bot sees discounted (late_unspent 1.76M → 1.96M, whale 180 → 174 h), so the Spotlight keeps the UTC day for now (queued).
