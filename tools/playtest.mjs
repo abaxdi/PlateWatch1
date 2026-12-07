@@ -64,8 +64,13 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
     let trophy = 'no sheet'; { const h = S.habs.find(q => q.sp === 'lion'); h.n = 4; h.rare = 4; Z.emit('baby', { sp: 'lion', rare: 1, placed: true, hab: h }); for (let k = 0; k < 5 && trophy !== 'Lion Trophy!'; k++) { await new Promise(r => setTimeout(r, 1200)); const t = document.querySelector('#sheet:not([hidden]) .levelup h2'); if (t) trophy = t.textContent; if (trophy !== 'Lion Trophy!') { const x = document.querySelector('#sheet [data-close], #sheet .x'); if (x) x.click(); } } } /* c155: other queued moments (a new grade metal) may come first */ /* c153 Loop #1 */
     S.trash = []; S.lastTrash = Z.now() - 3 * 3600e3; Z.spawnTrash(); const litter = S.trash.length; let swept = -1; if (litter) { const t = S.trash[0]; S.decor.push({ id: S.nextId++, t: 'sweeper', x: t.x + 1, y: t.y, sw: Z.now() - 125000 }); const n0 = S.trash.length; Z.sweep(); swept = n0 - S.trash.length; }
     S.decor = S.decor.filter(d => d.t !== 'sweeper'); Z.checkGrade(); await new Promise(r => setTimeout(r, 300)); const hud0 = document.querySelector('#appeal').textContent, nt0 = S.trash.length; S.lastTrash = Z.now() - 3 * 3600e3; Z.spawnTrash(); await new Promise(r => setTimeout(r, 400)); const away = { added: S.trash.length - nt0, same: document.querySelector('#appeal').textContent === hud0, hud0 }; /* c157 (c156 council) */ /* c156 owner: litter all game; the cart picks it up */
+    const soc = {}; { const real = Z.S, c0 = S.coins; const nb = await Z.social.neighbours(); soc.list = nb.length; soc.me = nb.some(z => z.me); const id = nb.find(z => !z.me).id; /* c158 owner: social (local adapter) */
+      await Z.social.visit(id); soc.inVisit = !!Z.visiting && Z.S !== real; const nt = Z.S.trash.length; Z.tick(); soc.still = Z.S.trash.length === nt; if (nt) Z.social.tapLitter(Z.S.trash[0]); soc.cleaned = Z.visiting ? Z.visiting.cleaned : -1; const g1 = await Z.social.gift(id), g2 = await Z.social.gift(id); soc.giftOnce = g1.ok && !g2.ok;
+      await Z.social.leave(); soc.back = Z.S === real && !Z.visiting; soc.paid = S.coins > c0;
+      await Z.social.visit(id); if (Z.S.trash.length) Z.social.tapLitter(Z.S.trash[0]); soc.helpOnce = Z.visiting.cleaned === 0; await Z.social.leave();
+      const ib = await Z.social.inbox(), c1 = S.coins, r = await Z.social.claim(ib.map(q => q.id)); soc.inbox = ib.length; soc.claimed = !ib.length || (S.coins > c1 && (await Z.social.inbox()).length === 0); }
     const pill = (document.querySelector('#appeal') || {}).textContent, gradeOk = Z.GRADES.includes(pill) && Number.isInteger(S.grade) && Z.gradePoints() >= 0; /* c155 owner: zoo grade */
-    return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk, litter, swept, away }; });
+    return { cap, over, placed, wrong, album, early, dry, trophy, pill, gradeOk, litter, swept, away, soc }; });
   check('star-total goals are reachable (cap ' + q.cap + (q.over.length ? '; over: ' + q.over.join(',') : '') + ')', q.over.length === 0);
   check('Sea Lion / Red Panda goals open their own pen' + (q.wrong.length ? ' (' + q.wrong.join('; ') + ')' : ''), q.placed.length === 4 && q.wrong.length === 0);
   check('album finale button is "See the album" (' + q.album + ')', q.album === 'See the album');
@@ -75,6 +80,7 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   check('the HUD shows the zoo grade (' + q.pill + ')', q.gradeOk);
   check('guests litter after the tutorial and a Sweeper Cart picks it up (' + q.litter + ' pieces, swept ' + q.swept + ')', q.litter >= 2 && q.swept === 1);
   check('3 hours away adds at most 3 litter and the HUD grade stays (' + q.away.added + ' added, ' + q.away.hud0 + ')', q.away.added <= 3 && q.away.same);
+  check('neighbours: list, visit a still zoo, help clean once a day, gift once a day, back home paid, inbox claim (' + JSON.stringify(q.soc) + ')', q.soc.list >= 6 && q.soc.me && q.soc.inVisit && q.soc.still && q.soc.cleaned === 1 && q.soc.giftOnce && q.soc.back && q.soc.paid && q.soc.helpOnce && q.soc.claimed);
   await qp.close(); }
 await page.waitForTimeout(150);
 

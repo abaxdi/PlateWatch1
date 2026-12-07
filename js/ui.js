@@ -146,6 +146,10 @@
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); else if (r.grew) { toast(Z.DC[r.grew.t].name + ' grows'); } return wildPanel(); }
     if (d.menu) return menu();
+    if (d.social) return socialPanel();
+    if (d.visit) { close(); Z.social.visit(d.visit).then(r => { if (!r.ok) toast(r.err, 'bad'); }); return; }
+    if (d.claim2) { Z.social.inbox().then(l => Z.social.claim(l.map(q => q.id))).then(r => { if (r.n) toast('+' + fmt(r.coins) + (r.cleaned ? ' · ' + r.cleaned + ' litter cleaned for you' : ''), 'gold'); hud(); socialPanel(); }); return; }
+    if (d.rename) { const v = $('#zooName') && $('#zooName').value, r = Z.social.rename(v); toast(r.ok ? 'Renamed' : r.err, r.ok ? 'good' : 'bad'); return socialPanel(); }
     if (d.grade) return gradePanel();
     if (d.groute) return gradeRoute(d.groute);
     if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (Z.count(Z.S, d.hunt) < 2) { const own = Z.S.habs.find(h => h.sp === d.hunt); if (own) { R.selected = own; { habPanel(own); showPen(own); return; } } const p = Z.SP[d.hunt]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + d.hunt + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; } /* c64 QA #2: build or fill first */ if (!n) return toast('Nursery busy · free in ' + time(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good'); bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
@@ -281,6 +285,20 @@
     if (k === 'stars') { const h = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).sort((a, b) => Z.upgradeCost(a) - Z.upgradeCost(b))[0]; close(); if (h) { const ps = Z.SP[h.sp]; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); R.selected = h; Z.emit('ui:hab', h); } return; }
     if (k === 'rares') { const ns = s.builds.filter(b => b.t === 'nursery'), n = ns.find(b => b.job && Z.breedLeft(b) === 0) || ns.find(b => !b.job) || ns[0]; if (n) return nursery(n); return shop('build'); }
   }
+  async function socialPanel() { /* c158 (owner): neighbours, ranking, inbox — docs/SOCIAL.md */
+    const [list, inbox] = await Promise.all([Z.social.neighbours(), Z.social.inbox()]), m = Z.social.me();
+    open(`<h2>Neighbours</h2>
+      ${inbox.length ? `<div class="row"><span>${inbox.length === 1 ? inbox[0].from + (inbox[0].kind === 'gift' ? ' sent a gift' : ' helped clean') : inbox.length + ' gifts and help'}</span><button class="act" data-claim2="1">Claim</button></div>` : ''}
+      ${list.map((z, i) => `<div class="row nrow${z.me ? ' me' : ''}"><b class="rk">${i + 1}</b><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(z.grade)}"></canvas><span class="nm">${esc(z.name)}<small>${Z.GRADES[z.grade]} · Lv ${z.lvl}</small></span>${z.me ? '' : `<button class="ghost" data-visit="${esc(z.id)}">Visit</button>`}</div>`).join('')}
+      <details><summary>Your zoo's name</summary><div class="row"><input id="zooName" maxlength="20" value="${esc(m.name)}"><button class="ghost" data-rename="1">Save</button></div></details>`, socialPanel);
+  }
+  function visitBar(v) { const b = $('#visitBar'); if (!v) { b.hidden = true; document.body.classList.remove('visiting'); return; }
+    document.body.classList.add('visiting'); b.hidden = false; const helped = (Z.social.me().helped || {})[v.id] === Math.floor(Z.now() / 864e5);
+    b.innerHTML = `<canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(v.grade)}"></canvas><b>${esc(v.name)}</b><span class="vc">${helped ? 'Helped today' : 'Litter ' + v.cleaned + '/5'}</span><button class="ghost" data-gift="${esc(v.id)}">Gift</button><button class="act" data-back="1">Back</button>`; paintIcons(b); }
+  $('#visitBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.back) Z.social.leave();
+    if (b.dataset.gift) Z.social.gift(b.dataset.gift).then(r => toast(r.ok ? 'Gift sent' : r.err, r.ok ? 'good' : 'bad')); });
+  Z.on((t, d) => { if (t === 'ui:visit') { close(); visitBar(d); } if (t === 'ui:helped') { visitBar(Z.visiting); Z.sfx.pop(); } if (t === 'ui:visitEnd') { visitBar(null); R.visitors = []; hud(); if (d.cleaned) toast('Cleaned ' + d.cleaned + ' for ' + d.name + (d.coins ? ' · +' + fmt(d.coins) : ''), 'gold'); } });
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
@@ -311,7 +329,7 @@
       ${(() => { const R0 = s.rares || [], rk = Object.keys(Z.RARE).filter(k => R0.includes(k) || s.habs.some(h => h.sp === k)) /* c81 Slop #1: no rares of species not owned yet */, chip = k => (s.rares || []).includes(k) ? /* c76 Slop #1: late, only the missing rares are listed */ `<span class="chip"><canvas data-pv="rare:${k}"></canvas>${esc(Z.RARE[k].name)}</span>` : `<button class="chip unknown" data-hunt="${k}"><canvas data-pv="sp:${k}"></canvas>${esc(Z.RARE[k].name)} ${Z.count(s, k) >= 2 && rareOdds(k) !== "1 in 12" ? `<small>${rareOdds(k)}</small>` : ""}</button>` /* c62 Advocate #2: missing rares are visible targets */, got = rk.filter(k => R0.includes(k)), fold = got.length >= 12; /* c125 (c122 Advocate #3): found rares stay viewable, folded once there are many */
         return `<h3>Rare colours · ${R0.length}/${Object.keys(Z.RARE).length}</h3><div class="chips album">${rk.filter(k => !fold || !R0.includes(k)).map(chip).join('')}</div>${fold ? `<details><summary>Found · ${got.length}</summary><div class="chips album">${got.map(chip).join('')}</div></details>` : ''}`; })()}
       <p class="hint">✨ Rare colour · +50% coins</p>
-      ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
+      <h3>Neighbours</h3><div class="row"><button class="ghost" data-social="1">Visit neighbours</button></div>${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="act" data-wild="1">Fund a project</button></div>` : ''}
       <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button></div>`);
   }
 

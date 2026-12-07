@@ -458,8 +458,9 @@
   Z.gradeBest = (s = Z.S) => Number.isInteger(s.grade) ? Math.max(s.grade, Z.gradeIdx(Z.gradePoints(s))) : Z.gradeIdx(Z.gradePoints(s)); /* c157 (c156 council): what the HUD shows — the best grade reached; it never drops */
   Z.gradeIdx = p => { let i = 0; while (i + 1 < Z.GRADE_AT.length && p >= Z.GRADE_AT[i + 1]) i++; return i; };
   Z.gradeGems = i => 2 + i;
-  Z.checkGrade = () => { const s = Z.S, p = Z.gradePoints(s), g = Z.gradeIdx(p); if (!(s.gradePts >= p)) s.gradePts = p; /* best points, for the ranking */ if (!Number.isInteger(s.grade)) { s.grade = g; return; } if (g <= s.grade) return; let gems = 0; for (let k = s.grade + 1; k <= g; k++) gems += Z.gradeGems(k); s.gems += gems; const from = s.grade; s.grade = g; Z.emit('grade', { g, from, gems }); }; /* rewards once per grade: s.grade is the best reached */
+  Z.checkGrade = () => { if (Z.visiting) return; const s = Z.S, p = Z.gradePoints(s), g = Z.gradeIdx(p); if (!(s.gradePts >= p)) s.gradePts = p; /* best points, for the ranking */ if (!Number.isInteger(s.grade)) { s.grade = g; return; } if (g <= s.grade) return; let gems = 0; for (let k = s.grade + 1; k <= g; k++) gems += Z.gradeGems(k); s.gems += gems; const from = s.grade; s.grade = g; Z.emit('grade', { g, from, gems }); }; /* rewards once per grade: s.grade is the best reached */
   Z.checkGoals = () => {
+    if (Z.visiting) return; /* c158 */
     const s0 = Z.S, act = Z.activeGoals(), hidden = s0.lvl < 18 ? [] : Z.GOALS.filter(g => !s0.goals.includes(g.id) && (!g.lvl || s0.lvl >= g.lvl) && (!g.after || s0.goals.includes(g.after)) && !act.includes(g)); // c34: met goals pay even when not on screen
     for (const g of act.concat(hidden)) if (g.chk(Z.S)) {
       if (g.job) { const jj = Z.S.jobs.find(j => j.id === g.id); if (jj && jj.k === 'fund') Z.S.stats.fundJobAt = Z.now(); Z.S.jobs = Z.S.jobs.filter(j => j.id !== g.id); Z.S.stats.jobs = (Z.S.stats.jobs || 0) + 1; } else Z.S.goals.push(g.id);
@@ -472,7 +473,7 @@
 
   /* ---------- save ---------- */
   Z.noSave = false;
-  Z.save = () => { if (Z.noSave) return; try { localStorage.setItem(Z.SAVE_KEY, JSON.stringify(Z.S)); } catch (e) {} };
+  Z.save = () => { if (Z.noSave) return; try { localStorage.setItem(Z.SAVE_KEY, JSON.stringify(Z.visiting ? Z.visiting.real : Z.S)); } catch (e) {} }; /* c158: during a visit, the player's own zoo is what is saved */
   Z.loadFailed = false;
   Z.load = () => {
     let raw = null;
@@ -504,6 +505,7 @@
       if (!Array.isArray(S.goals)) S.goals = [];
       S.jobs = arr(S.jobs, j => typeof j.id === 'string' && (j.k === 'litter' || Z.JOBS.some(d => d.k === j.k)) /* c52 QA #2: every job kind survives a reload */ && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
+      if (S.social != null) { const so = S.social; if (!so || typeof so !== 'object' || Array.isArray(so)) delete S.social; else { if (typeof so.name !== 'string' || !/^[A-Za-z0-9 ]{3,20}$/.test(so.name)) so.name = 'My Zoo'; for (const k of ['helped', 'gifted']) { if (!so[k] || typeof so[k] !== 'object' || Array.isArray(so[k])) so[k] = {}; for (const z of Object.keys(so[k])) if (!int(so[k][z])) delete so[k][z]; } so.inbox = arr(so.inbox, q => typeof q.id === 'string' && /^(gift|help)$/.test(q.kind)); if (!int(so.inboxDay)) so.inboxDay = 0; } } /* c158 social */
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       { // c26: one habitat per species. Older saves may hold several: keep the best (stars, then rare), sell the rest
         const best = {}, rareMax = {}; for (const h of S.habs) { h.stars = int(h.stars) && h.stars > 0 ? h.stars : 0; h.rare = num(h.rare) ? Math.max(0, Math.floor(h.rare)) : 0; rareMax[h.sp] = Math.max(rareMax[h.sp] || 0, h.rare); const b = best[h.sp]; if (!b || (h.stars || 0) > (b.stars || 0) || ((h.stars || 0) === (b.stars || 0) && (h.rare || 0) > (b.rare || 0))) best[h.sp] = h; }
@@ -536,5 +538,5 @@
     if (s.lastTrash > now) s.lastTrash = now;
     if (s.land && s.land.end - now > s.land.dur) s.land.end = now + s.land.dur; // land too
   };
-  Z.tick = () => { Z.clampClocks(); Z.spawnTrash(); Z.growUp(); Z.landTick(); };
+  Z.tick = () => { if (Z.visiting) return; Z.clampClocks(); Z.spawnTrash(); Z.growUp(); Z.landTick(); }; /* c158: a visited zoo is a still picture */
 })(window.Z);
