@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 212 — 2026-12-07 — the acacia goes behind the animal; no palms in front of neighbours' pens; seal whiskers inside the face
+- Art #1 (c209): c208 moved the savanna acacia to a side corner, where it then covered the face of an animal turned that way. The acacia now sorts at the back of its pen (inPen(pc.top.y)), so the animal always draws over it, and the side offset keeps it off the animal's spine.
+- Style #2 (c209): c200's junction greenery put tall palms and trees on walkway junctions right in front of pens and tanks, covering the glass and carrying the pen's pill on a trunk. In a pen's or building's front ring a junction now gets only a low bush; trees go only on junctions behind pens; palms stay in the lawn clumps. Still no random draw. New smoke test: 0 tall junction props in any front ring across the 5 neighbours (HEAD's code: 4/3/3/4/3, FAIL).
+- Style #3 (c209): the seal and otter had black bristle brushes sticking out of the muzzle: their whiskers ran past the muzzle pad, and the sprite's ink pass outlined them. Whiskers now end inside the pad as light strokes (Seal, Sea Otter, Golden Otter).
+- 1 new smoke test (75).
+- Metrics, 14 days (c211 → c212): 19/19 PASS. No js errors. Smoke 74 → 75/75. Economy unchanged. fps 49 → 48, fps_z1 33 → 35. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 211 — 2026-12-07 — council c209 QA fixes (taken from the QA seat while the council runs)
 - QA #1 (c209): c206's "dolphins, orcas and sharks only bob" changed nothing on screen. It touched only the anchor; the dive's sink and its waterline clip still ran in both draw passes, leaving a lone fin for 2.6 s of every 16. These species now skip the dive entirely (bobS) and get only the 0.04-tile bob. Seals, turtles and the beluga still dive. 8 frames 2 s apart (a full 16 s cycle): dolphin and shark bodies above water in each.
 - QA #2 (c209): c204's rares route picked the soonest-sure pair across all rares, ignoring which row was tapped and whether the pair was already in a nest. Rare colours opened Orca (already found); a second tap put Fox in a second nest under a second "next baby". pickChainPair(kind) now skips pairs already in a nest. The Rare colours row keeps colours not yet found, and the All-rare families row (now route 'families') keeps found ones. Smoke test: two taps on a day-10 zoo pick Camel, then Wolf, both missing. Against HEAD's code it picks Camel twice and FAILs.

@@ -337,8 +337,8 @@
     else ell(c, hx + u * .2 * hs, hy + u * .07, u * .15 * hs, u * .11 * hs, a.l);
     ellNo(c, hx + u * (wal ? .3 : .3 * hs), hy + u * (wal ? -.02 : .01), u * .055, u * .045, '#222');
     c.fillStyle = 'rgba(40,40,40,.55)'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(hx + u * (.17 + k * .06) * (wal ? 1.15 : hs), hy + u * .1, u * .015, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(30,30,30,.45)'; c.lineWidth = 1;
-    for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .28, hy + u * .1); c.lineTo(hx + u * .55, hy + u * .08 + k * u * .07); c.stroke(); }
+    c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = Math.max(1, u * .02); c.lineCap = 'round';
+    for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(hx + u * .2 * (wal ? 1.15 : hs), hy + u * .1); c.lineTo(hx + u * .33 * (wal ? 1.15 : hs), hy + u * .09 + k * u * .04); c.stroke(); } /* c212 (c209 Style #3): whiskers end inside the muzzle pad (past it, the ink pass outlined them as black brushes) */
     eye(c, hx + u * .05, hy - u * .06, u * .065);
     if (sl) ell(c, hx - u * .14, hy - u * .02, u * .07, u * .11, a.a, .3); /* c147: ear flap, the sea lion's tell; c149 Art #2: bigger than the eye */
     c.restore();
