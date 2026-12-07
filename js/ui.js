@@ -52,6 +52,7 @@
       if (/^expand/.test(t) && !s.land) return ['Expand', Z.chunkInfo().cost, Z.chunkInfo().cost <= s.coins, 'expand']; } /* c181 (c180 QA #3): every open, unpaid Build/Expand goal, and whether it can be paid now */
     return null; }
   function goalBlocked(g, s) { // c129: a goal the player can't act on right now
+    if (/album/i.test(g.text) && !g.job) return !Z.SPECIES.some(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id) && Z.habCost(p.id) <= s.coins); /* c182: the album card waits while no new animal can be bought */
     if (g.id === 'g5b') { const n = nextPoint(s, Z.gradeParts(s)); return !n || n[0] === 'wait' || (n[0] !== 'clean' && n[2] > s.coins); } /* c169 (c168 FTUE #2): the grade goal never holds the phone card while its next point can't be paid */
     const t = g.text.toLowerCase(), m = t.match(/^build an? (.+?) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name.toLowerCase() === m[1]);
     { const named = Z.SPECIES.filter(p => t.includes(p.name.toLowerCase())), hy = named.find(p => p.hybrid), par = hy && Z.HYBRIDS.find(x => x.r === hy.id); if (named.some(p => p.lvl > s.lvl) || (par && [par.a, par.b].some(k => Z.SP[k].lvl > s.lvl))) return true; } // c131 Loop #1: a goal naming an animal (or a crossbreed parent) above your level
@@ -285,7 +286,7 @@
     const s = Z.S, p = Z.gradePoints(s), gi = Z.gradeBest(s), nx = Z.GRADE_AT[gi + 1], parts = Z.gradePoints && Z.gradeParts(s);
     const go = { 'Animals': 'animals', 'Rare colours': 'rares', 'Stars': 'stars', 'All-rare families': 'rares', 'Appeal': 'appeal', 'Clean': 'clean' };
     open(`<h2>Zoo grade · ${Z.GRADES[gi]}</h2><div class="row" style="justify-content:center"><canvas class="ic" data-ic="medal" data-tier="${Z.gradeTier(gi)}" style="width:64px;height:64px"></canvas></div>
-      ${nx != null ? `<p class="hint" style="text-align:center">${p}/${nx} to ${Z.GRADES[gi + 1]} · +${gemIc}${Z.gradeGems(gi + 1)}</p>` : ''}${(n => n ? `<div class="row" style="justify-content:center"><button class="act" data-groute="${n[0]}">Next point: ${n[1]}</button></div>` : '')(nextPoint(s, parts))}
+      ${nx != null ? `<p class="hint" style="text-align:center">${Math.max(s.gradePts || 0, p)}/${nx} to ${Z.GRADES[gi + 1]} · +${gemIc}${Z.gradeGems(gi + 1)}</p>` : ''}${(n => n ? `<div class="row" style="justify-content:center"><button class="act" data-groute="${n[0]}">Next point: ${n[1]}</button></div>` : '')(nextPoint(s, parts))}
       ${parts.map(([n, v, w]) => { const got = Math.round(Math.min(1, v) * w * 100), max = Math.round(w * 100), lit = n === 'Clean' && s.trash.length; return `<button class="row gpart" data-groute="${go[n]}"><span>${n}${lit ? ' · ' + s.trash.length + ' litter' : n === 'Stars' ? ' ★' + Z.totalStars(s) : ''}</span><span class="gbar"><i style="width:${Math.round(got / max * 100)}%"></i></span><b>${got}/${max}</b></button>`; }).join('')}`, gradePanel);
   }
   function nextPoint(s, parts) { /* c165 (c162 FTUE #1): the cheapest thing that adds a point, in words */
@@ -297,7 +298,7 @@
     const hc = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).map(p => Z.habCost(p.id)).sort((x, y) => x - y), sc = Math.min(Infinity, ...s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).map(h => Z.upgradeCost(h))), cpa = cheapAppeal(s); /* ranked by what it costs in coins */
     const opts = [ap < Infinity && cpa ? ['appeal', ap + ' appeal', Math.ceil(ap / cpa.d.appeal) * Z.decorCost(cpa.d)] : null, /* priced in whole pieces */ a <= hc.length ? ['animals', a + (a > 1 ? ' new animals' : ' new animal'), hc.slice(0, a).reduce((n, c) => n + c, 0)] : null, st <= starRoom && sc < Infinity ? ['stars', st + ' more ★', st * sc] : null, r <= missRare && s.builds.some(b => b.t === 'nursery') ? ['rares', r + (r > 1 ? ' rare colours' : ' rare colour'), r * 3 * Math.min(sc, hc[0] || Infinity, 1e15)] : null].filter(Boolean).sort((x, y) => x[2] - y[2]);
     const nx = nextSpecies(s), wait = nx ? 'Lv ' + nx.lvl + ' · ' + nx.name : null;
-    if (s.trash.length) { const o = opts[0]; return ['clean', 'clean ' + s.trash.length + ' litter' + (o ? ', then ' + o[1] : wait ? ', then ' + wait : ''), 0]; } /* the litter only wins back points you had: say what adds the new one (or the level that will) */
+    if (s.trash.length) { const o = opts[0]; return ['clean', 'clean ' + s.trash.length + ' litter' + (o ? ' + ' + o[1] : wait ? ' + ' + wait : ''), 0]; } /* c182 (c180 Slop #1): one join, no third clause */ /* the litter only wins back points you had: say what adds the new one (or the level that will) */
     if (opts[0]) return opts[0];
     return nx ? ['wait', wait, 0] : null; /* a level that brings a new animal (an Animals point), not any unlock */
   }
@@ -492,7 +493,7 @@ ${s.lvl >= Z.FUND_LVL ? `<h3>Wild projects</h3><div class="row"><button class="a
       if (b) { b.closest('.card').classList.add('pulse'); b.scrollIntoView({ block: 'nearest' }); } if (!b && /level/.test(txt)) { const hs = Z.S.habs.filter(h => (h.stars || 0) < Z.maxStars(h) && Z.upgradeCost(h) <= Z.S.coins).sort((a, c) => Z.upgradeCost(a) - Z.upgradeCost(c))[0]; // nothing new to buy: a star gives XP too
         if (hs) { const ps = Z.SP[hs.sp]; R.selected = hs; R.centerOn((hs.x + ps.w / 2) * T, (hs.y + ps.h / 2) * T); habPanel(hs); const u = $('#sheetBody [data-upgrade]'); if (u) u.classList.add('pulse'); toast('Stars give XP', 'good'); } }
       else if (/level/.test(txt)) toast('Buying gives XP', 'good'); }
-    else if (/album/.test(txt)) menu();
+    else if (/album/.test(txt)) { const p = Z.SPECIES.filter(q => !q.hybrid && q.lvl <= Z.S.lvl && !Z.count(Z.S, q.id)).sort((a, b) => Z.habCost(a.id) - Z.habCost(b.id))[0]; if (!p) menu(); else { shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + p.id + '"]'); if (c) { c.closest('.card').classList.add('pulse'); c.closest('.card').scrollIntoView({ block: 'center' }); } } } /* c182 (c180 FTUE #1): the album grows by the next new animal, so go there (it opened the Menu and led nowhere) */
     else if (/collect/.test(txt)) { const rd = Z.S.habs.find(Z.habReady); if (rd) { const ps = Z.SP[rd.sp]; R.selected = rd; R.centerOn((rd.x + ps.w / 2) * T, (rd.y + ps.h / 2) * T); toast('Tap a coin bubble to collect', 'good'); } /* c143 FTUE #1: the bubble is brought on screen */ else { const nx = Z.S.habs.slice().sort((a, b) => Z.habLeft(a) - Z.habLeft(b))[0]; if (nx) { R.selected = nx; toast('Coins in ' + time(Z.habLeft(nx)), 'good'); } } } /* c49 FTUE #2: no bubble to tap? say when */
   });
   $('#menuBtn').onclick = menu;

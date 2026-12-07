@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 182 — 2026-12-07 — floats shrink instead of going olive; the Album card leads somewhere; one points count on the grade sheet
+- Style #1 (c180): world floats (coins, ×N, word chips) stay fully solid and shrink away over their last fifth. Before, the ink and the yellow faded together and turned olive, about a quarter of a Collect all burst at any time. In this run's 07-day3 shot: no olive numbers.
+- FTUE #1 (c180): the "Album: N animals" card opened the Menu and led nowhere. Now it opens the shop with the cheapest new animal you can have pulsing. The Menu is the fallback when none is open. On phones the card waits while no new animal can be bought. Smoke test at L4 with 6 species.
+- Slop #1 (c180): the grade sheet header counts your best points, like the HUD bar and the Neighbours list ("22/30 to Silver I", was the live 19). The two-step button reads "clean 3 litter + 1 new animal", one join and no third clause.
+- 1 new smoke test (37).
+- Metrics, 14 days (c181 → c182): 19/19 PASS. No js errors. Smoke 36 → 37/37. Economy unchanged. fps 54 → 52, fps_z1 36 → 32. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 181 — 2026-12-07 — council c180 QA fixes: the day base, Next point's gap, the Saving guard
 - QA #1 (c180): the day's neighbour base was set the first time the list was read, so a point earned before opening Neighbours did not close the gap. The engine now records it on arriving at a new block of check-ins and before each grade gain (Z.socialDay). +2 points closes "Pass Lantern Isle · 4 points" to 2 whether or not Neighbours was opened.
 - QA #2 (c180): Next point now aims at best + 1. Litter covers what it can; the other rows must cover the rest (need() takes how many points). When nothing can be bought it names the level ("clean 3 litter, then Lv 2 · Donkey"); with a Donkey buyable it reads "clean 3 litter, then 1 new animal". Before, "clean 3 litter" gave no point at all.

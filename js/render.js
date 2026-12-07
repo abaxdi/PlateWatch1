@@ -572,11 +572,11 @@
     for (const f of R.fx) {
       if (now < f.t0) continue;
       const k = (now - f.t0) / 1400, y = f.wy - k * 50 * kb, pop = 1 + .45 * Math.max(0, 1 - k * 6);
-      c.globalAlpha = k < .75 ? 1 : Math.max(0, (1 - k) / .25); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; /* c175 (c172 Style #1): solid until the last quarter, inked like every sprite (was see-through for half its life) */
-      if (/[A-Za-z]{2,}/.test(f.text) && !/^[+−-]/.test(f.text)) { const fs = Math.round(17 * pop * kb), w = (c.font = 'bold ' + fs + 'px Fredoka, sans-serif', c.measureText(f.text).width) + 16 * kb, h = fs + 10 * kb, x0 = f.wx + 10 - w / 2; c.beginPath(); c.roundRect(x0, y - h / 2, w, h, h / 2); c.fillStyle = '#ffd23f'; c.fill(); c.lineWidth = 2 * kb; c.strokeStyle = '#3b2a1a'; c.stroke(); c.fillStyle = '#3b2a1a'; c.fillText(f.text, f.wx + 10, y + kb); c.globalAlpha = 1; continue; } /* word floats ("New plot!", "Built!") are an inked chip, like the HUD chips */
+      const so = k > .8 ? Math.max(0, 1 - (k - .8) / .2) : 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.save(); if (so < 1) { c.translate(f.wx + 10, y); c.scale(so, so); c.translate(-(f.wx + 10), -y); } /* c182 (c180 Style #1): solid all its life and shrinks away at the end (ink and yellow faded together went olive) */
+      if (/[A-Za-z]{2,}/.test(f.text) && !/^[+−-]/.test(f.text)) { const fs = Math.round(17 * pop * kb), w = (c.font = 'bold ' + fs + 'px Fredoka, sans-serif', c.measureText(f.text).width) + 16 * kb, h = fs + 10 * kb, x0 = f.wx + 10 - w / 2; c.beginPath(); c.roundRect(x0, y - h / 2, w, h, h / 2); c.fillStyle = '#ffd23f'; c.fill(); c.lineWidth = 2 * kb; c.strokeStyle = '#3b2a1a'; c.stroke(); c.fillStyle = '#3b2a1a'; c.fillText(f.text, f.wx + 10, y + kb); c.restore(); continue; } /* word floats ("New plot!", "Built!") are an inked chip, like the HUD chips */
       c.font = 'bold ' + Math.round(22 * pop * (f.big ? 1.3 : 1) * kb) + 'px Fredoka, sans-serif'; c.lineWidth = (f.big ? 7 : 5) * kb; c.strokeStyle = '#3b2a1a'; c.strokeText(f.text, f.wx + 10, y); c.fillStyle = f.color || '#ffd23f'; c.fillText(f.text, f.wx + 10, y);
       if (f.icon === 'coin') Z.art.coin(c, f.wx - c.measureText(f.text).width / 2 - 6 * kb, y, 10 * kb);
-      c.globalAlpha = 1;
+      c.restore();
     }
   }
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n < 1e4 ? 1 : 0).replace('.0', '') + 'k' : String(Math.round(n)); // one format everywhere: 950, 2.1k, 11k, 1.5M

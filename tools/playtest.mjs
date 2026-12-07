@@ -129,8 +129,13 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
         Z.S = Z.newState(); const s2 = Z.S; s2.lvl = 2; for (const sp of ['bunny', 'duck']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); s2.coins += 1e4; Z.buyHabitat(sp, at.x, at.y); } s2.coins = Z.chunkInfo().cost + 10; Z.ver++; const ag = Z.activeGoals; Z.activeGoals = () => ['g9', 'g7'].map(id => Z.GOALS.find(g => g.id === id)); await wait(400); const c0 = s2.coins; const g7 = document.querySelector('#goals [data-goal="g7"]'); if (g7) { g7.click(); await wait(250); } r.save = { same: s2.coins === c0, addPulse: !!document.querySelector('#sheetBody [data-add].pulse') }; Z.closeSheet(); Z.activeGoals = ag;
       } finally { Z.S = S0; Z.ver++; } return r; });
     check('the neighbour gap closes 1:1 with points earned in the same block, opened or not (' + c181.day.join(' → ') + ')', c181.day[1] === c181.day[0] - 2);
-    check('Next point with only litter left to win back names what adds the new point (' + c181.np + ')', /, then /.test(c181.np));
+    check('Next point with only litter left to win back names what adds the new point (' + c181.np + ')', / \+ /.test(c181.np));
     check('with savings complete, Reach level does not pulse an Add that spends them (' + JSON.stringify(c181.save) + ')', c181.save.same && !c181.save.addPulse);
+    const alb = await qp.evaluate(async () => { const S0 = Z.S, ag = Z.activeGoals; let r = 'none'; /* c182 (c180 FTUE #1) */
+      try { Z.closeSheet(); Z.S = Z.newState(); const s = Z.S; s.lvl = 4; s.coins = 1e5; for (const sp of ['bunny', 'duck', 'goat', 'donkey', 'sheep', 'penguin']) { const ps = Z.SP[sp], at = Z.findSpot(ps.w, ps.h, ps.zone); if (at) Z.buyHabitat(sp, at.x, at.y); } s.coins = 5000; Z.ver++;
+        Z.activeGoals = () => [Z.GOALS.find(g => g.id === 'g25')]; await new Promise(q => setTimeout(q, 400)); const el = document.querySelector('#goals [data-goal="g25"]'); if (el) { el.click(); await new Promise(q => setTimeout(q, 250)); const c = document.querySelector('#sheetBody .card.pulse [data-buy-sp]'); r = c ? c.dataset.buySp : 'no pulse: ' + ((document.querySelector('#sheetBody h2') || {}).textContent || 'no sheet'); } Z.closeSheet();
+      } finally { Z.activeGoals = ag; Z.S = S0; Z.ver++; } return r; });
+    check('the Album card leads to the next new animal to buy (' + alb + ')', !/^(none|no )/.test(alb));
     const jt = await qp.evaluate(async () => { const n0 = (Z.toastLog || []).length; Z.emit('goal', { g: { id: 'jx', job: 1, text: 'Breed a Test', r: { coins: 10, gems: 1 } } }); Z.emit('goal', { g: { id: 'gx', text: 'Plant a test', r: { coins: 5 } } }); /* c175: a plain goal too */ await new Promise(q => setTimeout(q, 50)); return (Z.toastLog || []).length - n0; }); /* c170 (c168 Slop #1) */
     check('a finished goal or job card pays with a flight, not a toast (' + jt + ' toasts)', jt === 0); }
   await qp.close(); }
