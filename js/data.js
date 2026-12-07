@@ -98,7 +98,7 @@ window.Z = window.Z || {};
     { id: 'shark', name: 'Shark', zone: 'ocean', lvl: 16, cost: 30000, w: 4, h: 3, cap: 1, herd: 2, cyc: 9000 /* c146 Loop #1: 2h30m, so a player back a little early finds it ready; same collects per day */, inc: 1200, xp: 26, ground: 'deep',
       art: { t: 'shark', b: '#6c7883', l: '#f1f3f5', a: '#3f4952', s: 1.15 , wl: .62 /* c131 Art #3: belly under the water tint like the other sea animals (was .8) */} },
     { id: 'orca', name: 'Orca', zone: 'ocean', lvl: 18, cost: 60000, w: 4, h: 4, cap: 1, herd: 2, cyc: 9000 /* c146 Loop #1: 2h30m, so a player back a little early finds it ready; same collects per day */, cyc0: 14400, payMul: .6 /* c140 Econ #2: was .5; a newer animal no longer earns less than an older one */, inc: 1800, xp: 32, ground: 'deep',
-      art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3 } },
+      art: { t: 'cetacean', b: '#1c1f24', l: '#ffffff', a: '#ffffff', orca: 1, s: 1.3, wl: .85 /* c178 (c176 Art #1): back, eye patch and flank ride above the surface, so it reads as an orca, not a shark fin */ } },
     { id: 'whale', name: 'Blue Whale', zone: 'ocean', lvl: 22 /* c138: was 21; at real pace the first whale landed on the 150h floor whatever its price (income-gated two check-ins after unlock); L22 puts it at ~183h */, cost: 160000, w: 5, h: 4, cap: 1, herd: 2, cyc: 9000 /* c146 Loop #1: 2h30m, so a player back a little early finds it ready; same collects per day */, cyc0: 21600, payMul: .75, inc: 3000, xp: 45, ground: 'deep',
       art: { t: 'whale', b: '#4f78a8', l: '#c3d6ea', a: '#3d6491', s: 1.7 } },
     // ---------- hybrids (breeding only) ----------

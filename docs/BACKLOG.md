@@ -10,11 +10,6 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 COUNCIL c176 (bugs first; done in c177: QA #1 two-tab undo after a load, QA #2 pen fence on a tank's water, QA #3 real Next gap):
-- [high/S] (c176 Loop #1) Base the neighbours on your best points at the start of the play day (so.nbDay = {d, b}; day 1 live), so N more points today close the gap by N; smoke: same play day, best +2 → gap −2. REVERT if the place ever gets worse or two passes land on one check-in (paces .75–1.1)
-- [high/S] (c176 Slop #1) Collect all pays with the pill chip, not "+408k coins"; the bot presses #collectBtn so toasts_per_session counts the real path
-- [med/S] (c176 Slop #2) Delete "Thanks from X!" and its four /^Thanks from/ branches (the bar, the heart and "♥ All clean" carry the moment)
-- [med/S] (c176 Slop #3) "Next: X · N pts" → "Pass X · N points"; the "Saving for Expand" toast must not open a pen panel
-- [high/S] (c176 Art #1) The Orca reads as a shark (only the fin above water): show the white eye patch and flank above the waterline (wl), check 08/10/11 shots
 - [med/S] (c176 Art #2) The visit heart is an un-inked pink blob: ink it like the HUD sprites; give the finish its colour back
 - [med/S] (c176 Art #3) A baby's ×N float sits over the next pen and stacks old/new counts: anchor at the pen's centre top, one float per pen (replace)
 - [med/S] (c176 Style #1) No world sprite below alpha 1: fill the crowd in one tick on load/visit/Back (no per-frame spawn break when empty); spawn/despawn pop from the feet (scale), not fade; tall decor stays opaque (x-ray silhouette queued)

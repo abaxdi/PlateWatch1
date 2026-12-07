@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 178 — 2026-12-07 — neighbours stand still within a day; the last reward toasts go; an orca that reads as an orca
+- Loop #1 (c176): after the first block of 6 check-ins, neighbours stand on your best points at the start of each block (6 check-ins = a day, so the UTC hour a zoo started still does not matter). Points earned today now close the gap one for one: on one day, +2 points takes "Pass Sunfin Bay · 4 points" to 2. Replay at 0.6–1.25 of the bot's pace: five passes at every pace (the 5th on day 23.8 / 22 / 20.8 / 19.5 / 16.8 / 8.8), the place never got worse, and no check-in gave two passes. First try keyed the day on UTC play days; the 00:30/23:00 smoke test caught it.
+- Slop #1 (c176): Collect all pays with the coin pill chip, not the "+408k coins" toast, like every other reward.
+- Slop #2 (c176): the "Thanks from X!" toast and its four special cases are gone. The bar's ✓ Helped, the heart and "♥ All clean" carry the moment. During a visit only error toasts show.
+- Slop #3 (c176): "Next: X · N pts" → "Pass X · N points". "Saving for Expand · 208/300" no longer opens a pen panel while it says not to spend.
+- Art #1 (c176): the Orca showed only its dorsal fin, like the shark. Its waterline is now .85, so the back, the white eye patch and the flank ride above the surface.
+- Metrics, 14 days (c177 → c178): 18/19, fps_z1 26 FAIL (three runs of this build: 32, 29, 26; the only drawing change is the Orca's waterline, and the 32 run had it). No js errors. Smoke 33/33. Economy unchanged (level10_h 24, whale_h 180, final L25, late_unspent 1.76M). fps 41 → 47. Slop 32/70/55, toasts/session 0.7.
+
 ## Cycle 177 — 2026-12-07 — council c176 bug fixes (QA): two tabs, a pen behind a tank, the real gap to the next neighbour
 - QA #1 (c176): with two tabs open, the next action after a load was undone and the open panel closed. Loading fills in fields (rare/starPaid/kids…), so a tab that had just loaded counted as "changed since it last saved", wrote back its older zoo, and the played tab reloaded it. Z.lastSaved is now the zoo as loaded. New two-tab smoke test: an Add right after the other tab loads stays (2/2/2 in A, in B and in the save).
 - QA #2 (c176): a pen whose front edge touches a tank's back drew its fence on the tank's water; c173's bake brought this back. Pen items now carry their pen, and a tank with a pen (or a building or item) on its back ring is drawn again in depth order after it, so the glass covers the fence. Tanks with nothing behind them stay baked.
