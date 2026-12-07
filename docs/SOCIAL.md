@@ -1,7 +1,7 @@
 # Social infrastructure
 
 Owner request (2026-12-07): grades, trash cleanup and social. This file is the plan and the contract for
-the social layer. The game stays a static page: the client talks to a backend through one adapter
+the social layer. Status (c158): wired with the offline adapter; the online adapter waits for a backend. The game stays a static page: the client talks to a backend through one adapter
 interface, and runs offline (simulated neighbour zoos) when no backend is configured.
 
 ## What a player can do

@@ -9,7 +9,8 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 - [med/S] (c156 FTUE #2) Phones hide the litter lesson card; (c156 Art #2 rest) the Sweeper Cart could animate
-3. [owner/L] Social infrastructure: js/social.js with an adapter (offline simulated neighbours + an online backend adapter), schema and API docs; visit a zoo, help clean, gift, ranking; ask the owner before creating a project on any outside service
+3. [done c158, offline] Social: Neighbours, visit, help clean, gift, inbox, ranking (docs/SOCIAL.md). Online backend waits for the owner's go-ahead.
+- [high/S] (c158) fps_z1 sits at 23–36 on this host (it read 40–46 earlier): profile one zoom-1 frame of the day-14 zoo (Chrome trace), cut the top cost
 
 - [med/S] (c152 Loop #1 rest) "· trophy" on the 3/4 rare card; Menu line "Trophies N/45"
 - [low/S] (c152 Slop #2 rest) A placed trophy's panel shows "+0 appeal" (ui.js decor panel)

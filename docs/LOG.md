@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 158 — 2026-12-07 — social, wired (owner priority 3)
+- Menu › Neighbours: a ranking by zoo grade (best grade, so being away costs no place) with medals and levels, your zoo highlighted, an inbox line ("2 gifts and help · Claim"), and your zoo's name (3–20 letters/digits).
+- Visit: a neighbour's zoo is drawn read-only from its snapshot with a bar on top (medal, name, "Litter 1/5", Gift, Back). Only litter can be tapped: help clean up to 5 pieces once per neighbour per day (each pays you 0.15% of your round when you go back). Gift once per neighbour per day. Receiving: gifts pay 1% of your round, help removes litter from your zoo and pays a little.
+- Safety: a visit never ticks, saves, checks goals or grades the visited zoo; saving during a visit writes your own zoo; the visited zoo uses ids from 1e6 so no cached sprite or fence is shared; no expansion sign inside a visit; the save validates the social block.
+- Backend: the offline adapter (5 neighbours that grow with you: Coral Cove, Maple Hollow, Sunfin Bay, Pebble Point, Lantern Isle) is on; the online adapter (server/schema.sql, anonymous sign-in, row-level security) waits for the owner's go-ahead to create a project on an outside service.
+- Smoke: neighbours list, a still visit, help once a day, gift once a day, back home paid, inbox claim (22 smoke tests).
+- Metrics 14 days (c157 → c158): 19/19 PASS (one run read fps_z1 29, the next 30). No js errors. Smoke 21 → 22/22. whale_h 177, final level 25, late_unspent 1.83M. fps 32 → 39, fps_z1 35 → 30. Slop 32/70/60.
+
 ## Cycle 157 — 2026-12-07 — grade and litter fixed after the council (no more downgrade on return)
 - The HUD medal, the sheet title, the snapshot and the ranking show the best grade reached (it never drops); the sheet shows live points and the next unpaid grade's gems. Points are the sum of the rows as shown.
 - Litter while the zoo is closed: at most 3 new pieces (was a refill to 10). Litter Bins lower the cap by 1 per 2 and block their 2-tile area with no fallback to open lawn; Sweeper Carts lower it by 2 each and catch up on time away (up to 5 pieces each, sweeping after new litter lands). Litter only lands on paths (a free tile next to a pen or building, checked from the state — the renderer's paved() was stale in bot runs, so the bot almost never got litter in c156). Cleaning pays 0.1% of a round (0.15% put late_unspent at 1.9994M once litter really spawned).
