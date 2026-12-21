@@ -120,7 +120,8 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
 @media (min-width: 601px) { #goals .more { display: none; } }
 
 .goal.more { min-height: 44px; border-left-color: #cdbb98; color: #6b5537; font-weight: 600; }
-.small.green { background: var(--green); color: #fff; box-shadow: 0 5px 0 #2e8644; font-weight: 700; line-height: 1.1; } .small.green small { display: block; font-size: 13px; } /* c215: Breed again */
+.small.green { background: var(--green); color: #fff; box-shadow: 0 5px 0 #2e8644; font-weight: 700; line-height: 1.1; } .small.green { padding: 0 6px; width: 140px; } .minis { display: flex; justify-content: center; margin: -3px 0 -5px; } .minis canvas { width: 34px; height: 32px; flex: none; margin: 0 -2px; } .minis canvas:nth-last-child(n+5), .minis canvas:nth-last-child(n+5) ~ canvas { width: 26px; height: 28px; margin: 0 -2px; } /* c216: Breed shows its animals */
+.rrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0 14px; } .rrow span { width: 104px; font-weight: 600; font-size: 14px; line-height: 1.15; } .rrow canvas { display: block; width: 88px; height: 80px; margin: 0 auto 2px; }
 .small.gold { background: var(--gold); box-shadow: 0 5px 0 var(--gold-d); font-weight: 700; }
 .small[hidden] { display: none; }
 .nudge { animation: nudge 1.1s ease-in-out infinite; }

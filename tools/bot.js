@@ -23,6 +23,9 @@
     // nursery
     const nests = s.builds.filter(b => b.t === 'nursery'); /* c42: every nest */
     for (const n of nests) if (n.job && Z.breedLeft(n) === 0) { Z.claimBaby(n.id); did++; }
+    if (B.button && Z.nestPlan && Z.manyNests()) { /* c216 (c215 Econ #3, Loop #3): a player who trusts the green Breed button; crossbreeds not found yet are still made by hand */
+      const hy = Z.HYBRIDS.find(h => !s.album.includes(h.r) && !Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5 && !nests.some(n => n.job && n.job.r === h.r)), free = nests.find(n => !n.job); if (hy && free && Z.startBreed(free.id, hy.a, hy.b).ok) { did++; mark('breed:' + hy.a + '+' + hy.b); }
+      const r = Z.breedAll(); if (r.ok) { did += r.n; B.log.taps = (B.log.taps || 0) + 1; } }
     for (const [sp, k] of Object.entries(s.inv)) if (k > 0) {
       const room = s.habs.find(h => h.sp === sp && h.n < Z.habCap(h));
       if (room) { Z.addAnimal(room.id, true); did++; }
@@ -151,7 +154,7 @@
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
-      B.log.sessions.push({ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, round: Math.round(Z.zooIncome(Z.S)), statues: ses.statues || 0, gp: Z.gradePoints(Z.S), gp0, lit0, hudDrop: Math.max(0, (B.lastHud || 0) - best0), liveBelow: Math.max(0, best0 - Z.gradeIdx(gp0)), ...(B.lastHud = Z.gradeBest(Z.S), {}), saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
+      B.log.sessions.push({ won: Z.S.goals.length - startGoals + (Z.S.stats.jobs || 0) - startJobs, rares: (Z.S.rares || []).length, album: (Z.S.album || []).length, fams: Z.S.habs.filter(h => h.n >= 4 && (h.rare || 0) >= h.n).length, /* c216: for the policy lines */ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, round: Math.round(Z.zooIncome(Z.S)), statues: ses.statues || 0, gp: Z.gradePoints(Z.S), gp0, lit0, hudDrop: Math.max(0, (B.lastHud || 0) - best0), liveBelow: Math.max(0, best0 - Z.gradeIdx(gp0)), ...(B.lastHud = Z.gradeBest(Z.S), {}), saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };

@@ -307,7 +307,7 @@
   Z.claimBaby = bid => {
     const n = Z.S.builds.find(q => q.id === bid); if (!n || !n.job) return no('Nothing here');
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
-    const r = n.job.r, same = n.job.a === n.job.b; n.last = { a: n.job.a, b: n.job.b }; /* c215: for 'Breed again' */ n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
+    const r = n.job.r, same = n.job.a === n.job.b; n.last = { a: n.job.a, b: n.job.b }; /* c215: the nest plan starts from it */ n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const pity = Z.S.pity || (Z.S.pity = {}), roll = same && Z.RARE[r] && Z.rand() < Z.rareChance;
     if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3) || (!(Z.S.rares || []).includes(r) && Z.now() - Math.min(Z.now(), Z.S.stats.lastRareAt || Z.now()) > 24 * 3600e3))); /* c70 QA #2: only for a missing rare; a clock set back can't stall it */ /* c67 Loop #1: 24h without a rare guarantees the next */ /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
     if (rare) Z.S.stats.lastRareAt = Z.now(); if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + (r === Z.spotlight() ? 2 : 1);
@@ -330,13 +330,20 @@
   /* c215 (c209 Advocate #1): a zoo with 2+ nests does the whole nest round in two taps */
   Z.manyNests = () => Z.S.builds.filter(b => b.t === 'nursery').length >= 2;
   Z.readyNests = () => Z.S.builds.filter(b => b.t === 'nursery' && b.job && Z.breedLeft(b) === 0);
-  Z.againList = () => { // idle nests whose last pair is still worth repeating and can be paid now
+  Z.nestPlan = () => { // c216 (c215 Econ/Loop/Advocate #1, QA #3): what each idle nest should breed next. Repeating the last pair blindly halved a player's rares by day 14
     const s = Z.S, out = []; let left = s.coins; if (!Z.manyNests()) return out;
-    for (const n of s.builds) { if (n.t !== 'nursery' || n.job || !n.last) continue; const { a, b } = n.last, r = Z.breedResult(a, b); if (!r || Z.canBreed(a, b)) continue;
-      const pens = s.habs.filter(h => h.sp === r); if (a === b ? pens.length && pens.every(h => h.n >= Z.habCap(h) && (h.rare || 0) >= h.n) : !pens.some(h => h.n + 1 < Z.habCap(h)) || (s.inv[r] || 0) > 0 || out.some(q => q.r === r)) continue; /* not a family that is all rare already; a crossbreed only with room for its baby */
-      const c = Z.breedCost(r); if (c > left) continue; left -= c; out.push({ id: n.id, a, b, r, cost: c }); }
+    const R0 = s.rares || [], pity = s.pity || {}, nests = s.builds.filter(b => b.t === 'nursery'), taken = new Set(nests.filter(n => n.job).map(n => n.job.r)), pen = r => s.habs.find(h => h.sp === r);
+    const room = r => { const h = pen(r); return !!h && h.n < Z.habCap(h); }, miss = r => !!Z.RARE[r] && !R0.includes(r), family = r => { const h = pen(r); return !!Z.RARE[r] && !!h && (h.rare || 0) < h.n; }, sure = r => Z.pityFor(r) - (pity[r] || 0), earn = r => Z.SP[r].inc / Z.SP[r].cyc;
+    const can = (a, b) => { const r = Z.breedResult(a, b); return !!r && !taken.has(r) && Z.breedCost(r) <= left && !Z.canBreed(a, b) && (a === b || (room(r) && !((s.inv[r] || 0) > 0))); }; /* never the same baby in two nests; a crossbreed only with room for it */
+    const own = Z.ownedSpecies(), best = (f, cmp) => own.filter(r => f(r) && can(r, r)).sort(cmp)[0], jb = (s.jobs || []).find(j => j.k === 'rarebreed' && j.sp);
+    for (const n of nests) { if (n.job) continue; const l = n.last; let p = null, r;
+      if (jb && can(jb.sp, jb.sp)) p = [jb.sp, jb.sp]; /* the animal the goal card names */
+      else if (l && can(l.a, l.b) && (l.a !== l.b || room(l.a) || miss(l.a))) p = [l.a, l.b]; /* the last pair while it still has something to give */
+      else { const hy = Z.HYBRIDS.find(h => s.album.includes(h.r) && Z.count(s, h.r) < 2 && can(h.a, h.b)); /* a second of a crossbreed you already found (new ones stay yours to discover) */
+        if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, (x, y) => sure(x) - sure(y) || (pen(x).n - (pen(x).rare || 0)) - (pen(y).n - (pen(y).rare || 0))))) p = [r, r]; }
+      if (!p) continue; r = Z.breedResult(p[0], p[1]); const c = Z.breedCost(r); taken.add(r); left -= c; out.push({ id: n.id, a: p[0], b: p[1], r, cost: c }); }
     return out; };
-  Z.breedAgain = () => { let n = 0, cost = 0; for (const q of Z.againList()) if (Z.startBreed(q.id, q.a, q.b).ok) { n++; cost += q.cost; } return n ? ok({ n, cost }) : no('Nothing to breed'); };
+  Z.breedAll = () => { const L = Z.nestPlan().filter(q => Z.startBreed(q.id, q.a, q.b).ok); return L.length ? ok({ n: L.length, cost: L.reduce((t, q) => t + q.cost, 0), list: L }) : no('Nothing to breed'); };
   Z.rushHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (Z.habReady(h)) return no('Already ready');
@@ -470,7 +477,7 @@
   };
   /* c155 (owner 2026-12-07): the zoo grade — Bronze I … Diamond, from what the zoo has collected and how it looks */
   Z.GRADES = ['Bronze I', 'Bronze II', 'Bronze III', 'Silver I', 'Silver II', 'Silver III', 'Gold I', 'Gold II', 'Gold III', 'Platinum I', 'Platinum II', 'Platinum III', 'Diamond'];
-  Z.GRADE_AT = [0, 15, 22, 30, 37, 44, 51, 58, 65, 72, 80, 88, 95];
+  Z.GRADE_AT = [0, 15, 22, 30, 37, 44, 51, 58, 65, 72, 80, 88, 98]; /* c216 (c215 Econ #2, Loop #1): Diamond 95 → 98: with the nest plan the families row fills by day 21, and 97 still came on day 27.6 (a grade already reached is kept) */
   Z.gradeTier = i => ['bronze', 'silver', 'gold', 'platinum', 'diamond'][Math.min(4, Math.floor(i / 3))];
   Z.cleanliness = s => Math.max(0, 1 - (s.trash || []).length / 10); /* c156: 10 pieces = a dirty zoo */
   let STARCAP = 0;

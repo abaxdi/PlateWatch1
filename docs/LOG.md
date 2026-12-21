@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 216 — 2026-12-21 — stabilise: the Breed button picks well, and Collect all tells the truth
+- Why a stabilise cycle: the council average fell twice in a row (8.56 → 8.50 → 8.44). Fixes only, for the seat with the lowest score (QA 6.5) and the c215 faults four seats found.
+- Correction to c215: "the economy numbers don't move" was true only for the bot, which never tapped the new button. A player who did tap it ended day 14 with about 55% of the income, 16 rares instead of 34, and level 23–24 instead of 25 (Econ, Loop and Advocate each measured it).
+- The button (Econ #1, Loop #1, Advocate #1, QA #3): `Z.nestPlan` replaces the blind repeat. Each idle nest gets, in order: the animal the goal card names; the last pair while it has room or its rare is missing; a second of a crossbreed already found; a pen with room (missing rares first); the missing rare soonest sure; the open family soonest sure. Never one baby in two nests. New crossbreeds stay the player's to discover. The button reads "Breed" + price and shows the animals.
+  - 3 seeds (12345 / 777 / 4242), day 14, button player against the plain bot: income 7.55 / 7.20 / 7.87M (97 / 90 / 99%), rares 31 / 31 / 37 (34 / 34 / 36), L25 and album 41 on all. Empty check-ins on days 14–28: 33 of 252 against 72.
+- Diamond 95 → 98 points (Econ #2): families now fill by day 21, and at 97 Diamond still came on day 27.6. At 98: day 28.4–28.5 with the button, 32.1–32.4 without. A grade already reached is kept.
+- Collect all (QA #1/#2, Advocate #2, Art #3, Slop #2):
+  - Two or more new rares in one tap open one sheet with every animal and name (only the last one was ever shown).
+  - "+N babies" counts only babies that moved in; it said "+6 babies" when all six were sold. A stored baby is named again ("Baby Zonkey is in the Shop"). Coins from sold babies are part of the one total.
+  - A rare's pen pops and its gold rings fire when the baby lands, not at the tap.
+  - Several neighbours' thanks read "Neighbours +845", not the first one's name. They also answer everything sent since their last answer (playing every other day got none).
+  - Breed answers the tap: "−234k" under the coins, a heart and sparks on each nest. "All nests busy · 45m" is the one wording.
+- Tests: 4 new smoke checks with literal expected answers on hand-built zoos (c215's check compared the code with itself). All 4 fail on the c215 code. The playtest also plays the 14 days as a button player (report-only `button_*`, `dry_d7_14`), and `BUTTON=1 node tools/sweep.mjs '{}' 28 <seed>` does it per seed.
+- fps: two full runs in the c215 layout read fps_z1 27 (FAIL). The parallel lanes ran just before the reading, so it now comes first, with the metric unchanged. A check for a real slowdown against the c214 code, 6 runs each with the order swapped halfway: z1 averages 39 (c214) and 35 (now), but single runs on the same code swing from 24 to 49, so no difference can be claimed. The new HUD work takes 0.014 ms.
+- Metrics, 14 days (c215 → c216): 19/19 PASS. No js errors. Smoke 79/79 → 83/83. Plain-bot economy unchanged. Button player: income 97%, rares 31, album 41, L25. fps 37 → 44, fps_z1 33 → 36. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
+## Council c215 — 2026-12-21 — average 8.44 (c209: 8.50)
+- Seats (c209 → c215): Econ 8 → 7.5, Loop 9 → 8.5, Art 9.5 → 9.5, FTUE 9 → 9, QA 6 → 6.5, Advocate 8.5 → 8.5, Style 9.5 → 9.5, Slop 8.5 → 8.5.
+- What pulled it down: c215's Breed again button (blind repeats) and the news lost inside Collect all. Fixed in c216.
+- What held: the two-tap check-in itself, the steady phone card, the grade sheet, the single inked look.
+
 ## Cycle 215 — 2026-12-21 — late check-ins in two taps; the phone card stays put; the Menu stops nagging (loop resumed)
 - Owner (2026-12-21): "resume the loop". The three scheduled ticks are on again.
 - Advocate #1 (c209, also c197): a late check-in began with a round trip through 4–5 nests.

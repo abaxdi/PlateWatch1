@@ -45,7 +45,37 @@ const goalRoutes = await page.evaluate(() => { const ag = Z.activeGoals, bad = [
   Z.activeGoals = ag; return bad; });
 check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goalRoutes.join(', ') + ')' : ''), goalRoutes.length === 0);
 // c149 (council QA #1–#3): late goals a 14-day run never reaches, checked on a fresh page
-// c215: the independent smoke sections run in three lanes, each in its own browser; the bot run and the fps readings below still run alone
+// ---------- 3. bot plays N days ----------
+await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });
+await page.evaluate(() => { Z.toastLog = []; });
+await page.evaluate(d => { BOT.reset(); BOT.sched = BOT.schedule(d); }, days);
+const t0 = Date.now();
+const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.waitForFunction(() => Z.R.fell === false, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(150); await page.screenshot({ path: path.join(shots, name) }); }; // wait until no placeholder chunks are drawn
+const run = async upTo => page.evaluate(u => BOT.play(BOT.sched.filter(s => s.at < u && s.at >= (BOT.done || 0)), 5) && (BOT.done = u, BOT.summary()), upTo);
+let sum = await run(86400); await snap('06-day1.png', 10, 10, 1);
+sum = await run(3 * 86400); await snap('07-day3.png', 12, 10, .7);
+sum = await run(days * 86400); await snap('08-final-land.png', 10, 10, .6); await snap('09-final-ocean.png', 24, 10, .7);
+await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); await page.waitForTimeout(300);
+await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
+const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+await page.evaluate(() => { Z.R.cam.z = 1; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(300);
+const toastStat = await page.evaluate(n => { const L = Z.toastLog || []; return { per: +(L.length / Math.max(1, n)).toFixed(1), avg: Math.round(L.reduce((a, b) => a + b, 0) / Math.max(1, L.length)) }; }, sum.sessions.length);
+const fpsZ1Cold = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+await page.waitForTimeout(1500); // play zoom after the one-time re-bake for the new resolution step (real zooming crosses it gradually)
+await page.waitForTimeout(1500); /* c163: settled play (c159 profile: the 1.5–3 s after a zoom are sprite re-bakes; 73% of a frame is the host's software canvas), best of two windows — fps_z1_cold still reports the re-bake window */
+const fpsZ1 = Math.max(...await page.evaluate(async () => { const one = async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); }; return [await one(), await one()]; }));
+await page.evaluate(() => { Z.R.cam.z = 1.5; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(1800); // close zoom (QA c14: live paths at z>=1.2 gave 11-15 fps)
+const fpsZ15 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
+// c152 (c149 Art #3): the four late animals a 14-day run never reaches, so the council sees their art (after every metric is taken)
+{ const late = await page.evaluate(() => { const S = Z.S; S.lvl = Math.max(S.lvl, 33); const c0 = S.coins; S.coins += 1e12; const hs = [];
+    for (const sp of ['sealion', 'beluga', 'bison', 'redpanda']) { const p = Z.SP[sp], at = Z.findSpot(p.w, p.h, p.zone); if (at && Z.buyHabitat(sp, at.x, at.y).ok) hs.push(S.habs[S.habs.length - 1]); }
+    hs.forEach((h, i) => { h.n = 4; if (i === 0) h.rare = 4; }); S.coins = c0; Z.closeSheet(); /* the HUD shows the real balance */
+    if (hs.length) { const cx = hs.reduce((a, h) => a + h.x + Z.SP[h.sp].w / 2, 0) / hs.length, cy = hs.reduce((a, h) => a + h.y + Z.SP[h.sp].h / 2, 0) / hs.length; Z.R.cam.z = .55; Z.R.centerOn(cx * 64, cy * 64); } return hs.length; });
+  await page.waitForTimeout(700); await page.screenshot({ path: path.join(shots, '11-late-animals.png') }); if (late < 4) console.log('late animals placed: ' + late); }
+await browser.close();
+
+// c215: the independent smoke sections run in three lanes, each in its own browser. c216: after the bot run and the fps readings, so those never follow a machine-wide load
+let btnRun = null;
 const lane = async f => { const browser = await chromium.launch(); try { await f(browser); } finally { await browser.close(); } };
 const lanes = process.env.ONLY_BOT ? (check('smoke lanes were run (ONLY_BOT is for re-reading fps, not for a cycle\'s result)', false), []) : await Promise.allSettled([
 lane(async browser => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
@@ -246,7 +276,6 @@ lane(async browser => { const ctx = await browser.newContext({ viewport: { width
     const jt = await qp.evaluate(async () => { const n0 = (Z.toastLog || []).length; Z.emit('goal', { g: { id: 'jx', job: 1, text: 'Breed a Test', r: { coins: 10, gems: 1 } } }); Z.emit('goal', { g: { id: 'gx', text: 'Plant a test', r: { coins: 5 } } }); /* c175: a plain goal too */ await new Promise(q => setTimeout(q, 50)); return (Z.toastLog || []).length - n0; }); /* c170 (c168 Slop #1) */
     check('a finished goal or job card pays with a flight, not a toast (' + jt + ' toasts)', jt === 0); }
   await qp.close(); }
-await page.waitForTimeout(150);
 
 }),
 lane(async browser => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
@@ -272,17 +301,19 @@ const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, d
   const nn = [await A.evaluate(() => Z.S.habs.find(q => q.sp === 'bunny').n), await B.evaluate(() => (Z.S.habs.find(q => q.sp === 'bunny') || {}).n), await A.evaluate(() => JSON.parse(localStorage.getItem(Z.SAVE_KEY)).habs.find(q => q.sp === 'bunny').n)];
   check('two tabs: an Add right after the other tab loads is kept in both tabs and the save (' + nn.join('/') + ')', nn.every(n => n === 2)); await tctx.close(); }
 
+{ const bq = await ctx.newPage(); watch(bq); await bq.goto(url); await bq.waitForTimeout(300); await bq.addScriptTag({ path: path.join(root, 'tools/bot.js') }); /* c216 (c215 Econ #3, Loop #3): the same 14 days by a player who trusts the green Breed button */
+  btnRun = await bq.evaluate(d => { BOT.reset(); BOT.button = true; const q = BOT.play(BOT.schedule(d), 5); BOT.button = false; return { lvl: q.lvl, rares: q.rares, album: q.album, round: q.sessions[q.sessions.length - 1].round, dry: q.sessions.filter(x => x.at >= 7 * 86400 && x.at < 14 * 86400 && !x.won).length, taps: BOT.log.taps || 0 }; }, days); await bq.close(); }
 { const cq = await mctx.newPage(); watch(cq); await cq.goto(url); await cq.waitForTimeout(500); await cq.addScriptTag({ path: path.join(root, 'tools/bot.js') }); /* c215 (c209 Advocate #1/#2, FTUE #1, Slop #3) */
   const v = await cq.evaluate(async () => { const wait = ms => new Promise(q => setTimeout(q, ms)), r = {}, $ = q => document.querySelector(q), card = () => (($('#goals .goal') || {}).dataset || {}).goal; BOT.reset(); BOT.play(BOT.schedule(14), 12345); window.BOT = undefined; const s = Z.S, ag = Z.activeGoals, n0 = Z.now() + 3 * 3600e3, p0 = performance.now(); Z.now = () => n0 + performance.now() - p0; Z.ver++; for (let i = 0; i < 6; i++) { await wait(250); Z.closeSheet(); }
     const nests = s.builds.filter(b => b.t === 'nursery'), busy = () => nests.filter(b => b.job).length, cb = $('#collectBtn');
     const so = Z.social.me(), d = Z.zooDay(); so.helped = {}; so.gifted = {}; so.inbox = []; so.inboxDay = d - 1; r.quiet = (await Z.social.inbox()).length; for (const z of (await Z.social.neighbours()).filter(z => !z.me)) so.gifted[z.id] = d - 1; so.inboxDay = d - 1; r.answers = (await Z.social.inbox()).length;
-    r.nests = nests.length; r.ready = Z.readyNests().length; cb.click(); await wait(30); r.left = busy(); r.label = cb.textContent.replace(/[\d.]+[kM]?$/, ''); const c1 = s.coins; cb.click(); r.dbl = busy() === 0 && s.coins === c1; await wait(900); r.inbox = so.inbox.length; const list = Z.againList(), c2 = s.coins; r.bar = [...document.querySelectorAll('#bar button')].filter(b => !b.hidden).every(b => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth && (b !== cb || b.scrollWidth <= b.clientWidth + 1); }); cb.click(); r.bred = busy(); r.want = list.length; r.paid = c2 - s.coins === list.reduce((t, q) => t + q.cost, 0);
+    r.nests = nests.length; r.ready = Z.readyNests().length; cb.click(); await wait(30); r.left = busy(); r.label = cb.textContent.replace(/[\d.]+[kM]?$/, '').trim(); r.pics = cb.querySelectorAll('.minis canvas').length; const c1 = s.coins; cb.click(); r.dbl = busy() === 0 && s.coins === c1; await wait(900); r.inbox = so.inbox.length; const list = Z.nestPlan(), c2 = s.stats.spent || 0; r.bar = [...document.querySelectorAll('#bar button')].filter(b => !b.hidden).every(b => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth && (b !== cb || b.scrollWidth <= b.clientWidth + 1); }); cb.click(); r.bred = busy(); r.want = list.length; r.paid = s.stats.spent - c2 /* spent, not the balance: the named pair's job can pay at once */ === list.reduce((t, q) => t + q.cost, 0);
     s.builds = s.builds.filter(b => b.t !== 'nursery' || b === nests[0]); nests[0].job.start -= nests[0].job.dur; for (const h of s.habs) h.last = 0; Z.ver++; cb.dataset.k = ''; await wait(1100); cb.click(); r.one = !!nests[0].job; /* a zoo with one nest still welcomes its baby in the Nursery */
     for (const sp of Object.keys(Z.RARE)) if (!s.rares.includes(sp)) s.rares.push(sp); const h = s.habs.find(q => q.n >= 4 && Z.RARE[q.sp]); if (h) { h.rare = 1; s.pity = {}; } so.tryDay = 0; so.seenDay = 0; await wait(1200); Z.closeSheet(); r.try0 = $('#menuBtn').classList.contains('has-try'); $('#menuBtn').click(); await wait(200); const nb = $('#sheetBody [data-social]'); if (nb) nb.click(); await wait(300); Z.closeSheet(); await wait(1100); r.try1 = $('#menuBtn').classList.contains('has-try');
     document.querySelectorAll('.toast').forEach(t => t.remove()); const tw = () => [...document.querySelectorAll('.toast')].map(t => t.textContent).join('|'); const seen = async first => { const nm = Z.RARE[h.sp].name; Z.emit('baby', { sp: h.sp, placed: true, rare: true, first, hab: h }); for (let i = 0; i < 30; i++) { await wait(100); if (tw().includes(nm)) return true; if (!first && i > 8) return false; } return false; }; r.repeat = await seen(false); r.first = await seen(true);
     Z.closeSheet(); Z.S = Z.newState(); const t = Z.S; t.lvl = 12; t.coins = 1e6; { const ps = Z.SP.bunny, at = Z.findSpot(ps.w, ps.h, ps.zone); Z.buyHabitat('bunny', at.x, at.y); } const open = Z.SPECIES.filter(q => !q.hybrid && q.lvl <= 12 && q.id !== 'bunny').sort((x, y) => Z.habCost(y.id) - Z.habCost(x.id)), A = open[0], B = open[open.length - 1], mk = (id, text) => ({ id, text, r: { coins: 1 }, ok: () => false }), word = q => 'Build a ' + q.name + (q.zone === 'ocean' ? ' tank' : ' habitat'), gl = [mk('tA', word(A)), mk('tB', word(B)), mk('tC', 'Collect coins 10')]; t.habs[0].last = Z.now(); t.coins = Z.habCost(B.id) - 1; Z.activeGoals = () => gl.slice(0, 2); Z.ver++; await wait(1200); r.soon = card();
     Z.activeGoals = () => gl; t.habs[0].last = 0; Z.ver++; await wait(1200); r.open = card(); t.habs[0].last = Z.now() + 6e5; t.coins = 0; Z.ver++; await wait(1200); r.stay = card(); Z.activeGoals = ag; Z.closeSheet(); return r; });
-  check('phone: Collect all also welcomes every ready baby, then "Breed again" refills the nests for their price; a double tap spends nothing (' + JSON.stringify([v.nests, v.ready, v.left, v.label, v.dbl, v.bred, v.want, v.paid, v.bar, v.one]) + ')', v.nests >= 3 && v.ready >= 2 && v.left === v.nests - v.ready && v.label === 'Breed again' && v.dbl && v.want >= 2 && v.bred === v.want + v.left && v.paid && v.bar && v.one);
+  check('phone: Collect all also welcomes every ready baby, then "Breed" shows its animals and refills the nests for their price; a double tap spends nothing (' + JSON.stringify([v.nests, v.ready, v.left, v.label, v.dbl, v.bred, v.want, v.paid, v.bar, v.one]) + ')', v.nests >= 3 && v.ready >= 2 && v.left === v.nests - v.ready && v.label === 'Breed' && v.pics === v.want && v.dbl && v.want >= 2 && v.bred === v.want + v.left && v.paid && v.bar && v.one);
   check('neighbours only answer your own help, Collect all brings it in, and the Menu ✨ rests once Neighbours was opened (' + JSON.stringify([v.quiet, v.answers, v.inbox, v.try0, v.try1]) + ')', v.quiet === 0 && v.answers >= 1 && v.inbox === 0 && v.try0 && !v.try1);
   check('only a first rare colour gets a toast (' + JSON.stringify([v.repeat, v.first]) + ')', !v.repeat && v.first);
   check('phone: with every goal blocked the card shows the one that opens soonest, then stays put (' + JSON.stringify([v.soon, v.open, v.stay]) + ')', v.soon === 'tB' && v.open === 'tC' && v.stay === 'tC'); await cq.close(); }
@@ -350,6 +381,27 @@ check('mobile: no horizontal overflow', await mp.evaluate(() => document.documen
       res.push({ n: n.name, z: +R.cam.z.toFixed(2), lit, all: Z.S.trash.length, pens }); await Z.social.leave(); } } finally { window.BOT = B0; } return res; });
   check('mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (' + vz.map(v => v.n + ' ' + v.z + ' ' + v.lit + '/' + v.all + ' ' + v.pens).join(', ') + ')', vz.length >= 4 && vz.every(v => v.z <= .7 && v.lit === v.all && v.pens >= 2)); }
 // c149 (council FTUE #1): while a plot is being built, the phone's one card moves on to a goal the player can do
+{ const nq = await mctx.newPage(); watch(nq); await nq.goto(url); await nq.waitForTimeout(500); /* c216 (c215 QA #1–#3, Advocate #1/#2): hand-built zoo, literal answers */
+  const v = await nq.evaluate(async () => { const wait = ms => new Promise(q => setTimeout(q, ms)), r = {}, $ = q => document.querySelector(q), cb = $('#collectBtn'), rnd = Z.rand;
+    const zoo = (pens, nests, o = {}) => { Z.closeSheet(); document.querySelectorAll('.toast,.pillfloat').forEach(t => t.remove()); Z.R.hops = []; Z.R.pillPop = {}; Z.S = Z.newState(); const s = Z.S; s.lvl = 30; s.goals = Z.GOALS.map(g => g.id); s.jobs = []; s.trash = []; s.grade = 12; s.gradePts = 100; s.chunks = Z.LAND_ORDER.slice(0, 20); s.coins = 1e9;
+      for (const [sp, n, rare] of pens) { const p = Z.SP[sp], at = Z.findSpot(p.w, p.h, p.zone); s.habs.push({ id: s.nextId++, sp, x: at.x, y: at.y, n, rare: rare || 0, stars: 0, paid: 1, last: Z.now() }); s.album.push(sp); Z.ver++; }
+      for (const nn of nests) { const at = Z.findSpot(2, 2, 'land'); s.builds.push({ id: s.nextId++, t: 'nursery', x: at.x, y: at.y, paid: 1, job: nn.job ? { a: nn.job[0], b: nn.job[1], r: Z.breedResult(nn.job[0], nn.job[1]), start: nn.ready ? 0 : Z.now(), dur: 9e6 } : null, last: nn.last ? { a: nn.last[0], b: nn.last[1] } : undefined }); Z.ver++; }
+      s.rares = Object.keys(Z.RARE).filter(k => !(o.miss || []).includes(k)); s.pity = o.pity || {}; s.inv = o.inv || {}; if (o.job) s.jobs = [{ id: 'jx', k: 'rarebreed', sp: o.job, n: 1, base: 0, coins: 1 }]; Z.ver++; return s; };
+    const plan = (pens, last, o) => { zoo(pens, [{ last }, { job: ['bunny', 'bunny'] }], o); return Z.nestPlan().map(q => q.r).join(); }, B = ['bunny', 4, 4], ZD = [B, ['zebra', 4, 4], ['donkey', 4, 4]];
+    r.plan = { cross3: plan([...ZD, ['zonkey', 3, 3]], ['zebra', 'donkey']), cross4: plan([...ZD, ['zonkey', 4, 4], ['lion', 2, 0]], ['zebra', 'donkey']), crossStored: plan([...ZD, ['zonkey', 3, 3], ['lion', 2, 0]], ['zebra', 'donkey'], { inv: { zonkey: 1 } }), job: plan([B, ['lion', 2, 0], ['elephant', 4, 1]], ['lion', 'lion'], { job: 'elephant' }), lastRoom: plan([B, ['goat', 3, 0], ['lion', 2, 0]], ['goat', 'goat']), lastDone: plan([B, ['goat', 4, 1], ['lion', 4, 0], ['fox', 4, 0]], ['goat', 'goat'], { miss: ['fox'] }), family: plan([B, ['goat', 4, 4], ['lion', 4, 1], ['fox', 4, 1]], ['goat', 'goat'], { pity: { fox: 1 } }), none: plan([B, ['goat', 4, 4]], ['goat', 'goat']) };
+    { zoo([B, ['goat', 3, 0], ['lion', 2, 0]], [{ last: ['goat', 'goat'] }, { last: ['goat', 'goat'] }]); r.plan.twins = Z.nestPlan().map(q => q.r).join(); Z.S.coins = Z.breedCost('goat'); r.plan.poor = Z.nestPlan().map(q => q.r).join(); }
+    const rdy = (...sp) => sp.map(k => ({ job: [k, k], ready: 1 })), toasts = async ms => { const seen = new Set(); for (let t = 0; t < ms; t += 80) { document.querySelectorAll('.toast,.pillfloat').forEach(e => seen.add(e.textContent)); await wait(80); } return [...seen]; }, four = ['goat', 'lion', 'fox', 'zebra'];
+    { zoo([B, ...four.map(k => [k, 4, 0])], rdy(...four), { miss: four, pity: Object.fromEntries(four.map(k => [k, 30])) }); await wait(700); cb.click(); await wait(1500); const t = $('#sheet').hidden ? '' : $('#sheetBody').textContent; r.reveal = four.filter(k => t.includes(Z.RARE[k].name)).length; }
+    Z.rand = () => .99; { zoo([B, ...four.map(k => [k, 4, 1])], rdy(...four)); await wait(700); cb.click(); r.sold = (await toasts(1500)).filter(t => /bab/i.test(t)); }
+    { zoo([B, ['zebra', 4, 1], ['donkey', 4, 1]], [{ job: ['zebra', 'donkey'], ready: 1 }, { job: ['zebra', 'zebra'], ready: 1 }]); await wait(700); cb.click(); r.stored = (await toasts(1200)).filter(t => /bab|Shop/i.test(t)); }
+    { const s = zoo([B, ['lion', 3, 1]], [{ job: ['lion', 'lion'], ready: 1 }, {}], { pity: { lion: 30 } }), h = s.habs[1]; await wait(700); cb.click(); await wait(150); r.pop0 = !!Z.R.pillPop[h.id]; for (let i = 0; i < 40 && !Z.R.pillPop[h.id]; i++) await wait(50); r.pop1 = !!Z.R.pillPop[h.id]; r.rare = h.rare; }
+    { const s = zoo([B, ['goat', 3, 0], ['lion', 3, 0]], rdy('goat', 'lion')); s.habs[0].last = 0; const so = Z.social.me(), d = Z.zooDay(), nb = (await Z.social.neighbours()).filter(z => !z.me); so.gifted = {}; so.helped = {}; so.inbox = []; for (const z of nb) so.gifted[z.id] = d - 2; so.inboxDay = d - 2; r.alt = (await Z.social.inbox()).length; so.gifted = {}; await wait(700); cb.click(); s.habs[0].last = 0; await wait(900); r.first = cb.dataset.k.startsWith('breed'); r.chips = (await toasts(3200)).filter(t => /^[A-Z][a-z]+.* \+/.test(t)); r.names = nb.map(z => z.name); }
+    Z.rand = rnd; Z.closeSheet(); return r; });
+  const want = { cross3: 'zonkey', cross4: 'lion', crossStored: 'lion', job: 'elephant', lastRoom: 'goat', lastDone: 'fox', family: 'fox', none: '', twins: 'goat,lion', poor: 'goat' };
+  check('the nest plan picks the named pair, room, a missing rare, then an open family; never twins, a crossbreed only with room (' + JSON.stringify(v.plan) + ')', JSON.stringify(v.plan) === JSON.stringify(want));
+  check('Collect all shows every new rare, names a stored baby, and says nothing about sold ones (' + JSON.stringify([v.reveal, v.sold, v.stored]) + ')', v.reveal === 4 && v.sold.length === 0 && v.stored.join() === 'Baby Zonkey is in the Shop');
+  check('a repeat rare pops its pen when it lands, not at the claim (' + JSON.stringify([v.pop0, v.pop1, v.rare]) + ')', !v.pop0 && v.pop1 && v.rare === 2);
+  check('Breed keeps the button for 10 s; neighbours answer a gift sent two days ago, and several thanks share one chip (' + JSON.stringify([v.first, v.alt, v.chips]) + ')', v.first && v.alt >= 2 && v.chips.length === 1 && /^Neighbours \+/.test(v.chips[0])); await nq.close(); }
 { const mq = await mctx.newPage(); watch(mq); await mq.goto(url); await mq.waitForTimeout(500);
   const top = await mq.evaluate(async () => { const S = Z.S; S.lvl = 4; S.coins = 900; S.land = { key: '9,9', end: Z.now() + 9e5, dur: 9e5 };
     const ag = Z.activeGoals; Z.activeGoals = () => ['g16', 'g10'].map(id => Z.GOALS.find(g => g.id === id)); await new Promise(r => setTimeout(r, 1500));
@@ -379,35 +431,6 @@ await sp.evaluate(() => localStorage.clear()); await sctx.close();
 }),
 ]);
 for (const r of lanes) if (r.status === 'rejected') { errors.push('smoke lane stopped: ' + String(r.reason && r.reason.message || r.reason).slice(0, 300)); check('a smoke lane ran to its end', false); } /* never lose checks quietly */
-
-// ---------- 3. bot plays N days ----------
-await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });
-await page.evaluate(() => { Z.toastLog = []; });
-await page.evaluate(d => { BOT.reset(); BOT.sched = BOT.schedule(d); }, days);
-const t0 = Date.now();
-const snap = async (name, cx, cy, z) => { await page.evaluate(([x, y, zz]) => { Z.closeSheet(); Z.R.cam.z = zz; Z.R.centerOn(x * 64, y * 64); }, [cx, cy, z]); await page.waitForTimeout(400); await page.waitForFunction(() => Z.R.fell === false, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(150); await page.screenshot({ path: path.join(shots, name) }); }; // wait until no placeholder chunks are drawn
-const run = async upTo => page.evaluate(u => BOT.play(BOT.sched.filter(s => s.at < u && s.at >= (BOT.done || 0)), 5) && (BOT.done = u, BOT.summary()), upTo);
-let sum = await run(86400); await snap('06-day1.png', 10, 10, 1);
-sum = await run(3 * 86400); await snap('07-day3.png', 12, 10, .7);
-sum = await run(days * 86400); await snap('08-final-land.png', 10, 10, .6); await snap('09-final-ocean.png', 24, 10, .7);
-await page.evaluate(() => { Z.R.cam.z = .4; Z.R.centerOn(15 * 64, 10 * 64); }); await page.waitForTimeout(300);
-await page.screenshot({ path: path.join(shots, '10-final-overview.png') });
-const fps = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
-await page.evaluate(() => { Z.R.cam.z = 1; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(300);
-const toastStat = await page.evaluate(n => { const L = Z.toastLog || []; return { per: +(L.length / Math.max(1, n)).toFixed(1), avg: Math.round(L.reduce((a, b) => a + b, 0) / Math.max(1, L.length)) }; }, sum.sessions.length);
-const fpsZ1Cold = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
-await page.waitForTimeout(1500); // play zoom after the one-time re-bake for the new resolution step (real zooming crosses it gradually)
-await page.waitForTimeout(1500); /* c163: settled play (c159 profile: the 1.5–3 s after a zoom are sprite re-bakes; 73% of a frame is the host's software canvas), best of two windows — fps_z1_cold still reports the re-bake window */
-const fpsZ1 = Math.max(...await page.evaluate(async () => { const one = async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); }; return [await one(), await one()]; }));
-await page.evaluate(() => { Z.R.cam.z = 1.5; Z.R.centerOn(13 * 64, 12 * 64); }); await page.waitForTimeout(1800); // close zoom (QA c14: live paths at z>=1.2 gave 11-15 fps)
-const fpsZ15 = await page.evaluate(async () => { const f0 = Z.R.frames, t = performance.now(); await new Promise(r => setTimeout(r, 1500)); return Math.round((Z.R.frames - f0) / ((performance.now() - t) / 1000)); });
-// c152 (c149 Art #3): the four late animals a 14-day run never reaches, so the council sees their art (after every metric is taken)
-{ const late = await page.evaluate(() => { const S = Z.S; S.lvl = Math.max(S.lvl, 33); const c0 = S.coins; S.coins += 1e12; const hs = [];
-    for (const sp of ['sealion', 'beluga', 'bison', 'redpanda']) { const p = Z.SP[sp], at = Z.findSpot(p.w, p.h, p.zone); if (at && Z.buyHabitat(sp, at.x, at.y).ok) hs.push(S.habs[S.habs.length - 1]); }
-    hs.forEach((h, i) => { h.n = 4; if (i === 0) h.rare = 4; }); S.coins = c0; Z.closeSheet(); /* the HUD shows the real balance */
-    if (hs.length) { const cx = hs.reduce((a, h) => a + h.x + Z.SP[h.sp].w / 2, 0) / hs.length, cy = hs.reduce((a, h) => a + h.y + Z.SP[h.sp].h / 2, 0) / hs.length; Z.R.cam.z = .55; Z.R.centerOn(cx * 64, cy * 64); } return hs.length; });
-  await page.waitForTimeout(700); await page.screenshot({ path: path.join(shots, '11-late-animals.png') }); if (late < 4) console.log('late animals placed: ' + late); }
-await browser.close();
 
 // ---------- 4. metrics vs targets ----------
 const T = JSON.parse(fs.readFileSync(path.join(root, 'docs/targets.json'), 'utf8'));
@@ -446,6 +469,7 @@ const m = {
   'live_steps_below_best_d10_14': (a => a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : null)(sum.sessions.filter(s => s.at >= 10 * 86400 && s.at < 14 * 86400 && s.liveBelow != null).map(s => s.liveBelow)),
   ...Object.fromEntries([1, 3, 7, 14, 21, 28].map(d => { const ss = sum.sessions.filter(s => s.at <= d * 86400 && s.gp != null), v = ss.length && d <= days ? ss[ss.length - 1].gp : null; return ['grade_d' + d, v]; })), /* c157: null past the run's end */ /* c155: zoo grade points by day (Bronze I 0 … Diamond 95) */
   'album_pct': Math.round(sum.album / sum.albumMax * 100),
+  ...(btnRun ? { 'button_rares': btnRun.rares, 'button_level': btnRun.lvl, 'button_album': btnRun.album, 'button_income_pct': Math.round(btnRun.round / sum.sessions[sum.sessions.length - 1].round * 100), 'button_dry_d7_14': btnRun.dry, 'button_taps': btnRun.taps } : {}), 'dry_d7_14': sum.sessions.filter(x => x.at >= 7 * 86400 && x.at < 14 * 86400 && !x.won).length, /* c216: report-only */
   'fps': fps,
   'fps_z1': fpsZ1,
   'fps_z1_cold': fpsZ1Cold,

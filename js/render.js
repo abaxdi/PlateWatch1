@@ -582,7 +582,7 @@
     signOvl.forEach(f => f()); // c125: a pinned sign is above pens and bubbles
     // floating text and sparks (iso px)
     const now = performance.now();
-    if (R.hops && R.hops.length) { R.hops = R.hops.filter(h => { const k = (now - h.t0) / 900; if (k >= 1) { R.bump[h.hid] = now; (R.pillPop || (R.pillPop = {}))[h.hid] = { t0: now, plus: 0 }; return false; } /* c141: the baby lands and the pen hops; c199 (c197 QA #2): the pill pops on landing, not at the claim */
+    if (R.hops && R.hops.length) { R.hops = R.hops.filter(h => { const k = (now - h.t0) / 900; if (k >= 1) { R.bump[h.hid] = now; (R.pillPop || (R.pillPop = {}))[h.hid] = { t0: now, plus: 0 }; if (h.rare && R.rareMoment && !Z.visiting) R.rareMoment(Z.S.habs.find(q => q.id === h.hid)); /* c216: a rare's gold rings fire as it lands */ return false; } /* c141: the baby lands and the pen hops; c199 (c197 QA #2): the pill pops on landing, not at the claim */
         const a = P(h.fx, h.fy), b = P(h.tx, h.ty), x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - Math.abs(Math.sin(k * Math.PI * 3)) * T * .55; Z.art.animalCached(c, h.art, x, y, T * .62 * ANI * .55 * (h.art.s || 1), b.x >= a.x ? 1 : -1, R.cam.z * dpr0, 0, 1, 0); return true; }); } /* c153 (c152 QA #2): dry — a sea baby crossing land has no waterline or foam ring */
     R.pops = R.pops.filter(p => now - p.t0 < 300);
     const kb = R.bubK(); // c137 (c134 Art #2): sparks and floats keep their screen size when zoomed out, like the bubbles they pay off
