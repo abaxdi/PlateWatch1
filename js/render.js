@@ -234,7 +234,7 @@
     c.restore();
   }
   // land pen floors are static: render each one already projected (a diamond), then blit it upright — no per-frame skewed drawImage
-  const CROWN = { tree: [0, -.66, .36, .29], mangrove: [0, -.76, .36, .29], palm: [.05, -.88, .42, .2], palmgrove: [0, -.78, .5, .26] }; /* c190: crown ellipse per leafy piece [dx, dy, rx, ry] × TT from the foot (art.js tree/palm geometry) */
+  const CROWN = { tree: [0, -.66, .36, .29], mangrove: [0, -.76, .36, .29], palm: [.05, -.88, .5, .22], palmgrove: [0, -.78, .5, .26] }; /* c190: crown ellipse per leafy piece [dx, dy, rx, ry] × TT from the foot (art.js tree/palm geometry) */
   const TALL = new Set(['tree', 'palm', 'mangrove', 'palmgrove', 'rainbow', 'arch', 'lighthouse']); // c97 Art #1: leafy pieces fade; c112 Art #3: arches and the lighthouse too (crown test keeps it rare)
   const VARD = new Set(['tree', 'flowers', 'bush']); // decor with 3 drawn variants (by id % 3)
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
@@ -316,9 +316,9 @@
         spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
         const pin = (x, y) => x >= 0 && y >= 0 && x < C.mapW && y < C.mapH && paved(x, y);
         for (const [x, y, hv0] of spots) { const gx = cx * n + x, gy = cy * n + y, fp = pin(gx - 1, gy) || pin(gx, gy - 1) || pin(gx - 1, gy - 1), ck = cellK(gx, gy), hv = ck < .25 ? hv0 * .45 : ck < .45 ? .45 + hv0 * .3 : .75 + hv0 * .25 /* c144: a grove cell grows bushes, a meadow cell flowers, open lawn a tuft or a rock */, q = P((x + .5) * T, (y + .5) * T), TT = T * (ck < .25 ? 1 + hv0 * .4 : .8 + hv0 * .3) * (fp && hv < .45 ? .55 : 1); /* c195: a bush right in front of a walkway is a low one (about half height) */
-          if (ck < .25 && !fp && ((cx * n + x) % 3 === 1) && ((cy * n + y) % 3 === 1)) { /* a grove-centre tree, unless it would stand in front of a walkway (then the low bush below) */ Z.art.decor(g, 'tree', q.x - TT / 2, q.y - TT * 1.1, TT * 1.05, 0, (hv0 * 97 | 0) % 3); continue; } /* the grove's centre tile has a tree */
-          if (hv < .45) { const mir = (hv * 1e4 | 0) & 1, jx = (hash(gx * 5 + 1, gy * 3) - .5) * .4 * T, jy = hash(gy * 7, gx * 2 + 5) * .1 * T, TB = TT * (.85 + hash(gx * 3 + 7, gy * 11 + 2) * .25), sh = (hv * 311 | 0) % 3, bx = q.x + jx; /* c196 (c191 Style #2): jittered in the tile (sideways, and only down, so the c195 walkway rule holds), sized .85–1.1, one of three shapes */ if (mir) { g.save(); g.translate(bx, 0); g.scale(-1, 1); g.translate(-bx, 0); } Z.art.decor(g, 'bush', bx - TB / 2, q.y + jy - TB * .85 + (fp ? T * .08 : 0), TB, 0, (hv * 97 | 0) % 3 + 3 * (fp ? (sh === 2 ? 1 : sh) : sh)); if (mir) g.restore(); }
-          else if (hv < .75) { for (let j = 0; j < 12; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; g.fillStyle = ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4]; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill(); g.fillStyle = '#5a9e3a'; g.fillRect(fx - .8, fy + 2, 1.6, 4); } }
+          if (ck < .25 && !fp && ((cx * n + x) % 3 === 1) && ((cy * n + y) % 3 === 1)) { /* a grove-centre tree, unless it would stand in front of a walkway (then the low bush below) */ Z.art.stamp(g, 'tree', q.x - TT / 2, q.y - TT * 1.1, TT * 1.05, (hv0 * 97 | 0) % 3, sc); continue; } /* the grove's centre tile has a tree */
+          if (hv < .45) { const mir = (hv * 1e4 | 0) & 1, jx = (hash(gx * 5 + 1, gy * 3) - .5) * .4 * T, jy = hash(gy * 7, gx * 2 + 5) * .1 * T, TB = TT * (.85 + hash(gx * 3 + 7, gy * 11 + 2) * .25), sh = (hv * 311 | 0) % 3, bx = q.x + jx; /* c196 (c191 Style #2): jittered in the tile (sideways, and only down, so the c195 walkway rule holds), sized .85–1.1, one of three shapes */ if (mir) { g.save(); g.translate(bx, 0); g.scale(-1, 1); g.translate(-bx, 0); } Z.art.stamp(g, 'bush', bx - TB / 2, q.y + jy - TB * .85 + (fp ? T * .08 : 0), TB, (hv * 97 | 0) % 3 + 3 * (fp ? (sh === 2 ? 1 : sh) : sh), sc); if (mir) g.restore(); }
+          else if (hv < .75) { for (let j = 0; j < 9; j++) { const fx = q.x + (hash(x * 13 + j, y * 7) - .5) * T * .7, fy = q.y + (hash(y * 11 + j, x * 5) - .5) * T * .3; Z.art.posy(g, fx, fy, 3.9, ['#ff7aa8', '#ffd23f', '#ffffff', '#b38cff'][j % 4], hash(j * 3 + x, y * 9 + 2)); } }
           else if (hv < .85) { g.strokeStyle = '#4f8f32'; g.lineWidth = 2; g.lineCap = 'round'; for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(q.x + j * 3, q.y); g.quadraticCurveTo(q.x + j * 5, q.y - 7, q.x + j * 8, q.y - 11 + Math.abs(j) * 2); g.stroke(); } } /* grass tuft */ else Z.art.prop(g, 'rock', q.x, q.y, T * .5, 0); } /* c144: no logs on open lawn (they read as litter) */
         g.restore();
       }
@@ -339,7 +339,7 @@
           const spots = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hv = hash(cx * n + x + 101, cy * n + y + 37); if (hv < .34) spots.push([x, y, hv]); }
           spots.sort((p1, p2) => (p1[0] + p1[1]) - (p2[0] + p2[1]));
           for (const [x, y, hv] of spots) { const q = P((x + .5) * T, (y + .5) * T), TT = T * (1.05 + hv * .5);
-            if (hv < .2) Z.art.decor(g, 'tree', q.x - TT / 2, q.y - TT * .85, TT, 0); else if (hv < .29) Z.art.decor(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0); else Z.art.prop(g, 'rock', q.x, q.y, T * .55, 0); }
+            if (hv < .2) Z.art.stamp(g, 'tree', q.x - TT / 2, q.y - TT * .85, TT, (hv * 97 | 0) % 2, sc); else if (hv < .29) Z.art.stamp(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0, sc); else Z.art.prop(g, 'rock', q.x, q.y, T * .55, 0); }
         }
       }
       for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);

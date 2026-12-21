@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 218 — 2026-12-21 — art revamp, part 2: trees, plants, pen props and guests
+- New file `js/scenery.js`, on the same painting kit as the animals. Plants keep softer, leaf-coloured outlines, so the animals stay the stars.
+  - Trees: a broadleaf with a clumped crown and forked trunk, a fir, and an apple tree (they were one lollipop in three greens). Fuller palms with ringed trunks and coconuts, mangroves on real roots, bushes with blossoms, leafy cones, woven planters full of flowers.
+  - Lawn flowers are small blossoms on stems, not dots.
+  - Pen props: acacia, rock, snow boulder, iceberg, bamboo, log, reeds and jungle bush.
+  - Guests: chibi children and adults with 7 hairstyles, 5 outfits, caps, backpacks, ice creams and balloons. They face where they walk, show their backs when walking away, and turn to you when they stop.
+- Lawn plants are stamped from a small set of ready pictures, and guests build within the frame budget like the animals.
+- Tests: 1 new smoke check (plants and props whole and in many tones; guests face where they walk).
+- Metrics, 14 days (c217 → c218): 19/19 PASS. No js errors. Smoke 86/86 → 87/87. Economy unchanged. fps 41 → 47, fps_z1 45 → 56. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 217 — 2026-12-21 — art revamp, part 1: all 45 animals redrawn
 - Owner (2026-12-21): "Artwork could use a revamp". The council gave the art 9.5, but a contact sheet showed the truth: sausage bodies with ball heads, an ink seam round every neck, tube legs, and one teddy face shared by giraffe, goat, deer and okapi.
 - New file `js/beasts.js` draws every animal (still 2D, cel-shaded, in code, original):

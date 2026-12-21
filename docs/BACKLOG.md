@@ -12,10 +12,9 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21: "Artwork could use a revamp"), in this order, before council items:
 1. [done c217] All 45 animals and their rares (js/beasts.js)
-2. Trees, bushes, palms, flower beds: lollipop crowns on poles next to the new animals; leafy silhouettes, trunks with roots, three-tone foliage
-3. Guests: stiff pawns; a chibi 3/4 body with hair, clothes, arms that swing, two eyes, families
-4. Props and buildings: benches, lamps, bins, nursery, statues, pen props (rock, log, bamboo, iceberg), tank corals and plants
-5. Ground, paths, shore and sea: richer lawn, path edges, waves
+2. [done c218] Trees, plants, pen props and guests (js/scenery.js)
+3. Benches, lamps, bins, carts, nursery, fountain, arches, lighthouse, statues, hay, climbing frame, tank corals and plants
+4. Ground, paths, shore and sea: richer lawn, path edges, waves
 
 COUNCIL c215 (bugs and art first; done in c217: Art #1/#2, Style #1/#2/#3; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
 - [high/S] (c215 FTUE #1) After the star lesson the panel's gold ★ Upgrade spends the coins saved for the open Build goal: ghost while savingFor would be broken; Add and the ★1 lesson stay gold
