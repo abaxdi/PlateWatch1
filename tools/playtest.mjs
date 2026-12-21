@@ -318,7 +318,7 @@ const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, d
   check('only a first rare colour gets a toast (' + JSON.stringify([v.repeat, v.first]) + ')', !v.repeat && v.first);
   check('phone: with every goal blocked the card shows the one that opens soonest, then stays put (' + JSON.stringify([v.soon, v.open, v.stay]) + ')', v.soon === 'tB' && v.open === 'tC' && v.stay === 'tC'); await cq.close(); }
 }),
-lane(async browser => {
+lane(async browser => { const ctx1 = await browser.newContext({ viewport: { width: 1000, height: 700 } });
 // ---------- 2. mobile layout ----------
 const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
 const mp = await mctx.newPage(); watch(mp);
@@ -402,6 +402,14 @@ check('mobile: no horizontal overflow', await mp.evaluate(() => document.documen
   check('Collect all shows every new rare, names a stored baby, and says nothing about sold ones (' + JSON.stringify([v.reveal, v.sold, v.stored]) + ')', v.reveal === 4 && v.sold.length === 0 && v.stored.join() === 'Baby Zonkey is in the Shop');
   check('a repeat rare pops its pen when it lands, not at the claim (' + JSON.stringify([v.pop0, v.pop1, v.rare]) + ')', !v.pop0 && v.pop1 && v.rare === 2);
   check('Breed keeps the button for 10 s; neighbours answer a gift sent two days ago, and several thanks share one chip (' + JSON.stringify([v.first, v.alt, v.chips]) + ')', v.first && v.alt >= 2 && v.chips.length === 1 && /^Neighbours \+/.test(v.chips[0])); await nq.close(); }
+{ const aq = await ctx1.newPage(); watch(aq); await aq.goto(url); await aq.waitForTimeout(400); /* c217: the new animals */
+  const v = await aq.evaluate(async () => { const r = { top: [], cut: [], plain: [], card: [] }, W = 460, cv = document.createElement('canvas'); cv.width = W; cv.height = 400; const c = cv.getContext('2d', { willReadFrequently: true }), u = 100;
+    for (const s of Z.SPECIES) { const t = Z.art.topU(s.art, true); if (Math.abs(t - Z.art.topU(s.art)) > .06) r.top.push(s.id + ' ' + t.toFixed(2)); for (const [n, art] of [['', s.art], ['rare ', Z.rareArt(s.id)]]) { c.clearRect(0, 0, W, 400); Z.art.animal(c, art, u * 2.3, u * 3.5, u / art.s, 3, 1, false); const d = c.getImageData(0, 0, W, 400).data; let edge = 0; const cols = new Set(); for (let y = 0; y < 400; y++) for (const x of [0, W - 1]) if (d[(y * W + x) * 4 + 3]) edge++; for (let i = 0; i < d.length; i += 4 * 7) if (d[i + 3] === 255) cols.add((d[i] >> 5) + ',' + (d[i + 1] >> 5) + ',' + (d[i + 2] >> 5)); if (edge) r.cut.push(n + s.id); if (cols.size < 8) r.plain.push(n + s.id); } }
+    for (const [k, id] of [['sp', 'giraffe'], ['rare', 'whale'], ['decor', 'palm'], ['decor', 'lamp']]) { const q = document.createElement('canvas'); q.style.cssText = 'width:96px;height:80px'; document.body.append(q); Z.art.preview(q, k, id); const g = q.getContext('2d').getImageData(0, 0, q.width, q.height).data; let hit = 0, any = 0; for (let i = 0; i < q.width * q.height; i++) if (g[i * 4 + 3] > 8) { any++; const x = i % q.width, y = i / q.width | 0; if (!x || !y || x === q.width - 1 || y === q.height - 1) hit++; } if (hit || !any) r.card.push(id); q.remove(); }
+    const names = []; for (const z of (await Z.social.neighbours()).filter(z => !z.me).slice(0, 2)) { await Z.social.visit(z.id); await new Promise(q => setTimeout(q, 700)); names.push(Z.S.habs.map(h => h.sp)); await Z.social.leave(); } r.fences = Z.R.fenceKeys().every(k => Z.SP[k.split('|')[1]]); r.spk = (Z.toast('✨ Test', 'gold', 'rare'), await new Promise(q => setTimeout(q, 200)), !!document.querySelector('.toast .spk')); return r; });
+  check('every animal and rare is drawn whole, in many tones, and its height table is right (' + JSON.stringify([v.top, v.cut, v.plain]) + ')', !v.top.length && !v.cut.length && !v.plain.length);
+  check('shop and panel pictures fit their cards (' + (v.card.join() || 'all') + ')', v.card.length === 0);
+  check('fences are cached per animal, and the rare mark is drawn, not an emoji (' + JSON.stringify([v.fences, v.spk]) + ')', v.fences && v.spk); await aq.close(); }
 { const mq = await mctx.newPage(); watch(mq); await mq.goto(url); await mq.waitForTimeout(500);
   const top = await mq.evaluate(async () => { const S = Z.S; S.lvl = 4; S.coins = 900; S.land = { key: '9,9', end: Z.now() + 9e5, dur: 9e5 };
     const ag = Z.activeGoals; Z.activeGoals = () => ['g16', 'g10'].map(id => Z.GOALS.find(g => g.id === id)); await new Promise(r => setTimeout(r, 1500));

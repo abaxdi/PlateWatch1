@@ -9,7 +9,8 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `index.html`, `css/game.css`
 - `js/data.js` — all content and balance numbers (species, decor, goals, ECON curves)
 - `js/engine.js` — state and rules, no DOM (the bot drives this API)
-- `js/art.js` — every sprite drawn with canvas paths
+- `js/art.js` — sprites drawn with canvas paths (decor, guests, buildings, ground) and the sprite cache
+- `js/beasts.js` — every animal (loaded after art.js; new animals need a drawing, a height in A.TOPS and maybe CAP / SEA)
 - `js/render.js` — world rendering, camera, input
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `tools/` — playtest harness, bot, economy sweep

@@ -16,15 +16,15 @@ Simulated 14 days. Final level 25, 1619085 coins, 84 goals done.
 | sessions_without_progress_after_day3_pct | 2 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
 | late_unspent_coins | 1764445 | –2000000 | PASS |
-| fps | 44 | 30– | PASS |
+| fps | 41 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 36 | 30– | PASS |
+| fps_z1 | 45 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 3 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 25 · fps_z15 25 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 121 · later_sessions_busy_pct 18 · album 41 · rares 34 · fixed_goals_out_h null · fps_z1_cold 38 · fps_z15 30 · slop_words_start 32 · slop_words_shop 70 · slop_words_panel 55 · toasts_per_session 0.7 · toast_avg_chars 20 · late_unspent_rounds 0.26 · statues 0 · litter_at_return_d10_14 0.9 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 33 · grade_d7 45 · grade_d14 66 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 105.00h · L20: 123.00h · L21: 135.00h · L22: 177.00h · L23: 216.00h · L24: 255.00h · L25: 300.00h
@@ -59,11 +59,11 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS neighbours move within 3 points for a zoo made at 00:30 or 23:00 (max 0)
 - PASS Next point never offers what cannot be done now (Next point: Lv 1 · Bunny)
 - PASS the HUD grade bar shows best points to the next step (43% / 43%)
+- PASS the Rare colours route picks a missing colour, and never a pair already in a nest (["camel+camel","wolf+wolf"])
 - PASS the family Breed card says when its rare is sure (["Breed Orangutan ✨ 1/4 · sure in 3",3])
 - PASS mobile, late: a family breed that cannot finish now never holds the card over a payable job (["orangutan","g44","j169","star:fam"])
-- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,328,390])
+- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,343,390])
 - PASS mobile: a guest standing in front of a pen takes the tap (hops, opens nothing) ({"hop":true,"sheet":false})
-- PASS the Rare colours route picks a missing colour, and never a pair already in a nest (["camel+camel","wolf+wolf"])
 - PASS the first litter lesson is one marked piece that stays one when you pan ({"first":1,"hint":true,"panned":1,"card":true,"sheet":"Zoo grade · Bronze I","pulse":true})
 - PASS "Reach Bronze II" follows the litter goal and opens the grade sheet with Next point pulsing
 - PASS Next point counts appeal to the next point and its pulsing card adds one ({"t":"Next point: 1 appeal","card":"tree","gain":1,"t2":"Next point: 2 appeal at 25/30","ap2":4})
@@ -75,26 +75,26 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS a spend during the coin count-up leaves the pill on the real total (3k / 3k)
 - PASS a species you sold is not offered as a new animal (ok)
 - PASS check-ins 1 h 55 or 2 h 05 apart give the 5th neighbour pass within a day (14.24 / 14.26)
+- PASS two tabs: an Add right after the other tab loads is kept in both tabs and the save (2/2/2)
 - PASS mobile, late: a job that can finish now takes the one card from a multi-day goal ({"before":"g48f","after":"j99","isJob":true,"lvl":24,"another":"Another · 35"})
 - PASS the appeal route's tree offers "Another" while the appeal goal is open (Another · 35)
-- PASS two tabs: an Add right after the other tab loads is kept in both tabs and the save (2/2/2)
 - PASS mobile: a tapped guest hops (and opens nothing) ({"hop":true,"sheet":false})
 - PASS the last goal a level opens shows at once (L21 with g44/g46/g54 left: g54,g44)
 - PASS a goal pinned twice in a save shows once (1 in g44,j1,j2)
 - PASS after Back no guest stands on a bush or fades out (0/0)
-- PASS two coin flights 0.8 s apart count up with no jump over 1/6 of a gain (max 5000, 0 falls, ends 140000)
+- PASS two coin flights 0.8 s apart count up with no jump over 1/6 of a gain (max 4000, 0 falls, ends 140000)
 - PASS mobile: a toast never covers an open Menu or Shop sheet, and a pinned building chip sits flush on the screen edge ({"#menuBtn":13,"#shopBtn":75,"chip":50})
 - PASS no sea crest is drawn on the land or a cliff face (0 of 642)
 - PASS trees round a pen stay solid when their crowns hide no animal (0 faded)
-- PASS a tree whose crown hides an animal eases to see-through, others stay solid (0.92 → 0.70, 0 others)
+- PASS a tree whose crown hides an animal eases to see-through, others stay solid (0.91 → 0.70, 0 others)
+- PASS the tree goal's first and "Another" previews start outside the pens' front rings ({"first":[8,10,false],"second":[7,10,false]})
 - PASS mobile: an affordable Build beats a sticky "Reach 30 appeal" card; the appeal goal opens with one card pulsing ({"before":"g13","after":"g8","pulse":1,"pop":true,"bigFloat":0})
 - PASS a baby that joins its pen pops the pen pill, with no big ×N float (true, 0)
-- PASS the tree goal's first and "Another" previews start outside the pens' front rings ({"first":[8,10,false],"second":[7,10,false]})
-- PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.57 5/5 5, Pebble Point 0.48 5/5 7, Sunfin Bay 0.7 5/5 3, Maple Hollow 0.52 5/5 7, Coral Cove 0.7 5/5 4)
 - PASS the shallows follow the zoo on screen across 3 visits and Backs (111111)
 - PASS a full grade row reads ✓, not 21/20 (✓)
 - PASS no litter is placed behind a baked lawn bush, at the same rate (0 of 152 in 51 rounds; visits 0/0 0/5 0/5 0/5 0/5)
-- PASS tutorial litter never lands on or behind a lawn bush (0 of 377)
+- PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.57 5/5 5, Pebble Point 0.48 5/5 7, Sunfin Bay 0.7 5/5 3, Maple Hollow 0.52 5/5 7, Coral Cove 0.7 5/5 4)
+- PASS tutorial litter never lands on or behind a lawn bush (0 of 381)
 - PASS a Nursery baby pops its pen pill when it lands, not at the claim, and a stale pop adds no +1 (false,true,0)
 - PASS grade rows read ✓ only when really full (44/45 / 19/20 / ✓)
 - PASS neighbour zoos have a landmark and green walkway junctions (Lantern Isle L12 1/6, Pebble Point L11 1/5, Sunfin Bay L11 1/5, Maple Hollow L10 1/5, Coral Cove L9 1/4)
@@ -108,11 +108,14 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS Collect all shows every new rare, names a stored baby, and says nothing about sold ones ([4,[],["Baby Zonkey is in the Shop"]])
 - PASS a repeat rare pops its pen when it lands, not at the claim ([false,true,2])
 - PASS Breed keeps the button for 10 s; neighbours answer a gift sent two days ago, and several thanks share one chip ([true,5,["Neighbours +845"]])
-- PASS mobile: a plot being built gives the top card to the Nursery (Build the Nursery+300 · +20 XP)
 - PASS phone: Collect all also welcomes every ready baby, then "Breed" shows its animals and refills the nests for their price; a double tap spends nothing ([4,4,0,"Breed",true,4,4,true,true,true])
 - PASS neighbours only answer your own help, Collect all brings it in, and the Menu ✨ rests once Neighbours was opened ([0,3,0,true,false])
 - PASS only a first rare colour gets a toast ([false,true])
 - PASS phone: with every goal blocked the card shows the one that opens soonest, then stays put (["tB","tC","tC"])
+- PASS every animal and rare is drawn whole, in many tones, and its height table is right ([[],[],[]])
+- PASS shop and panel pictures fit their cards (all)
+- PASS fences are cached per animal, and the rare mark is drawn, not an emoji ([true,true])
+- PASS mobile: a plot being built gives the top card to the Nursery (Build the Nursery+300 · +20 XP)
 - PASS save: unknown content dropped and refunded, no errors
 - PASS save: unreadable save is never overwritten
 - PASS save: malformed fields load cleanly and the world draws

@@ -5,6 +5,24 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 217 — 2026-12-21 — art revamp, part 1: all 45 animals redrawn
+- Owner (2026-12-21): "Artwork could use a revamp". The council gave the art 9.5, but a contact sheet showed the truth: sausage bodies with ball heads, an ink seam round every neck, tube legs, and one teddy face shared by giraffe, goat, deer and okapi.
+- New file `js/beasts.js` draws every animal (still 2D, cel-shaded, in code, original):
+  - Body, haunch, neck and near legs are one silhouette, so there are no seams. Legs have joints and real feet: paws with toes, hooves, or pads with nails.
+  - Three tones of the coat's own pattern follow the form (shade leans violet, light leans warm). Inner lines are held in the coat's colour.
+  - Heads face the player three-quarters, with two eyes, a coloured iris and an upturned smile. Every family has its own head: cats, dogs, bears, long faces, goats and sheep, bison, elephant, rhino, hippo, apes, bunny, kangaroo, duck, penguin, seals, turtle, dolphins, shark, whale.
+  - Species marks: tiger bars, cheetah tear lines, snow leopard rosettes, okapi stockings, zebra mohawk, red panda tail rings, the otter's shell, walrus tusks, the orca's saddle.
+  - All 45 rare colours use the same drawings (the Mandarin Duck gets its crest).
+- In the zoo: size goes by the body, so ears and antlers no longer shrink an animal. Each sea animal has its own waterline, so faces are above water. The whales no longer dive out of sight (council c215 Art #2 = Style #2).
+- Also from council c215:
+  - ✨ is a drawn, inked spark everywhere (badge, toasts, chips, pills), not a gold emoji on gold. The Menu's Neighbours button carries it while the badge is lit (Art #1 = Slop #1 = Style #3c).
+  - Fences keep their ink when zoomed out, and a neighbour's pen never wears another animal's fence. A visit's first frames no longer show your own lawn (Style #1, Art).
+  - Portraits in cards, chips and the album always fit (giraffe, palm, lamp and medals were cut); decor pictures too (Style #3a/b).
+- Speed: a sprite costs about 1.6 times as much to build, once per pose. An animal with no picture yet gets a small quick one first, and walking poses build one every third frame. On a phone-sized screen here, all 41 animals of a day-14 zoo appear within about 1.5 s. The album fills in over a few frames.
+- fps: two full runs failed fps_z1 (21 and 24). Old and new animals switched inside one page gave 33 and 31 fps, and 35 with no animals at all, so the redraw costs about 2 fps on a host that sits near the limit. The frames came back elsewhere: sprites baked for the exact zoom are now copied instead of resampled (31 → 45 fps in the same switched test, and sharper), and the camera moves in whole pixels. In-between zooms and squash frames are still smoothed.
+- Tests: 3 new smoke checks (every animal and rare drawn whole and in many tones, height table right; pictures fit their cards; fences cached per animal and the mark drawn).
+- Metrics, 14 days (c216 → c217): 19/19 PASS. No js errors. Smoke 83/83 → 86/86. Economy unchanged. fps 44 → 41, fps_z1 36 → 45. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 216 — 2026-12-21 — stabilise: the Breed button picks well, and Collect all tells the truth
 - Why a stabilise cycle: the council average fell twice in a row (8.56 → 8.50 → 8.44). Fixes only, for the seat with the lowest score (QA 6.5) and the c215 faults four seats found.
 - Correction to c215: "the economy numbers don't move" was true only for the bot, which never tapped the new button. A player who did tap it ended day 14 with about 55% of the income, 16 rares instead of 34, and level 23–24 instead of 25 (Econ, Loop and Advocate each measured it).

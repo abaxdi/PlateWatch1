@@ -16,10 +16,14 @@
       const d = window.devicePixelRatio || 1, w = cv.clientWidth || 24, h = cv.clientHeight || 24;
       cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
       const r = Math.min(w, h) * .42, k = cv.dataset.ic;
-      if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9); if (k === 'medal') Z.art.medal(c, w / 2, h / 2 - r * .05, r * 1.12, cv.dataset.tier); /* c161: as big as the coin */
+      if (k === 'coin') Z.art.coin(c, w / 2, h / 2, r); if (k === 'gem') Z.art.gem(c, w / 2, h / 2, r); if (k === 'heart') Z.art.heart(c, w / 2, h / 2, r * .9); if (k === 'medal') Z.art.medal(c, w / 2, h / 2 + r * .06, r * .98, cv.dataset.tier); /* c161: as big as the coin; c217 (c215 Style #3): the ribbon fits */ if (k === 'spark') Z.art.spark(c, w / 2, h / 2, r);
     });
-    (root || document).querySelectorAll('canvas[data-pv]').forEach(cv => { const [k, id, v] = cv.dataset.pv.split(':'); Z.art.preview(cv, k, id, +v || 0); });
+    { const L = [...(root || document).querySelectorAll('canvas[data-pv]')], step = () => { const t0 = performance.now(); while (L.length) { const cv = L.shift(); if (!cv.isConnected) continue; const [k, id, v] = cv.dataset.pv.split(':'); Z.art.preview(cv, k, id, +v || 0); if (L.length && performance.now() - t0 > 20) return requestAnimationFrame(step); } }; step(); } /* c217: portraits fill in over a few frames (the album has 86), so a sheet opens at once */
+    sparkle(root || document.body);
   }
+  // c217 (c215 Art #1, Slop #1, Style #3): every ✨ in the UI is the game's own drawn spark (the text stays ✨ for readers)
+  function sparkle(root) { if (!root || !root.textContent.includes('✨')) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) if (w.currentNode.data.includes('✨') && !/^(SCRIPT|STYLE)$/.test(w.currentNode.parentNode.tagName) && w.currentNode.parentNode.className !== 'spk') L.push(w.currentNode); for (const n of L) { const f = document.createDocumentFragment(); n.data.split('✨').forEach((t, i) => { if (i) { const e = document.createElement('span'); e.className = 'spk'; e.textContent = '✨'; f.append(e); } if (t) f.append(t); }); n.replaceWith(f); } }
+  Z.sparkle = sparkle; { const q = document.createElement('canvas'); q.width = q.height = 64; Z.art.spark(q.getContext('2d'), 32, 34, 27); document.documentElement.style.setProperty('--spark', 'url(' + q.toDataURL() + ')'); }
   const coinIc = '<canvas class="ic" data-ic="coin"></canvas>', gemIc = '<canvas class="ic" data-ic="gem"></canvas>';
 
   /* ---------- HUD ---------- */
@@ -100,7 +104,7 @@
     clearTimeout(toast.tm); const q = toast.q, now = performance.now();
     while (q.length && q[0].cls !== 'bad' && !q[0].sum && now - q[0].at > (q.length > 1 ? 2500 : 5000)) q.shift(); /* stale toasts are dropped; errors and the summary never (c29, c45) */
     const t = q.shift(); const box = $('#toasts'); box.textContent = ''; if (!t) { toast.busy = false; toast.cur = null; return; } toast.busy = true; t.at = now; toast.cur = t;
-    const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; if (t.key) el.dataset.key = t.key; box.appendChild(el);
+    const el = document.createElement('div'); el.className = 'toast ' + (t.cls || ''); el.textContent = t.msg; sparkle(el); if (t.key) el.dataset.key = t.key; box.appendChild(el);
     toast.tm = setTimeout(toastNext, q.length ? 1500 : 2600);
   }
   Z.toast = toast;
@@ -378,7 +382,7 @@
   function menu() {
     const s = Z.S;
     open(`<h2>Wildtide Zoo</h2>
-      <div class="row"><button class="act" data-social="1">Neighbours${(s.social && s.social.inbox || []).length ? ' · ' + s.social.inbox.length : ''}</button></div>
+      <div class="row"><button class="act" data-social="1">Neighbours${(s.social && s.social.inbox || []).length ? ' · ' + s.social.inbox.length : ''}${$('#menuBtn').classList.contains('has-try') ? ' ✨' : ''}</button></div>
       <!-- c210 (c197 Slop #1): the Collected / Babies / Animals stat row is gone (no goal or row used those numbers; "Animals" meant a third thing) -->
       ${(() => { const al = `<div class="chips album">${Z.SPECIES.map(p => s.album.includes(p.id) ? `<span class="chip"><canvas data-pv="sp:${p.id}"></canvas>${esc(p.name)}</span>` : `<span class="chip unknown"><canvas data-pv="sp:${p.id}"></canvas>${p.hybrid ? '?' : ''}</span>`).join('')}</div>`; /* c125 (c122 Advocate #3): a full album folds away instead of disappearing */
         return s.album.length >= Z.SPECIES.length ? `<details><summary>Animal album · ${s.album.length}/${Z.SPECIES.length} ✓</summary>${al}</details>` : `<h3>Animal album · ${s.album.length}/${Z.SPECIES.length}</h3>${al}`; })()}

@@ -3,6 +3,7 @@
   const A = Z.art = {};
   const OUT = 'rgba(38,26,20,.72)';
   let L = 1; // current outline width
+  A.facing = () => DIR; // for beasts.js
   let DIR = 1; // facing while drawing an animal (the canvas is mirrored for left-facing ones)
 
   // volume shading: every outlined shape gets a soft top-left light and a darker underside (chunky, toy-like look)
@@ -66,7 +67,7 @@
     const ph = (t % 6) / 6; if (ph >= .35) return;
     const u = size * art.s, h = Math.sin(ph / .35 * Math.PI) * u * .9, n = bw ? 7 : 6;
     c.save(); c.translate(x, y); c.scale(dir || 1, 1); c.fillStyle = 'rgba(220,240,255,.85)';
-    for (let i = 0; i < n; i++) { c.beginPath(); c.arc(u * (bw ? .75 : .4) + Math.sin(i * 1.7) * u * .15, -u * (bw ? .8 : .7) - h * (i / n), u * ((bw ? .07 : .08) + i * .015), 0, 7); c.fill(); }
+    for (let i = 0; i < n; i++) { c.beginPath(); c.arc(u * (bw ? .56 : .4) + Math.sin(i * 1.7) * u * .15, -u * (bw ? .98 : .7) - h * (i / n), u * ((bw ? .07 : .08) + i * .015), 0, 7); c.fill(); }
     c.restore();
   };
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)
@@ -84,17 +85,19 @@
   A.step = step;
   // fr: 0 = standing, 1/2 = the two extreme walk poses (sin(10t) = ±1), so walkers step at play zoom
   const CROPS = new Map(), SANY = new Map(), WLC = new Map(); /* c174: the waterline rows of a sea sprite, in units of u, so a bake reads pixels once per animal and pose */ // SANY: latest sprite per animal+size+facing+pose at any resolution
-  A.bakeMs = 0; A.baked = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
+  A.tick = 0; A.poseAt = -9; A.bakeMs = 0; A.baked = 0; A.firstMs = 0; A.over = () => A.baked > 0 && A.bakeMs > 6; // after the first bake of a frame, stop once bakes took ~6 ms
   A.sprBudget = 4; // new sprite builds allowed this frame (render resets it), so zooming across a step never hitches
-  A.topU = art => { if (TOPU.has(art)) return TOPU.get(art); const id = sprIds.get(art); let v = 0; if (id) for (const k of ['|1|0', '|-1|0', '|1|1', '|-1|1', '|1|2', '|-1|2']) { const cb = CROPS.get(id + k); if (cb) v = Math.max(v, 3.5 - cb[1] - .06); } if (!v) { /* c82 QA #1: measure once with a dry bake so the first frame is already the right size */ const u = 40, cv = document.createElement('canvas'); cv.width = u * 4.6; cv.height = u * 4; const g = cv.getContext('2d'); A.animal(g, art, u * 2.3, u * 3.5, u / art.s, 3, 1, false); const d = g.getImageData(0, 0, cv.width, cv.height).data; let y0 = -1; for (let yy = 0; yy < cv.height && y0 < 0; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { y0 = yy; break; } v = y0 < 0 ? 0 : 3.5 - y0 / u; } TOPU.set(art, v); return v; }; // sprite height above the feet, in u (once measured)
+  A.TOPS = {}; /* c217: heights by species, filled in beasts.js (measuring 40 animals in the first frame was a hitch) */
+  A.topU = (art, measure) => { if (!measure && A.TOPS[art.k]) return A.TOPS[art.k]; if (!measure && TOPU.has(art)) return TOPU.get(art); const id = sprIds.get(art); let v = 0; if (id && !measure) for (const k of ['|1|0', '|-1|0', '|1|1', '|-1|1', '|1|2', '|-1|2']) { const cb = CROPS.get(id + k); if (cb) v = Math.max(v, 3.5 - cb[1] - .06); } if (!v) { /* c82 QA #1: measure once with a dry bake so the first frame is already the right size */ const u = 40, cv = document.createElement('canvas'); cv.width = u * 4.6; cv.height = u * 4; const g = cv.getContext('2d'); A.animal(g, art, u * 2.3, u * 3.5, u / art.s, 3, 1, false); const d = g.getImageData(0, 0, cv.width, cv.height).data; let y0 = -1; for (let yy = 0; yy < cv.height && y0 < 0; yy++) for (let xx = 0; xx < cv.width; xx++) if (d[(yy * cv.width + xx) * 4 + 3] > 4) { y0 = yy; break; } v = y0 < 0 ? 0 : 3.5 - y0 / u; } TOPU.set(art, v); return v; }; // sprite height above the feet, in u (once measured)
   A.animalCached = (c, art, x, y, size, dir, px, fr = 0, dry = 0, lift = 0) => {
     if (!sprIds.has(art)) sprIds.set(art, ++sprN);
-    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc + (dry ? '|d' : ''), k = base + '|' + fr;
+    const sc = step(px), sz = Math.max(4, Math.round(size)), u = sz * art.s, base = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|' + sc + (dry ? '|d' : ''); let k = base + '|' + fr;
     let e = SPR.get(k);
     const ak = sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? -1 : 1) + '|';
-    if (!e && (A.sprBudget <= 0 || A.over())) { e = SPR.get(base + '|0') || SANY.get(ak + fr) || SANY.get(ak + 0); if (!e) { A.animal(c, art, x, y, size, 3, dir, false); return; } } // out of bakes: reuse this sprite at any resolution (zooming no longer draws herds live)
+    if (!e && fr && !SPR.has(base + '|0')) { fr = 0; k = base + '|0'; } /* the sharp standing picture comes before any walking pose */
+    if (!e && (A.sprBudget <= 0 || A.over() || (fr && !dry && SANY.has(ak + 0) && A.tick - A.poseAt < 3) /* c217: walking poses wait their turn, one every third frame */)) { e = SPR.get(base + '|0') || SANY.get(ak + fr) || SANY.get(ak + 0) || SANY.get(sprIds.get(art) + '|' + sz + '|' + (dir < 0 ? 1 : -1) + '|0'); if (!e && A.firstMs > 26) { A.miss = (A.miss || 0) + 1; return; } if (!e && sc > .6) return A.animalCached(c, art, x, y, size, dir, .6, 0, dry, lift); /* a small quick picture first, the sharp one in its turn */ } /* c217: an animal with no picture yet goes first (26 ms a frame of its own, whatever the ground and fences took), standing pose first */ /* it appears when its sprite is baked, a few frames later (drawing it live every frame cost more than the bake it waited for) */ // out of bakes: reuse this sprite at any resolution (zooming no longer draws herds live)
     if (!e) {
-      A.sprBudget--; A.baked++; const b0 = performance.now();
+      A.sprBudget--; A.baked++; if (fr) A.poseAt = A.tick; const b0 = performance.now();
       const cv = document.createElement('canvas'); cv.width = Math.ceil(u * 4.6 * sc); cv.height = Math.ceil(u * 4 * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc);
       A.baking = true; A.bakeShadow = null;
@@ -104,7 +107,7 @@
         g.setTransform(1, 0, 0, 1, 0, 0); const wk = sprIds.get(art) + '|' + fr, us0 = u * sc; let ya = -1, yb = -1; const wc = WLC.get(wk); if (wc) { ya = Math.round(wc[0] * us0); yb = Math.round(wc[1] * us0); } else { const dd = g.getImageData(0, 0, cv.width, cv.height).data; for (let yy = 0; yy < cv.height && ya < 0; yy++) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { ya = yy; break; } for (let yy = cv.height - 1; yy >= 0 && yb < 0; yy--) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { yb = yy; break; } if (ya >= 0) WLC.set(wk, [ya / us0, yb / us0]); } /* c174 (perf): rows read once per animal and pose (facing does not move them) */ wlY = ya < 0 ? fy - u * WL * sc : ya + (yb - ya) * (art.wl || .55); const wl = wlY; /* c41: waterline 55% down the body, whatever the species' float height */ g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(58,166,214,0)'; /* c41 Style #1: waterline at mid-body; c109 Art #1: no tint here, one tint pass later (no double wash) */ g.fillRect(0, wl, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
       }
       // bold silhouette: stamp the sprite 8 times around, fill that dark, then put the sprite back on top
-      const r = Math.min(2.4, Math.max(1.6, u * .05)) * sc /* c89 Style #2: one ink weight for big and small */, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d');
+      const r = Math.min(2.4, Math.max(1.6, u * .05)) * sc /* c89 Style #2: one ink weight for big and small */, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d'), kb0 = CROPS.get(sprIds.get(art) + '|' + (dir < 0 ? -1 : 1) + '|0'); if (kb0) { const m = .3, q = u * sc; og.beginPath(); og.rect((kb0[0] - m) * q, (kb0[1] - m) * q, (kb0[2] - kb0[0] + 2 * m) * q, (kb0[3] - kb0[1] + 2 * m) * q); og.clip(); } /* c217: only the animal's own box, not the whole canvas */
       for (let k8 = 0; k8 < 8; k8++) og.drawImage(cv, Math.cos(k8 * Math.PI / 4) * r, Math.sin(k8 * Math.PI / 4) * r);
       og.globalCompositeOperation = 'source-in'; og.fillStyle = '#2b1b12'; og.fillRect(0, 0, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.drawImage(cv, 0, 0);
       if (sea) { const wl = wlY, ink = document.createElement('canvas'); ink.width = ol.width; ink.height = ol.height; ink.getContext('2d').drawImage(ol, 0, 0); og.save(); og.beginPath(); og.rect(0, wl, ol.width, ol.height); og.clip(); og.clearRect(0, wl, ol.width, ol.height); og.drawImage(ink, 0, 0); og.globalCompositeOperation = 'source-atop'; og.fillStyle = 'rgba(40,140,190,.3)'; /* c88 Style #1: lighter, so species colour and form survive */ og.fillRect(0, wl, ol.width, ol.height); og.globalCompositeOperation = 'destination-out'; og.fillStyle = 'rgba(0,0,0,.42)'; og.fillRect(0, wl, ol.width, ol.height); /* c152 (c149 Style #2): the body under the surface is seen through the water (58%), not a sticker on it; baked, so it costs nothing per frame */ og.globalCompositeOperation = 'source-over'; og.restore(); /* c87 Style #2 / Art #3: a solid body under water, tinted by the water, ink kept */ /* c53 Style #1: faint ink and form under water, not a pale ghost */ /* no ink under water: the body shows through as a soft shape */
@@ -127,9 +130,10 @@
       }
       const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
       out.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, cw, ch);
-      e = { cv: out, ox: u * 2.3 - x0 / sc, oy: u * 3.5 - y0 / sc, w: cw / sc, h: ch / sc, sh: shB }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
+      e = { sc, cv: out, ox: u * 2.3 - x0 / sc, oy: u * 3.5 - y0 / sc, w: cw / sc, h: ch / sc, sh: shB }; if (SPR.size > 1200) SPR.delete(SPR.keys().next().value); SPR.set(k, e); if (!SANY.has(ak + 0)) A.firstMs += performance.now() - b0; SANY.delete(ak + fr); SANY.set(ak + fr, e); if (SANY.size > 600) SANY.delete(SANY.keys().next().value); A.bakeMs += performance.now() - b0;
     }
     if (e.sh) { const k = Math.max(.55, 1 - lift / Math.max(1, size * .9)); c.fillStyle = 'rgba(40,30,20,' + (.28 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y + lift + (e.sh[2] || 0) * k, e.sh[0] * k, e.sh[1] * k, art.t === 'quad' ? Math.atan(A.SHEAR) * (dir < 0 ? -1 : 1) : 0, 0, 7); c.fill(); } /* c154: a quad's shadow follows its sheared body */ /* stays on the ground and shrinks while the animal is in the air */
+    if (e.sc !== sc && !c.imageSmoothingEnabled) { c.imageSmoothingEnabled = true; c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h); c.imageSmoothingEnabled = false; return; } /* c217: a stand-in picture of another size is smoothed */
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
 
@@ -790,14 +794,20 @@
   };
 
   /* -------- small canvas preview for menus -------- */
+  A.spark = (c, x, y, r) => { // c217: the rare mark, a big and a small four-point star, white with the game's ink
+    const star = (cx, cy, q) => { c.beginPath(); for (let k = 0; k < 8; k++) { const an = k / 8 * Math.PI * 2 - Math.PI / 2, w = k % 2 ? q * .36 : q; c[k ? 'lineTo' : 'moveTo'](cx + Math.cos(an) * w, cy + Math.sin(an) * w); } c.closePath(); };
+    c.save(); c.lineJoin = 'round'; for (const pass of [0, 1]) for (const [dx, dy, q] of [[-.14, .1, .86], [.62, -.56, .42]]) { star(x + dx * r, y + dy * r, q * r); if (!pass) { c.strokeStyle = '#3b2a1a'; c.lineWidth = Math.max(1.6, r * .34); c.stroke(); } else { c.fillStyle = '#ffffff'; c.fill(); star(x + dx * r, y + dy * r, q * r * .5); c.fillStyle = '#ffe98a'; c.fill(); } } c.restore(); };
+  // a finished sprite of an animal for cards and sheets (the world's bold outline, cropped to the drawing), baked once
+  let PCX = null; A.portrait = (art, small) => { if (!sprIds.has(art)) sprIds.set(art, ++sprN); const sz = Math.round((small ? 40 : 84) / art.s), k = sprIds.get(art) + '|' + sz + '|1|1|d|0'; let e = SPR.get(k); if (!e) { const b = [A.sprBudget, A.baked, A.bakeMs]; A.sprBudget = 9; A.baked = A.bakeMs = 0; if (!PCX) { const q = document.createElement('canvas'); q.width = q.height = 1; PCX = q.getContext('2d'); } A.animalCached(PCX, art, 0, 0, sz, 1, 1, 0, 1); [A.sprBudget, A.baked, A.bakeMs] = b; e = SPR.get(k); } return e; };
+  const DPV = new Map(), decorPic = (id, v) => { const k = id + ':' + v; let e = DPV.get(k); if (!e) { const dd = Z.DC[id], S = 420, T = 170 / Math.max(dd.w, dd.h), q = document.createElement('canvas'); q.width = q.height = S; const g = q.getContext('2d'); A.decor(g, id, S / 2 - dd.w * T / 2, S * .7 - dd.h * T / 2, T, 0, v); e = Object.assign(crop(q), { T, y: S * .7 }); DPV.set(k, e); } return e; };
   A.preview = (cv, kind, id, v = 0) => {
     const c = cv.getContext('2d'), d = window.devicePixelRatio || 1, W = cv.clientWidth || 72, H = cv.clientHeight || 72;
     cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
     if (kind === 'sp' || kind === 'rare') {
-      const sp = Z.SP[id], art = kind === 'rare' ? Z.rareArt(id) : sp.art, sc = Math.min(1.8, Math.max(.7, 1 / sp.art.s)); // every animal fills its card, small ones included
+      const sp = Z.SP[id], e = A.portrait(kind === 'rare' ? Z.rareArt(id) : sp.art, W * d <= 110), k = Math.min(W * .95 / e.w, H * .92 / e.h), w = e.w * k, h = e.h * k; // c217 (c215 Style #3): the whole animal always fits its card
       if (sp.zone === 'ocean') { ellNo(c, W / 2, H * .72, W * .45, H * .16, '#bfe6f5'); }
-      A.animal(c, art, W / 2 - (art.t === 'quad' ? W * (art.muzzle ? .12 : .06) : 0), H * .78, H * .34 * sc, 0, 1, false);
-    } else if (kind === 'decor') { const dd = Z.DC[id], T = Math.min(W, H) / Math.max(dd.w, dd.h) * .85; A.decor(c, id, W / 2 - dd.w * T / 2, H / 2 - dd.h * T / 2 + T * .05, T, 0, v); }
+      c.fillStyle = 'rgba(40,30,20,.16)'; if (sp.zone !== 'ocean') { c.beginPath(); c.ellipse(W / 2, (H - h) / 2 + h * .94, w * .4, h * .07, 0, 0, 7); c.fill(); } c.imageSmoothingQuality = 'high'; c.drawImage(e.cv, (W - w) / 2, (H - h) / 2, w, h);
+    } else if (kind === 'decor') { const dd = Z.DC[id], e = decorPic(id, v), k0 = Math.min(W, H) / Math.max(dd.w, dd.h) * .85 / e.T, k = Math.min(k0, (W - 6) / e.cv.width, (H - 6) / e.cv.height), w = e.cv.width * k, h = e.cv.height * k; c.imageSmoothingQuality = 'high'; c.drawImage(e.cv, (W - w) / 2, Math.min(H - h - 3, Math.max(3, (H - h) / 2 + (k === k0 ? H * .04 : 0))), w, h); } /* c217: palms and lamps no longer lose their tops */
     else if (kind === 'build') { const T = Math.min(W, H) / 2 * .9; A.building(c, id, W / 2 - T, H / 2 - T * .95, T, 0); }
     else if (kind === 'chunk') { c.fillStyle = '#8fcf63'; c.fillRect(8, 8, W - 16, H - 16); }
   };

@@ -10,11 +10,14 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 2. [done c156] Litter all game, cleaning pays, Litter Bin, Sweeper Cart, Clean in the grade
 2b. [done c157] Grade and litter on return (best grade on the HUD, ≤3 litter while away, bins/carts that work, rows with routes, litter redrawn)
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
-COUNCIL c215 (bugs and art first; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
-- [high/S] (c215 Art #1 = Slop #1 = Style #3c) ✨ is a system emoji, gold on gold (1.03–1.27:1): Menu badge, rare toasts and pill chips read as a blank dot. Draw A.spark (white fill, 2 px ink) as data-ic="spark"; use it in the badge, toasts, visit bar, Neighbours line, ×N pill and rare float. While the badge is lit, the Menu's Neighbours button carries the same spark. Same pass: .hint .ic 16 px in the grade sheet
-- [high/S] (c215 Art #2 = Style #2) Blue Whale: face under water, whales still take the full dive: whale art wl .78–.82 in data.js; bobS also for 'whale' and beluga in render.js
-- [high/S] (c215 Style #1) Fences: no ink below zoom .6 (fine = cam.z >= .6) and the fence cache key has no species, so the second neighbour visited wears the first one's fences: always ink, add the species to every FNC key. REVERT if fps_z1 or the overview fps fails
-- [med/S] (c215 Art, unranked) First frames of a visit show pieces of your own lawn and sea (any 'c'+cx+','+cy fallback): clear those keys on visit and Back
+ART REVAMP (owner, 2026-12-21: "Artwork could use a revamp"), in this order, before council items:
+1. [done c217] All 45 animals and their rares (js/beasts.js)
+2. Trees, bushes, palms, flower beds: lollipop crowns on poles next to the new animals; leafy silhouettes, trunks with roots, three-tone foliage
+3. Guests: stiff pawns; a chibi 3/4 body with hair, clothes, arms that swing, two eyes, families
+4. Props and buildings: benches, lamps, bins, nursery, statues, pen props (rock, log, bamboo, iceberg), tank corals and plants
+5. Ground, paths, shore and sea: richer lawn, path edges, waves
+
+COUNCIL c215 (bugs and art first; done in c217: Art #1/#2, Style #1/#2/#3; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
 - [high/S] (c215 FTUE #1) After the star lesson the panel's gold ★ Upgrade spends the coins saved for the open Build goal: ghost while savingFor would be broken; Add and the ★1 lesson stay gold
 - [high/S] (c215 FTUE #2) "Find N rare colours" never counts as blocked while the nests are busy: add |rare to the breed/baby test in goalBlocked and blockedFor
 - [med/S] (c215 FTUE #3) The first Expand leaves the phone camera on the building site: ease back 1.2 s after buying (or on close) unless the player dragged
@@ -22,7 +25,6 @@ COUNCIL c215 (bugs and art first; done in c216: Econ #1 = Loop #1 = Advocate #1 
 - [high/S] (c215 Econ #2 rest = c209 Econ #2) Next point never offers families: U/C.families priced fee × tries left, "2 ✨ families", go 'families'. REVERT if Diamond < d28 on any seed (both policies)
 - [med/S] (c215 Slop #3) Weeks 3–4: a free Nursery lists 0–2 animals while families are open: under 4 listed, append own.filter(moreRare) soonest sure first, up to 6; drop the rule line once one rare and one crossbreed are found
 - [med/S] (c215 Advocate #3) Menu album: from 12 owned show the missing silhouettes first and fold the rest under "Found · N"; an owned chip closes the Menu and opens its pen
-- [med/S] (c215 Style #3a/b) Cut-off icons: A.preview fits the painted box with a 3 px margin (palm, lamp, mangrove, giraffes); the medal sits .06 lower and a little smaller
 COUNCIL c209 (bugs first; done in c215: FTUE #1 blocked card, Advocate #1 nests in Collect all + Breed again, Advocate #2 Menu badge, Slop #3 repeat rares; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Econ #1 wait timeline, QA extras pill padding + Expand board; done in c212: Art #1 acacia behind the animal, Style #2 junction props off pen fronts, Style #3 seal whiskers; done in c213: Style #1 sheet ink, Slop #1 rare-try strings; done in c214: Art #2 selected-pen ring):
 - [med/S] (c209 Loop #2) "sure in N" never reaches the phone card: a family job whose pair sits in a ready nest takes the card; its tap opens the ready nest holding that pair
 - [med/S] (c209 Econ #1 rest) Wait label: " · Collect" when ready pens already cover the need; "~Nh" past an hour (6 h window)
