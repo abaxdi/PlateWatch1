@@ -5,6 +5,28 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 219 — 2026-12-21 — art revamp, part 3: everything else (the revamp is finished)
+- Owner: "finish the artwork revamp". With the council's art findings (c218 Art 6.5, Style 6.5) taken in the same cycle.
+- New file `js/objects.js`, true isometric blocks on the same painting kit: bench, lantern with a flower basket, frog bin, sweeper cart, two-tier fountain, flower arch, rainbow, round lighthouse, stone and gold statues (carved eyes, moulded plinths), turtle nest, nursery yard, hay, tyre swing, ice floe, lilies, litter, and a paw coin (it was a dollar sign).
+- Ground and sea (Style #1): two flat greens in patches, grass clumps along the paths, warm rounded sandstone, scalloped grass over rock facets, three flat turquoise bands, tapered swells.
+- Tanks (Style #2): upright corals, fans, weed and rocks seen through the water, small fish and bubbles behind the glass, cream stone posts at the corners only.
+- Animals (Art #1/#2): they blink, swing their tails and tilt their heads; sea animals beat their fins. New bodies for the bears, rhino, hippo, beluga and chimp. No pale cracks in the shading. Prizes you can see: King Cheetah, Royal Penguin, Bonny Chimp, Cocoa Pizzly, Blush Beluga, and a striped Zonkey (Advocate #1).
+- Labels (Art #3): Expand is a small edge chip while its plot is off screen, and a pen's label moves along its fence when it would cover another animal's face.
+- Bugs from the council:
+  - A tap goes to the animal you see: its own pixels decide, and a direct hit beats a near miss (FTUE #1).
+  - The tree in the shop, the ghost, the placed tree and its panel are the same one (QA #1). Grown mangroves and palm groves use the new art (QA #2).
+  - A fresh crowd builds a few guests per frame, not 40 in one (QA #3). Stand-in pictures are always smoothed.
+  - "Level 2" sits in the empty button slot, clear of horns and ears (FTUE #3 = Slop #1 = Advocate #3). The long "+1 try" chip no longer passes the screen edge while it pops.
+- The old drawings are deleted: art.js 113 KB → 43 KB. 347 pictures compared before and after: 0 different.
+- Tests: 3 new smoke checks (taps on every land animal; guest mirror, back and crowd size; rares and crossbreeds differ, ghost = placed tree). They use new test hooks, so they were not run on the c218 code; the council had shown these faults there by hand. The plant check now covers the furniture, toys and grown wild pieces.
+- Speed: fps_z15 (report only) reads 18 because it falls inside the first seconds after a zoom, while the new poses are built; settled, close zoom runs at 54–58 (about 35 before the poses were spread out).
+- Metrics, 14 days (c218 → c219): 19/19 PASS. No js errors. Smoke 87/87 → 90/90. Economy unchanged. fps 47 → 47, fps_z1 56 → 48, fps_z15 35 → 18. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
+## Council c218 — 2026-12-21 — average 7.88 (c215: 8.44)
+- Seats (c215 → c218): Econ 7.5 → 8, Loop 8.5 → 9, Art 9.5 → 6.5, FTUE 9 → 8.5, QA 6.5 → 7, Advocate 8.5 → 9, Style 9.5 → 6.5, Slop 8.5 → 8.5.
+- The drop is the two art seats. They were told to ignore their old 9.5 and score from scratch, because the owner disagreed with it. Their view: the new animals are about 8.5 on their own, but stood in the old world. The other six seats rose from 8.08 to 8.33 on average.
+- It reviewed c218, before the furniture, ground, sea, tanks and idle motion of c219.
+
 ## Cycle 218 — 2026-12-21 — art revamp, part 2: trees, plants, pen props and guests
 - New file `js/scenery.js`, on the same painting kit as the animals. Plants keep softer, leaf-coloured outlines, so the animals stay the stars.
   - Trees: a broadleaf with a clumped crown and forked trunk, a fir, and an apple tree (they were one lollipop in three greens). Fuller palms with ringed trunks and coconuts, mangroves on real roots, bushes with blossoms, leafy cones, woven planters full of flowers.

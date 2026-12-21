@@ -9,7 +9,8 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `index.html`, `css/game.css`
 - `js/data.js` — all content and balance numbers (species, decor, goals, ECON curves)
 - `js/engine.js` — state and rules, no DOM (the bot drives this API)
-- `js/art.js` — sprites drawn with canvas paths (decor, guests, buildings, ground) and the sprite cache
+- `js/art.js` — the sprite cache, portraits, pen floors, water, medals (no animals, plants or furniture)
+- `js/objects.js` — everything built: furniture, statues, fountain, nursery, pen toys, reefs, litter, coin and gem (loaded after scenery.js)
 - `js/scenery.js` — trees, plants, pen props and guests (loaded after beasts.js, uses its painting kit)
 - `js/beasts.js` — every animal (loaded after art.js; new animals need a drawing, a height in A.TOPS and maybe CAP / SEA)
 - `js/render.js` — world rendering, camera, input
