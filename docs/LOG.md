@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 215 — 2026-12-21 — late check-ins in two taps; the phone card stays put; the Menu stops nagging (loop resumed)
+- Owner (2026-12-21): "resume the loop". The three scheduled ticks are on again.
+- Advocate #1 (c209, also c197): a late check-in began with a round trip through 4–5 nests.
+  - With 2 or more nests, Collect all now also welcomes every ready baby (they hop home with the coins; "+4 babies" only when no landing is on screen).
+  - The same button then turns green: "Breed again" with the total price. One tap refills the nests with their last pairs. It skips a family that is already all rare, a crossbreed with no room, and pairs you can't pay for.
+  - A double tap on Collect all spends nothing (0.8 s guard). A zoo with one nest keeps the personal welcome in the Nursery.
+  - The bot does not use the new button, so the economy numbers don't move.
+- FTUE #1 (c209): when every goal was blocked the phone card fell back to the first goal and bounced. It now stays on the card you had; with none, it shows the goal that opens soonest (real paydays, nest and builder timers).
+- Advocate #2 (c209, also c188/c197): the red count on Menu is gone. Neighbours only answer help or gifts you sent yesterday (a random 15% wrote anyway), Collect all brings their coins in ("Maple Hollow +120" under the coin pill), and the gold ✨ rests for the day once Neighbours was opened.
+- Slop #3 (c209): a rare colour you already have pops its pen pill (and its coins on the coin pill) instead of a toast. First rares, and a common one moved to the Shop, still get theirs.
+- Tests: 4 new smoke checks. All 4 fail on the c214 code (with the missing functions stubbed) and pass now. The first full run caught a real lag: the button changed only at the next HUD refresh; it now changes in the tap.
+- Harness: the independent smoke sections run in three parallel lanes, each in its own browser. The bot and the fps readings still run alone. Same 79 checks, 116 s → 69 s. `ONLY_BOT=1` re-reads fps only (it fails one check on purpose, so it can't pass for a cycle's result).
+- fps: one run read fps_z1 27 (FAIL); repeats on the same code read 32, 40 and 38, and the final run 33.
+- Metrics, 14 days (c214 → c215): 19/19 PASS. No js errors. Smoke 75/75 → 79/79. Economy unchanged on all 3 seeds. fps 40 → 37, fps_z1 32 → 33. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 214 — 2026-12-07 — the selected-pen ring goes behind the animal (last cycle before the owner's pause)
 - Art #2 (c209): the selected-pen ring was drawn on top of everything, so its back edges cut across the animal's chest and through the guests, and it was the only highlight without ink.
   - The back edges (left → top → right) are now a pen item that sorts over the back rails and under the animal, with the pale fill. The front edges stay on top.

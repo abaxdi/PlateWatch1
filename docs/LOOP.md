@@ -35,7 +35,7 @@ done and verified; then end the cycle. Never stop the loop on your own.
 5. New content (animals, decor, zones, events) — only when 1–4 are clean.
 
 ## Measurement tools
-- `tools/playtest.mjs [days]` — smoke tests (desktop + mobile), bot plays N simulated days, screenshots, metrics vs targets.
+- `tools/playtest.mjs [days]` (about 70 s; smoke sections run in 3 parallel lanes, `ONLY_BOT=1` re-reads fps alone) — smoke tests (desktop + mobile), bot plays N simulated days, screenshots, metrics vs targets.
 - `tools/bot.js` — the simulated player. If the council says the bot doesn't play like a human, improve the bot.
 - `tools/sweep.mjs '<json grid of Z.ECON overrides>' [days]` — fast economy sweeps without screenshots.
 - `docs/targets.json` — pacing/quality targets with reasons.

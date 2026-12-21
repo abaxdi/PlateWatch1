@@ -45,6 +45,10 @@ const goalRoutes = await page.evaluate(() => { const ag = Z.activeGoals, bad = [
   Z.activeGoals = ag; return bad; });
 check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goalRoutes.join(', ') + ')' : ''), goalRoutes.length === 0);
 // c149 (council QA #1–#3): late goals a 14-day run never reaches, checked on a fresh page
+// c215: the independent smoke sections run in three lanes, each in its own browser; the bot run and the fps readings below still run alone
+const lane = async f => { const browser = await chromium.launch(); try { await f(browser); } finally { await browser.close(); } };
+const lanes = process.env.ONLY_BOT ? (check('smoke lanes were run (ONLY_BOT is for re-reading fps, not for a cycle\'s result)', false), []) : await Promise.allSettled([
+lane(async browser => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 { const qp = await ctx.newPage(); watch(qp); await qp.goto(url); await qp.waitForTimeout(500);
   const q = await qp.evaluate(async () => { const S = Z.S, L0 = S.lvl; S.lvl = 60; const cap = Z.SPECIES.reduce((n, p) => n + Z.maxStars({ sp: p.id }), 0); S.lvl = L0;
     const over = Z.GOALS.map(g => +((g.text.match(/^Reach (\d+) habitat stars$/) || [])[1] || 0)).filter(n => n > cap);
@@ -244,6 +248,9 @@ check('every goal tap keeps the camera valid' + (goalRoutes.length ? ' (' + goal
   await qp.close(); }
 await page.waitForTimeout(150);
 
+}),
+lane(async browser => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
 { const rp = await ctx.newPage(); watch(rp); await rp.goto(url); await rp.waitForTimeout(500); await rp.addScriptTag({ path: path.join(root, 'tools/bot.js') }); /* c204 (c197 FTUE #1, Advocate #1) */
   const np = await rp.evaluate(async () => { const wait = ms => new Promise(q => setTimeout(q, ms)), B = window.BOT, r = {}; B.reset(); B.play(B.schedule(1).filter(x => x.at <= 900), 5); Z.closeSheet(); window.BOT = undefined; const s = Z.S; s.trash = []; Z.ver++;
     document.querySelector('#appealBtn').click(); await wait(250); const bt = document.querySelector('#sheetBody [data-groute].act'); r.text = bt ? bt.textContent : 'none'; Z.closeSheet(); const sc = Math.min(...s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).map(h => Z.upgradeCost(h))); r.coins = Math.round(s.coins); r.round = Math.round(Z.zooIncome(s));
@@ -265,6 +272,22 @@ await page.waitForTimeout(150);
   const nn = [await A.evaluate(() => Z.S.habs.find(q => q.sp === 'bunny').n), await B.evaluate(() => (Z.S.habs.find(q => q.sp === 'bunny') || {}).n), await A.evaluate(() => JSON.parse(localStorage.getItem(Z.SAVE_KEY)).habs.find(q => q.sp === 'bunny').n)];
   check('two tabs: an Add right after the other tab loads is kept in both tabs and the save (' + nn.join('/') + ')', nn.every(n => n === 2)); await tctx.close(); }
 
+{ const cq = await mctx.newPage(); watch(cq); await cq.goto(url); await cq.waitForTimeout(500); await cq.addScriptTag({ path: path.join(root, 'tools/bot.js') }); /* c215 (c209 Advocate #1/#2, FTUE #1, Slop #3) */
+  const v = await cq.evaluate(async () => { const wait = ms => new Promise(q => setTimeout(q, ms)), r = {}, $ = q => document.querySelector(q), card = () => (($('#goals .goal') || {}).dataset || {}).goal; BOT.reset(); BOT.play(BOT.schedule(14), 12345); window.BOT = undefined; const s = Z.S, ag = Z.activeGoals, n0 = Z.now() + 3 * 3600e3, p0 = performance.now(); Z.now = () => n0 + performance.now() - p0; Z.ver++; for (let i = 0; i < 6; i++) { await wait(250); Z.closeSheet(); }
+    const nests = s.builds.filter(b => b.t === 'nursery'), busy = () => nests.filter(b => b.job).length, cb = $('#collectBtn');
+    const so = Z.social.me(), d = Z.zooDay(); so.helped = {}; so.gifted = {}; so.inbox = []; so.inboxDay = d - 1; r.quiet = (await Z.social.inbox()).length; for (const z of (await Z.social.neighbours()).filter(z => !z.me)) so.gifted[z.id] = d - 1; so.inboxDay = d - 1; r.answers = (await Z.social.inbox()).length;
+    r.nests = nests.length; r.ready = Z.readyNests().length; cb.click(); await wait(30); r.left = busy(); r.label = cb.textContent.replace(/[\d.]+[kM]?$/, ''); const c1 = s.coins; cb.click(); r.dbl = busy() === 0 && s.coins === c1; await wait(900); r.inbox = so.inbox.length; const list = Z.againList(), c2 = s.coins; r.bar = [...document.querySelectorAll('#bar button')].filter(b => !b.hidden).every(b => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth && (b !== cb || b.scrollWidth <= b.clientWidth + 1); }); cb.click(); r.bred = busy(); r.want = list.length; r.paid = c2 - s.coins === list.reduce((t, q) => t + q.cost, 0);
+    s.builds = s.builds.filter(b => b.t !== 'nursery' || b === nests[0]); nests[0].job.start -= nests[0].job.dur; for (const h of s.habs) h.last = 0; Z.ver++; cb.dataset.k = ''; await wait(1100); cb.click(); r.one = !!nests[0].job; /* a zoo with one nest still welcomes its baby in the Nursery */
+    for (const sp of Object.keys(Z.RARE)) if (!s.rares.includes(sp)) s.rares.push(sp); const h = s.habs.find(q => q.n >= 4 && Z.RARE[q.sp]); if (h) { h.rare = 1; s.pity = {}; } so.tryDay = 0; so.seenDay = 0; await wait(1200); Z.closeSheet(); r.try0 = $('#menuBtn').classList.contains('has-try'); $('#menuBtn').click(); await wait(200); const nb = $('#sheetBody [data-social]'); if (nb) nb.click(); await wait(300); Z.closeSheet(); await wait(1100); r.try1 = $('#menuBtn').classList.contains('has-try');
+    document.querySelectorAll('.toast').forEach(t => t.remove()); const tw = () => [...document.querySelectorAll('.toast')].map(t => t.textContent).join('|'); const seen = async first => { const nm = Z.RARE[h.sp].name; Z.emit('baby', { sp: h.sp, placed: true, rare: true, first, hab: h }); for (let i = 0; i < 30; i++) { await wait(100); if (tw().includes(nm)) return true; if (!first && i > 8) return false; } return false; }; r.repeat = await seen(false); r.first = await seen(true);
+    Z.closeSheet(); Z.S = Z.newState(); const t = Z.S; t.lvl = 12; t.coins = 1e6; { const ps = Z.SP.bunny, at = Z.findSpot(ps.w, ps.h, ps.zone); Z.buyHabitat('bunny', at.x, at.y); } const open = Z.SPECIES.filter(q => !q.hybrid && q.lvl <= 12 && q.id !== 'bunny').sort((x, y) => Z.habCost(y.id) - Z.habCost(x.id)), A = open[0], B = open[open.length - 1], mk = (id, text) => ({ id, text, r: { coins: 1 }, ok: () => false }), word = q => 'Build a ' + q.name + (q.zone === 'ocean' ? ' tank' : ' habitat'), gl = [mk('tA', word(A)), mk('tB', word(B)), mk('tC', 'Collect coins 10')]; t.habs[0].last = Z.now(); t.coins = Z.habCost(B.id) - 1; Z.activeGoals = () => gl.slice(0, 2); Z.ver++; await wait(1200); r.soon = card();
+    Z.activeGoals = () => gl; t.habs[0].last = 0; Z.ver++; await wait(1200); r.open = card(); t.habs[0].last = Z.now() + 6e5; t.coins = 0; Z.ver++; await wait(1200); r.stay = card(); Z.activeGoals = ag; Z.closeSheet(); return r; });
+  check('phone: Collect all also welcomes every ready baby, then "Breed again" refills the nests for their price; a double tap spends nothing (' + JSON.stringify([v.nests, v.ready, v.left, v.label, v.dbl, v.bred, v.want, v.paid, v.bar, v.one]) + ')', v.nests >= 3 && v.ready >= 2 && v.left === v.nests - v.ready && v.label === 'Breed again' && v.dbl && v.want >= 2 && v.bred === v.want + v.left && v.paid && v.bar && v.one);
+  check('neighbours only answer your own help, Collect all brings it in, and the Menu ✨ rests once Neighbours was opened (' + JSON.stringify([v.quiet, v.answers, v.inbox, v.try0, v.try1]) + ')', v.quiet === 0 && v.answers >= 1 && v.inbox === 0 && v.try0 && !v.try1);
+  check('only a first rare colour gets a toast (' + JSON.stringify([v.repeat, v.first]) + ')', !v.repeat && v.first);
+  check('phone: with every goal blocked the card shows the one that opens soonest, then stays put (' + JSON.stringify([v.soon, v.open, v.stay]) + ')', v.soon === 'tB' && v.open === 'tC' && v.stay === 'tC'); await cq.close(); }
+}),
+lane(async browser => {
 // ---------- 2. mobile layout ----------
 const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
 const mp = await mctx.newPage(); watch(mp);
@@ -336,22 +359,26 @@ check('mobile: no horizontal overflow', await mp.evaluate(() => document.documen
 
 // ---------- 2b. save safety (uses a normal page so saving is on) ----------
 const sctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
-const sp = await sctx.newPage(); watch(sp);
+const sp = await sctx.newPage(), own = []; watch(sp); sp.on('pageerror', e => own.push(e)); sp.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|net::/.test(m.text())) own.push(m); }); /* this page's own errors: other lanes run at the same time */
 const plain = 'file://' + path.join(root, 'index.html');
 await sp.goto(plain); await sp.waitForTimeout(300);
-const e0 = errors.length;
+const e0 = own.length;
 await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.coins = 1000; s.habs.push({ id: 90, sp: 'koala', x: 6, y: 6, n: 1, stars: 0, paid: 500, last: Date.now() }, { id: 91, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); s.decor.push({ id: 92, t: 'moonrock', x: 12, y: 12 }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
 await sp.reload(); await sp.waitForTimeout(800);
-check('save: unknown content dropped and refunded, no errors', await sp.evaluate(() => Z.S.habs.length === 1 && Z.S.coins === 1500 && Z.S.decor.length === 0) && errors.length === e0);
+check('save: unknown content dropped and refunded, no errors', await sp.evaluate(() => Z.S.habs.length === 1 && Z.S.coins === 1500 && Z.S.decor.length === 0) && own.length === e0);
 await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs.push({ id: 5, sp: 'bunny', x: 9, y: 9, n: 1, stars: 0, paid: 60, last: Date.now() }); localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s).slice(0, -5)); });
 await sp.reload(); await sp.waitForTimeout(300);
 await sp.evaluate(() => { Z.save(); document.dispatchEvent(new Event('visibilitychange')); });
 check('save: unreadable save is never overwritten', await sp.evaluate(() => { const r = localStorage.getItem(Z.SAVE_KEY); let bad = false; try { JSON.parse(r); } catch (e) { bad = true; } let bakOk = false; try { bakOk = JSON.parse(localStorage.getItem(Z.SAVE_KEY + '-bak')).coins === 1000; } catch (e) {} return bad && bakOk && Z.noSave === true; }));
-const e1 = errors.length;
+const e1 = own.length;
 await sp.evaluate(() => { Z.noSave = true; const s = Z.newState(); s.habs = [null, { id: 3, sp: 'bunny', x: 9, y: 9, n: 'x', stars: 0, paid: 60 }, { id: 6, sp: 'kangaroo', x: 3, y: 3, n: 50, stars: 0, paid: 60, last: Date.now() }]; s.decor = [null, { id: 4, t: 'toString', x: 12, y: 12 }]; s.album = ['bunny', 'constructor', 'koala']; s.trash = null; s.inv = null; localStorage.setItem(Z.SAVE_KEY, JSON.stringify(s)); });
 await sp.reload(); await sp.waitForTimeout(600);
-check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 2 && Z.S.habs.every(h => Number.isInteger(h.n) && h.n >= 1 && h.n <= Z.habCap(h) && Number.isFinite(h.last)) && Z.S.decor.length === 0 && Z.S.album.join() === 'bunny,kangaroo' && Number.isFinite(Z.appeal(Z.S)) && Number.isFinite(Z.S.coins); }) && errors.length === e1);
+check('save: malformed fields load cleanly and the world draws', await sp.evaluate(async () => { const f0 = Z.R.frames; await new Promise(r => setTimeout(r, 300)); return Z.R.frames > f0 && Z.S.habs.length === 2 && Z.S.habs.every(h => Number.isInteger(h.n) && h.n >= 1 && h.n <= Z.habCap(h) && Number.isFinite(h.last)) && Z.S.decor.length === 0 && Z.S.album.join() === 'bunny,kangaroo' && Number.isFinite(Z.appeal(Z.S)) && Number.isFinite(Z.S.coins); }) && own.length === e1);
 await sp.evaluate(() => localStorage.clear()); await sctx.close();
+
+}),
+]);
+for (const r of lanes) if (r.status === 'rejected') { errors.push('smoke lane stopped: ' + String(r.reason && r.reason.message || r.reason).slice(0, 300)); check('a smoke lane ran to its end', false); } /* never lose checks quietly */
 
 // ---------- 3. bot plays N days ----------
 await page.addScriptTag({ path: path.join(root, 'tools/bot.js') });

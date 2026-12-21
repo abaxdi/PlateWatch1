@@ -307,11 +307,11 @@
   Z.claimBaby = bid => {
     const n = Z.S.builds.find(q => q.id === bid); if (!n || !n.job) return no('Nothing here');
     if (Z.breedLeft(n) > 0) return no('Not ready yet');
-    const r = n.job.r, same = n.job.a === n.job.b; n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
+    const r = n.job.r, same = n.job.a === n.job.b; n.last = { a: n.job.a, b: n.job.b }; /* c215: for 'Breed again' */ n.job = null; Z.S.stats.bred++; if (!Z.S.album.includes(r)) Z.S.album.push(r);
     const pity = Z.S.pity || (Z.S.pity = {}), roll = same && Z.RARE[r] && Z.rand() < Z.rareChance;
     if (same && Z.RARE[r] && !(Z.S.rares || []).length) Z.S.stats.firstHunt = (Z.S.stats.firstHunt || 0) + 1; const rare = !!(same && Z.RARE[r] && (roll || (pity[r] || 0) >= Z.pityFor(r) - 1 || (!(Z.S.rares || []).length && Z.S.stats.firstHunt >= 3) || (!(Z.S.rares || []).includes(r) && Z.now() - Math.min(Z.now(), Z.S.stats.lastRareAt || Z.now()) > 24 * 3600e3))); /* c70 QA #2: only for a missing rare; a clock set back can't stall it */ /* c67 Loop #1: 24h without a rare guarantees the next */ /* c65 Advocate #1: the 3rd same-kind baby of any species is the first rare */ // a same-species pair can make a rare colour; the 12th try without one always does
     if (rare) Z.S.stats.lastRareAt = Z.now(); if (same && Z.RARE[r]) pity[r] = rare ? 0 : (pity[r] || 0) + (r === Z.spotlight() ? 2 : 1);
-    if (rare) { Z.S.rares = Z.S.rares || []; if (!Z.S.rares.includes(r)) Z.S.rares.push(r); }
+    const first = rare && !(Z.S.rares || []).includes(r); if (rare) { Z.S.rares = Z.S.rares || []; if (first) Z.S.rares.push(r); }
     const room = Z.S.habs.find(h => h.sp === r && h.n < Z.habCap(h));
     if (rare && !room && Z.S.habs.some(h => h.sp === r) && Z.S.habs.filter(h => h.sp === r).every(h => (h.rare || 0) >= h.n)) { // already rare: this one goes to a partner zoo for its full price
       const c = Math.round(Z.releaseValue(r) * 1.5); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, rare: true }); /* a rare pays more than a common one */ Z.addXp(Z.SP[r].xp); Z.checkGoals(); return ok({ r });
@@ -320,13 +320,23 @@
       const tgt = Z.S.habs.filter(h => h.sp === r && h.n > (h.rare || 0)).sort((a, b) => (b.n - (b.rare || 0)) - (a.n - (a.rare || 0)))[0];
       if (tgt) { tgt.rare = (tgt.rare || 0) + 1; tgt.kids = (tgt.kids || []).concat(Z.now()).slice(-tgt.n);
         let rel = 0; if (Z.noRoom(r)) { rel = Z.releaseValue(r); Z.S.coins += rel; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
-        Z.emit('baby', { sp: r, placed: true, rare, swapped: rel ? 'released' : true, coins: rel, hab: tgt }); /* c119 QA #3: the pen hops when a rare moves in */ Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
+        Z.emit('baby', { sp: r, placed: true, rare, first, swapped: rel ? 'released' : true, coins: rel, hab: tgt }); /* c119 QA #3: the pen hops when a rare moves in */ Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
     }
-    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare, hab: room }); }
+    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare, first, hab: room }); }
     else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true }); Z.addXp(Math.ceil(Z.breedCost(r) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
-    else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare }); }
+    else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare, first }); }
     Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r });
   };
+  /* c215 (c209 Advocate #1): a zoo with 2+ nests does the whole nest round in two taps */
+  Z.manyNests = () => Z.S.builds.filter(b => b.t === 'nursery').length >= 2;
+  Z.readyNests = () => Z.S.builds.filter(b => b.t === 'nursery' && b.job && Z.breedLeft(b) === 0);
+  Z.againList = () => { // idle nests whose last pair is still worth repeating and can be paid now
+    const s = Z.S, out = []; let left = s.coins; if (!Z.manyNests()) return out;
+    for (const n of s.builds) { if (n.t !== 'nursery' || n.job || !n.last) continue; const { a, b } = n.last, r = Z.breedResult(a, b); if (!r || Z.canBreed(a, b)) continue;
+      const pens = s.habs.filter(h => h.sp === r); if (a === b ? pens.length && pens.every(h => h.n >= Z.habCap(h) && (h.rare || 0) >= h.n) : !pens.some(h => h.n + 1 < Z.habCap(h)) || (s.inv[r] || 0) > 0 || out.some(q => q.r === r)) continue; /* not a family that is all rare already; a crossbreed only with room for its baby */
+      const c = Z.breedCost(r); if (c > left) continue; left -= c; out.push({ id: n.id, a, b, r, cost: c }); }
+    return out; };
+  Z.breedAgain = () => { let n = 0, cost = 0; for (const q of Z.againList()) if (Z.startBreed(q.id, q.a, q.b).ok) { n++; cost += q.cost; } return n ? ok({ n, cost }) : no('Nothing to breed'); };
   Z.rushHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (Z.habReady(h)) return no('Already ready');
@@ -510,6 +520,7 @@
       S.builds = arr(S.builds, b => { if (b && b.t === 'fund') { refund += 400000; return false; } return has(Z.BD, b.t) && int(b.x) && int(b.y); }); // the Conservation Centre building (cycle 12) became Wild projects in the Menu
       S.trash = arr(S.trash, t => num(t.x) && num(t.y));
       for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !has(Z.SP, b.job.r))) b.job = null;
+      for (const b of S.builds) if (b.last != null && !(b.last && typeof b.last === 'object' && has(Z.SP, b.last.a) && has(Z.SP, b.last.b))) delete b.last; /* c215 */
       if (!S.inv || typeof S.inv !== 'object' || Array.isArray(S.inv)) S.inv = {};
       for (const k of Object.keys(S.inv)) if (!has(Z.SP, k) || !num(S.inv[k])) delete S.inv[k];
       if (!S.invRare || typeof S.invRare !== 'object' || Array.isArray(S.invRare)) S.invRare = {};
@@ -521,7 +532,7 @@
       if (!Array.isArray(S.goals)) S.goals = [];
       S.jobs = arr(S.jobs, j => typeof j.id === 'string' && (j.k === 'litter' || Z.JOBS.some(d => d.k === j.k)) /* c52 QA #2: every job kind survives a reload */ && num(j.n) && num(j.base) && num(j.coins) && num(j.gems)); for (const j of S.jobs) if (j.k === 'collect') j.n = Math.min(j.n, 60);
       S.album = Array.isArray(S.album) ? [...new Set(S.album.filter(k => has(Z.SP, k)))] : [];
-      if (S.social != null) { const so = S.social; if (!so || typeof so !== 'object' || Array.isArray(so)) delete S.social; else { if (typeof so.name !== 'string' || !/^[A-Za-z0-9 ]{3,20}$/.test(so.name)) so.name = 'My Zoo'; for (const k of ['helped', 'gifted']) { if (!so[k] || typeof so[k] !== 'object' || Array.isArray(so[k])) so[k] = {}; for (const z of Object.keys(so[k])) if (!int(so[k][z])) delete so[k][z]; } so.inbox = arr(so.inbox, q => typeof q.id === 'string' && /^(gift|help)$/.test(q.kind)); if (!int(so.inboxDay)) so.inboxDay = 0; { const zd = Z.zooDay(); for (const k of ['helped', 'gifted']) for (const z of Object.keys(so[k])) if (so[k][z] > zd) so[k][z] = zd; if (so.inboxDay > zd) so.inboxDay = zd; if (so.tryDay != null && (!int(so.tryDay) || so.tryDay > zd)) so.tryDay = 0; /* c202: the day's rare try */ } /* c185: marks from the old UTC day can sit a day ahead */ if (so.nbDay != null && !(so.nbDay && typeof so.nbDay === 'object' && int(so.nbDay.z) && num(so.nbDay.b) && num(so.nbDay.d))) delete so.nbDay; /* c183: {z: zoo day, b: best, d: play days} */ for (const k of ['nb', 'passed']) { if (so[k] == null) continue; if (typeof so[k] !== 'object' || Array.isArray(so[k])) { delete so[k]; continue; } for (const z of Object.keys(so[k])) if (!num(so[k][z]) || so[k][z] < 0 || so[k][z] > 100) delete so[k][z]; } /* c176: shown neighbour points and passed marks */ } } /* c158 social */
+      if (S.social != null) { const so = S.social; if (!so || typeof so !== 'object' || Array.isArray(so)) delete S.social; else { if (typeof so.name !== 'string' || !/^[A-Za-z0-9 ]{3,20}$/.test(so.name)) so.name = 'My Zoo'; for (const k of ['helped', 'gifted']) { if (!so[k] || typeof so[k] !== 'object' || Array.isArray(so[k])) so[k] = {}; for (const z of Object.keys(so[k])) if (!int(so[k][z])) delete so[k][z]; } so.inbox = arr(so.inbox, q => typeof q.id === 'string' && /^(gift|help)$/.test(q.kind)); if (!int(so.inboxDay)) so.inboxDay = 0; { const zd = Z.zooDay(); for (const k of ['helped', 'gifted']) for (const z of Object.keys(so[k])) if (so[k][z] > zd) so[k][z] = zd; if (so.inboxDay > zd) so.inboxDay = zd; if (so.tryDay != null && (!int(so.tryDay) || so.tryDay > zd)) so.tryDay = 0; /* c202: the day's rare try */ if (so.seenDay != null && (!int(so.seenDay) || so.seenDay > zd)) so.seenDay = 0; /* c215: Neighbours opened today */ } /* c185: marks from the old UTC day can sit a day ahead */ if (so.nbDay != null && !(so.nbDay && typeof so.nbDay === 'object' && int(so.nbDay.z) && num(so.nbDay.b) && num(so.nbDay.d))) delete so.nbDay; /* c183: {z: zoo day, b: best, d: play days} */ for (const k of ['nb', 'passed']) { if (so[k] == null) continue; if (typeof so[k] !== 'object' || Array.isArray(so[k])) { delete so[k]; continue; } for (const z of Object.keys(so[k])) if (!num(so[k][z]) || so[k][z] < 0 || so[k][z] > 100) delete so[k][z]; } /* c176: shown neighbour points and passed marks */ } } /* c158 social */
       for (const k of ['coins', 'xp', 'lvl', 'gems', 'nextId', 'lastTrash', 'created']) if (!num(S[k])) S[k] = fresh[k];
       { // c26: one habitat per species. Older saves may hold several: keep the best (stars, then rare), sell the rest
         const best = {}, rareMax = {}; for (const h of S.habs) { h.stars = int(h.stars) && h.stars > 0 ? h.stars : 0; h.rare = num(h.rare) ? Math.max(0, Math.floor(h.rare)) : 0; rareMax[h.sp] = Math.max(rareMax[h.sp] || 0, h.rare); const b = best[h.sp]; if (!b || (h.stars || 0) > (b.stars || 0) || ((h.stars || 0) === (b.stars || 0) && (h.rare || 0) > (b.rare || 0))) best[h.sp] = h; }
