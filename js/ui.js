@@ -140,13 +140,13 @@
   function open(html, refresh) {
     openedAt = performance.now();
     $('.panel').classList.toggle('shop', html.startsWith('<h2>Shop</h2>')); /* c64 FTUE #3 */
-    $('#sheet').classList.toggle('hab', /^<div class="hero"><canvas data-pv="(sp|rare):/.test(html)); /* c128 QA #1: habitat panels only, not decor */ /* c127 (c125 Art #2): the world stays bright behind a habitat panel, so its feedback shows */
+    { const pen = /^<div class="hero"><canvas data-pv="(sp|rare):/.test(html); $('#sheet').classList.toggle('hab', pen); document.body.classList.toggle('pen', pen); /* c246 (c245 Art #1): on a phone the goal cards and the plot's price step aside, a bear stood up behind them */ } /* c128 QA #1: habitat panels only, not decor */ /* c127 (c125 Art #2): the world stays bright behind a habitat panel, so its feedback shows */
     const pu = !$('#sheet').hidden && $('#sheetBody .pulse'), pb = pu && (pu.tagName === 'BUTTON' ? pu : pu.querySelector('button')), pk = pb && [...pb.attributes].find(q => /^data-(buy-|add|upgrade|chunk|plinth)/.test(q.name));
     $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; paintIcons($('#sheetBody')); sheetRefresh = refresh || null;
     if (pk) { const nb = $('#sheetBody [' + pk.name + '="' + pk.value + '"]'), to = nb && (pu === pb ? nb : nb.closest('.card')); if (to) to.classList.add('pulse'); } /* c240 (c239 FTUE #1): the highlight went away with every refresh */
   }
   function markSeen() { if (shopOpen) Z.SPECIES.forEach(p => { if (p.lvl <= Z.S.lvl) seen.add(p.id); }); shopOpen = false; }
-  function close() { if (R.padB) { if (R.liftY != null && !R.dragSince && R.cam.z === R.liftZ) { R.cam.y = R.liftY; if (R.liftX != null) R.cam.x = R.liftX; } R.padB = 0; R.liftY = null; R.liftX = null; R.clampCam(); } /* c140 QA #1: the view drops back when the panel closes */ nursery.all = 0; shop.tro = null; markSeen(); $('.panel').scrollTop = 0; /* c243 (c242 FTUE #3): the Menu opened in its middle */ $('#sheet').hidden = true; sheetRefresh = null; R.selected = null; flushLevel(); }
+  function close() { if (R.padB) { if (R.liftY != null && !R.dragSince && R.cam.z === R.liftZ) { R.cam.y = R.liftY; if (R.liftX != null) R.cam.x = R.liftX; } R.padB = 0; R.liftY = null; R.liftX = null; R.clampCam(); } /* c140 QA #1: the view drops back when the panel closes */ nursery.all = 0; shop.tro = null; markSeen(); $('.panel').scrollTop = 0; /* c243 (c242 FTUE #3): the Menu opened in its middle */ $('#sheet').hidden = true; document.body.classList.remove('pen'); sheetRefresh = null; R.selected = null; flushLevel(); }
   Z.closeSheet = close;
   $('#sheet').addEventListener('click', e => { const t = e.target.closest('[data-close]'); if (t && (t.classList.contains('x') || performance.now() - openedAt > 400)) close(); }); // the X always works; the scrim ignores the opening tap's ghost click
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) close(); else if (R.placing) cancelPlace(); } });
@@ -154,9 +154,7 @@
   /* ---------- shop ---------- */
   let shopTab = 'land', shopOpen = false;
   const seen = new Set();
-  // c245 (c242 Advocate #2): from day 10 the Shop had nothing worth its price and never spoke of stars, where the coins go: the four that pay back soonest, payable ones first
-  const starCards = (s, z) => s.lvl < 10 || Z.SPECIES.some(p => p.zone === z && !p.hybrid && p.lvl <= s.lvl && Z.pensOf(s, p.id) < Z.MAX_PENS) ? [] : s.habs.filter(h => Z.SP[h.sp].zone === z && (h.stars || 0) < Z.maxStars(h)).map(h => { const p = Z.SP[h.sp]; return { h, p, c: Z.starLeft(h), g: p.inc * Z.effN(h) * Z.incomeMult(s) * .25 * Z.collectsPerDay(p.cyc) }; }).map(q => (q.no = dear(q.c, s), q)).sort((a, b) => a.no - b.no || a.c / a.g - b.c / b.g).slice(0, 4);
-  const starTab = s => ['land', 'ocean'].map(z => [z, starCards(s, z)[0]]).filter(q => q[1]).sort((a, b) => a[1].no - b[1].no || a[1].c / a[1].g - b[1].c / b[1].g).map(q => q[0])[0];
+  const starCards = (s, z) => Z.starCards(s, z, c => dear(c, s)), starTab = s => (starCards(s)[0] || { p: {} }).p.zone;
   function shop(tab) {
     if (Z.visiting) return; /* c163 */
     if (tab && tab !== shopTab) markSeen();
@@ -181,7 +179,7 @@
           <div class="price">${coinIc}${fmt(cost)}</div>
           ${lock ? '' : buyBtn(`data-buy-sp="${p.id}"`, poor ? cost - s.coins : 0, s, maxed ? 'Built' : '')}</div>`;
       }).join('');
-      cards += starCards(s, shopTab).map(({ h, p, c, g }) => `<div class="card"><canvas data-pv="${h.rare && Z.RARE[h.sp] ? 'rare' : 'sp'}:${h.sp}"></canvas><b>${esc(p.name)} ★${(h.stars || 0) + 1}</b><div class="meta">+${fmt(Math.round(g))}/day</div><div class="price">${coinIc}${fmt(c)}</div>${buyBtn(`data-upgrade="${h.id}"`, c > s.coins ? c - s.coins : 0, s)}</div>`).join('');
+      cards += starCards(s, shopTab).map(({ h, p, c, g, wait }) => `<div class="card"><canvas data-pv="${h.rare && Z.RARE[h.sp] ? 'rare' : 'sp'}:${h.sp}"></canvas><b>${esc(p.name)} ★${(h.stars || 0) + 1}</b><div class="meta">+${fmt(Math.max(1, Math.round(g)))} · ${dur(p.cyc)}</div><div class="price">${coinIc}${fmt(c)}</div>${buyBtn(`data-upgrade="${h.id}"`, c > s.coins ? c - s.coins : 0, s).replace(wait ? 'class="act"' : '', wait ? 'class="ghost"' : '')}</div>`).join('');
       if (later) cards += `<div class="card locked more"><b>+${later} more</b><div class="meta">from level ${nextL + 1}</div></div>`;
       /* c137 (c134 Slop #3): no 'N built · in your album' filler card (the Menu album lists them) */
       const hy = Z.SPECIES.filter(p => p.zone === shopTab && p.hybrid);
@@ -252,7 +250,7 @@
     if (d.claim) { const r = Z.claimBaby(+d.claim); if (!r.ok) toast(r.err, 'bad'); { const hp = r.ok && (R.hops || []).find(x => !x.bye && performance.now() - x.t0 < 100); if (hp) return seeHop(hp); } /* c237 (c236 Art #2): every baby is seen landing, not only the first and the rare ones (8 of 61 on a phone) */ return sheetRefresh && sheetRefresh(); }
     if (d.again) { const n = Z.S.builds.find(q => q.id === +d.again), j = n && n.job && { a: n.job.a, b: n.job.b }, r = Z.claimBaby(+d.again); if (!r.ok) { toast(r.err, 'bad'); return sheetRefresh && sheetRefresh(); } if (j) { settle(Z.breedCost(Z.breedResult(j.a, j.b))); const r2 = Z.startBreed(+d.again, j.a, j.b); if (!r2.ok) toast(r2.err, 'bad'); } { const hp = (R.hops || []).find(x => !x.bye && performance.now() - x.t0 < 100); if (hp) return seeHop(hp); } return sheetRefresh && sheetRefresh(); } // c134: claim + the same pair again
     if (d.oldzoo) { Z.backToOld(); R.visitors = []; close(); const h = Z.S.habs[Z.S.habs.length - 1]; if (h) { const p = Z.SP[h.sp]; R.centerOn((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); } return; }
-    if (d.reset) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.dataset.at = performance.now(); b.textContent = 'Tap again to start over'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Start a new zoo'; } }, 4000); return; } if (performance.now() - b.dataset.at < 600) return; /* c240 (c239 Advocate #1): a double tap erased the zoo */ Z.reset(); R.visitors = []; close(); toast('New zoo started', 'good'); return; }
+    if (d.reset) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.dataset.at = performance.now(); { const o = Z.oldZoo(); b.textContent = o && Z.S.lvl >= 5 ? 'Tap again: this Lv ' + Math.min(o.lvl, Z.S.lvl) + ' zoo is lost' : 'Tap again to start over'; } /* c246: only one other zoo is kept, the higher one */ setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Start a new zoo'; } }, 4000); return; } if (performance.now() - b.dataset.at < 600) return; /* c240 (c239 Advocate #1): a double tap erased the zoo */ Z.reset(); R.visitors = []; close(); toast('New zoo started', 'good'); return; }
     if (d.goShop) { shop(d.goShop); const c = d.goId && $('#sheetBody [data-buy-build="' + d.goId + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; }
   });
 
@@ -288,11 +286,12 @@
 
   /* ---------- habitat panel ---------- */
   const stars = (n, max) => '<span class="stars">★' + n + '<i>/' + (max || Z.MAX_STARS) + '</i></span>'; /* c107 Slop #2: compact, like the map pill */
-  const seeHop = hp => { close(); hp.seen = 1; const a = R.toScreen(hp.fx, hp.fy), b = R.toScreen(hp.tx, hp.ty), fit = Math.abs(a.x - b.x) < innerWidth * .8 && Math.abs(a.y - b.y) < innerHeight * .55; const x = fit ? (hp.fx + hp.tx) / 2 : hp.tx, y = fit ? (hp.fy + hp.ty) / 2 : hp.ty; R.glide(x, y, fit ? 350 : 650); }; // c237: the sheet steps aside and the camera follows to the pen
+  const seeHop = hp => { flushLevel.hold = 1; setTimeout(() => { flushLevel.hold = false; flushLevel(); }, 1500); /* c246 (c245 QA #2): 'Level up!' opened over the landing */ close(); hp.seen = 1; const a = R.toScreen(hp.fx, hp.fy), b = R.toScreen(hp.tx, hp.ty), fit = Math.abs(a.x - b.x) < innerWidth * .8 && Math.abs(a.y - b.y) < innerHeight * .55; const x = fit ? (hp.fx + hp.tx) / 2 : hp.tx, y = fit ? (hp.fy + hp.ty) / 2 : hp.ty; R.glide(x, y, fit ? 350 : 650); }; // c237: the sheet steps aside and the camera follows to the pen
   R.turned = () => { const h = R.selected; if ($('#sheet').hidden || !h || !Z.SP[h.sp]) return; const p = Z.SP[h.sp]; R.liftY = R.liftX = null; R.centerOn((h.x + p.w / 2) * T, (h.y + p.h / 2) * T); showPen(h); }; // c240: the pen you were looking at stays in view
   function showPen(h) { // c135 (c134 FTUE #1): the pen you tapped stays visible above its panel (phones: the sheet covered it)
     const pn = $('.panel'); if (!pn || !h || !Z.SP[h.sp]) return; const top = innerHeight - pn.offsetHeight, p = Z.SP[h.sp], q = R.toScreen((h.x + p.w / 2) * T, (h.y + p.h / 2) * T);
     R.padB = pn.offsetHeight; if (R.liftY == null) { R.liftY = R.cam.y; R.liftZ = R.cam.z; R.dragSince = false; } if (q.y > top - 40) { const ty = Math.max(120, (165 + top) / 2); R.cam.y += (q.y - ty) / R.cam.z; R.clampCam(); }
+    if (innerWidth < 600) { const art = Z.habArt(h), a = R.apos && R.apos[h.id], u = R.sizeOf(p, p.w, p.h, h.n || 1, art) * (art.s || 1), hd = a && (a.y - R.cam.y) * R.cam.z - Z.art.topAct(art) * u * R.cam.z; if (a && hd < 60) { R.cam.y -= (60 - hd) / R.cam.z; R.clampCam(); } } /* c246: room for its head when it stands up */
     { const hw = (p.w + p.h) * T * .375 * R.cam.z, m = Math.min(innerWidth * .25, hw + 16); if (q.x < m || q.x > innerWidth - m) { if (R.liftX == null) R.liftX = R.cam.x; R.cam.x += (q.x - innerWidth / 2) / R.cam.z; R.clampCam(); } } /* c180 (c176 FTUE #2): a pen half off the side is brought in, not only lifted */
   }
   function habPanel(h) {
@@ -441,7 +440,7 @@
       ${(() => { const N = Z.DECOR.filter(d => d.gstat).length, own = s.decor.filter(d => Z.DC[d.t] && Z.DC[d.t].gstat), due = s.habs.filter(h => Z.DC['gs_' + h.sp] && Z.statueOpen(h.sp) && !own.some(d => d.t === 'gs_' + h.sp)); if (!own.length && !due.length) return ''; const L = `<div class="chips album">${due.map(h => `<button class="chip unknown" data-tro="${h.sp}"><canvas data-pv="decor:gs_${h.sp}"></canvas>${esc(Z.SP[h.sp].name)}</button>`).join('')}${own.map(d => `<button class="chip" data-decor="${d.id}"><canvas data-pv="decor:${d.t}:${d.pl || 0}"></canvas>${esc(Z.SP[Z.DC[d.t].gstat].name)}</button>`).join('')}</div>`, t = `Trophies · ${own.length}/${N}${own.length >= N ? ' ✓' : ''}`; return own.length + due.length > 6 ? `<details><summary>${t}</summary>${L}</details>` : `<h3>${t}</h3>${L}`; })() /* c239 (c236 Loop #3, Advocate #1): the longest collection had no count; each one stands on its own foot, a tap goes there */}
       ${(() => { const W = Z.WILDS || [], here = W.filter(w => Z.wildHere(w, s)), nx = W.find(w => !here.includes(w)), gq = nx && !nx.lvl && Z.GOALS.find(q => q.id === nx.goal), g = nx && (nx.lvl ? 'Lv ' + nx.lvl : gq.prog(s).map(fmt).join('/') + ' ' + gq.text.split(' ').pop()); /* c231 (c230 Advocate #1) */ const t = `Wild visitors · ${here.length}/${W.length}${here.length >= W.length ? ' ✓' : ''}`, L = here.map(w => `<button class="chip" data-wildgo="${w.id}"><canvas data-pv="wild:${w.id}"></canvas>${esc(w.name)}</button>`).join(''), next = g ? `<span class="chip unknown"><canvas data-pv="wild:${nx.id}"></canvas>${esc(g)}</span>` : ''; return here.length > 6 ? `<details><summary>${t}</summary><div class="chips album">${L}</div></details>${next ? `<div class="chips album">${next}</div>` : ''}` /* c243: folded like the Trophies, the next one stays in sight */ : here.length || s.lvl >= 5 ? `<h3>${t}</h3><div class="chips album">${L}${next}</div>` : ''; })()}
 ${s.lvl >= Z.FUND_LVL ? `<div class="row"><button class="act" data-wild="1">Wild projects</button></div>` : ''}
-      <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button>${(o => o ? `<button class="ghost" data-oldzoo="1">Old zoo · Lv ${o.lvl}</button>` : '')(Z.oldZoo())}</div>`);
+      <div class="row"><button class="ghost" data-sound="1">Sound ${Z.sfx.on ? 'on' : 'off'}</button><button class="ghost" data-reset="1">Start a new zoo</button>${(o => o ? `<button class="ghost" data-oldzoo="1">Other zoo · Lv ${o.lvl}</button>` : '')(Z.oldZoo())}</div>`);
   }
 
   /* ---------- level-up modal (queued so it is never lost or hidden by the action that caused it) ---------- */
@@ -503,10 +502,10 @@ ${s.lvl >= Z.FUND_LVL ? `<div class="row"><button class="act" data-wild="1">Wild
   Z.on(t => { if (t === 'ui:placedone' && R.placing) cancelPlace(); });
   Z.on((t, d) => { const h = d && (d.hab || (d.h && d.h.id != null ? d.h : null)); if ((t === 'upgraded' || t === 'added' || t === 'baby') && h && h.id != null) R.bump[h.id] = performance.now(); });
   const hopTo = id => !!(R.hops && R.hops.some(x => x.hid === id && performance.now() - x.t0 < 100));
-  R.rareMoment = h => { const p = h && Z.SP[h.sp]; if (!p) return; /* c134 (c134 Art #1): a rare colour gets a moment on the map: two gold spark rings and a big name float */
+  R.rareMoment = (h, nm) => { const p = h && Z.SP[h.sp]; if (!p) return; /* c134 (c134 Art #1): a rare colour gets a moment on the map: two gold spark rings and a big name float */
     const now = performance.now(), cq = R.iso((h.x + p.w / 2) * T, (h.y + p.h / 2) * T), rx = (p.w + p.h) * T * .3, ry = (p.w + p.h) * T * .15;
     for (const [w, k0] of [[1, 0], [1.3, 150]]) for (let k = 0; k < 12; k++) R.pops.push({ x: cq.x + Math.cos(k / 12 * Math.PI * 2) * rx * w, y: cq.y + Math.sin(k / 12 * Math.PI * 2) * ry * w, t0: now + k0 + k * 25 });
-    R.float((h.x + p.w / 2) * T, (h.y + p.h / 2) * T, '✨', '#ffd23f', null, 0, true); }; /* the toast names it */ /* c106 Art #2 / c116 Art #1: a star, an added animal or a baby joining makes the animal hop */
+    if (!nm) R.float((h.x + p.w / 2) * T, (h.y + p.h / 2) * T, '✨', '#ffd23f', null, 0, true); }; /* the toast names it, or the sign over its pen */ /* c106 Art #2 / c116 Art #1: a star, an added animal or a baby joining makes the animal hop */
   Z.on((t, d) => {
     if (t === 'ui:hab' && !Z.visiting) { habPanel(d); showPen(d); }
     if (t === 'ui:build') { bsel = []; nursery(d); }
@@ -553,7 +552,7 @@ ${s.lvl >= Z.FUND_LVL ? `<div class="row"><button class="act" data-wild="1">Wild
   const rareToast = d => toast('✨ ' + Z.RARE[d.sp].name + (d.swapped === 'released' ? '' /* c225 (c224 Slop #3): the coin pill counts them */ : d.swapped ? ' · a common one is in the Shop' : d.placed ? '' : ' is in the Shop'), 'gold', 'rare');
   function tellBabies(ev) { // c216 (c215 QA #1/#2, Advocate #2): one tap can welcome six babies: every new rare is shown, a stored baby is named, sold ones are only coins
     const firsts = ev.filter(d => d.rare && d.first), one = firsts.length === 1 ? firsts[0] : null, shop = ev.filter(d => d !== one && (!d.placed || d.swapped === true)).map(d => !d.placed && d.rare ? Z.RARE[d.sp].name : Z.SP[d.sp].name);
-    if (one) { const hp = one.placed && one.hab && $('#sheet').hidden && !R.placing && (R.hops || []).find(h => !h.bye && h.hid === one.hab.id && performance.now() - h.t0 < 300); if (hp) seeHop(hp); /* c245 (c242 Advocate #1): its pen was off the screen in 18 of 22 cases on a phone */ else rareToast(one); } else if (firsts.length) { celeQ.push({ rares: firsts.map(d => d.sp) }); setTimeout(flushLevel, 1100); }
+    if (one) { const hp = one.placed && one.hab && $('#sheet').hidden && !R.placing && (R.hops || []).find(h => !h.bye && h.hid === one.hab.id && performance.now() - h.t0 < 300); if (hp) { hp.nm = Z.RARE[one.sp].name; const hb = one.hab; Z.art.small(Z.habArt(hb), R.sizeOf(Z.SP[hb.sp], Z.SP[hb.sp].w, Z.SP[hb.sp].h, hb.n || 1, Z.habArt(hb))); seeHop(hp); } /* c245 (c242 Advocate #1): its pen was off the screen in 18 of 22 cases on a phone */ else rareToast(one); } else if (firsts.length) { celeQ.push({ rares: firsts.map(d => d.sp) }); setTimeout(flushLevel, 1100); }
     if (shop.length) toast((shop.length > 2 ? shop.length + ' babies are' : shop.length > 1 ? shop.join(' and ') + ' are' : 'Baby ' + shop[0] + ' is') + ' in the Shop', 'good', 'baby');
     const joined = ev.filter(d => d.placed && d.swapped !== 'released').length; if (!joined || firsts.length || shop.length) return;
     if (!(R.hops || []).some(h => { if (h.bye || performance.now() - h.t0 > 200) return false; const q = R.toScreen(h.tx, h.ty); return q.x > 20 && q.x < innerWidth - 20 && q.y > 120 && q.y < innerHeight - 90; })) toast(joined > 1 ? '+' + joined + ' babies' : '+1 baby', 'good', 'babies'); }

@@ -352,6 +352,10 @@
         if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, (x, y) => sure(x) - sure(y) || (pen(x).n - (pen(x).rare || 0)) - (pen(y).n - (pen(y).rare || 0))))) p = [r, r]; }
       if (!p) continue; r = Z.breedResult(p[0], p[1]); const c = Z.breedCost(r); taken.add(r); left -= c; out.push({ id: n.id, a: p[0], b: p[1], r, cost: c }); }
     return out; };
+  // c245 (c242 Advocate #2): the stars the Shop offers when there is no animal to buy, the four that pay back soonest. c246 (c245 Econ #1): not while an animal in either tab, a second one in a pen or a Nursery is still to be had (a player who followed the cards earned 30% less by day 14); the star on the goal card comes first, and while it cannot be paid the others wait
+  Z.starCards = (s, z, no = c => c > s.coins) => { if (s.lvl < 10 || Z.SPECIES.some(p => !p.hybrid && p.lvl <= s.lvl && Z.pensOf(s, p.id) < Z.MAX_PENS) || s.habs.some(h => !Z.SP[h.sp].hybrid && h.n < Z.BUY_MAX) || Z.BUILDINGS.some(q => q.lvl <= s.lvl && Z.bdOwned(q.id) < Z.bdMax(q) && Z.bdCost(q) > 0)) return [];
+    const j = (s.jobs || []).find(j => j.k === 'star' && j.sp), gh = j && s.habs.find(h => h.sp === j.sp && (h.stars || 0) < Z.maxStars(h)), hold = !!gh && no(Z.starLeft(gh));
+    return s.habs.filter(h => (!z || Z.SP[h.sp].zone === z) && (h.stars || 0) < Z.maxStars(h)).map(h => { const p = Z.SP[h.sp], c = Z.starLeft(h), g = p.inc * Z.effN(h) * Z.incomeMult(s) * .25; return { h, p, c, g, pay: c / (g * Z.collectsPerDay(p.cyc)), no: no(c), goal: h === gh, wait: hold && h !== gh }; }).sort((a, b) => b.goal - a.goal || a.no - b.no || a.pay - b.pay).slice(0, 4); };
   Z.breedAll = () => { const L = Z.nestPlan().filter(q => Z.startBreed(q.id, q.a, q.b).ok); return L.length ? ok({ n: L.length, cost: L.reduce((t, q) => t + q.cost, 0), list: L }) : no('Nothing to breed'); };
   Z.rushHab = hid => {
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
@@ -586,9 +590,9 @@
       return true;
     } catch (e) { return fail(); }
   };
-  Z.oldZoo = () => { try { const o = Z.parseSave(localStorage.getItem(Z.SAVE_KEY + '-old')); return o && o.lvl > Z.S.lvl ? o : null; } catch (e) { return null; } }; /* c240: the zoo before 'Start a new zoo'; c245 (c242 Advocate #3): offered while it is the higher one (level 5 comes after a quarter of an hour) */
-  Z.backToOld = () => { const o = Z.oldZoo(); if (!o) return false; if (Z.S.lvl >= 5) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} /* they change places */ Z.S = o; Z.clampClocks(); Z.ver++; Z.save(); Z.emit('reset'); return true; };
-  Z.reset = () => { if (!Z.noSave && Z.S.lvl >= 5 && !Z.oldZoo() /* never over a higher one */) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
+  Z.oldZoo = () => { try { const o = Z.parseSave(localStorage.getItem(Z.SAVE_KEY + '-old')); return o && o.lvl >= 5 ? o : null; } catch (e) { return null; } }; /* c240: the zoo before 'Start a new zoo'; c245 (c242 Advocate #3): c246 (c245 QA #1, Advocate #3): offered whenever there is one; the lower of the two had no way back */
+  Z.backToOld = () => { const o = Z.oldZoo(); if (!o) return false; const was = Z.S; try { if (was.lvl >= 5) localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(was)); else localStorage.removeItem(Z.SAVE_KEY + '-old'); } catch (e) { return false; } /* they change places; one below level 5 is not kept */ Z.S = o; Z.clampClocks(); Z.ver++; Z.save(); Z.emit('reset'); return true; };
+  Z.reset = () => { const o = Z.oldZoo(); if (!Z.noSave && Z.S.lvl >= 5 && !(o && o.lvl > Z.S.lvl) /* never over a higher one */) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
   // a device clock moved backwards must not freeze timers
   Z.clampClocks = () => {
     const s = Z.S, now = Z.now();

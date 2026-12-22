@@ -12,14 +12,27 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c245 (bugs and art first; done in c246: Econ #1/#2/#3, Style #1/#3, QA #1/#2, Advocate #1/#3, Art #1/#2/#3, the unit of Slop #2)
+- [high/S] (c245 FTUE #1) The first level sheet leads to the Goat (248) while "Expand · 300" could be paid: every goal grey for 200 to 238 s. Below level 10 respect `savingFor`: lead to that step, or "Keep playing" is gold. REVERT if level 3 comes over 60 s later
+- [high/S] (c245 Loop #1 = c239 Loop #2) The last visit of day 1 finishes nothing: `far()`, `slowJob` and the .4 rule from level 8, with xpCap 2.5e7 for levels 24 and 25 only. Tested on 8 seeds. REVERT if level 10 leaves 24 h, day 14 reaches 26, whale before 150 h
+- [med/S] (c245 QA #3) Waits over an hour are true only for someone who taps every pen: from one hour up take the first time at which one Collect all pays
+- [med/S] (c245 Advocate #2) A star bought in the Shop shows nothing: pop the portrait with "★5", and glide to the pen when the Shop closes
+- [high/S] (c245 Slop #1) From level 19 the ★ button empties the purse under the word "Upgrade": "★ Put in 668k · ~2h", and one price everywhere
+- [med/S] (c245 Style #2) The next plot's sandbank: rounder, inked like the island
+- [med/S] (c245 FTUE #2) Goal routes scroll the first Shop so that its title is cut on small phones: `block: 'nearest'` and a scroll margin
+- [med/S] (c245 FTUE #3) The Menu of a new zoo has 106 words: the short album from the first minute, no "Found · 0"
+- [med/M] (c245 Loop #2, c242 Loop #3) From day 42 litter and fund cards only: one litter card per check-in, a daily "Help Maple Hollow 0/5" from level 41
+- [med/S] (c245 Loop #3) The title of a hidden tab says that babies or pens are ready
+- [low/S] (c245 Slop #2 rest, #3) Level sheets that announce stars lead to the star cards; every "+N" chip opens, never for one chip
+- [low/S] (c245 QA, lines nobody watches) `starTab` order, "payable first", the guard in `tellBabies`, `room()` in the f_ line of `nestPlan`
+
+
 COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1; done in c244: Art #1/#2/#3, Style #1/#2/#3; done in c245: Loop #1, Advocate #1/#2/#3, Econ #2)
 - [med/S] (c242 Loop #2) Say when the next baby is sure to be rare ("✨ rare from 19:30") in the busy nest and the Menu
-- [low/S] (c242 Loop #3) The litter card at most once per check-in; report dry visits without litter jobs
 - [low/S] (c242 QA, lines nobody watches) asking the browser to keep the save, the clock fix of the old zoo, the 2 s limit on a waiting tap, an animal turning round in its move
 
 
 COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2; done in c242: Style #2/#3, Art #3; done in c243: Advocate #2, Slop #2/#3, Econ #2/#3)
-- [med/S] (c239 Loop #2) Last visit of day 1 finishes nothing: `far()` from level 8, an album goal is close only when one is missing
 - [med/S] (c239 Loop #3) Twice-a-day players: closest goal first from level 10 (`Z.slow`), so met goals do not hide
 - [med/S] (c239 Advocate #3) A job "Say hello to the Red Panda", at most once a day, half a collect job; a tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
 - [low/S] (c239 QA, checks that do not fail; the rest done in c242) limit of the visitor picture cache, half pay of the short jobs

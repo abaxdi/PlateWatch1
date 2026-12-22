@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 246 — 2026-12-22 — what the last cycles broke, and room for a bear
+- Stars in the Shop (council c245, Econ #1 to #3), my fault of c245: a player who bought them earned 31 to 35% less by day 14, because they took the coins for new animals. Now none are offered while an animal in either tab, a second one in a pen or a Nursery is still to be had; the star on the goal card comes first and the others wait for it. Such a player now earns 101 to 107% of the normal one and reaches level 25 on the same day. The gain is given per collect, as in the pen and on the animal cards. The playtest plays this game too from now on (shop_income_pct 107, shop_level 25, shop_dry_d7_14 0); the report could not see it before.
+- The gold ring of a selected pen (Style #1), broken in c244: on a tank it lies on the water under the swimmer (its bar crossed four faces); in front of a land pen it is drawn with the fence, so guests stand before it.
+- One other zoo (QA #1, Advocate #3): the two really change places, in both directions, and "Start a new zoo" says when a grown zoo would be lost.
+- A new rare (Advocate #1, QA #2) has its name on a gold sign over its pen, and "Level up!" waits until it has landed.
+- Whales, dolphins, sharks, diving seals (Style #3, Art #3): what is wet and what is dry part along the foam's own curve; the whale's water line slides, it jumped 17 px in one frame.
+- Labels (Art #2) are tested at the size they are drawn (58 px, 86 with ✨, tested as 32): faces covered in a full all-rare zoo 13.8% → 5.7%.
+- Phone (Art #1): goal cards and the plot's price step aside while a pen is open, and the view makes room for an animal that stands up; the bear's head was up to 36 px above the screen.
+- Tests: 6 new checks, 2 extended; 16 protected lines broken in copies, all caught; the guest check was rebuilt after it caught its line only one time in three.
+- Six paired speed runs with c245: zoomed out 46 against 45, zoom 1 49 against 48, zoom 1.5 53 against 54.
+- Metrics, 14 days (c245 → c246): 20/20 PASS, L25, whale 171 h. No js errors. Smoke 246/246 → 252/252. fps 53 → 50, fps_z1 49 → 49, fps_z15 45 → 43. Slop 33/71/56 → 33/71/56, late Shop 98 → 96, Menu 111, toasts/session 0.5 → 0.5.
+
+## Council c245 — 2026-12-22 — average 8.88 (c242: 8.88)
+- Seats (c242 → c245): Econ 9.5 → 9, Loop 9.5 → 9.5, Art 9 → 9, FTUE 8.5 → 9, QA 7.5 → 7.5, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- The third council in a row in which gains were cancelled by faults of the same three cycles: a highlight (c240), a gold ring (c244), star cards (c245). A change that recommends something to the player needs a bot that follows it, and a change of drawing order needs a look at everything drawn next to it.
+
 ## Cycle 245 — 2026-12-22 — stars in the Shop, a rare that is seen, real waits
 - Shop (c242 Advocate #2): when a tab has no animal to buy, it shows the four stars that pay back soonest, payable ones first: "Fox ★2 · +3.4k/day · 3.6k · Buy"; the Shop opens there. From day 10 it opened on 60-coin benches. From level 10 on; the playtest bot does not use the Shop.
 - One new rare colour from Collect all (Advocate #1) is seen landing in its pen: the camera goes there, no toast. Its pen was off the screen in 18 of 22 cases on a phone. Nothing moves for a repeated rare, or while a sheet or the place bar is open.

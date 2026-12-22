@@ -207,3 +207,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 .row + .chips { margin-top: 14px; } /* c222 (c218 Slop #3): the button's shadow no longer touches the first animal */
 @media (min-width: 600px) { #sheetBody > .shophead { display: flex; align-items: center; } #sheetBody > .shophead > .tabs { padding-right: 12px; } #sheetBody > .shophead > .all { width: auto; margin: 0 66px 0 0; } } /* c240 (c239 FTUE #3): on a phone held sideways the row under the tabs pushed Buy off the screen */
 @media (max-width: 340px) { .xpbar { display: none; } #bar { gap: 6px; } }
+@media (max-width: 600px) { body.pen #goals { visibility: hidden; } }

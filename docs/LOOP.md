@@ -42,3 +42,4 @@ done and verified; then end the cycle. Never stop the loop on your own.
 
 ## New checks must be able to fail (c225)
 Break the one line a new check protects, in a copy, and see the check fail. Failing on the old commit is not enough: a guard like `if (!R.gait) return` makes every check "fail" there without testing anything. Check what is drawn or paid, not what a helper function would answer. Use the real screen: the c227 medal check drew its own copy and missed that the real one was cut (c228). Never call a lower fps noise without paired runs at every zoom that dropped, and measure the drawing cost of anything new that is drawn every frame (c231).
+- (c246) A list that tells the player what to buy or do needs a bot that follows it blindly, compared with the normal bot (income on day 14 at least 95%). A change of drawing order needs pictures of everything that is drawn beside it: selected pens, guests, labels, bubbles.

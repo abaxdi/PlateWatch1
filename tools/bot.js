@@ -47,6 +47,7 @@
       }
       if (pick && Z.startBreed(n.id, pick[0], pick[1]).ok) { did++; mark('breed:' + pick.join('+')); }
     }
+    if (B.shop && Z.starCards) for (let k = 0; k < 40; k++) { const q = Z.starCards(s, null)[0]; if (!q || q.no || q.wait || !Z.upgradeHab(q.h.id).ok) break; did++; mark('upgrade:' + q.h.sp); } /* c246 (c245 Econ #3): a player who buys the first gold star in the Shop before anything else */
     // spend
     const goalTxt = Z.activeGoals().map(g => g.text.toLowerCase()).join(' '), goalSp = new Set(Z.activeGoals().map(g => (Z.spInText(g.text) || {}).id)); /* c149 QA #2: 'Sea Lion' goals are not Lion goals */
     for (let guard = 0; guard < 20; guard++) {
