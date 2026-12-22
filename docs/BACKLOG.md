@@ -12,9 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2)
-- [med/S] (c236 Loop #3, Advocate #1) Menu: "Trophies · 11/45" with one picture per Trophy on its foot; a tap goes there; from L41 the plinths counted too
-- [med/M] (c236 Art #3 rest) Wild visitors do something: beaver gnaws, squirrel nibbles, heron stabs, pelican opens its pouch, parrot spreads its wings, crab snaps, hedgehog curls up, flamingo swaps legs; and they breathe
+COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2; done in c239: Art #3 rest, Loop #3)
 - [med/M] (c236 FTUE #3) Phone, after the first baby: all three goals save up for 4 minutes. When every goal is blocked for over 3 minutes, offer an Add that pays itself back in under half that wait ("Zebra: add a 2nd Fox"). REVERT if Zebra comes later or level5_min leaves 8–25
 - [low/S] (c236 Art, weakest) Brown bear and fox, half pose: a flat, straight seam under the head
 - [low/S] (c236 QA #3 rest) No check that plinths are shown on a visit

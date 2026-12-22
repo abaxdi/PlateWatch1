@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 239 — 2026-12-22 — wild visitors at work, a count for Trophies
+- Wild visitors (c236 Art #3 rest): one more picture each, adults and young. The heron stabs, the crab snaps and steps aside, the pelican opens its pouch, the squirrel nibbles, the hedgehog curls up, the flamingo lifts a wing on its other leg, the parrot spreads its wings, the beaver gnaws. Every second time in place of the hop, 11% of the time, and on a tap. They breathe like the animals in the pens.
+- Menu (c236 Loop #3, Advocate #1): "Trophies · 3/45", each one on its own foot, the ones still to place first; a tap goes there or to the Shop card. Folded from seven on; not shown before the first all-rare family.
+- Tests: 3 new checks; 10 protected lines broken in copies, 8 caught at once, all 10 after one check was sharpened.
+- One full run read fps_z1 22 (three windows, 20 to 23) and failed the two-tabs check; the machine had restarted minutes before. Four paired runs with c238: zoomed out 42 against 42, zoom 1 48 against 45, zoom 1.5 49 against 51. The next full run was clean.
+- Metrics, 14 days (c238 → c239): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 203/203 → 206/206. fps 40 → 49, fps_z1 43 → 36, fps_z15 36 → 30. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.5 → 0.5. No rule or price changed.
+
 ## Cycle 238 — 2026-12-22 — a tap starts the animal's own move, days 2 to 4 have something to finish
 - Tap (c236 Advocate #3): the wolf howls, the bear stands up, the dolphin leaps within .4 s of a tap; before, one tap in ten waited over 10 s. Each pen has its own clock (`R.clk`, `R.startAct`): it stops for the move, so the walk goes on from the same spot; a swimmer's is put forward. Collect all keeps the plain hop.
 - Nobody looks round in the middle of a move any more (an idle turn could fall into it).
