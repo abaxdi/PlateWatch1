@@ -12,10 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1)
-- [high/S] (c239 Art #1) In the tanks the coin bubble hides the swimmer's face (seal 63%, otter 66% of the time at zoom .6): in `R.bubble` use the highest `R.ftop` of the last loop − 16, eased. Check: under 10% of the face over 20 s
-- [med/S] (c239 Art #2) A tap on a dolphin, orca or whale in a full zoo often starts nothing for 1 to 6 s after a zoom: bake its move pictures first, accept picture 7 at any sharpness, do not advance `k.sea` before one exists
-- [med/S] (c239 QA #2) Seal, sea lion, walrus, otter and turtle pop up in one frame when a move starts in a dive (42 to 74 px): one eased value per tank. Wild visitors blink out at a zoom step and when their cache is full: draw the nearest step, evict the oldest
+COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2)
 - [med/S] (c239 Art #3) Moves pop and then freeze: a small squash whenever the picture changes, breathing during a held move, a beat for heron, pelican and flamingo, no turning round in a move
 - [med/S] (c239 Style #2) Foam lies on sand and grass at inner coast corners; the left and right tips of the island are cut off raw (first screen). Fixes tried in a copy, see the council text
 - [med/S] (c239 Style #3) Trophies and the golden elephant have no dark outline; the elephant's glint sits on its eye

@@ -606,6 +606,7 @@ ${s.lvl >= Z.FUND_LVL ? `<div class="row"><button class="act" data-wild="1">Wild
     const key = o => JSON.stringify(Object.assign({}, o, { stats: Object.assign({}, o.stats, { seen: 0 }) })); if (key(st) === key(Z.visiting ? Z.visiting.real : Z.S)) return; /* the same zoo: nothing to do */
     if (!Z.visiting && Z.lastSaved) { let ls = null; try { ls = JSON.parse(Z.lastSaved); } catch (x) {} if (ls && key(ls) !== key(Z.S)) { Z.save(); return; } } /* c173 (c172 QA): this tab changed since it last saved: its zoo wins, the other tab takes it */
     if (Z.visiting) { Z.visiting.real = st; return; } /* c166: the other tab's zoo becomes the one Back returns to and saves */
+    { const rest = o => key(Object.assign({}, o, { trash: 0, lastTrash: 0 })); if (rest(st) === rest(Z.S)) { Z.S.trash = st.trash; Z.S.lastTrash = st.lastTrash; Z.ver++; Z.lastSaved = JSON.stringify(Z.S); return; } } /* c241: a piece of litter pushed aside in one tab closed the sheet and sent the guests away in the other */
     Z.load(); R.visitors = []; close(); hud(); });
   setInterval(hud, 200);
   setInterval(Z.save, 5000);

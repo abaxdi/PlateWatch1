@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 241 — 2026-12-22 — the sea tanks
+- Coin bubble (c239 Art #1): it sits over the swimmer's head, like in the pens on land. Measured over one swim loop at zoom 1, share of moments with more than a quarter of the face covered: sea lion 82% → 0, otter 39% → 4%, orca 30% → 3%, seal 26% → 2%, turtle 22% → 4%, walrus 19% → 0.
+- Dives (c239 QA #2a): seal, walrus, turtle, sea lion and otter come up in a third of a second when a move starts in a dive; it was one frame.
+- A tap on a dolphin, whale or orca (c239 Art #2) works right after a zoom in a full zoo: the picture it needs is drawn first, and the move waits for it.
+- Wild visitors (c239 QA #2b) stay in sight while you zoom: until the right size is drawn, the last one stands in (143 of 1820 draws were empty). The cache drops the oldest picture, not all of them.
+- Two tabs: the check for them failed twice today by one reload. The cause was real: a piece of litter pushed aside in one tab reloaded the zoo in the other, closed its sheet and sent its guests away. If only litter differs it is now taken over quietly; limit of the check 4 → 2 reloads.
+- Tests: 4 new checks, all four fail on c240; 7 protected lines broken in copies, all caught (one after the check was made to act like a busy phone).
+- Four paired speed runs with c240: zoomed out 39 against 37, zoom 1 43 against 42, zoom 1.5 38 against 44.
+- Metrics, 14 days (c240 → c241): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 215/215 → 219/219. fps 44 → 48, fps_z1 42 → 37, fps_z15 32 → 34. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.5 → 0.5. No rule or price changed.
+
 ## Cycle 240 — 2026-12-22 — bugs from council c239
 - Mane (Style #1): donkey, zebra, giraffe and zonkey lost it 15 to 18 times a minute; it swung with the tail, down into the neck. It now stays where the standing picture has it.
 - Buttons that lead nowhere (FTUE #1, #2; Slop #1): when the ready pens can pay, one tap on Buy, Add, ★, Expand or a plinth collects and pays. ★ says when, like Add. The highlight outlives a refresh of its sheet. Collect all shows in the Shop only when it brings the nearest card a quarter closer.
