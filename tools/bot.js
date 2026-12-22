@@ -154,7 +154,7 @@
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
-      B.log.sessions.push({ won: Z.S.goals.length - startGoals + (Z.S.stats.jobs || 0) - startJobs, rares: (Z.S.rares || []).length, album: (Z.S.album || []).length, fams: Z.S.habs.filter(h => h.n >= 4 && (h.rare || 0) >= h.n).length, /* c216: for the policy lines */ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, round: Math.round(Z.zooIncome(Z.S)), statues: ses.statues || 0, gp: Z.gradePoints(Z.S), gp0, lit0, hudDrop: Math.max(0, (B.lastHud || 0) - best0), liveBelow: Math.max(0, best0 - Z.gradeIdx(gp0)), ...(B.lastHud = Z.gradeBest(Z.S), {}), saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
+      B.log.sessions.push({ cards: Z.activeGoals().length /* goal cards left when the player leaves (c222) */, won: Z.S.goals.length - startGoals + (Z.S.stats.jobs || 0) - startJobs, rares: (Z.S.rares || []).length, album: (Z.S.album || []).length, fams: Z.S.habs.filter(h => h.n >= 4 && (h.rare || 0) >= h.n).length, /* c216: for the policy lines */ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, round: Math.round(Z.zooIncome(Z.S)), statues: ses.statues || 0, gp: Z.gradePoints(Z.S), gp0, lit0, hudDrop: Math.max(0, (B.lastHud || 0) - best0), liveBelow: Math.max(0, best0 - Z.gradeIdx(gp0)), ...(B.lastHud = Z.gradeBest(Z.S), {}), saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();
   };
@@ -164,7 +164,7 @@
   // per: check-ins a day. 6 is the standard; 3, 2 and 1 are players who come less often (c221)
   B.schedule = (days, per = 6) => {
     const out = [{ at: 0, len: 1200 }];
-    const day = { 6: [0, 3, 6, 9, 12, 15], 3: [0, 6, 12], 2: [0, 12], 1: [0] }[per] || [0, 3, 6, 9, 12, 15];
+    const day = { 6: [0, 3, 6, 9, 12, 15], 4: [0, 4, 9, 14], 3: [0, 6, 14] /* c222: a normal night (0/6/12 made it 12 h and hid a tie with 2 a day) */, 2: [0, 12], 1: [0] }[per] || [0, 3, 6, 9, 12, 15];
     (per === 6 ? [2, 4, 7, 10, 13] : day.slice(1)).forEach(h => out.push({ at: h * 3600, len: 300 }));
     for (let d = 1; d < days; d++) day.forEach(h => out.push({ at: d * 86400 + h * 3600, len: 300 }));
     return out;

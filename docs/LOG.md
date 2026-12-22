@@ -5,6 +5,25 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 222 — 2026-12-22 — council c221 bugs, solid sea animals, a goal list that never runs dry
+- Correction to c221: "coming more often still pays more" was wrong for three visits a day. With a normal night they earned about the same as two (Econ #1); the test schedule 0/6/12 has a 12-hour night and hid it.
+  - 2 rounds now start at 9.5 h (11.5 h on the first two play days), 3 rounds at 18 h, so arriving a few hours early costs nothing (Econ #1/#3, Loop #1, Advocate #2). `PER=3` plays 0/6/14, `PER=4` is new.
+  - First whale, 3 seeds, visits a day 1 / 2 / 3 / 4: 552–576 / 348–360 / 294–312 / 230–249 h. Day-14 round: 0.68 / 2.12 / 3.14 / 5.39M. Six a day is identical on day 14 on 6 runs.
+- Bugs from the QA seat (all three reproduced on the c221 code):
+  - The place bar keeps its size on a bad spot; c220 let the reason wrap one word per line and the buttons jumped (QA #1). Reasons are shorter: "Not your land yet", "Something is in the way".
+  - A short job stays on its card until it pays; c221 could swap a half-done job for a goal, and finishing it paid nothing (QA #2).
+  - One `Z.payNow(h)` for a tap, the wait forecast and the Expand panel's "Collect all · +N", which showed a third of a full day's pay (QA #3). That button now appears only when it covers a quarter of the gap, and "Your animals earn…" is gone (Slop #2).
+- Art (Style #1/#3, Art #3): sea animals are solid and blue under water with foam where the body and tail meet it (coral showed through them); beaks stay inside the glass; the rainbow and the arch no longer turn see-through; a tall lawn tree is not cut flat. The placing ghost has the size the animal gets (it was up to 56% too small); 90 pen sizes compared, 0 changed. "Built!" floats above the head.
+- Loop #2 (c218): when nothing else is left, the list offers "Clean 3 litter" and "Place the Geep Trophy" (its tap opens that card). They give way as soon as a real job can be offered; without that rule, empty visits rose from 2 to 16 of 84. Visits on days 21–28 with three cards: 24–27 → 42 of 42 with the button. From day 28 to 36 the list was empty at 24–25 of 48 visits, now 0.
+- Slop #3 (c218): one word for one action: "♥ Breed · 150" and "Welcome + ♥ Breed · 40". Pictures on screen are painted first, so a far card is not blank.
+- Tests: 6 new smoke checks; the five that can run on the c221 code fail there. The pay-round check was updated to the new hours.
+- Metrics, 14 days (c221 → c222): 19/19 PASS. No js errors. Smoke 95/95 → 101/101. fps 52 → 52, fps_z1 58 → 50, fps_z15 32 → 23. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
+## Council c221 — 2026-12-22 — average 8.50 (c218: 7.88)
+- Seats (c218 → c221): Econ 8 → 8.5, Loop 9 → 9.5, Art 6.5 → 8, FTUE 8.5 → 9, QA 7 → 7, Advocate 9 → 9, Style 6.5 → 8, Slop 8.5 → 9.
+- Both art seats scored the finished revamp from scratch, on the same bar as c218. What holds them at 8: babies are shrunken adults, walking slides, and shadows follow four different rules.
+- QA stays at 7: c220 and c221 each shipped a bug the smoke checks could not see (fixed in c222).
+
 ## Cycle 221 — 2026-12-22 — a zoo that also works once or twice a day
 - Econ #2 (c218): a pen left for half a day (11.5 h) pays 2 rounds, for a day (22 h) 3; its bubble shows ×2 or ×3. The seat asked for the 2 rounds; the 3 were added because a once-a-day player still had no whale within 28 days with 2.
 - Loop #1 (c218): from L10, a player who averages at most 2.5 check-ins a day gets a short zoo job as the third card (until now only from L18).

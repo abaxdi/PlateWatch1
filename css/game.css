@@ -115,7 +115,7 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
   #goals .extra { display: none; } #goals.open .extra { display: block; }
   .pill { min-height: 44px; }
   .tabs button { height: 44px; padding: 0 9px; font-size: 14px; } /* c105 QA #2: all four tabs fit beside the sticky × */
-  #placebar { gap: 8px; padding-left: 14px; } #placebar button { flex: none; padding: 0 14px; white-space: nowrap; } #placeText { flex: 1 1 auto; } #placeName { max-width: 38vw; line-height: 1.15; } /* c220: a long name takes two lines, it is never cut */
+  #placebar { gap: 8px; padding-left: 14px; width: calc(100vw - 20px); } #placebar button { flex: none; padding: 0 14px; white-space: nowrap; } #placeText { flex: 1 1 0; } #placeName { line-height: 1.15; } /* c222 (c221 QA #1): one width whatever the message, so the buttons never move under a finger */ /* c220: a long name takes two lines, it is never cut */
 }
 @media (min-width: 601px) { #goals .more { display: none; } }
 
@@ -195,3 +195,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 /* c217: the drawn rare mark; its text stays ✨ for screen readers */
 .spk { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.26em; background: var(--spark) center / contain no-repeat; text-indent: -9em; overflow: hidden; white-space: nowrap; }
 .hint .ic { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
+.row + .chips { margin-top: 14px; } /* c222 (c218 Slop #3): the button's shadow no longer touches the first animal */

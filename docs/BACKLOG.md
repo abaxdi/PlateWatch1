@@ -12,14 +12,25 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c221 (bugs and art first; done in c222: QA #1/#2/#3, Econ #1/#3 = Loop #1 = Advocate #2, Style #1, Style #3 without the sandbank, the ghost size of Art #3, Slop #2)
+- [high/S] (c221 FTUE #3 = Advocate #1 = c191 Loop #3) The phone card says "Crossbreed a Liger/Zonkey" while a parent is missing, for days: goalBlocked → blocked when !Z.count(s, parent); blockedFor → Infinity then; a tap opens the Shop on the missing parent; jobNow without the L18 limit. Tested by both seats
+- [high/S] (c221 FTUE #2) The phone card drops the animal you save for when a plot finishes ("Own 5/8 plots" spends the Penguin's coins) and then sticks on "Building…": stick regex /^(reach|own) /i; in the all-blocked branch never keep a plots card while s.land is set
+- [high/S] (c221 FTUE #1 = c215 FTUE #3) After the first Expand on a phone the ready bubble is off screen (Goat after 140–203 s instead of 67–72 s): buy, then close(); 1.4 s later ease the camera to the pens unless the player moved it
+- [high/M] (c221 Art #1) Babies are shrunken adults (a cub with a full mane): kid flag in js/beasts.js: head ×1.35, eyes ×1.2, legs ×.7, body ×.85, no mane, antlers, tusks, horns or beard; sleep with the blink pose and a drawn Z; use it in the nest, the hop and the Nursery
+- [high/S+M] (c221 Art #2) Walking slides (feet ten times faster than the body) and 8 of 32 pens never walk: short real walks at 20–25 px/s, then 4–6 s standing; floor |cos(seed)| at .6. Then one signature idle per family
+- [high/S] (c221 Slop #1) Late Shop › Decor opens on up to 42 trophy cards (441 words, first Buy at 5,575 px): normal decor, the next locked piece, one trophy, "+N more trophies"; drop "All-rare family"; report slop_words_shop_d21
+- [med/M] (c221 Style #2) Shadows follow four rules: one A.cast(footprint, h) for blocks, plinths, yard and hay; bake a strip beside tanks and pens; ellipses only for round things
+- [med/S] (c221 Loop #2 = Advocate #3) "No rare for 24 h → next baby is rare" misses once-a-day players by minutes: 20 h when returns ≤ 2.5 × playDays (engine.js and rareOdds). Tested: 15–17 → 24–28 rares on day 28, six a day identical. REVERT if 6-a-day rares or the Diamond day move
+- [med/S] (c221 Slop #3) Menu album repeats "sure in 10": show the hint only when the rare is at most 3 tries away
+- [med/S] (c221 Art #3 rest) A build moment: fence posts drop in, a dust ring, the animal lands last (450 ms)
+- [med/S] (c221 Style #3 rest) The sandbank is painted over the lawn's trees: draw it before the lawn
+- [low/S] (c221 QA) BOT.schedule starts at 00:00, so the 04:00 day change gives rare visitors an extra play day; start at 08:00. Taps on the empty corner of a palm, bench or nursery box (3%): use solid() on decor too
+
 COUNCIL c218 (bugs first; done in c219: Art #1/#2/#3, Style #1/#2/#3, FTUE #1/#3, QA #1/#2/#3, Slop #1, Advocate #1/#3; done in c220: FTUE #2, Econ #1, Slop #2; done in c221: Econ #2, Loop #1)
-- [med/S] (c218 Loop #2) Button players run out of goals from day 24, none from day 32: two fallback job kinds, only when no other is available: trophy ("Place the Lion Trophy") and clean ("Clean 3 litter", L25). REVERT if the day-14 state or the Diamond day moves
 - [med/S] (c218 Loop #3 = c215 Loop #2 = c209 Loop #1) 1 fixed goal instead of 2 while the job slot holds a family job more than 1 try from sure. Still pays (19 → 4 of 84 on seed 4242), but Diamond moves to day 28.0. REVERT if a target fails or Diamond < d28 on any of 3 seeds
-- [med/S] (c218 Slop #3) One breeding action, four labels: "♥ Breed · 40" in the Nursery too (just "♥ Breed", disabled, before a pair), price out of the line above, "Welcome + ♥ Breed · 8.3k"; .row + .chips { margin-top: 14px }
 - [med/M] (c218 Econ #3 + Advocate #2) The zoo is finished on day 32–34: trophy tiers (marble 1 round, gold plinth 2 rounds, L41/L43, no income) and "Wild visitors 0/12" from projects after g47. REVERT if anything before day 28 moves
 
 COUNCIL c215 (bugs and art first; done in c217: Art #1/#2, Style #1/#2/#3; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
-- [med/S] (c215 FTUE #3) The first Expand leaves the phone camera on the building site: ease back 1.2 s after buying (or on close) unless the player dragged
 - [high/S] (c215 Econ #2 rest = c209 Econ #2) Next point never offers families: U/C.families priced fee × tries left, "2 ✨ families", go 'families'. REVERT if Diamond < d28 on any seed (both policies)
 - [med/S] (c215 Slop #3) Weeks 3–4: a free Nursery lists 0–2 animals while families are open: under 4 listed, append own.filter(moreRare) soonest sure first, up to 6; drop the rule line once one rare and one crossbreed are found
 - [med/S] (c215 Advocate #3) Menu album: from 12 owned show the missing silhouettes first and fold the rest under "Found · N"; an owned chip closes the Menu and opens its pen
