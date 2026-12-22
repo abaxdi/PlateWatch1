@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 223 — 2026-12-22 — real babies, and a phone goal card you can act on
+- Babies (Art #1, asked for by both art seats): all 45 species have their own baby drawing (`Z.kidArt`, a `kid` flag in js/beasts.js) instead of a shrunken adult.
+  - Big head and eyes, short legs, short neck, round body. No mane, antlers, tusks, horns, beard or silver back. Yellow ducklings, grey penguin chicks, chubby calves.
+  - In the nest the baby lies asleep with a drawn Z until it is ready, then stands awake. The Nursery panel and the hop to the pen show the baby too.
+- Phone goal card:
+  - No "Crossbreed a …" while you do not own both parents (it held the card for days); the card shows the animal you can build. Its tap opens the Shop on the missing parent (FTUE #3, Advocate #1).
+  - An animal you can pay beats "Own 8 plots", and a plot being built never holds the card (FTUE #2). Short jobs may take the card from L10, not L18.
+  - After an Expand the view returns to the pens by itself, unless you moved it; the plot is paid before a waiting level-up sheet opens (FTUE #1).
+- Bug found by the new test: the turtle's front flipper was cut off flat at the bottom of its picture, adults too.
+- Tests: 4 new smoke checks; all 4 fail on the c222 code.
+- Metrics, 14 days (c222 → c223): 19/19 PASS, L25, whale 180 h, unchanged. No js errors. Smoke 101/101 → 105/105. fps 52 → 38, fps_z1 50 → 56, fps_z15 23 → 33. The lower zoomed-out fps is noise: two runs each, alternating, gave 27 and 41 on this code and 34 and 39 on c222. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 222 — 2026-12-22 — council c221 bugs, solid sea animals, a goal list that never runs dry
 - Correction to c221: "coming more often still pays more" was wrong for three visits a day. With a normal night they earned about the same as two (Econ #1); the test schedule 0/6/12 has a 12-hour night and hid it.
   - 2 rounds now start at 9.5 h (11.5 h on the first two play days), 3 rounds at 18 h, so arriving a few hours early costs nothing (Econ #1/#3, Loop #1, Advocate #2). `PER=3` plays 0/6/14, `PER=4` is new.

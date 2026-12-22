@@ -209,6 +209,7 @@ window.Z = window.Z || {};
     orca: { name: 'Snow Orca', b: '#f4f1ea', l: '#ffffff', a: '#4c5a66' } /* c109 QA #3: ivory with dark patches, readable in the tank */, whale: { name: 'Pale Whale', b: '#e4e6e2', l: '#ffffff', a: '#9aa3a6' } /* c105 Art #1: pale ivory-grey, not blue on blue water */,
   };
   Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.S && (Z.S.rares || []).includes(sp) ? 3 /* c139 (c137 Advocate #2): a found rare comes back within 3 tries, so whole rare families are reachable */ : Z.SP[sp] && Z.SP[sp].lvl >= 13 ? 8 : Z.PITY; /* c65: 6 → 8; c67 Loop #1: no album-complete switch (it dumped 11 rares in 33h); a 24h drought guard instead */ // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
+  const KA = {}, KIDC = { duck: { b: '#ffd95c', a: '#f0902a', l: '#fff0b0' }, penguin: { b: '#8d97a8', l: '#f6f8fb' }, gorilla: { b: '#6b6360' }, sealion: { b: '#a87a58', l: '#d9b48e' } }; Z.kidArt = (sp, rare) => { const k = sp + (rare ? '|r' : ''); return KA[k] || (KA[k] = Object.assign({}, rare ? Z.rareArt(sp) : Z.SP[sp].art, rare ? {} : KIDC[sp], { kid: 1 })); }; // c223: a baby's own look (yellow ducklings, grey penguin chicks)
   const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, Z.RARE[sp], { name: undefined })); // one object per species (sprite cache keys on identity)
 
   // goals: shown three at a time, in order
