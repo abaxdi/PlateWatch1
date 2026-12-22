@@ -229,6 +229,8 @@
   Z.statueOpen = sp => Z.S.habs.some(h => h.sp === sp && (h.n || 0) >= 4 && (h.rare || 0) >= h.n); /* c151: the family is all rare colours */
   Z.starCapAt = L => { const S0 = Z.S; Z.S = { lvl: L }; try { return Z.SPECIES.filter(p => { const hy = p.hybrid && Z.HYBRIDS.find(x => x.r === p.id); return (hy ? Math.max(Z.SP[hy.a].lvl, Z.SP[hy.b].lvl) : p.lvl) <= L; }).reduce((n, p) => n + Z.maxStars({ sp: p.id }), 0); } finally { Z.S = S0; } }; /* c153 (c152 QA #1): most stars a zoo can hold at level L */
   for (const g of Z.GOALS) { const m = /^g48s(\d+)$/.exec(g.id); if (m) { let L = 18; while (L < 60 && Z.starCapAt(L) < +m[1]) L++; g.lvl = Math.max(g.lvl || 0, L); } }
+  Z.plinthNext = o => { const d = Z.DC[o.t], p = d && d.gstat && Z.PLINTHS[(o.pl || 0) + 1]; return p && Z.S.lvl >= p.lvl ? { ...p, cost: Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000) } : null; }; // c236
+  Z.raisePlinth = id => { const o = Z.S.decor.find(q => q.id === id), p = o && Z.plinthNext(o); if (!p) return no('Locked'); const e = pay(p.cost); if (e) return no(e); o.pl = (o.pl || 0) + 1; o.paid = (o.paid || 0) + p.cost; Z.ver++; Z.save(); return ok({ o, name: p.name }); };
   Z.zooIncome = s => zooIncome(s || Z.S); /* c151: one full collect round (tools measure late coins in rounds) */
   Z.decorCost = d => d.gstat ? Math.max(10000, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) : d.id === 'sweeper' ? Math.max(d.cost, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) /* c161 (c159 Econ #1): a cart costs a quarter round late */ : d.cost; /* c151: a gold statue costs a quarter of a collect round (a full round was never in hand: stars take it first) */
   Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + Z.plural(dd.name)); }
@@ -534,7 +536,7 @@
       const arr = (v, okf) => Array.isArray(v) ? v.filter(o => o && typeof o === 'object' && okf(o)) : [];
       // drop content this version no longer has (refund what was paid) and anything malformed
       S.habs = arr(S.habs, h => { if (has(Z.SP, h.sp) && int(h.x) && int(h.y)) return true; if (!has(Z.SP, h.sp) && num(+h.paid)) refund += +h.paid; return false; });
-      S.decor = arr(S.decor, d => has(Z.DC, d.t) && int(d.x) && int(d.y));
+      S.decor = arr(S.decor, d => has(Z.DC, d.t) && int(d.x) && int(d.y)); for (const d of S.decor) if (d.pl !== undefined && !(Z.DC[d.t].gstat && (d.pl === 1 || d.pl === 2))) delete d.pl;
       S.builds = arr(S.builds, b => { if (b && b.t === 'fund') { refund += 400000; return false; } return has(Z.BD, b.t) && int(b.x) && int(b.y); }); // the Conservation Centre building (cycle 12) became Wild projects in the Menu
       S.trash = arr(S.trash, t => num(t.x) && num(t.y)); { const W = S.wildAt && typeof S.wildAt === 'object' && !Array.isArray(S.wildAt) ? S.wildAt : {}; S.wildAt = {}; for (const w of Z.WILDS || []) if (Array.isArray(W[w.id]) && num(W[w.id][0]) && num(W[w.id][1])) S.wildAt[w.id] = [W[w.id][0], W[w.id][1]]; } /* c234 (c233 QA): the wild visitors' homes */
       for (const b of S.builds) if (b.job && (typeof b.job !== 'object' || !has(Z.SP, b.job.r))) b.job = null;

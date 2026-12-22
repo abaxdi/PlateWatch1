@@ -13,8 +13,7 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c233 (done in c234: Style #1/#2/#3, Art #1/#3, FTUE #1/#2/#3, QA #1/#2/#3 + wild homes, Slop #1/#2/#3, Loop #1/#2/#3, Econ #1/#2, Advocate #1/#2, Advocate #3 without the tap)
-- [low/M] (c233 Art #2 rest) Nine hoofed animals still share one graze, five animals one yawn (cheetah, snow leopard, polar bear, brown bear, pizzly)
-- [med/M] (c233 Econ #3) Trophies: marble plinth L41 (1 round), gold plinth L43 (2 rounds), no income, no appeal. REVERT if anything before L41 changes
+- [low/M] (c233 Art #2 rest) Eight hoofed animals still share one graze, two animals one yawn (snow leopard, pizzly)
 - [low/S] (c233 Advocate #3 rest) A tap on a neighbour's rare pen floats "Snow Walrus 4/4 · yours 1/4"
 - [low/S] (c234) One neighbour zoo loses one rare when a pen finds no room on its new island; apes, seals and swimmers have no turn picture (they narrow to 75%)
 
@@ -23,7 +22,6 @@ COUNCIL c230 (done in c231: Style #1/#2/#3, Art #1/#3, Art #2 for dolphins and o
 
 COUNCIL c227 (everything high or med is done in c228 except these)
 - [low/M] (c229 measurement) For 1.5 s after zooming out the game still runs at 39–51 fps: about 70 guest pictures and 30 lawn tiles are drawn sharp. Prepare guests off screen like the animals
-- [med/M] (c218 Econ #3 rest) Trophy tiers (marble 1 round, gold plinth 2 rounds, L41/L43, no income). REVERT if anything before day 28 moves
 - [low/S] (c226/c227 measurement) Visits 9 h apart reach L10 at 57 h, 12 h apart at 48 h
 
 COUNCIL c224 (bugs and art first; done in c225: Art #1/#3, Style #2/#3 + stripes + sharp order, QA #1/#2/#3 + the three small bugs, Loop #1/#2, Slop #1/#2/#3)

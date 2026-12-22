@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 236 — 2026-12-22 — four more moves, better feet for Trophies
+- Moves (c233 Art #2 rest): the brown bear stands up and looks out, the goat rears, the polar bear lifts its nose and sniffs, the cheetah stretches with its eyes shut. Two species keep the yawn (snow leopard, pizzly), eight the graze.
+- Standing animals were cut at the top: the outline step allowed .8 unit above the standing picture, now 1.5. The old "no picture is cut" check reads the raw drawing, so it could not see this; a new one compares the finished picture with it, for both pictures of every move.
+- Trophies (c233 and c218 Econ #3): a marble plinth from level 41 for one collect round, a gold one from level 43 for two. No income, no appeal, no XP; saved, shown to visitors, named on the level sheet. 45 Trophies take 135 rounds, beside wild projects.
+- A Trophy's panel no longer says "+0 appeal".
+- Tests: 3 new checks; 14 protected lines broken in copies, all caught (one only after the check looked at the drawn picture).
+- 44-day games on seeds 12345 and 777 are the same as in c234, line for line.
+- Metrics, 14 days (c235 → c236): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 181/181 → 184/184. fps 45 → 55, fps_z1 37 → 47, fps_z15 30 → 42. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.6 → 0.6.
+
 ## Cycle 235 — 2026-12-22 — the wolf howls, the fox dives, the red panda stands up
 - Moves of their own (c233 Art #2; 11 species shared one yawn): the wolf howls, the fox rears up and dives nose first into the grass, lion, tiger and liger roar with open eyes (the mane flares), the red panda stands with both paws up, the okapi eats leaves like the giraffe. Only pictures 5 and 6 were redrawn, so there are no more pictures than before. Cheetah, snow leopard and the three bears with a yawn keep it.
 - `move` in the options of `quad` (js/beasts.js) names a move; `POSES` tilts the whole body about its hip and keeps the feet on the ground.

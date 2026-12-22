@@ -195,6 +195,7 @@
     if (d.tab) return shop(d.tab);
     if (d.buySp) { R.placing = true; close(); const p = Z.SP[d.buySp]; R.startPlacing({ kind: 'hab', sp: p.id, w: p.w, h: p.h, zone: p.zone, label: p.name, price: fmt(Z.habCost(p.id)) }); return showPlace(); }
     if (d.releaseInv) { Z.releaseInv(d.releaseInv); return shop(); }
+    if (d.plinth) { const r = Z.raisePlinth(+d.plinth); if (!r.ok) return toast(r.err); close(); const o = r.o, q = R.iso((o.x + .5) * 64, (o.y + .5) * 64); R.dbump = { id: o.id, t0: performance.now() }; for (let k = 0; k < 3; k++) R.pops.push({ x: q.x + (k - 1) * 26, y: q.y - 60, t0: performance.now() + k * 70 }); Z.sfx.pop(); return; } /* c236: seen at once, on the lawn */
     if (d.fund) { const r = Z.donate(d.fund); if (!r.ok) /* c57 Slop: the row already shows the XP */ toast(r.err || 'Not enough coins'); else if (r.grew) { toast(Z.DC[r.grew.t].name + ' grows'); } return wildPanel(); }
     if (d.menu) return menu();
     if (d.social) return socialPanel();
@@ -394,8 +395,8 @@
   }
   function decorPanel(o) {
     const d = Z.DC[o.t];
-    open(`<div class="hero"><canvas data-pv="decor:${o.t}:${Z.R.decorVar(o)}"></canvas><div><h2>${esc(d.name)}</h2>${d.wild ? '<p>From a wild project</p>' : Z.appeal(Z.S) >= Z.appealNeed(Z.S) ? '' /* c97 Slop #3 */ : '<p>+' + d.appeal + ' appeal</p>'}</div></div>
-      <div class="row"><button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-remove="${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? gemIc + Math.floor(d.gems * Z.CFG.sellRefund) : coinIc + fmt(Math.round((o.paid != null ? o.paid : d.cost) * Z.CFG.sellRefund))}</button>`}</div>`);
+    open(`<div class="hero"><canvas data-pv="decor:${o.t}:${Z.R.decorVar(o)}"></canvas><div><h2>${esc(d.name)}</h2>${d.wild ? '<p>From a wild project</p>' : !d.appeal || Z.appeal(Z.S) >= Z.appealNeed(Z.S) ? '' /* c97 Slop #3; c236: a Trophy said +0 appeal */ : '<p>+' + d.appeal + ' appeal</p>'}</div></div>
+      <div class="row">${(p => p ? `<button class="act" data-plinth="${o.id}" ${p.cost > Z.S.coins ? 'disabled' : ''}>${p.name} · ${coinIc + fmt(p.cost) + waitFor(p.cost - Z.S.coins, Z.S)}</button>` : '')(Z.plinthNext(o))}<button class="ghost" data-move="decor:${o.id}">Move</button>${d.wild ? `<button class="ghost" data-remove="${o.id}">Remove</button>` : `<button class="ghost" data-sell="decor:${o.id}">Sell · ${d.gems ? gemIc + Math.floor(d.gems * Z.CFG.sellRefund) : coinIc + fmt(Math.round((o.paid != null ? o.paid : d.cost) * Z.CFG.sellRefund))}</button>`}</div>`);
   }
   function chunkPanel() { // one expansion at a time: the island grows to its next plot after a build timer
     const s = Z.S, info = Z.chunkInfo(), nk = Z.nextChunk(), left = Z.landLeft();
