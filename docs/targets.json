@@ -59,7 +59,7 @@
  },
  "fps": {
   "min": 30,
-  "why": "smooth on a laptop"
+  "why": "smooth on a laptop. c235: the middle of three 1.5 s windows (one window gave 24 to 43 on the same code)"
  },
  "js_errors": {
   "max": 0,

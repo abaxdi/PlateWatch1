@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 235 — 2026-12-22 — the wolf howls, the fox dives, the red panda stands up
+- Moves of their own (c233 Art #2; 11 species shared one yawn): the wolf howls, the fox rears up and dives nose first into the grass, lion, tiger and liger roar with open eyes (the mane flares), the red panda stands with both paws up, the okapi eats leaves like the giraffe. Only pictures 5 and 6 were redrawn, so there are no more pictures than before. Cheetah, snow leopard and the three bears with a yawn keep it.
+- `move` in the options of `quad` (js/beasts.js) names a move; `POSES` tilts the whole body about its hip and keeps the feet on the ground.
+- The red panda's tail bands stand square to the tail.
+- The frame rate targets read the middle of three windows (c231 measurement; fps was one window, fps_z1 the best of two). Three runs of the same code: 46, 48, 50 and 42, 42, 45, while single windows went from 34 to 54.
+- Tests: 1 new check (eight breaks in copies, all caught). The check for litter out of view failed once in the full run, and on c233 too when repeated (2 of 12): a guest stood in the way and the piece was tried again a second later. It now runs without guests: 9 of 9 pass, and with the limit of three broken 9 of 9 fail (before, about half).
+- Speed, seven paired runs with c234: zoomed out 41 against 41, zoom 1 45 against 46, zoom 1.5 50 against 47.
+- Metrics, 14 days (c234 → c235): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 180/180 → 181/181. fps 46 → 45, fps_z1 44 → 37, fps_z15 28 → 30. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.6 → 0.6. No rule or price changed.
+
 ## Cycle 234 — 2026-12-22 — the council c233 list: animals turn with a whole face, small phones, a Collect button
 - Turn (c233 Style #1, Art #1): the c231 turn squeezed the whole animal to 45% width. Four-legged animals now have a turn picture of their own (body foreshortened, head whole); all others never get narrower than 75%. Every second walk goes on the same way, so turns per walk went from 0.99 to 0.49. A turn taken back runs back from where it is.
 - Donkey, zebra, okapi and zonkey have builds of their own (c230 Art, weakest): outlines overlap 70/68/64% (c233: 86/84/77%). The okapi has a sloping back, no mane, two short horns.
