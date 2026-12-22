@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 225 — 2026-12-22 — council c224 bugs, one light for every shadow, a build moment
+- Corrections to c224:
+  - "Animals that really walk" was mostly not visible: on a phone, the standing picture replaced 88% of walk frames and 93% of move frames in the first 5 s, and still about half after 25 s (Art #1). All 40 species queued for pictures while 18 were on screen, one picture every six frames.
+  - The baked sandbank had waves and foam drawn over it, on the first screen of every new game (Art #3).
+  - The three c224 checks could not see either; they passed on code with the feature switched off (QA #2).
+- Fixed: off-screen animals ask for no pictures, a step or move may be drawn every second frame, the next ones are drawn while the animal rests, and a soft step beats a sharp slide. Phone, 24 pens, after 9 s: 100% of steps and moves are drawn as such. The biggest animal in front turns sharp first after a zoom. The picture cache is limited to 120 MB (was 1,200 pictures; QA measured 178 MB, 271 MB after a zoom), least used out first. Steps show from far away too.
+- Moves with a rhythm (Art #1b/c): the gorilla beats, the penguin flaps, the duck pecks, apes scratch, rhino and bison scrape a front foot, the kangaroo leans back with its fists up. Neck stripes turn with the neck.
+- Shadows (c221 Style #2): one light from the upper left. Tanks and pens throw a baked strip to the lower right, square things the shape of their own foot, round things an oval pushed the same way; the dots under fence posts and the grey squares under decor are gone.
+- Build moment (c221 Art #3): fence posts drop in one after the other with dust, the animal lands last at 520 ms (a splash in a tank), "Built!" on landing; decor pops up from its foot. Off with reduced motion.
+- Sea animals have one waterline: the blue starts on the foam's own curve (Style #3).
+- Pills (QA #1): a ×N pill on another animal's face looks again every .6 s among nine spots and glides there. 24 pens: 0.2% of samples on a face; 6.5% with the pill fixed at the feet.
+- Loop #1: "comes once or twice a day" is read from the last three days played, not from the lifetime average. Loop #2: eight goals from "Fund 125" to "Fund 430 wild projects" from L40. "Clean up litter" is offered only while there is litter (Slop #2), so with the Breed button 34–35 of 42 visits on days 21–28 end with three cards (42 of 42 in c224). 42-day runs, 3 seeds with the button: visits with an empty list from day 28: 5, 0 and 0 of 84.
+- Slop #1/#3: "✨ Your next baby is rare" once instead of a hint on up to 28 chips; the rare toast no longer repeats coins; "Golden Elephant" is now "Elephant Statue". QA small bugs: the place bar keeps its size for every item, a sold parent no longer blocks "Breed a Zonkey", a promised rare is not taken back.
+- Six a day is identical on day 14 on 6 runs.
+- Tests: 8 more checks. For the five that guard the c224 bugs I broke the protected line in a copy; each check failed. That is now a rule in docs/LOOP.md. It caught a waves check that could not fail; a look at the goal list caught eight new goals with the ids of old ones (now also a check).
+- Metrics, 14 days (c224 → c225): 19/19 PASS, L25, whale 180 h. No js errors. Smoke 108/108 → 116/116. fps 50 → 49, fps_z1 56 → 53, fps_z15 33 → 34. Slop 32/70/55 → 32/70/55, late Shop 96, Menu 81 words (new meter), toasts/session 0.7 → 0.7.
+
+## Council c224 — 2026-12-22 — average 8.75 (c221: 8.50)
+- Seats (c221 → c224): Econ 8.5 → 9, Loop 9.5 → 9.5, Art 8 → 8.5, FTUE 9 → 9, QA 7 → 7, Advocate 9 → 9.5, Style 8 → 8.5, Slop 9 → 9.
+- Art gave nothing for the c224 walking because phones hardly showed it. QA stays at 7 because the new checks could not fail.
+
 ## Cycle 224 — 2026-12-22 — animals that really walk, and one signature move per family
 - Walking (Art #2): each land animal takes a short real walk (20–32 px/s), then rests 4–6 s. `R.gait` picks the picture from the ground covered, not from the clock, so the feet cover 0.88–0.98 of the ground they should (they ran about ten times too fast). Every pen walks; 8 of 32 never did. Animals face the way they go, and their feet stay on the ground while they stand.
 - Signature moves, two new pictures per animal (halfway, full), every other rest:

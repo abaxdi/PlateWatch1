@@ -12,9 +12,22 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c224 (bugs and art first; done in c225: Art #1/#3, Style #2/#3 + stripes + sharp order, QA #1/#2/#3 + the three small bugs, Loop #1/#2, Slop #1/#2/#3)
+- [high/S] (c224 Art #2) A baby welcomed into a full pen vanishes in one frame (93 of 125 births on days 10–14): on 'released' with d.bred push an R.hops entry with hid null to the nearest path tile; on landing a heart, a turn, it shrinks away; the coins fly from there; Collect all staggers 120 ms, at most 4
+- [high/S] (c224 Style #1) Guests stand on tree tops and foam crosses trunks: grove trees are baked flat into the lawn. Draw them as depth-sorted items (about 8 a frame), tall cone bushes the same way
+- [high/S] (c224 FTUE #1) The phone card asks for something already built ("Build a Goat habitat"): repeat the Z.checkGoals pass while a goal completed (cap 3); pulse only enabled buttons
+- [high/S] (c224 Advocate #1) A reopened game shows the day-one corner: with 6+ pens open on the newest pen at zoom ~.8
+- [high/S] (c224 Econ #1) Two visits 8–9 h apart earn a third less than 12 h apart: 2nd round from 7.5 h when Z.slow(s) and playDays > 2; add a 0/9 schedule. REVERT if a six-a-day number moves or the 3-a-day whale is under 150 h
+- [med/S] (c224 FTUE #2) Star goals never count as blocked: goalBlocked/blockedFor for non-job star goals, "100/120" on the card
+- [med/S] (c224 FTUE #3 = c106 FTUE #3) The level-4 sheet leads away from the Nursery it unlocks: a building unlocked at this level that can be paid beats the animal tab
+- [med/S] (c224 Loop #3) A crossbreed goal with a missing parent shows that step ("Build a Tiger habitat 42k/49k"). REVERT if final_level ≠ 25 (seed 777 plain ended at L26)
+- [med/S] (c224 Econ #2) Once a day runs out of stars at L26: job XP ×2 from L20 when Z.slow(s). REVERT if a six-a-day target moves
+- [med/S] (c224 Econ #3) Nursery 2 costs 10–12 rounds at L14: min(1.5M, max(200k, 2.5 × zooIncome)). REVERT if a six-a-day number moves with either policy
+- [med/S] (c224 Advocate #2) L21 unlocks no animal: Okapi to L21 with xpNeed ×1.10 from L23 (3 seeds: L25, whale 174–177 h; rares −3 to −6). REVERT if final_level ≠ 25
+- [med/S] (c224 Advocate #3) Once a day the phone card is "Welcome 2 babies" for two weeks: allow the named rarebreed job from L10 for slow players and block 'breed' while rarePick finds a pair
+- [low/M] (c224 Art, weakest) polarbear, brownbear and pizzly share one body; seal, sealion, walrus, turtle moves are small nods; floe, turtlenest and medals are flat
+
 COUNCIL c221 (bugs and art first; done in c222: QA #1/#2/#3, Econ #1/#3 = Loop #1 = Advocate #2, Style #1, Style #3 without the sandbank, the ghost size of Art #3, Slop #2)
-- [med/M] (c221 Style #2) Shadows follow four rules: one A.cast(footprint, h) for blocks, plinths, yard and hay; bake a strip beside tanks and pens; ellipses only for round things
-- [med/S] (c221 Art #3 rest) A build moment: fence posts drop in, a dust ring, the animal lands last (450 ms)
 - [low/S] (c221 QA) BOT.schedule starts at 00:00, so the 04:00 day change gives rare visitors an extra play day; start at 08:00. Taps on the empty corner of a palm, bench or nursery box (3%): use solid() on decor too
 
 COUNCIL c218 (bugs first; done in c219: Art #1/#2/#3, Style #1/#2/#3, FTUE #1/#3, QA #1/#2/#3, Slop #1, Advocate #1/#3; done in c220: FTUE #2, Econ #1, Slop #2; done in c221: Econ #2, Loop #1)

@@ -158,7 +158,7 @@ window.Z = window.Z || {};
     { id: 'arch', name: 'Flower Arch', lvl: 14, cost: 15000, w: 2, h: 2, xp: 120, appeal: 60, max: 3 },
     { id: 'lighthouse', name: 'Lighthouse', lvl: 18, cost: 50000, w: 2, h: 2, xp: 300, appeal: 130, max: 3 },
     { id: 'rainbow', name: 'Rainbow Arch', lvl: 10, cost: 0, gems: 40, w: 2, h: 2, xp: 50, appeal: 40, max: 3 },
-    { id: 'gstatue', name: 'Golden Elephant', lvl: 15, cost: 0, gems: 120, w: 2, h: 2, xp: 150, appeal: 100, max: 3 },
+    { id: 'gstatue', name: 'Elephant Statue' /* c225: 'Golden …' names are rare colours */, lvl: 15, cost: 0, gems: 120, w: 2, h: 2, xp: 150, appeal: 100, max: 3 },
     { id: 'mangrove', name: 'Mangrove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 }, // c60: left on the island by a funded wild project (not in the shop, not sold)
     { id: 'turtlenest', name: 'Turtle Nest', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
     { id: 'palmgrove', name: 'Palm Grove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
@@ -289,7 +289,15 @@ window.Z = window.Z || {};
     { id: 'g48g', after: 'g48f', text: 'Reach 220 habitat stars', chk: s => Z.totalStars(s) >= 220, prog: s => [Z.totalStars(s), 220], r: { coins: 100000, gems: 24 } },
     { id: 'g32', lvl: 22, text: 'Give the Blue Whale tank 3 stars', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
-    { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } },
+    { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } }, // c225 (c224 Loop #2): the late zoo keeps a counted goal to come back for
+    { id: 'gw1', lvl: 40, after: 'g47', text: 'Fund 125 wild projects', chk: s => (s.stats.fund || 0) >= 125, prog: s => [s.stats.fund || 0, 125], r: { gems: 10 } },
+    { id: 'gw2', lvl: 40, after: 'gw1', text: 'Fund 150 wild projects', chk: s => (s.stats.fund || 0) >= 150, prog: s => [s.stats.fund || 0, 150], r: { gems: 10 } },
+    { id: 'gw3', lvl: 40, after: 'gw2', text: 'Fund 180 wild projects', chk: s => (s.stats.fund || 0) >= 180, prog: s => [s.stats.fund || 0, 180], r: { gems: 10 } },
+    { id: 'gw4', lvl: 40, after: 'gw3', text: 'Fund 215 wild projects', chk: s => (s.stats.fund || 0) >= 215, prog: s => [s.stats.fund || 0, 215], r: { gems: 10 } },
+    { id: 'gw5', lvl: 40, after: 'gw4', text: 'Fund 250 wild projects', chk: s => (s.stats.fund || 0) >= 250, prog: s => [s.stats.fund || 0, 250], r: { gems: 10 } },
+    { id: 'gw6', lvl: 40, after: 'gw5', text: 'Fund 300 wild projects', chk: s => (s.stats.fund || 0) >= 300, prog: s => [s.stats.fund || 0, 300], r: { gems: 10 } },
+    { id: 'gw7', lvl: 40, after: 'gw6', text: 'Fund 360 wild projects', chk: s => (s.stats.fund || 0) >= 360, prog: s => [s.stats.fund || 0, 360], r: { gems: 10 } },
+    { id: 'gw8', lvl: 40, after: 'gw7', text: 'Fund 430 wild projects', chk: s => (s.stats.fund || 0) >= 430, prog: s => [s.stats.fund || 0, 430], r: { gems: 10 } },
     ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale', 'pizzly', 'geep', 'sealion', 'beluga', 'bison', 'redpanda'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: p.name + ' family 4', /* c134 Slop #2: reads 'to 2/4' on the card */ chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
     { id: 'g54a', lvl: 19, text: 'Give a habitat 6 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 6), prog: s => [Math.min(6, Math.max(0, ...s.habs.map(h => h.stars || 0))), 6], r: { coins: 120000, gems: 6 } }, // c67 Loop #2: a step to ★7
     { id: 'g54', lvl: 21, after: 'g54a', text: 'Give a habitat 7 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 7), prog: s => [Math.min(7, Math.max(0, ...s.habs.map(h => h.stars || 0))), 7], r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals

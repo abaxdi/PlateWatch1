@@ -4,7 +4,7 @@
 (function (Z) {
   const A = Z.art, K = Z.beasts, { oval, blob, tube, pol, mass, line, dab, tone, mix, mv, eye } = K;
   const rnd = seed => { let a = seed * 9301 + 49297; return () => (a = (a * 9301 + 49297) % 233280) / 233280; }; // a fixed little sequence, so a tree is the same tree every time
-  const shade = (c, x, y, rx, ry, a = .2) => { c.fillStyle = 'rgba(30,40,20,' + a + ')'; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); };
+  const shade = (c, x, y, rx, ry, a = .2) => { c.fillStyle = 'rgba(38,52,30,' + a + ')'; c.beginPath(); c.ellipse(x + rx * .14, y + ry * .1, rx, ry, 0, 0, 7); c.fill(); }; /* c225: same light as js/objects.js */
   const leafInk = g => mix(g, '#142311', .62);
   // ---------- foliage: a cloud of puffs, one silhouette, with lit clumps and leaf marks ----------
   const crown = (c, P, g, seed, o = {}) => { const r = rnd(seed), lit = tone(g, .26), dark = mix(g, '#123018', .34);
@@ -71,7 +71,7 @@
   // v: skin, hair, shirt, pants, balloon, seed · st -1..1 walk swing · back: seen from behind
   const guest = (c, v, st, back) => { const L = LOOK(v), skin = v.skin, hair = v.hair, shoe = '#5a3c2c', kh = K.ink(hair), dress = L.fit === 0, shorts = L.kid || L.fit === 3, sw = st * .13, arm = (x, d, far) => { const col = far ? tone(v.shirt, -.2) : v.shirt, S = [[x, -1.02], [x + d * .1, -.8], [x + d * .16 + (back ? -.02 : .05), -.62]]; mass(c, [oval(S[2][0] + d * .02, S[2][1] + .05, .075, .075, 0, 12)], far ? tone(skin, -.16) : skin, { d: .02, line: .9 }); mass(c, [tube(S, [.1, .09, .075])], col, { d: .03, line: .9 }); };
     const leg = (x, d, far) => { const p = shorts ? (far ? tone(skin, -.16) : skin) : far ? tone(v.pants, -.2) : v.pants; mass(c, [tube([[x, -.5], [x + d * .5, -.28], [x + d, -.09]], [.115, .1, .085])], p, { d: .025, line: .9, pat: shorts ? T => { c.fillStyle = T(v.pants); c.fillRect(-1, -.62, 2, .28); } : null }); mass(c, [oval(x + d + (back ? 0 : .035), -.055, .115, .062, 0, 14)], far ? tone(shoe, -.2) : shoe, { d: .02, line: .9 }); };
-    c.fillStyle = 'rgba(30,30,20,.2)'; c.beginPath(); c.ellipse(0, 0, .38, .13, 0, 0, 7); c.fill();
+    c.fillStyle = 'rgba(38,52,30,.2)'; c.beginPath(); c.ellipse(.055, .012, .38, .14, 0, 0, 7); c.fill();
     leg(.12, -sw, 1); arm(.27, sw * .9, 1); leg(-.12, sw, 0);
     if (L.bag && !back) mass(c, [blob([[-.36, -1.0], [-.2, -1.08], [-.16, -.62], [-.38, -.62]])], L.hat, { d: .03, line: .9 });
     mass(c, [dress ? blob([[-.2, -1.1], [.2, -1.1], [.27, -.8], [.4, -.42], [0, -.34], [-.4, -.42], [-.27, -.8]]) : blob([[-.24, -1.06], [0, -1.13], [.24, -1.06], [.3, -.8], [.28, -.5], [0, -.44], [-.28, -.5], [-.3, -.8]])], v.shirt, { d: .05, pat: T => { if (L.fit === 1) for (const y of [-.96, -.8, -.64]) { c.fillStyle = T(L.trim); c.fillRect(-1, y, 2, .07); } if (L.fit === 2 && !back) dab(c, oval(.05, -.78, .1, .1), T(L.trim)); if (dress) { c.fillStyle = T(L.trim); c.fillRect(-1, -.5, 2, .06); } if (L.fit === 3) { c.fillStyle = T(v.pants); c.fillRect(-1, -.72, 2, .4); c.fillRect(-.17, -1.2, .08, .6); c.fillRect(.13, -1.2, .08, .6); } }, over: () => { if (L.fit === 4 && !back) line(c, [[.05, -1.1], [.06, -.8], [.05, -.46]], K.ink(v.shirt), .9); } });

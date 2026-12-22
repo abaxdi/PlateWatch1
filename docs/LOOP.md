@@ -39,3 +39,6 @@ done and verified; then end the cycle. Never stop the loop on your own.
 - `tools/bot.js` — the simulated player. If the council says the bot doesn't play like a human, improve the bot.
 - `tools/sweep.mjs '<json grid of Z.ECON overrides>' [days]` — fast economy sweeps without screenshots.
 - `docs/targets.json` — pacing/quality targets with reasons.
+
+## New checks must be able to fail (c225)
+Break the one line a new check protects, in a copy, and see the check fail. Failing on the old commit is not enough: a guard like `if (!R.gait) return` makes every check "fail" there without testing anything. Check what is drawn or paid, not what a helper function would answer.
