@@ -161,10 +161,12 @@
   B.summary = () => ({ lvl: Z.S.lvl, coins: Z.S.coins, gems: Z.S.gems, simHours: +(simT() / 3600).toFixed(2), levels: B.log.levels, firsts: B.log.firsts, goalsDone: Z.S.goals.length, jobsDone: Z.S.stats.jobs || 0, stuckNoSpace: B.log.stuckNoSpace || 0, stuckStrict: B.log.stuckStrict || 0, album: (Z.S.album || []).length, rares: (Z.S.rares || []).length, goalsOutH: Z.GOALS.every(g => Z.S.goals.includes(g.id)) ? +(Math.max(...Object.entries(B.log.firsts).filter(([k]) => k.startsWith('goal:')).map(([, v]) => v)) / 3600).toFixed(1) : null, albumMax: Z.SPECIES.length, sessions: B.log.sessions });
 
   // standard schedule: day 1 = one 20-min first session + 5 x 5-min check-ins; later days 6 x 5-min check-ins (08:00-23:00)
-  B.schedule = days => {
+  // per: check-ins a day. 6 is the standard; 3, 2 and 1 are players who come less often (c221)
+  B.schedule = (days, per = 6) => {
     const out = [{ at: 0, len: 1200 }];
-    [2, 4, 7, 10, 13].forEach(h => out.push({ at: h * 3600, len: 300 }));
-    for (let d = 1; d < days; d++) [0, 3, 6, 9, 12, 15].forEach(h => out.push({ at: d * 86400 + h * 3600, len: 300 }));
+    const day = { 6: [0, 3, 6, 9, 12, 15], 3: [0, 6, 12], 2: [0, 12], 1: [0] }[per] || [0, 3, 6, 9, 12, 15];
+    (per === 6 ? [2, 4, 7, 10, 13] : day.slice(1)).forEach(h => out.push({ at: h * 3600, len: 300 }));
+    for (let d = 1; d < days; d++) day.forEach(h => out.push({ at: d * 86400 + h * 3600, len: 300 }));
     return out;
   };
 })();

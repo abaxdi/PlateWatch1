@@ -5,6 +5,23 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 221 — 2026-12-22 — a zoo that also works once or twice a day
+- Econ #2 (c218): a pen left for half a day (11.5 h) pays 2 rounds, for a day (22 h) 3; its bubble shows ×2 or ×3. The seat asked for the 2 rounds; the 3 were added because a once-a-day player still had no whale within 28 days with 2.
+- Loop #1 (c218): from L10, a player who averages at most 2.5 check-ins a day gets a short zoo job as the third card (until now only from L18).
+- 28-day runs with the Breed button, 3 seeds (before → after):
+
+  | Check-ins a day | Level 10 | First whale | Level on day 28 | Visits on days 2–14 that finish nothing |
+  |---|---|---|---|---|
+  | 1 | 144 h → 96 h | never → 552–576 h | 19 → 22–23 | 9 → 2 of 36 |
+  | 2 | 72 h → 48 h | 504–516 h → 348–360 h | 23 → 25–26 | 14 → 2 of 72 |
+  | 3 | 48 h → 48 h | 336–342 h → 288–294 h | 27 → 29 | 11 → 12 of 108 |
+  | 6 | 24 h | 180–192 h | 39 | 15 of 216 |
+
+  - Six a day is identical on every number. Coming more often still pays more.
+- Tools: `BOT.schedule(days, per)` and `PER=1|2|3 node tools/sweep.mjs`; the playtest reports `per1_*` and `per2_*` (level 10, whale, empty visits; report only).
+- Tests: 2 new smoke checks with literal answers. Both fail on the c220 code.
+- Metrics, 14 days (c220 → c221): 19/19 PASS. No js errors. Smoke 93/93 → 95/95. Economy at 6 a day unchanged. fps 48 → 52, fps_z1 58 → 58, fps_z15 27 → 32. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 220 — 2026-12-22 — four small council fixes for new and late players
 - FTUE #2 (c218): below level 10, ★ Upgrade is no longer the gold button while it would spend the coins an open Build or Expand goal needs. The seat measured that tap at about five minutes for a new player (Expand at 413 s instead of 91 s). Add and the ★1 lesson stay gold.
 - Slop #2 (c218): the place bar shows the name alone and the price sits on the button ("Place · 105k", gems with their icon). 12 of 40 prices were cut on a 390 px phone. Long names take two lines; the hint is "Drag to move".

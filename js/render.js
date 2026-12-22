@@ -579,7 +579,7 @@
     // bubbles and timers on top
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], b = R.bubble(o.o);
-      if (Z.habReady(o.o)) { bubbleAt(b.x, b.y, t, 'coin'); if (Z.habRounds(o.o) > 1) { const k = R.bubK(), by = b.y + Math.sin(t * 4 + b.x) * 4 * k; c.save(); c.translate(b.x, by + 26); c.scale(k, k); c.translate(0, -26); c.font = 'bold 12px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = '#5a3a1a'; c.strokeText('×2', 17, -17); c.fillStyle = '#ffd23f'; c.fillText('×2', 17, -17); c.restore(); } } /* c131: a double round shows ×2 on its bubble */
+      if (Z.habReady(o.o)) { bubbleAt(b.x, b.y, t, 'coin'); if (Z.habRounds(o.o) > 1) { const k = R.bubK(), by = b.y + Math.sin(t * 4 + b.x) * 4 * k; c.save(); c.translate(b.x, by + 26); c.scale(k, k); c.translate(0, -26); c.font = 'bold 12px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = '#5a3a1a'; c.strokeText('×' + Z.habRounds(o.o), 17, -17); c.fillStyle = '#ffd23f'; c.fillText('×' + Z.habRounds(o.o), 17, -17); c.restore(); } } /* c131: a double round shows ×2 on its bubble */
       else if (R.selected === o.o) {
         const p = 1 - Z.habLeft(o.o) / (sp.cyc * 1000);
         c.fillStyle = '#fff8e6'; c.strokeStyle = '#5a3a1a'; c.lineWidth = 2; c.beginPath(); c.roundRect(b.x - 30, b.y - 7, 60, 14, 7); c.fill(); c.stroke(); /* c71 Art #3: a light pill, readable at 0% */
