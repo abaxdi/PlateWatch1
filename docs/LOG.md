@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 247 — 2026-12-22 — the first day
+- First level-up (c245 FTUE #1): the level sheet leads to what the player saves for ("Expand" when it can be paid, else "Keep playing"); at level 2 it led to a Goat for 248 while "Expand · 300" could be paid, and no goal could be done for about four minutes.
+- Last visit of day 1 (c245 Loop #1): the short third card comes from level 8, without XP. A player who follows the goal cards had one visit without a result on day 1 in eight games of eight, now none; over the first week 17 → 11 in the same eight games. A player who ignores the cards gets a few more empty visits on days 2 to 4 (1 to 2, in one game 1 to 4). Levels 24 and 25 need up to 25% more XP for it: day 14 stands at 25.54 to 25.97 in twelve games.
+- First Shop (FTUE #2): a card is scrolled to only when its button is out of sight; at 375 × 548 the title was cut off.
+- Menu of a new zoo (FTUE #3): the short album from the first minute, 10 chips instead of 45 outlines, no "Found · 0"; every "+N" opens, and none hides a single chip (Slop #3).
+- ★ (Slop #1): from level 19 it emptied the purse under the word "Upgrade"; now "★ Put in 233k of 1.2M · ~2h 30m", and the price is what is left, as in the Shop. Its toast is gone.
+- Waits over an hour (QA #3) name the time at which one return pays; "~2h" was true only for someone who tapped every pen the moment it was ready. Where one return is not enough it says "1h+".
+- The next plot's sandbank (Style #2) is round and inked like the island; it had four sharp points on the first screen.
+- Tests: 4 new checks, 5 adapted; 8 protected lines broken in copies, all caught (one by stopping the run).
+- Metrics, 14 days (c246 → c247): 20/20 PASS, L25, whale 171 → 168 h, unspent rounds .29 → 0.19. No js errors. Smoke 252/252 → 256/256. fps 50 → 55, fps_z1 49 → 47, fps_z15 43 → 44. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.5 → 0.6.
+
 ## Cycle 246 — 2026-12-22 — what the last cycles broke, and room for a bear
 - Stars in the Shop (council c245, Econ #1 to #3), my fault of c245: a player who bought them earned 31 to 35% less by day 14, because they took the coins for new animals. Now none are offered while an animal in either tab, a second one in a pen or a Nursery is still to be had; the star on the goal card comes first and the others wait for it. Such a player now earns 101 to 107% of the normal one and reaches level 25 on the same day. The gain is given per collect, as in the pen and on the animal cards. The playtest plays this game too from now on (shop_income_pct 107, shop_level 25, shop_dry_d7_14 0); the report could not see it before.
 - The gold ring of a selected pen (Style #1), broken in c244: on a tank it lies on the water under the swimmer (its bar crossed four faces); in front of a land pen it is drawn with the fence, so guests stand before it.
