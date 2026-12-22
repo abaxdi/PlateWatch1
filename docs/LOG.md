@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 249 — 2026-12-22 — what cycle 248 promised and did not keep, and five moves
+- Council c248 (after cycle 248): Econ 9.5, Loop 9, Art 9, FTUE 9, QA 7.5, Advocate 9.5, Style 8.5, Slop 9 = 8.88 (c245 8.88). Economy +.5 (the star cards cost nothing any more), Loop −.5: two additions of c248 were wrong, seen by four seats.
+- "Help Maple Hollow" (QA #1, Advocate #2, Econ #3, Loop #2): it paid only at some later purchase, and my own check hid that by calling the pay function itself. Now it pays on Back, counts pieces (2/5), keeps the rest of the litter for a second visit that day, and pays .04 of a round (was .10). One piece and Back no longer uses up the day's rare try. Ignored, the card leaves after a day and stays away for three.
+- "Rare for sure" stood on every busy nest, but a day without a rare makes only one baby rare. Now one nest shows it, the one that can keep it first: "Your next baby is rare" or "Next baby is rare in 3h"; "This baby is rare" when its own tries make it certain. Collect all takes that nest first, and goal card, pen, Nursery and Menu use one rule. The wait named at the start still counts when a busier day makes it longer.
+- The ★ of a bought star stands over its own animal (Art #1, Advocate #3); it stood on the next pen's label in 30 of 41 pens. The camera goes by the head, which could be behind the top bar.
+- Two windows (QA #2): changing to the other zoo in one window could destroy that zoo when the other window had something unsaved. The warning before a zoo is erased names the right one (Slop #3). A level sheet that meets another sheet waits (it was lost). On small phones the feet of an opened animal stay above its sheet.
+- Art: zebra and zonkey kick, the donkey brays, the deer leaps, the geep rears (c233 Art #2); nobody holds one picture for longer than .75 s in its move, and a standing bear, red panda and stretching cheetah sway (Art #2, 15 species stood still for up to 1.7 s). The turtle lies in the water (Art #3 = Style #1). The line around a selected land pen lies on the grass outside the fence (Style #2).
+- Looked at and left: the price chip of the next plot on phones (c239) already keeps off faces and takes a tap only where it is seen.
+- Tests: 6 new checks, 6 sharpened (among them the 8 lines QA broke without a failure); 30 protected lines broken in copies, all caught (one by stopping the run).
+- Rares by day 14: 34.5 against 35.3 over eight games each, single games 32 to 38; visits without a result on days 7 to 14 4 of 336 against 2 of 336. Chance, not a rule change.
+- Metrics, 14 days (c248 → c249): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 261/261 → 268/268. fps 39 → 48, fps_z1 34 → 38, fps_z15 33 → 33; seven alternating pairs: zoomed out 37 and 39, zoom 1 42 and 40, zoom 1.5 47 and 44 (single runs differ by 10 and more). Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.6 → 0.5.
+
 ## Cycle 248 — 2026-12-22 — stars you see, a neighbour a day
 - A star bought in the Shop (c245 Advocate #2) pops up with the animal's own picture and "★6"; when the Shop closes, the camera goes to that pen. Not while something is being placed, and a level-up waits for it. First tries: the pop stood in the corner of the screen (the Shop redraws itself during the purchase), then over the next animal's picture; both seen only in screenshots, now in the check.
 - From level 41 (c245 Loop #2): a daily card "Help Maple Hollow", one neighbour a day in turn; its tap leads straight there. The litter card comes once per check-in, unless the list would be empty.

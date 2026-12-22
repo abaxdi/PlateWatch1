@@ -12,6 +12,19 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c248 (bugs and art first; done in c249: QA #1/#2/#3 + both small ones, Loop #1/#2, Advocate #1/#2/#3, Slop #1/#3, Econ #3, Art #1/#2/#3, Style #1/#2)
+- [high/S] (c248 FTUE #1) From level 3 on the gold "Open shop" of the level sheet often leads to a grey card: `can ?` → `(nsp || nbd || (ndc && !lvA)) ?`
+- [med/S] (c248 Econ #1) From level 20 the Shop opens on 60-coin benches while a Nursery is to be saved for: `buyTab` ends on Build then
+- [med/S] (c248 Slop #2, Econ #1) Shop: a waiting star card looks like a live button (.ghost[disabled]); locked animals come after the star cards
+- [med/M] (c248 Style #3) A full zoo opens on flat, unpainted pen floors: a small painted floor per ground and size, shared; pens in view first
+- [med/S] (c248 FTUE #2) Level 3 on a phone: 126–194 s with nothing to do; goals "Add a second Duck", "Add a second Goat". REVERT if level5_min leaves 8–25 or final_level is not 25
+- [med/S] (c248 FTUE #3) Phone held sideways: the first Shop's title is cut off, Buy lies below the screen (one CSS line)
+- [med/S] (c248 Loop #3) Until the player has helped once, the neighbour card from level 10 as the third short card. REVERT if final_level is not 25
+- [low/S] (c248 Econ #2) Level 26 needs less XP than 25: fade 25, 24.5, 24, 23, 22, 21M. REVERT if day 14 leaves 25.5–25.99
+- [low/S] (c248 Loop #2 rest) A bot from level 41 that ignores neighbours and one that helps
+- [low/S] (c248 Art, weakest) A pen label covers the golden lion's face; both arms of the standing bear and red panda hang on one side
+
+
 COUNCIL c245 (bugs and art first; done in c246: Econ #1/#2/#3, Style #1/#3, QA #1/#2, Advocate #1/#3, Art #1/#2/#3, the unit of Slop #2; done in c247: FTUE #1/#2/#3, Loop #1, QA #3, Slop #1/#3, Style #2)
 - [low/S] (c245 QA, lines nobody watches) `starTab` order, "payable first", the guard in `tellBabies`, `room()` in the f_ line of `nestPlan`
 
@@ -24,14 +37,13 @@ COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#
 - [med/S] (c239 Loop #3) Twice-a-day players: closest goal first from level 10 (`Z.slow`), so met goals do not hide
 - [med/S] (c239 Advocate #3) A job "Say hello to the Red Panda", at most once a day, half a collect job; a tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
 - [low/S] (c239 QA, checks that do not fail; the rest done in c242) limit of the visitor picture cache, half pay of the short jobs
-- [low/S] (c239 Art, small) Phone: the plot's price chip slides over a pen and wins the tap
 
 COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2; done in c239: Art #3 rest, Loop #3)
 - [med/M] (c236 FTUE #3) Phone, after the first baby: all three goals save up for 4 minutes. When every goal is blocked for over 3 minutes, offer an Add that pays itself back in under half that wait ("Zebra: add a 2nd Fox"). REVERT if Zebra comes later or level5_min leaves 8–25
 - [low/S] (c236 QA #3 rest) No check that plinths are shown on a visit
 
 COUNCIL c233 (done in c234: Style #1/#2/#3, Art #1/#3, FTUE #1/#2/#3, QA #1/#2/#3 + wild homes, Slop #1/#2/#3, Loop #1/#2/#3, Econ #1/#2, Advocate #1/#2, Advocate #3 without the tap)
-- [low/M] (c233 Art #2 rest) Eight hoofed animals still share one graze, two animals one yawn (snow leopard, pizzly)
+- [low/S] (c233 Art #2 rest) Two animals share one yawn (snow leopard, pizzly)
 - [low/S] (c233 Advocate #3 rest) A tap on a neighbour's rare pen floats "Snow Walrus 4/4 · yours 1/4"
 - [low/S] (c234) One neighbour zoo loses one rare when a pen finds no room on its new island; apes, seals and swimmers have no turn picture (they narrow to 75%)
 
