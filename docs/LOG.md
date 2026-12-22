@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 240 — 2026-12-22 — bugs from council c239
+- Mane (Style #1): donkey, zebra, giraffe and zonkey lost it 15 to 18 times a minute; it swung with the tail, down into the neck. It now stays where the standing picture has it.
+- Buttons that lead nowhere (FTUE #1, #2; Slop #1): when the ready pens can pay, one tap on Buy, Add, ★, Expand or a plinth collects and pays. ★ says when, like Add. The highlight outlives a refresh of its sheet. Collect all shows in the Shop only when it brings the nearest card a quarter closer.
+- Double tap (QA #1): the second tap on Collect all bought what slid under the finger; for half a second a tap on the same spot is ignored.
+- A lost zoo (Advocate #1): the copy written at every load is now read when the save is broken, and the broken one is kept. "Start a new zoo" ignores a double tap, calms down after 4 s, and the old zoo can come back until the new one is at level 5. The browser is asked not to clear the save (not in Firefox, where it would ask the player).
+- Turning the phone (QA #3): with a pen open, or on a visit, the pen is in the middle afterwards. Held sideways, Collect all sits beside the tabs, so the prices are on the screen (FTUE #3).
+- Litter cards (Econ #1, Loop #1) paid a full job since c222, because the pay table still said `litter` and not `clean`: now .1. Three 32-day games: L25 on day 14, Diamond day 28.3, 28.5 and 29.0.
+- Tests: 9 new checks, 5 changed for the new buttons; 21 protected lines broken in copies, all caught (three tests had to be sharpened first: the mane before its second picture was drawn, and a tap that fell between two cards).
+- The first full run found that my guard blocked every button of a newly opened sheet; it now looks at the place of the tap.
+- Metrics, 14 days (c239 → c240): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 206/206 → 215/215. fps 49 → 44, fps_z1 36 → 42, fps_z15 30 → 32. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.5 → 0.5.
+
+## Council c239 — 2026-12-22 — average 8.94 (c236: 8.94)
+- Seats (c236 → c239): Econ 9.5 → 9.5, Loop 9.5 → 9.5, Art 9 → 9, FTUE 9 → 9, QA 7.5 → 7.5, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- Every seat held: what c237 to c239 gained was cancelled by faults the seats found this time, two of them regressions of c237 (dead Buy button, double tap). QA broke 12 lines of c238 and c239 and 11 went unnoticed.
+
 ## Cycle 239 — 2026-12-22 — wild visitors at work, a count for Trophies
 - Wild visitors (c236 Art #3 rest): one more picture each, adults and young. The heron stabs, the crab snaps and steps aside, the pelican opens its pouch, the squirrel nibbles, the hedgehog curls up, the flamingo lifts a wing on its other leg, the parrot spreads its wings, the beaver gnaws. Every second time in place of the hop, 11% of the time, and on a tap. They breathe like the animals in the pens.
 - Menu (c236 Loop #3, Advocate #1): "Trophies · 3/45", each one on its own foot, the ones still to place first; a tap goes there or to the Shop card. Folded from seven on; not shown before the first all-rare family.

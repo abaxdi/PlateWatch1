@@ -12,6 +12,24 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1)
+- [high/S] (c239 Art #1) In the tanks the coin bubble hides the swimmer's face (seal 63%, otter 66% of the time at zoom .6): in `R.bubble` use the highest `R.ftop` of the last loop − 16, eased. Check: under 10% of the face over 20 s
+- [med/S] (c239 Art #2) A tap on a dolphin, orca or whale in a full zoo often starts nothing for 1 to 6 s after a zoom: bake its move pictures first, accept picture 7 at any sharpness, do not advance `k.sea` before one exists
+- [med/S] (c239 QA #2) Seal, sea lion, walrus, otter and turtle pop up in one frame when a move starts in a dive (42 to 74 px): one eased value per tank. Wild visitors blink out at a zoom step and when their cache is full: draw the nearest step, evict the oldest
+- [med/S] (c239 Art #3) Moves pop and then freeze: a small squash whenever the picture changes, breathing during a held move, a beat for heron, pelican and flamingo, no turning round in a move
+- [med/S] (c239 Style #2) Foam lies on sand and grass at inner coast corners; the left and right tips of the island are cut off raw (first screen). Fixes tried in a copy, see the council text
+- [med/S] (c239 Style #3) Trophies and the golden elephant have no dark outline; the elephant's glint sits on its eye
+- [high/S] (c239 Advocate #2) Menu: found rares become buttons with "3/4", nearest family first; after 45/45 the heading counts families "25/45"
+- [med/S] (c239 Slop #2) Menu: six missing rares, then "+20"; Wild visitors folded from seven on; the legend line only until 3 rares are found
+- [high/S] (c239 Econ #2) L21 is a wall (20 h, then 40 h): xpNeed ×1.25 at L21, ×1.5 at L22, ×1.9 from L23, xpCap 2e7. Tested on six runs: L26 at 336–345 h, dry visits days 14–28 45 → 12 plain, 15 → 6 button, whale 168–171 h. REVERT if L26 before 336 h, whale under 150 h, Diamond before day 28. Report level26_h for three seeds
+- [med/S] (c239 Econ #3) The rare-breed card pays .6% of a round: the .04-round floor of slow players for everyone from L25, coins only
+- [med/S] (c239 Loop #2) Last visit of day 1 finishes nothing: `far()` from level 8, an album goal is close only when one is missing
+- [med/S] (c239 Loop #3) Twice-a-day players: closest goal first from level 10 (`Z.slow`), so met goals do not hide
+- [med/S] (c239 Advocate #3) A job "Say hello to the Red Panda", at most once a day, half a collect job; a tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
+- [med/S] (c239 QA, checks that do not fail) breathing on the real canvas, the crab's side step, WBEAT, R.calm in wildPose and startAct (never tested), picture cache limit, Trophies folding, camera after a tap on a Trophy, trophyCard scrolling, half pay of short jobs
+- [low/S] (c239 Slop #3) "Open shop" on level sheets that bring nothing to the Shop; Shop › Build with one dead card once all nests are built
+- [low/S] (c239 Art, small) Phone: the plot's price chip slides over a pen and wins the tap
+
 COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2; done in c239: Art #3 rest, Loop #3)
 - [med/M] (c236 FTUE #3) Phone, after the first baby: all three goals save up for 4 minutes. When every goal is blocked for over 3 minutes, offer an Add that pays itself back in under half that wait ("Zebra: add a 2nd Fox"). REVERT if Zebra comes later or level5_min leaves 8–25
 - [low/S] (c236 Art, weakest) Brown bear and fox, half pose: a flat, straight seam under the head

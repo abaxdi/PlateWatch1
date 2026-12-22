@@ -205,3 +205,5 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 .spk { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.26em; background: var(--spark) center / contain no-repeat; text-indent: -9em; overflow: hidden; white-space: nowrap; }
 .hint .ic { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
 .row + .chips { margin-top: 14px; } /* c222 (c218 Slop #3): the button's shadow no longer touches the first animal */
+@media (min-width: 600px) { #sheetBody > .shophead { display: flex; align-items: center; } #sheetBody > .shophead > .tabs { padding-right: 12px; } #sheetBody > .shophead > .all { width: auto; margin: 0 66px 0 0; } } /* c240 (c239 FTUE #3): on a phone held sideways the row under the tabs pushed Buy off the screen */
+@media (max-width: 340px) { .xpbar { display: none; } #bar { gap: 6px; } }

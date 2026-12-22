@@ -529,7 +529,7 @@
   Z.load = () => {
     let raw = null;
     try { raw = localStorage.getItem(Z.SAVE_KEY); } catch (e) { return false; }
-    const ok = loadRaw(raw, false); if (ok) Z.lastSaved = JSON.stringify(Z.S); return ok; /* c177 (c176 QA #1): the zoo as loaded (loading fills in fields), so a fresh load is not 'changed since saved' */
+    const ns = Z.noSave; let ok = loadRaw(raw, false); if (!ok && raw) try { const bak = localStorage.getItem(Z.SAVE_KEY + '-bak'); if (bak && Z.parseSave(bak)) { localStorage.setItem(Z.SAVE_KEY + '-bad', raw); Z.noSave = ns; Z.loadFailed = false; ok = loadRaw(bak, true); Z.restored = ok; } } catch (e) {} /* c240 (c239 Advocate #1): a copy was written at every load and never read; what could not be read is kept */ if (ok) Z.lastSaved = JSON.stringify(Z.S); return ok; /* c177 (c176 QA #1): the zoo as loaded (loading fills in fields), so a fresh load is not 'changed since saved' */
   };
   const loadRaw = (raw, dry) => {
     if (!raw) return false;
@@ -585,7 +585,9 @@
       return true;
     } catch (e) { return fail(); }
   };
-  Z.reset = () => { Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
+  Z.oldZoo = () => { try { const o = Z.S.lvl < 5 && Z.parseSave(localStorage.getItem(Z.SAVE_KEY + '-old')); return o || null; } catch (e) { return null; } }; /* c240: the zoo before 'Start a new zoo', offered until the new one is at level 5 */
+  Z.backToOld = () => { const o = Z.oldZoo(); if (!o) return false; Z.S = o; Z.clampClocks(); Z.ver++; Z.save(); Z.emit('reset'); return true; };
+  Z.reset = () => { if (!Z.noSave && Z.S.lvl >= 5) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
   // a device clock moved backwards must not freeze timers
   Z.clampClocks = () => {
     const s = Z.S, now = Z.now();
