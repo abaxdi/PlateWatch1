@@ -234,9 +234,11 @@ window.Z = window.Z || {};
     { id: 'g11', lvl: 4, text: 'Breed a baby animal', chk: s => s.stats.bred >= 1, r: { coins: 400, gems: 2 } },
     { id: 'g12a', lvl: 2, text: 'Build a Goat habitat', chk: s => Z.count(s, 'goat') >= 1, r: { coins: 150, xp: 20 } },
     { id: 'g12b', lvl: 3, text: 'Build a Sheep habitat', chk: s => Z.count(s, 'sheep') >= 1, r: { coins: 250, xp: 25 } },
+    { id: 'g12d', lvl: 2, text: 'Add a second Duck', chk: s => s.habs.some(h => h.sp === 'duck' && h.n >= 2), r: { coins: 80, xp: 10 } }, /* c251 (c248 FTUE #2): two to three minutes at levels 2 and 3 with nothing on the list to do, and the coins for a second Duck in hand */
+    { id: 'g12e', lvl: 2, after: 'g12d', text: 'Add a second Goat', chk: s => s.habs.some(h => h.sp === 'goat' && h.n >= 2), r: { coins: 120, xp: 10 } },
     { id: 'g5b', text: 'Reach Bronze II', chk: s => Z.gradeBest(s) >= 1, prog: s => [Math.min(Z.GRADE_AT[1], Math.max(s.gradePts || 0, Z.gradePoints(s))), Z.GRADE_AT[1]], lvl: 3, r: { coins: 100 } }, /* c168 (c165 FTUE #1): the grade gets a first goal; c169 (c168 FTUE #2 / Econ #1): after the Sheep, when 5 animals make it 0–1 points away; coins only (the +10 XP put seed 4242 at L26) */
     { id: 'g12', lvl: 5, text: 'Build a Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
-    { id: 'g13', text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
+    { id: 'g13', lvl: 5 /* c251: at level 2 it was the phone's one card and took every coin for twelve trees; level 3 came three minutes later */, text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', lvl: 8 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
     { id: 'g16', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },

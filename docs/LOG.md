@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 251 — 2026-12-22 — early steps, a first neighbour, and arms
+- Levels 2 to 5 on a phone (c248 FTUE #2): "Add a second Duck" and "Add a second Goat" from level 2, and "Reach 30 appeal" from level 5. The appeal goal had been the phone's one card at level 2 and took every coin for twelve trees. With real taps: level 3 after 233 s (337), level 4 after 556 s (658), level 5 after 686 s (856); with other waiting times 289, 616, 748 (343, 688, 864). The longest stretch in which every goal is still being saved for grew from 131 to 190 s (the Penguin).
+- From level 10, until you have helped once, a card introduces a neighbour (c248 Loop #3): for one visit, three times at most, days apart, without XP. The council's version, a whole day each time, cost a player who ignores it .4 of a level by day 14 and was dropped.
+- Someone who comes once or twice a day sees a met goal at once; in fourth place it was not paid (c239 Loop #3).
+- Art: standing on two legs, brown bear and red panda have a near arm of their own from the shoulder; both arms hung off one side of the waist (c248 Art). The Pizzly stands up like its brown parent; it yawned like the snow leopard (c233 Art #2). Pen labels keep off the faces of Trophies.
+- Players who follow the cards: 2 of 164 visits without a result at six visits a day in the first week (5 before), 0 of 108 at two a day in two weeks (0 before). The bot that ignores the cards at two visits a day has 2 to 3 such visits in the first week (0 before): it buys the Bunny's first star later than the card asks.
+- Pace: day 14 at level 25.60 to 25.82 in eight games (25.63 to 25.97 before), day 28 at 37.92 and 38.33.
+- Tests: 5 new checks, 4 adapted; 10 protected lines broken in copies, all caught (one only after a rule that stood there twice was reduced to one).
+- Metrics, 14 days (c250 → c251): 20/20 PASS, L25, whale 168 → 168 h, unspent rounds .19 → 0.33, visits without a result on days 2 to 4 2 → 0. No js errors. Smoke 273/273 → 278/278. fps 52 → 40, fps_z1 46 → 39, fps_z15 44 → 23: the machine was slower during the run; on one identical zoo, five pairs, script time per frame was 10.2 → 10.5 ms zoomed out, 11.6 → 11.9 at zoom 1, 11.0 → 10.4 at zoom 1.5. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 250 — 2026-12-22 — painted from the first picture, and a Shop that opens in the right place
 - A full zoo is painted from its first picture (c248 Style #3): pen floors, lawn and paths come from small painted copies until the sharp ones are ready; it opened on flat colours for about a second and a half. At most 14 ms a frame go into the small lawn pieces. Only pens in view get a floor painted, the nearest to the middle first.
 - Level sheet (c248 FTUE #1): "Open shop" is gold only when the card it opens can be bought; at level 3 with 136 or 211 coins it led to a grey Sheep.
