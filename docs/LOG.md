@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 242 — 2026-12-22 — coast corners, inked Trophies, moves that settle
+- Coast (c239 Style #2): foam ends in the water at inner corners; it lay across sand and grass. The left and right tips of the island have an inked cliff edge, and the lawn no longer sticks out past them.
+- Trophies, the golden elephant and the stone lion (Style #3) have the dark outline every other figure has, with a soft shadow on the plinth. The elephant's glint sits on its ear, not on its eye.
+- Moves (Art #3): whenever the picture changes into or out of a move, it is 7% taller for an instant and settles in 130 ms, in the pens and for wild visitors (not for beats under .3 s). Heron, pelican and flamingo work twice instead of holding still for 1.8 s; the curled hedgehog breathes; nobody turns round in the middle of a move.
+- Tests: 7 new checks, among them the ones QA found missing (breathing, the crab's side step, folding, camera and Shop card after a tap, "reduce motion"); 16 protected lines broken in copies, all caught. The foam check needed three tries: it first counted flowers getting sharper; now it compares the same moment with and without foam.
+- Nine paired speed runs with c241: zoomed out 39 against 37, zoom 1 41 against 39, zoom 1.5 42 against 44 (single runs 27 to 54).
+- Metrics, 14 days (c241 → c242): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 219/219 → 226/226. fps 48 → 32, fps_z1 37 → 44, fps_z15 34 → 40. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.5 → 0.5. No rule or price changed.
+
 ## Cycle 241 — 2026-12-22 — the sea tanks
 - Coin bubble (c239 Art #1): it sits over the swimmer's head, like in the pens on land. Measured over one swim loop at zoom 1, share of moments with more than a quarter of the face covered: sea lion 82% → 0, otter 39% → 4%, orca 30% → 3%, seal 26% → 2%, turtle 22% → 4%, walrus 19% → 0.
 - Dives (c239 QA #2a): seal, walrus, turtle, sea lion and otter come up in a third of a second when a move starts in a dive; it was one frame.

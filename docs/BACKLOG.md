@@ -12,10 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2)
-- [med/S] (c239 Art #3) Moves pop and then freeze: a small squash whenever the picture changes, breathing during a held move, a beat for heron, pelican and flamingo, no turning round in a move
-- [med/S] (c239 Style #2) Foam lies on sand and grass at inner coast corners; the left and right tips of the island are cut off raw (first screen). Fixes tried in a copy, see the council text
-- [med/S] (c239 Style #3) Trophies and the golden elephant have no dark outline; the elephant's glint sits on its eye
+COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2; done in c242: Style #2/#3, Art #3)
 - [high/S] (c239 Advocate #2) Menu: found rares become buttons with "3/4", nearest family first; after 45/45 the heading counts families "25/45"
 - [med/S] (c239 Slop #2) Menu: six missing rares, then "+20"; Wild visitors folded from seven on; the legend line only until 3 rares are found
 - [high/S] (c239 Econ #2) L21 is a wall (20 h, then 40 h): xpNeed ×1.25 at L21, ×1.5 at L22, ×1.9 from L23, xpCap 2e7. Tested on six runs: L26 at 336–345 h, dry visits days 14–28 45 → 12 plain, 15 → 6 button, whale 168–171 h. REVERT if L26 before 336 h, whale under 150 h, Diamond before day 28. Report level26_h for three seeds
@@ -23,7 +20,7 @@ COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#
 - [med/S] (c239 Loop #2) Last visit of day 1 finishes nothing: `far()` from level 8, an album goal is close only when one is missing
 - [med/S] (c239 Loop #3) Twice-a-day players: closest goal first from level 10 (`Z.slow`), so met goals do not hide
 - [med/S] (c239 Advocate #3) A job "Say hello to the Red Panda", at most once a day, half a collect job; a tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
-- [med/S] (c239 QA, checks that do not fail) breathing on the real canvas, the crab's side step, WBEAT, R.calm in wildPose and startAct (never tested), picture cache limit, Trophies folding, camera after a tap on a Trophy, trophyCard scrolling, half pay of short jobs
+- [low/S] (c239 QA, checks that do not fail; the rest done in c242) limit of the visitor picture cache, half pay of the short jobs
 - [low/S] (c239 Slop #3) "Open shop" on level sheets that bring nothing to the Shop; Shop › Build with one dead card once all nests are built
 - [low/S] (c239 Art, small) Phone: the plot's price chip slides over a pen and wins the tap
 
