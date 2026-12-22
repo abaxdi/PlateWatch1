@@ -389,8 +389,9 @@
     }
     const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / cv.sc, cv.height / cv.sc);
   }
-  function draw(t) {
-    Z.art.sprBudget = 4; bakeBudget = 2; Z.art.baked = 0; Z.art.bakeMs = 0; Z.art.firstMs = 0; Z.art.tick++; Z.art.best = Z.art.wantK; Z.art.wantK = null; Z.art.wantP = -1e9;
+  function draw(t, wide) { // wide (c229): only paint the ground, for a view a little wider than the screen
+    if (!wide) { Z.art.sprBudget = 4; bakeBudget = 2; Z.art.baked = 0; Z.art.bakeMs = 0; Z.art.firstMs = 0; Z.art.tick++; Z.art.best = Z.art.wantK; Z.art.wantK = null; Z.art.wantP = -1e9; }
+    if (!wide) { const n0 = performance.now(), z0 = R.zLast; if (z0 !== R.cam.z) { if (z0) R.zAt = n0; R.zLast = R.cam.z; R.zOut = R.cam.z < z0; } Z.art.hold = R.zAt > 0 && n0 - R.zAt < 130; if (Z.art.hold) { Z.art.sprBudget = 0; bakeBudget = 0; const g = R.gcam, cm = R.cam, x0 = cm.x, y0 = cm.y, z1 = cm.z; if (R.zOut && z1 !== z0 && g && g.key === R.zooKey && !(z1 >= g.z && x0 >= g.x && y0 >= g.y && x0 + W / z1 <= g.x + W / g.z && y0 + H / z1 <= g.y + H / g.z && n0 - R.gpaintAt < 250)) { cm.z = z1 / 1.25; cm.x = x0 + W / 2 / z1 - W / 2 / cm.z; cm.y = y0 + H / 2 / z1 - H / 2 / cm.z; try { draw(t, 1); } finally { cm.x = x0; cm.y = y0; cm.z = z1; } } } } /* c229: while the zoom is moving nothing is drawn sharp (it is for a size that is gone in the next frame); 20 fps in a pinch */
     const z = R.cam.z, e = Math.round(-R.cam.x * z * dpr), f = Math.round(-R.cam.y * z * dpr); /* c217: the camera moves in whole pixels, so neighbouring sprites never shimmer against each other */
     const exact = Math.abs(z * dpr - Z.art.step(z * dpr0)) < .001; c.imageSmoothingEnabled = !exact; /* c217 (perf): sprites baked for this very scale are copied, not resampled: 31 → 45 fps at play zoom on the test host, and sharper */
     const ground = () => c.setTransform(dpr * z * K1, dpr * z * K2, -dpr * z * K1, dpr * z * K2, e, f);
@@ -432,10 +433,16 @@
     const habs = objs.filter(o => o.k === 'hab');
     { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs, pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; if (Z.SP[pk.o.sp].zone !== 'ocean') R.flip[pk.o.id] = n2 + 2000; /* c112 Art #2: sea animals get idle beats too (no turn) */ const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */
     // ---- static ground layer, cached as one screen image until the camera or the zoo changes (c21 perf: pixel fill dominated) ----
-    { const sig = [R.cam.x, R.cam.y, z, W, H, dpr, Z.S.chunks.length, Z.S.land ? Z.S.land.key : '', Z.visiting ? 1 : 0, Z.S.habs.length, Z.S.decor.length, Z.S.builds.length, Z.objects().reduce((a, o) => (a * 31 + o.x * 97 + o.y * 13 + o.w + (o.o.id || 0)) % 1e9, 7), Z.S.habs.reduce((a, h) => a + (h.stars || 0), 0)].join('|');
+    { const zooKey = [W, H, dpr, Z.S.chunks.length, Z.S.land ? Z.S.land.key : '', Z.visiting ? 1 : 0, Z.S.habs.length, Z.S.decor.length, Z.S.builds.length, Z.objects().reduce((a, o) => (a * 31 + o.x * 97 + o.y * 13 + o.w + (o.o.id || 0)) % 1e9, 7), Z.S.habs.reduce((a, h) => a + (h.stars || 0), 0)].join('|'), sig = [R.cam.x, R.cam.y, z, zooKey].join('|'); R.zooKey = zooKey;
       const cvW = c.canvas.width, cvH = c.canvas.height;
       if (!R.gcv || R.gcv.width !== cvW || R.gcv.height !== cvH) { R.gcv = document.createElement('canvas'); R.gcv.width = cvW; R.gcv.height = cvH; R.gcv.getContext('2d', { alpha: false }); R.gsig = ''; } /* c179: the ground layer is opaque too (sea fill first) */
-      if (sig !== R.gsig) { const g = R.gcv.getContext('2d'), prev = c; c = g; c.imageSmoothingEnabled = !exact; R.fell = false;
+      let paint = sig !== R.gsig; const gc = R.gcam, kz = gc ? z / gc.z : 0, gdx = gc ? Math.round((gc.x - R.cam.x) * z * dpr) : 0, gdy = gc ? Math.round((gc.y - R.cam.y) * z * dpr) : 0;
+      const stretch = !wide && paint && Z.art.hold && gc && gc.key === zooKey && kz > 1 && kz < 1.5 && performance.now() - R.gpaintAt < 250 && gdx <= 0 && gdy <= 0 && gdx + cvW * kz >= cvW && gdy + cvH * kz >= cvH; if (stretch) paint = false; // c229: zooming in shows the last ground picture stretched, painted again four times a second; zooming out, the picture was painted wider beforehand
+      if (paint && !Z.art.hold && sig === R.gview && performance.now() - R.gpaintAt < 250) { // c229: the view stands still and only some floors are not drawn sharp yet: make them off screen, two a frame, instead of painting the whole ground again every frame (16 ms each for 2–3 s after a zoom)
+        if (!R.g1) { const q = document.createElement('canvas'); q.width = q.height = 1; R.g1 = q.getContext('2d'); } const prev = c; c = R.g1; R.fell = false;
+        try { for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); else isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } } finally { c = prev; }
+        paint = !R.fell; } // all there: one last paint, all sharp
+      if (paint) { R.gview = sig; R.gcam = { x: R.cam.x, y: R.cam.y, z, key: zooKey }; R.gpaintAt = performance.now(); R.gpaints = (R.gpaints || 0) + 1; const g = R.gcv.getContext('2d'), prev = c; c = g; c.imageSmoothingEnabled = !exact; R.fell = false;
         try { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cvW, cvH);
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     const sea = c.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#268fc9'); sea.addColorStop(1, '#1c78b6'); /* c219: the open sea; the bands around the island are drawn below */
@@ -477,7 +484,8 @@
     castAll(habs); upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); } ground(); /* c225 (c221 Style #2): floors, then what tanks and fences throw on them and on the paving, then the tanks */ // floors baked; a tank is one image with its walls (c173: back in the bake; it is drawn again in depth order only when something stands behind it) // floors baked; a tank is one image with its walls
         } finally { c = prev; }
         R.gsig = R.fell ? '' : sig; } // a frame that used a placeholder or another resolution is redrawn next frame
-      c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(R.gcv, 0, 0); upright(); R.foam(); ground();
+      if (wide) return;
+      c.setTransform(1, 0, 0, 1, 0, 0); if (stretch) c.drawImage(R.gcv, gdx, gdy, cvW * kz, cvH * kz); else c.drawImage(R.gcv, 0, 0); upright(); R.foam(); ground();
     }
     { // the sea moves: drifting wave crests and blinking glints on every visible sea tile (c18 Art/Art Style: the sea was a still gradient)
       const bk = Z.S.land && Z.S.land.key, wx0 = Math.floor(Math.min(...cs.map(q => q.x)) / T) - 1, wx1 = Math.ceil(Math.max(...cs.map(q => q.x)) / T) + 1, wy0 = Math.floor(Math.min(...cs.map(q => q.y)) / T) - 1, wy1 = Math.ceil(Math.max(...cs.map(q => q.y)) / T) + 1;
@@ -625,7 +633,8 @@
       items.push(...tk); }
     if (R.born && R.born.k !== 'hab') for (const i of items) if (i.bk) { const k = R.bornAge(i.bk, i.id) / 280; if (k >= 1) continue; const f0 = i.f, s = k < .6 ? .35 + k / .6 * .77 : 1.12 - (k - .6) / .4 * .12; i.f = () => { c.save(); c.imageSmoothingEnabled = true; c.translate(i.q.x, i.q.y); c.scale(2 - s > 1.2 ? 1.2 * s : s * (2 - s), s); c.translate(-i.q.x, -i.q.y); f0(); c.restore(); }; } /* c225: a new piece pops up from its foot */
     items.sort((a, b) => a.y - b.y).forEach(i => i.f());
-    if (Z.art.tick - Z.art.poseAt >= 2 && !Z.art.over() && Z.art.baked < 2) { const px = R.cam.z * dpr0, far = R.cam.z < .6; look: for (const [fr, turnd] of far ? [[1, 1], [2, 1]] : [[1, 1], [2, 1], [6, 0], [5, 0], [6, 1], [5, 1], [4, 0]]) for (const [art, size, dir, gt] of warm) { const d = turnd ? -dir : dir; if (turnd && (!gt || Z.art.sprBy > 100e6 /* c228 (c227 QA): near the limit only what is needed now, or it never settles */)) continue; if (Z.art.missing(art, size, d, px, fr)) { Z.art.warm(art, size, d, px, fr); break look; } } } /* c225: the next step and move of everyone on screen are drawn while they rest */ ovl.forEach(f => f());
+    if (!Z.art.hold && Z.art.tick - Z.art.poseAt >= 2 && !Z.art.over() && Z.art.baked < 2) { const px = R.cam.z * dpr0, far = R.cam.z < .6; let idle = true; look: for (const [fr, turnd] of far ? [[1, 1], [2, 1]] : [[1, 1], [2, 1], [6, 0], [5, 0], [6, 1], [5, 1], [4, 0]]) for (const [art, size, dir, gt] of warm) { const d = turnd ? -dir : dir; if (turnd && (!gt || Z.art.sprBy > 100e6 /* c228 (c227 QA): near the limit only what is needed now, or it never settles */)) continue; if (Z.art.missing(art, size, d, px, fr)) { Z.art.warm(art, size, d, px, fr); idle = false; break look; } }
+      if (idle && Z.art.baked < 1 && Z.art.sprBy < 90e6) for (const o of Z.objects()) { if (o.k !== 'hab') continue; const sp = Z.SP[o.o.sp], art = (o.o.rare || 0) > 0 ? Z.rareArt(sp.id) : sp.art, size = R.sizeOf(sp, o.w, o.h, o.o.n || 1, art) * (Z.babies(o.o) >= (o.o.n || 1) ? .58 : 1); if (!Z.art.any(art, size)) { Z.art.small(art, size); Z.art.poseAt = Z.art.tick; break; } } /* c229: with nothing else to draw, a small picture of every animal off the screen, so zooming out or scrolling there costs nothing */ } /* c225: the next step and move of everyone on screen are drawn while they rest */ ovl.forEach(f => f());
     // bubbles and timers on top
     for (const o of habs) {
       const sp = Z.SP[o.o.sp], b = R.bubble(o.o);

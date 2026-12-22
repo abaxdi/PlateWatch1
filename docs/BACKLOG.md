@@ -13,8 +13,8 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c227 (everything high or med is done in c228 except these)
-- [high/M] (c228 measurement) After a zoom the game runs at 11–22 fps zoomed out and 26–43 at zoom 1 for 2–3 s: 100+ pictures a second, about 11 a frame, because each kind (animals, fences, decor, guests, buildings, tanks) has its own "always one" pass. One shared budget of ~8 ms a frame, soft stand-ins for the rest. Measure with a per-second fps list after the zoom; add it to the report
-- [med/M] (c227 Art, weakest) Ape babies are near copies of the adult; apes, penguin, kangaroo and the seal family sleep sitting up; the sea lion's neck is a column; the beluga's forehead is a lump; building-plot dirt mounds are flat
+- [med/S] (c227 Art, rest) Building-plot dirt mounds are flat; the adult beluga's forehead is a lump
+- [low/M] (c229 measurement) For 1.5 s after zooming out the game still runs at 39–51 fps: about 70 guest pictures and 30 lawn tiles are drawn sharp. Prepare guests off screen like the animals
 - [med/M] (c218 Econ #3 rest) Trophy tiers (marble 1 round, gold plinth 2 rounds, L41/L43, no income). REVERT if anything before day 28 moves
 - [low/S] (c226/c227 measurement) Visits 9 h apart reach L10 at 57 h, 12 h apart at 48 h
 

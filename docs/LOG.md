@@ -5,6 +5,19 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 229 — 2026-12-22 — a smooth zoom, and babies that lie down
+- Zoom (c228 measurement). Cause: as long as one floor or tank was not drawn sharp yet, the whole ground was painted again every frame, about 16 ms each, for 2–3 s. My first guess, that the picture budget did not count its real cost, was wrong.
+  - While the view stands still, missing floors are now made off screen and the ground is painted when they are all there, or every 250 ms.
+  - While the zoom is moving nothing is drawn sharp. Zooming in shows the last ground picture stretched; zooming out paints one 1.25 times wider and shrinks into it.
+  - With nothing else to draw, the game prepares a small picture of every animal off the screen.
+  - A 0.7 s pinch on the day-14 zoo, two runs each (c228 → c229): out 19–20 → 41–43 fps, in 23–25 → 49–51. The 1.5 s after zooming out: 23–27 → 39–51. Dragging was and is about 60.
+  - Standing still, three paired runs: zoomed out 30 → 36, zoom 1 43 → 43.
+- Babies (c227 Art): apes sit with their feet out and sleep on one arm; the joey is short and round and curls up; the penguin chick slumps; seal, sea lion and walrus pups lie flat. The beluga calf lost the tower on its forehead. A sleeping baby has a picture box of its own (the new poses were cut at the box of the sitting baby).
+- Bug: a sea baby in the nursery lay on the sand, blue and with a foam line, because its c142 tub was smaller than the baby. It now rests in a wooden tub with a front wall, its face above the water.
+- The adult sea lion has a deep chest that tapers into the neck (it was a column).
+- Tests: 7 new checks. Nine protected lines were broken in copies and each made a check fail. The pen-building check now only watches the real screen (it counted the picture prepared off screen).
+- Metrics, 14 days (c228 → c229): 19/19 PASS, L25, whale 174 h. No js errors. Smoke 138/138 → 145/145. fps 55 → 43, fps_z1 59 → 44, fps_z15 41 → 31 (a busier machine; an earlier run gave fps 29, see the paired runs). Slop 33/71/56 → 33/71/56, late Shop 96, Menu 81, toasts/session 0.6 → 0.6. No rule or price changed.
+
 ## Cycle 228 — 2026-12-22 — wild visitors, and the council c227 list
 - Wild visitors (c218 Econ #3, c221, c224 Loop #2): each of the eight late project goals (125 to 430 projects) brings a wild animal onto the lawn: crab, hedgehog, squirrel, heron, beaver, flamingo, parrot, pelican (new file js/wild.js). No income, no appeal. They hop, turn, answer a tap and make way for a building.
 - Corrections to c227:
