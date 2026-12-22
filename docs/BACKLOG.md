@@ -13,15 +13,10 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c245 (bugs and art first; done in c246: Econ #1/#2/#3, Style #1/#3, QA #1/#2, Advocate #1/#3, Art #1/#2/#3, the unit of Slop #2; done in c247: FTUE #1/#2/#3, Loop #1, QA #3, Slop #1/#3, Style #2)
-- [med/S] (c245 Advocate #2) A star bought in the Shop shows nothing: pop the portrait with "★5", and glide to the pen when the Shop closes
-- [med/M] (c245 Loop #2, c242 Loop #3) From day 42 litter and fund cards only: one litter card per check-in, a daily "Help Maple Hollow 0/5" from level 41
-- [med/S] (c245 Loop #3) The title of a hidden tab says that babies or pens are ready
-- [low/S] (c245 Slop #2 rest) Level sheets that announce stars lead to the star cards
 - [low/S] (c245 QA, lines nobody watches) `starTab` order, "payable first", the guard in `tellBabies`, `room()` in the f_ line of `nestPlan`
 
 
 COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1; done in c244: Art #1/#2/#3, Style #1/#2/#3; done in c245: Loop #1, Advocate #1/#2/#3, Econ #2)
-- [med/S] (c242 Loop #2) Say when the next baby is sure to be rare ("✨ rare from 19:30") in the busy nest and the Menu
 - [low/S] (c242 QA, lines nobody watches) asking the browser to keep the save, the clock fix of the old zoo, the 2 s limit on a waiting tap, an animal turning round in its move
 
 
@@ -33,7 +28,6 @@ COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#
 
 COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2; done in c239: Art #3 rest, Loop #3)
 - [med/M] (c236 FTUE #3) Phone, after the first baby: all three goals save up for 4 minutes. When every goal is blocked for over 3 minutes, offer an Add that pays itself back in under half that wait ("Zebra: add a 2nd Fox"). REVERT if Zebra comes later or level5_min leaves 8–25
-- [low/S] (c236 Art, weakest) Brown bear and fox, half pose: a flat, straight seam under the head
 - [low/S] (c236 QA #3 rest) No check that plinths are shown on a visit
 
 COUNCIL c233 (done in c234: Style #1/#2/#3, Art #1/#3, FTUE #1/#2/#3, QA #1/#2/#3 + wild homes, Slop #1/#2/#3, Loop #1/#2/#3, Econ #1/#2, Advocate #1/#2, Advocate #3 without the tap)

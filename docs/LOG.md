@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 248 — 2026-12-22 — stars you see, a neighbour a day
+- A star bought in the Shop (c245 Advocate #2) pops up with the animal's own picture and "★6"; when the Shop closes, the camera goes to that pen. Not while something is being placed, and a level-up waits for it. First tries: the pop stood in the corner of the screen (the Shop redraws itself during the purchase), then over the next animal's picture; both seen only in screenshots, now in the check.
+- From level 41 (c245 Loop #2): a daily card "Help Maple Hollow", one neighbour a day in turn; its tap leads straight there. The litter card comes once per check-in, unless the list would be empty.
+- The title of a hidden tab says "♥ Baby ready" or "● Coins ready" (c245 Loop #3).
+- A level that brings only ★ leads to the star cards (c245 Slop #2 rest).
+- A busy nest says "✨ Rare for sure from 19:30" when a missing colour is certain within six hours (c242 Loop #2). Not in the Menu.
+- Art (c236): the brown bear and the fox had a flat, straight line under the head when they stand up; now a tufted throat.
+- Tests: 5 new checks; 12 protected lines broken in copies, all caught. No check watches the throat: pictures only.
+- Metrics, 14 days (c247 → c248): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 256/256 → 261/261. fps 55 → 39, fps_z1 47 → 34, fps_z15 44 → 33: the machine, not the code; four alternating pairs c247 against c248 gave zoomed out 39 and 40, zoom 1 41 and 40, zoom 1.5 46 and 45. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 247 — 2026-12-22 — the first day
 - First level-up (c245 FTUE #1): the level sheet leads to what the player saves for ("Expand" when it can be paid, else "Keep playing"); at level 2 it led to a Goat for 248 while "Expand · 300" could be paid, and no goal could be done for about four minutes.
 - Last visit of day 1 (c245 Loop #1): the short third card comes from level 8, without XP. A player who follows the goal cards had one visit without a result on day 1 in eight games of eight, now none; over the first week 17 → 11 in the same eight games. A player who ignores the cards gets a few more empty visits on days 2 to 4 (1 to 2, in one game 1 to 4). Levels 24 and 25 need up to 25% more XP for it: day 14 stands at 25.54 to 25.97 in twelve games.
