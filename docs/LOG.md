@@ -12,6 +12,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Waits over an hour (Econ #2) read "~2h 30m", up to four hours; they said "1h+".
 - The way back to the old zoo (Advocate #3) stays while that zoo is the higher one; a second new start never overwrites it, and the two change places.
 - Pace: day 14 at level 25.7 to 25.95 in eight games, Diamond on day 29.0 to 29.1 in three, whale 171 h.
+- Follow-up to c244, found in the council's own picture: after opening a full zoo a nest stood empty for 2.2 s (before c244 its baby stood awake for as long). A sleeping baby gets a quick small picture first, like every other animal: 0.8 s, most of it the ground. The c244 check looked at which picture was drawn, not whether one was; it does now, on a busy phone, and catches three broken lines.
 - Tests: 4 new checks, 1 extended; 12 protected lines broken in copies, all caught (one by stopping the run). The Trophy shadow check counts a share of the picture now, because the game lowers its resolution on a busy machine.
 - Metrics, 14 days (c244 → c245): 20/20 PASS, L25. No js errors. Smoke 242/242 → 246/246. fps 52 → 53, fps_z1 43 → 49, fps_z15 45 → 45. Slop 33/71/56 → 33/71/56, late Shop 96 → 98, Menu 111, toasts/session 0.5 → 0.5.
 
