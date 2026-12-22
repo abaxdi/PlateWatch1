@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 220 — 2026-12-22 — four small council fixes for new and late players
+- FTUE #2 (c218): below level 10, ★ Upgrade is no longer the gold button while it would spend the coins an open Build or Expand goal needs. The seat measured that tap at about five minutes for a new player (Expand at 413 s instead of 91 s). Add and the ★1 lesson stay gold.
+- Slop #2 (c218): the place bar shows the name alone and the price sits on the button ("Place · 105k", gems with their icon). 12 of 40 prices were cut on a 390 px phone. Long names take two lines; the hint is "Drag to move".
+- Econ #1 (c218 = c188 Advocate #1): "Find 45 rare colours" waits for the last animal with a rare colour (L33). It sat on screen for 9 days before it could be finished.
+  - 3 seeds, 28 days, check-ins that pay nothing on days 14–28: 72 → 33 of 252 by hand, 33 → 10 with the Breed button. Day-14 state identical on all 6 runs. No Diamond by day 28 on any run.
+- FTUE #2 (c215): "Find N rare colours" counts as blocked while every nest is busy, so it no longer holds the phone's one goal card.
+- Tests: 3 new smoke checks (place bar with 55 items at 390 and 360 px; the ★ button at 279 and 5,000 coins, and the rare goal's level). The duplicate-goal check moved from level 10 to 33, where its goal now opens. A screenshot at 360 px showed the gem price spilling out of the button although the first version of the check passed; the check now measures the buttons too.
+- Metrics, 14 days (c219 → c220): 19/19 PASS. No js errors. Smoke 90/90 → 93/93. Economy unchanged. fps 47 → 48, fps_z1 48 → 58, fps_z15 18 → 27. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 219 — 2026-12-21 — art revamp, part 3: everything else (the revamp is finished)
 - Owner: "finish the artwork revamp". With the council's art findings (c218 Art 6.5, Style 6.5) taken in the same cycle.
 - New file `js/objects.js`, true isometric blocks on the same painting kit: bench, lantern with a flower basket, frog bin, sweeper cart, two-tier fountain, flower arch, rainbow, round lighthouse, stone and gold statues (carved eyes, moulded plinths), turtle nest, nursery yard, hay, tyre swing, ice floe, lilies, litter, and a paw coin (it was a dollar sign).

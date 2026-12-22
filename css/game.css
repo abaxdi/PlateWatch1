@@ -115,7 +115,7 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
   #goals .extra { display: none; } #goals.open .extra { display: block; }
   .pill { min-height: 44px; }
   .tabs button { height: 44px; padding: 0 9px; font-size: 14px; } /* c105 QA #2: all four tabs fit beside the sticky × */
-  #placeName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+  #placebar { gap: 8px; padding-left: 14px; } #placebar button { flex: none; padding: 0 14px; white-space: nowrap; } #placeText { flex: 1 1 auto; } #placeName { max-width: 38vw; line-height: 1.15; } /* c220: a long name takes two lines, it is never cut */
 }
 @media (min-width: 601px) { #goals .more { display: none; } }
 
