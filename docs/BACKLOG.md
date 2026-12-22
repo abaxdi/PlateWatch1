@@ -12,12 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c251 (bugs and art first; done in c252: Style #1/#2/#3, Art #1/#2/#3 without the glass of the tank dropping in, QA #1/#2/#3 + the small ones, Slop #1/#2/#3, FTUE #1, Advocate #1)
-- [high/S] (c251 Loop #1) Back after 48 h or more: one line in the inbox, "Coral Cove looked after your zoo"; the first Collect all pays one rare try, or an extra round when no family is open; once per break
-- [med/S] (c251 Loop #3, Advocate #2, FTUE extra) The neighbour card: again 4 days after a help; on a phone it takes the one card for its visit, and an invitation counts only once it was seen. REVERT if day 14 leaves 25.5–26.0 or card-followers get more than 2 empty visits in week 1
-- [med/S] (c251 Loop #2, c239 Advocate #3) From level 41 a daily job "Say hello to the Walrus": the tap on the animal pays .04 of a round; the one greeted longest ago
-- [med/S] (c251 FTUE #2) Phone: after placing and after a pen panel closes, glide to the middle of the pens when a coin bubble is cut off at the edge and all of them fit
-- [med/S] (c251 FTUE #3) Level 5: "Add a second Sheep", "Add a second Fox" (12 minutes in which all goals wait on coins). REVERT if level5_min leaves 8–25, level10_h moves by more than one visit, whale_h drops below 150
+COUNCIL c251 (bugs and art first; done in c252: Style #1/#2/#3, Art #1/#2/#3 without the glass of the tank dropping in, QA #1/#2/#3 + the small ones, Slop #1/#2/#3, FTUE #1, Advocate #1; done in c253: Loop #1/#2/#3, Advocate #2, FTUE #2; FTUE #3 tried and dropped: a second Sheep and Fox cost week 1 fourteen visits with a result in eight games)
 - [med/S] (c251 Econ #1) Breed jobs from level 18: at least .04 of a round; star jobs below level 25 .3 → .22. REVERT if final_level is over 25 on 12345, 777 or 4242
 - [med/S] (c251 Advocate #3) Twice-a-day players without an all-rare family from day 10: one breeding job that finishes the pen with the most rares. REVERT if day 28 moves by more than .3 of a level or rares by more than 3
 - [low/S] (c251 Econ #2) Animals from level 27: 3.3 instead of 2.2 in `Z.habCost`. REVERT over 4 of 84 empty visits on days 14–28 or day 28 below 37.5
@@ -38,7 +33,7 @@ COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop
 
 
 COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2; done in c242: Style #2/#3, Art #3; done in c243: Advocate #2, Slop #2/#3, Econ #2/#3)
-- [med/S] (c239 Advocate #3) A job "Say hello to the Red Panda", at most once a day, half a collect job; a tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
+- [low/S] (c239 Advocate #3 rest) A tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
 - [low/S] (c239 QA, checks that do not fail; the rest done in c242) limit of the visitor picture cache, half pay of the short jobs
 
 COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2; done in c239: Art #3 rest, Loop #3)

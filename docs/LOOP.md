@@ -47,3 +47,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c250) The bot is seeded, so a cycle that should change only words must give the same game, rare for rare. When it does not, switch the changed rules off one by one in a copy until it does, before the word "chance" goes into the log.
 - (c251) Compare speed on one saved zoo in both versions: after a change of goals or prices the bot builds another zoo, and the two scenes are not the same.
 - (c252) Look at a change of drawing at zoom 1 and device pixel ratio 1 too: that is where a desktop opens, and there pictures are copied without smoothing. Anything that destroys (sell, remove, erase) asks twice, .6 s apart.
+- (c253) After any guard is added to a fix, measure the fix again the way it was first measured: the guard may have switched it off (the camera that shows all pens did nothing for one full run, and every check was green).

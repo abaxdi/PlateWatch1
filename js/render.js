@@ -804,7 +804,7 @@
       if (gv && (!o || (o !== hitObj && o.k === 'hab' && Z.SP[o.o.sp].zone !== 'ocean') /* c226: only the pen's bare ground is under the finger, the guest behind it is in plain sight */ || P(gv.x, gv.y).y > (o === hitObj && up ? up.q.y : ctr(o).y))) { const q = P(gv.x, gv.y); gv.hop = performance.now(); gv.wait = Math.max(gv.wait || 0, 1.2); floatIso(q.x, q.y - 44, '♥', '#ff6b8b'); if (Z.sfx && Z.sfx.pop) Z.sfx.pop(); return; } } /* c201 (c197 Art #3): a tapped guest hops and a heart floats (no coins or XP); c205 (c203 QA #3): checked before the pen or tank under it, and wins when it stands in front (it opened the pen behind) */
     if (!o && R.signAt && Z.S.habs.length && R.signHit(ip)) { Z.emit('ui:chunk', R.signAt.k); return; } /* c95/c97 QA #1: the clamped sign, only when no pen, tank or decor was hit, unless pinned on top (c122) */
     if (o && o.k === 'hab') {
-      if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
+      Z.hello(o.o.sp); /* c253 */ if (Z.habReady(o.o)) { const r = Z.collect(o.o.id); if (r.ok) { R.collected(o, r.coins, r.xp); } return; }
       R.selected = o.o; R.bump[o.o.id] = performance.now(); R.startAct(o.o); /* c83 Art #2: the animal hops when its habitat is tapped, then does its own move */ Z.emit('ui:hab', o.o); return;
     }
     if (o && o.k === 'build') { Z.emit('ui:build', o.o); return; }

@@ -147,7 +147,7 @@
     for (const ses of sessions) {
       if (simT() < ses.at) advance(ses.at - simT());
       Z.spawnTrash(); const gp0 = Z.gradePoints(Z.S), lit0 = Z.S.trash.length, best0 = Z.gradeBest(Z.S); /* c157: the zoo as the player finds it on return */
-      const spent0 = Z.S.stats.spent || 0, startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startJobs = Z.S.stats.jobs || 0, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
+      for (const g of Z.activeGoals()) if (g.job && Z.sawJob) Z.sawJob(g.id); /* c253: it sees the invitations, and ignores them */ const spent0 = Z.S.stats.spent || 0, startLvl = Z.S.lvl, startGoals = Z.S.goals.length, startJobs = Z.S.stats.jobs || 0, startSpecies = new Set(Z.S.habs.map(h => h.sp)).size; let busy = 0, steps = 0, lastAct = 0, maxIdle = 0;
       for (let t = 0; t < ses.len; t += step) {
         Z.spawnTrash(); Z.landTick(); Z.growUp(); /* c137 Loop #1: babies grow up in the sim too (Z.tick runs only in the real frame loop) */
         const d = act(ses); steps++; if (d) { busy++; maxIdle = Math.max(maxIdle, t - lastAct); lastAct = t; }
@@ -156,6 +156,7 @@
       if (ses.wanted && !ses.buys) B.log.stuckStrict = (B.log.stuckStrict || 0) + 1; // old definition, kept for comparison
       if (ses.wanted && !ses.buys && !ses.ups) B.log.stuckNoSpace = (B.log.stuckNoSpace || 0) + 1;
       const progress = Z.S.lvl > startLvl || Z.S.goals.length > startGoals || new Set(Z.S.habs.map(h => h.sp)).size > startSpecies || (ses.stars || 0) > 0 || (Z.S.stats.jobs || 0) > startJobs; /* c70 Loop #3: a finished zoo job is progress too */
+      for (const g of Z.activeGoals()) if (g.job && Z.sawJob) Z.sawJob(g.id);
       B.log.sessions.push({ cards: Z.activeGoals().length /* goal cards left when the player leaves (c222) */, won: Z.S.goals.length - startGoals + (Z.S.stats.jobs || 0) - startJobs, rares: (Z.S.rares || []).length, album: (Z.S.album || []).length, fams: Z.S.habs.filter(h => h.n >= 4 && (h.rare || 0) >= h.n).length, /* c216: for the policy lines */ spent: (Z.S.stats.spent || 0) - spent0, at: ses.at, len: ses.len, lvl: Z.S.lvl, lvlGain: Z.S.lvl - startLvl, coins: Z.S.coins, round: Math.round(Z.zooIncome(Z.S)), statues: ses.statues || 0, gp: Z.gradePoints(Z.S), gp0, lit0, hudDrop: Math.max(0, (B.lastHud || 0) - best0), liveBelow: Math.max(0, best0 - Z.gradeIdx(gp0)), ...(B.lastHud = Z.gradeBest(Z.S), {}), saving: (w => Math.max(jobStarCost(Z.S), w ? Z.habCost(w.id) : 0))(Z.SPECIES.filter(p => !p.hybrid && p.lvl <= Z.S.lvl && !Z.count(Z.S, p.id)).sort((a, b) => a.cost - b.cost)[0]), /* c46: the save-up target, so late_unspent counts hoarding, not saving */ busyPct: Math.round(busy / steps * 100), maxIdle, buys: ses.buys || 0, ups: ses.ups || 0, progress, habs: Z.S.habs.length, animals: Z.S.habs.reduce((a, h) => a + h.n, 0), appeal: Z.appeal(Z.S), chunks: Z.S.chunks.length });
     }
     return B.summary();

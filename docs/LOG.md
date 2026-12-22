@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 253 — 2026-12-22 — coming back, and people to meet
+- Back after two days or more (c251 Loop #1): "Coral Cove looked after your zoo", once per break. The first Collect all (or Claim in Neighbours) brings one rare try for the family you are finishing, or one more round when there is none. A night away brings nothing extra, and staying away costs nothing.
+- The neighbour card (c251 Loop #3, Advocate #2) comes again four days after a help, up to level 41. It takes the phone's one card for its visit, and it counts as one of three invitations only once it was seen (10 of 13 had lain under "2 more goals").
+- From level 41, once a day (c251 Loop #2, c239 Advocate #3): "Say hello to the Walrus", the animal greeted longest ago. The card goes to its pen, a tap on the animal pays .04 of a round. Not done within an hour, it is gone until the next day.
+- Phone, two to six pens (c251 FTUE #2): when a pen's coin bubble is cut off at the edge while all of them would fit, the view glides to the middle of the pens after placing, after a pen panel or the Shop. In twelve minutes with real taps a ready pen was out of view 4 and 0 times (21 and 16 before). A first version also pulled the view away from a wild visitor the player had just asked for; caught by the full run.
+- Tried and dropped: "Add a second Sheep" and "Add a second Fox" at level 5 (c251 FTUE #3). Players who follow the cards had 18 of 328 visits without a result in week 1 instead of 4, in eight games; the steps move other goals off day 2. Without them it is 4 of 328, with the new neighbour card included.
+- The bot now "sees" its cards at the start and the end of a visit.
+- Tests: 4 new checks, 4 adapted; 19 protected lines broken in copies, all caught.
+- Metrics, 14 days (c252 → c253): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 289/289 → 293/293. fps 51 → 33, fps_z1 44 → 32, fps_z15 43 → 37: a slow quarter of an hour of the machine (47, 43 and 33 in three runs); on one identical zoo, four pairs, script time per frame at zoom 1 was 9.7 → 9.4 ms. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 252 — 2026-12-22 — smooth first pictures, bears with claws, and a Sell that asks
 - Council c251 (after cycle 251): Econ 9.5, Loop 9.5, Art 9, FTUE 9.5, QA 8, Advocate 9.5, Style 8.5, Slop 9 = 9.06 (c248 8.88), the first average above 9. Loop, FTUE and QA rose by .5 each.
 - Fault of cycle 250 (Style #1): at zoom 1, where a desktop opens, the small first pictures of lawn and pens were enlarged without smoothing and stood there as hard pixel blocks. My picture script had photographed at zoom .8 only. Now smooth at every zoom.
