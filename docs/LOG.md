@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 243 — 2026-12-22 — the Menu, level 21, and what c240 broke
+- Menu (c239 Advocate #2, Slop #2): six missing rares, the nearest first, then "+17"; a found one opens its pen and says "3/4"; after 45 colours the heading counts all-rare families, those at 3/4 first. Wild visitors fold from seven on, the next one stays in sight. Menu words on day 14: 135 → 111.
+- Level 21 (c239 and c242 Econ #2, #1): XP need rose 3.1 times in one step; now 2.1, 2.0, 2.1. Seeds 777, 4242 and 99 stood at level 26 on day 14, only the test's own seed passed; now eight of eight games stand at 25.7 to 25.95, and the playtest plays two more seeds. Visits without a result on days 14 to 28: 2, 6 and 7 of 84 → 2, 1 and 2. Whale 174 → 171 h, Diamond day 28.6 to 29.4.
+- The rare-breed card pays .04 of a round from level 25 (c239 Econ #3); level sheets that bring nothing to the Shop do not send you there, and Build goes once all is built (c239 Slop #3).
+- What c240 broke (council c242): the highlight stayed on ★ after the first lesson and led a new player to a star for 240 coins (FTUE #1); a double tap on Add bought a star when ★ slid under the finger (FTUE #2); with babies waiting in two nests one tap paid more than the button said, because the babies raised the income first (QA #1); a save from a newer version was replaced by the old copy (QA #3).
+- c241 covered half of two open windows: one unsaved piece of litter still undid a purchase made in the other (QA #2).
+- One rule everywhere (c242 Slop #1, #3): projects, breeding and a stored baby's pen are paid from the ready pens too and say when; ★ shows coins put in only when there are some. A wild visitor comes the moment its count is met (Slop #2). Sheets and tabs open at their top (FTUE #3).
+- Tests: 12 new checks; 26 protected lines broken in copies, all caught.
+- A lane of the playtest stopped twice; I looked for a crash, but the new check stood after the line that closes its page. Pages that crash and browsers that disappear are now reported with their time.
+- Metrics, 14 days (c242 → c243): 20/20 PASS, L25. No js errors. Smoke 226/226 → 237/237. fps 45 → 50, fps_z1 36 → 46, fps_z15 43 → 45. Slop 33/71/56 → 33/71/56, late Shop 96, toasts/session 0.5 → 0.5.
+
+## Council c242 — 2026-12-22 — average 8.88 (c239: 8.94)
+- Seats (c239 → c242): Econ 9.5 → 9.5, Loop 9.5 → 9.5, Art 9 → 9, FTUE 9 → 8.5, QA 7.5 → 7.5, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- The half point is my own: the highlight kept in c240. QA found three faults around the same cycle. Both seats are answered in c243.
+
 ## Cycle 242 — 2026-12-22 — coast corners, inked Trophies, moves that settle
 - Coast (c239 Style #2): foam ends in the water at inner corners; it lay across sand and grass. The left and right tips of the island have an inked cliff edge, and the lawn no longer sticks out past them.
 - Trophies, the golden elephant and the stone lion (Style #3) have the dark outline every other figure has, with a soft shadow on the plinth. The elephant's glint sits on its ear, not on its eye.

@@ -130,7 +130,7 @@ h3 { margin: 16px 0 8px; font-size: 18px; }
 .levelup > .row:last-child { position: sticky; bottom: -22px; z-index: 1; background: var(--cream); padding: 6px 0 10px; }
 @media (max-height: 640px) { .levelup .num { font-size: 44px; line-height: 1; } .levelup .rrow canvas { height: 60px; } .levelup p { margin: 6px 0; } }
 .small.gold { background: var(--gold); box-shadow: 0 5px 0 var(--gold-d); font-weight: 700; }
-.small[hidden] { display: none; }
+.small[hidden], .chip[hidden] { display: none; }
 .nudge { animation: nudge 1.1s ease-in-out infinite; }
 @keyframes nudge { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.06); } }
 .card.pulse { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(25,167,160,.25); }

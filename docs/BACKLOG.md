@@ -12,16 +12,28 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2; done in c242: Style #2/#3, Art #3)
-- [high/S] (c239 Advocate #2) Menu: found rares become buttons with "3/4", nearest family first; after 45/45 the heading counts families "25/45"
-- [med/S] (c239 Slop #2) Menu: six missing rares, then "+20"; Wild visitors folded from seven on; the legend line only until 3 rares are found
-- [high/S] (c239 Econ #2) L21 is a wall (20 h, then 40 h): xpNeed ×1.25 at L21, ×1.5 at L22, ×1.9 from L23, xpCap 2e7. Tested on six runs: L26 at 336–345 h, dry visits days 14–28 45 → 12 plain, 15 → 6 button, whale 168–171 h. REVERT if L26 before 336 h, whale under 150 h, Diamond before day 28. Report level26_h for three seeds
-- [med/S] (c239 Econ #3) The rare-breed card pays .6% of a round: the .04-round floor of slow players for everyone from L25, coins only
+COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1)
+- [high/S] (c242 Art #1) Whale and beluga headstand: a ruler cut with a see-through head; solid blue body and foam
+- [high/S] (c242 Style #1) The turtle is too big for its tank and the front rail breaks over its face
+- [med/S] (c242 Art #2) A tap on a tank lifts the water with the animal
+- [med/S] (c242 Art #3) Babies in the nest stand up awake after a zoom
+- [med/S] (c242 Style #2) The shark's wake: bars through the fins
+- [med/S] (c242 Style #3) Cliffs end in a raw cut at the inner corners
+- [high/S] (c242 Loop #1) The green Breed button ignores the "X family 4" card: in `Z.nestPlan` breed a goal family with 3 of 4 first. Tested: longest wait 25 → 9 visits. REVERT if L26 before 336 h or Diamond before day 28
+- [high/S] (c242 Advocate #1) One new rare colour from Collect all is off the screen in 18 of 22 cases on a phone: `seeHop` instead of a toast when nothing is open
+- [high/M] (c242 Advocate #2) From day 10 the Shop has nothing worth buying and never mentions stars: up to four star cards by payback ("Elephant ★3 · +75k/day"). REVERT if late Shop words go above 110
+- [med/S] (c242 Advocate #3) The way back to the old zoo ends at level 5, after a quarter of an hour: offer it while the stored zoo is the higher one, and swap the two
+- [med/S] (c242 Econ #2) "In 1h+" in weeks 2 and 3 although the wait is 2 to 2½ hours: look 4 h ahead, "In ~2h 30m"
+- [med/S] (c242 Loop #2) Say when the next baby is sure to be rare ("✨ rare from 19:30") in the busy nest and the Menu
+- [low/S] (c242 Loop #3) The litter card at most once per check-in; report dry visits without litter jobs
+- [low/S] (c242 QA, lines nobody watches) asking the browser to keep the save, the clock fix of the old zoo, the 2 s limit on a waiting tap, an animal turning round in its move
+
+
+COUNCIL c239 (bugs and art first; done in c240: Style #1, QA #1/#3, FTUE #1/#2/#3, Advocate #1, Slop #1, Econ #1 = Loop #1; done in c241: Art #1/#2, QA #2; done in c242: Style #2/#3, Art #3; done in c243: Advocate #2, Slop #2/#3, Econ #2/#3)
 - [med/S] (c239 Loop #2) Last visit of day 1 finishes nothing: `far()` from level 8, an album goal is close only when one is missing
 - [med/S] (c239 Loop #3) Twice-a-day players: closest goal first from level 10 (`Z.slow`), so met goals do not hide
 - [med/S] (c239 Advocate #3) A job "Say hello to the Red Panda", at most once a day, half a collect job; a tap on a pen during a visit starts its move and floats "Snow Walrus 4/4 · yours 1/4"
 - [low/S] (c239 QA, checks that do not fail; the rest done in c242) limit of the visitor picture cache, half pay of the short jobs
-- [low/S] (c239 Slop #3) "Open shop" on level sheets that bring nothing to the Shop; Shop › Build with one dead card once all nests are built
 - [low/S] (c239 Art, small) Phone: the plot's price chip slides over a pen and wins the tap
 
 COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2; done in c238: Advocate #3, Loop #2; done in c239: Art #3 rest, Loop #3)
