@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 230 — 2026-12-22 — a real building site, litter where you look
+- Building plot (c227 Art): the three smooth mounds looked like bread rolls and one stood on the sign's legs. Now two rough heaps with clods and stones, a shovel at work, a wheelbarrow, planks and a crate, drawn with the animals' kit (`A.site` in js/objects.js).
+- The adult beluga has one round forehead with a short crease (it was a lump of its own).
+- Litter (c203 Advocate #3): 12 phone zoos opened again after 3 h (days 2–14, 3 seeds) had 1 of 11 pieces on the screen; now 7 of 8. A piece that fell out of view is moved to a path in view, at most three at a time, never one the player could have seen. The count, coins and rules are the same.
+- Tried and dropped: all-rare families in Next point (c215 Econ #2). In 30 days (six a day, seed 12345; three a day, seed 777) there was always a star to buy, so the button said the same on every day measured. Removed from the backlog.
+- Tests: 2 new checks. Three protected lines were broken in copies and each made a check fail.
+- Metrics, 14 days (c229 → c230): 19/19 PASS, L25, whale 174 h. No js errors. Smoke 145/145 → 147/147. fps 43 → 40, fps_z1 44 → 34, fps_z15 31 → 19 (two paired runs with c229: zoomed out 35 against 30, zoom 1 32 against 40, inside the noise). Slop 33/71/56 → 33/71/56, late Shop 96, Menu 81, toasts/session 0.6 → 0.6.
+
 ## Cycle 229 — 2026-12-22 — a smooth zoom, and babies that lie down
 - Zoom (c228 measurement). Cause: as long as one floor or tank was not drawn sharp yet, the whole ground was painted again every frame, about 16 ms each, for 2–3 s. My first guess, that the picture budget did not count its real cost, was wrong.
   - While the view stands still, missing floors are now made off screen and the ground is painted when they are all there, or every 250 ms.

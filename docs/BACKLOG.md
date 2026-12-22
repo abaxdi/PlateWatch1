@@ -3,7 +3,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-Tested-failed, do not retry: Okapi at L21 with xpNeed ×1.10 from L23 (c227: L26 on 2 of 3 seeds, Diamond day 27.5); paying already-met goals in the same pass (c226: L26, Diamond day 27.6); late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
+Tested-failed, do not retry: all-rare families in Next point (c230: a star is always cheaper, no change in 30 days); Okapi at L21 with xpNeed ×1.10 from L23 (c227: L26 on 2 of 3 seeds, Diamond day 27.5); paying already-met goals in the same pass (c226: L26, Diamond day 27.6); late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
 OWNER PRIORITY (2026-12-07), in this order, before council items:
 1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
@@ -13,7 +13,6 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c227 (everything high or med is done in c228 except these)
-- [med/S] (c227 Art, rest) Building-plot dirt mounds are flat; the adult beluga's forehead is a lump
 - [low/M] (c229 measurement) For 1.5 s after zooming out the game still runs at 39–51 fps: about 70 guest pictures and 30 lawn tiles are drawn sharp. Prepare guests off screen like the animals
 - [med/M] (c218 Econ #3 rest) Trophy tiers (marble 1 round, gold plinth 2 rounds, L41/L43, no income). REVERT if anything before day 28 moves
 - [low/S] (c226/c227 measurement) Visits 9 h apart reach L10 at 57 h, 12 h apart at 48 h
@@ -28,7 +27,6 @@ COUNCIL c218 (bugs first; done in c219: Art #1/#2/#3, Style #1/#2/#3, FTUE #1/#3
 - [med/S] (c218 Loop #3 = c215 Loop #2 = c209 Loop #1) 1 fixed goal instead of 2 while the job slot holds a family job more than 1 try from sure. Still pays (19 → 4 of 84 on seed 4242), but Diamond moves to day 28.0. REVERT if a target fails or Diamond < d28 on any of 3 seeds
 
 COUNCIL c215 (bugs and art first; done in c217: Art #1/#2, Style #1/#2/#3; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
-- [high/S] (c215 Econ #2 rest = c209 Econ #2) Next point never offers families: U/C.families priced fee × tries left, "2 ✨ families", go 'families'. REVERT if Diamond < d28 on any seed (both policies)
 COUNCIL c209 (bugs first; done in c215: FTUE #1 blocked card, Advocate #1 nests in Collect all + Breed again, Advocate #2 Menu badge, Slop #3 repeat rares; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Econ #1 wait timeline, QA extras pill padding + Expand board; done in c212: Art #1 acacia behind the animal, Style #2 junction props off pen fronts, Style #3 seal whiskers; done in c213: Style #1 sheet ink, Slop #1 rare-try strings; done in c214: Art #2 selected-pen ring):
 - [med/S] (c209 Loop #2) "sure in N" never reaches the phone card: a family job whose pair sits in a ready nest takes the card; its tap opens the ready nest holding that pair
 - [med/S] (c209 Econ #1 rest) Wait label: " · Collect" when ready pens already cover the need; "~Nh" past an hour (6 h window)
@@ -41,21 +39,17 @@ COUNCIL c209 (bugs first; done in c215: FTUE #1 blocked card, Advocate #1 nests 
 COUNCIL c203 (bugs first; done in c205: QA #1 = Loop #1 family job on the phone card (fin part), QA #2 chips vs HUD, QA #3 guest taps in front of pens + c199 spark check; done in c206: Art #1 + Style #1 sea lion head, Art #2 dolphin/shark dive; done in c207: Style #2 ink UI kit, Style #3 landmark variety, Slop #1 tank goal text; done in c208: FTUE #1 wait times, Art #3 acacia; done in c209: Loop #1 rest 'sure in N', Slop #2 busy toast + reply key; done in c210: Loop #2 + Advocate #2 rare try shown before a visit):
 - [med/S] (c203 Econ #3 + Loop #3 = c191/c197 Econ #3) d28 report: playtest 28 writes reports/d28.md/json (3 seeds, family bot + daily social pass), per-day columns, card_same_pct_d14_28, diamond_day, unused_rare_tries; run before each council
 - [high/S] (c203 Advocate #1) All-rare families have no card for ~3 weeks: on odd jobN rarePick returns the family that got today's try, else the full pen with fewest commons
-- [med/S] (c203 Advocate #3) Late litter lands off screen on phones (5% on screen): spawn first at pen fronts inside the view
-- [med/S] (c203 FTUE #2) Goals already met when they join pay large rewards with no action (g23): retarget g23 to "Give a habitat 2 stars"; checkGoals skips goals already met on joining. REVERT if a 14-day target moves
 - [med/S] (c203 FTUE #3) Nothing shows social in the first 15 minutes: from L4 a "Pass Coral Cove" goal until Neighbours is opened once
 COUNCIL c197 (bugs first; done in c199: QA #1 tutorial litter, QA #2 pill pop timing, QA #3 true ✓ rows, QA extras visit margin + coast corner stubs; done in c200: Style #1 neighbour zoo landmark + junction greenery, Style #2 + Art #1 shark; done in c201: Style #3 locked cards, Art #2 baby sparks, Art #3 guest taps; done in c202: Econ #1 social rare try, FTUE #2 Reach level route; done in c203: Loop #1 phone job card, FTUE #3 Another for appeal; done in c204: FTUE #1 Next point plan, Advocate #1 routing (the Finish now part is the owner's call)):
 - [med/S] (c197 Econ #2) Grade steps pay 2+i gems (8% of gems): each step also calls Z.rareTry(s) (+1 rare try) aimed at the Families row. Same REVERT
 - [high/S] (c197 Advocate #2) All-rare families are hidden until ~L33: chainOpen() while the families row < 20 and a full pen has a found rare; panel "✨ 1/4 · sure in 3" with ♥ Breed
 - [med/S] (c197 Advocate #3 = c146 Loop) Late check-ins start by hunting 4–5 ready nests: Collect all welcomes ready babies ("+4 babies"); Nursery "Breed all again"; a "1/4 ›" nest stepper
-- [med/S] (c197 Slop #2 = c191 Slop #2) "New plot ready" + rare "· +N" are 69% of toasts: a 6 s "New plot!" edge chip instead; rare toast name only, coins by pill chip
 - [med/S] (c197 Slop #3 = c188 Slop #2) Menu odds hints on every chip: only "next baby" or "sure in ≤ 3"; slop_words_menu report-only
 COUNCIL c191 (bugs first; FTUE #3 phone visit zoom already done in c193; done in c194: QA #1 back coast under props, QA #2 shallows per zoo, QA #3 + Slop #1 full rows read ✓; done in c195: Art #1 + Style #1 litter behind lawn bushes; done in c196: Style #2 lawn shrub variety, Style #3 inked toasts; done in c197: Art #2 baby pill pop, FTUE #1 sticky Reach card + appeal route; done in c198: Art #3 edge chip, Slop #3 toast over sheet titles):
 - [high/M] (c191 Loop #1 = c188 Loop #1) The race for 1st: cap only the row directly above you at rollover (shown + ceil(half your gain)); ship with c184's new island after a full day at 1st. Tested in scratch: 5th pass day 15.5 / 17.4, passes ≥ 2.8 days apart. REVERT if two passes < 2 days apart, place ever worse, or 5th pass before day 14
 - [med/S] (c191 Loop #2) Rare-hunt job card sits at 0/1 for 5–12 check-ins while its sure ✨ nears: prog = [pityFor − triesLeft, pityFor]
 - [med/S] (c191 Econ #2) Levels 36 and 38 unlock nothing: L36 Nursery 7, L38 ★6 for Lv 1–3 animals. REVERT if Diamond leaves days 28–31
 - [med/S] (c191 Econ #3) playtest.mjs 28 writes reports/d28.md/json with a per-day table (prototype /tmp/claude-0/s/414077632206/scratchpad/c191/days.mjs); run it before each council
-- [med/S] (c191 Slop #2 = c184 Slop #2) "New plot ready" is 40% of phone toasts: a "New plot!" float when the plot first comes on screen; rare toast without "· +N"
 - [high/M] (c191 Advocate #2) Before the online backend goes live: a neighbours() RPC returning you ±2/3 rows (keeps the 6-zoo ladder), names only from word pickers (no free text); list both as go-live blockers in docs/SOCIAL.md
 - [med/S] (c191 Advocate #3 = c188 Advocate #2) Neighbour zoos show rares you can't have; tapping their pens does nothing: cap all-rare pens at yours + 1; a tap floats "Okapi · yours at Lv 22"
 COUNCIL c188 (bugs first; done in c189: QA #1 goal pins, QA #2 guests after Back, QA #3 coin pill, FTUE #1(c); done in c190: Style #1 sea over land, Style #2 + Art #1 ghost trees; done in c191: Style #3 back coast, Slop #1 grade sheet counts; done in c192: FTUE #2 tree previews, Art #2 shovel; done in c193: FTUE #3 phone visit zoom, Art #3 solid pop-ins):
