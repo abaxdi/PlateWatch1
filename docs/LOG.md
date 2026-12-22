@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 252 — 2026-12-22 — smooth first pictures, bears with claws, and a Sell that asks
+- Council c251 (after cycle 251): Econ 9.5, Loop 9.5, Art 9, FTUE 9.5, QA 8, Advocate 9.5, Style 8.5, Slop 9 = 9.06 (c248 8.88), the first average above 9. Loop, FTUE and QA rose by .5 each.
+- Fault of cycle 250 (Style #1): at zoom 1, where a desktop opens, the small first pictures of lawn and pens were enlarged without smoothing and stood there as hard pixel blocks. My picture script had photographed at zoom .8 only. Now smooth at every zoom.
+- Double taps (Advocate #1): two quick taps on Sell deleted a grown pen for good, one tap on Remove took a gift of a wild project, and a double tap paid a gem project twice. The second tap counts after .6 s and for 4 s; the button says "Sell for 109k? Stars and rares are lost".
+- Two windows (QA #1): every window wrote its zoo every five seconds, changed or not, and could undo a purchase or a whole zoo in the other one within a few milliseconds. An idle window no longer writes, and a window that has just changed zoos keeps its choice.
+- Rare babies: of two nests with the same animal only one makes the promise, "Your next Lion is rare" (QA #2); the line speaks of the baby in this nest, "Rare if you wait 3h", "Rare if welcomed first" (Slop #2).
+- Cards: "Reach level 3" opens what gives XP and can be paid now (FTUE #1); on a phone the card saves for the second Duck before the plot (QA #3); any neighbour cleaned pays the card; one verb, "Clean Lantern Isle" (Slop #3). The Shop's "+2 more from level 31" names the real level (it was wrong on 29 of 56 tabs) and never hides a single animal (Slop #1).
+- Art: standing bears have two arms that hang from the shoulders, and claws (Art #2, Style #2); the hippo a round haunch (Style #3); the deer's leap has an arc, the giraffe sways its neck, the okapi reaches for its leaf (Art #3); a new tank fills with water, its animal falls in dry and sends out rings (Art #1).
+- Tests: 11 new checks, 6 adapted; 24 protected lines broken in copies, all caught.
+- Metrics, 14 days (c251 → c252): 20/20 PASS, L25, whale 168 → 168 h, the same game coin for coin. No js errors. Smoke 278/278 → 289/289. fps 40 → 51, fps_z1 39 → 44, fps_z15 23 → 43 (a faster hour of the machine); on one identical zoo the script time per frame is level (zoom 1, eight pairs: 9.3 → 9.8 ms, seven of them within .7 ms). Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 251 — 2026-12-22 — early steps, a first neighbour, and arms
 - Levels 2 to 5 on a phone (c248 FTUE #2): "Add a second Duck" and "Add a second Goat" from level 2, and "Reach 30 appeal" from level 5. The appeal goal had been the phone's one card at level 2 and took every coin for twelve trees. With real taps: level 3 after 233 s (337), level 4 after 556 s (658), level 5 after 686 s (856); with other waiting times 289, 616, 748 (343, 688, 864). The longest stretch in which every goal is still being saved for grew from 131 to 190 s (the Penguin).
 - From level 10, until you have helped once, a card introduces a neighbour (c248 Loop #3): for one visit, three times at most, days apart, without XP. The council's version, a whole day each time, cost a player who ignores it .4 of a level by day 14 and was dropped.
