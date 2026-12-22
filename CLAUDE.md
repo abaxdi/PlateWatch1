@@ -14,6 +14,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/scenery.js` — trees, plants, pen props and guests (loaded after beasts.js, uses its painting kit)
 - `js/beasts.js` — every animal (loaded after art.js; new animals need a drawing, a height in A.TOPS and maybe CAP / SEA)
 - `js/render.js` — world rendering, camera, input
+- `js/wild.js` — wild visitors: free animals on the lawn, one per late wild-project goal (loaded after render.js)
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `tools/` — playtest harness, bot, economy sweep
 - `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)

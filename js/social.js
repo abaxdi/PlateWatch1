@@ -102,6 +102,7 @@
 
   /* ---------- visiting a zoo: its snapshot is drawn read-only; only litter can be tapped (help clean) ---------- */
   const enter = (z) => {
+    if (Z.R) Z.R.hops = []; /* c228 (c227 QA): a goodbye hop does not follow you to the neighbour */
     const prev = Z.visiting, real = prev ? prev.real : Z.S /* c159 QA #1: a second visit keeps the player's own zoo as the one to go back to */, st = Z.newState(), sn = z.snap, now = Z.now(); let id = 1e6;
     st.chunks = sn.chunks.slice(); st.lvl = sn.lvl;
     st.habs = sn.habs.filter(([sp]) => Z.SP[sp]).map(([sp, x, y, n, stars, rare]) => ({ id: id++, sp, x, y, n, stars, rare, paid: 0, last: now }));

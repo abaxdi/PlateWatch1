@@ -41,4 +41,4 @@ done and verified; then end the cycle. Never stop the loop on your own.
 - `docs/targets.json` — pacing/quality targets with reasons.
 
 ## New checks must be able to fail (c225)
-Break the one line a new check protects, in a copy, and see the check fail. Failing on the old commit is not enough: a guard like `if (!R.gait) return` makes every check "fail" there without testing anything. Check what is drawn or paid, not what a helper function would answer.
+Break the one line a new check protects, in a copy, and see the check fail. Failing on the old commit is not enough: a guard like `if (!R.gait) return` makes every check "fail" there without testing anything. Check what is drawn or paid, not what a helper function would answer. Use the real screen: the c227 medal check drew its own copy and missed that the real one was cut (c228).

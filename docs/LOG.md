@@ -5,6 +5,26 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 228 — 2026-12-22 — wild visitors, and the council c227 list
+- Wild visitors (c218 Econ #3, c221, c224 Loop #2): each of the eight late project goals (125 to 430 projects) brings a wild animal onto the lawn: crab, hedgehog, squirrel, heron, beaver, flamingo, parrot, pelican (new file js/wild.js). No income, no appeal. They hop, turn, answer a tap and make way for a building.
+- Corrections to c227:
+  - The crossbreed step card showed a reward the build did not pay (five seats). It now reads "Liger: build a Tiger 14k/20k".
+  - Platinum and Diamond medals were cut at the bottom on the real sheets while my check drew its own copy (QA #2).
+  - The Polar Bear had a notch in its back and scribbled claws (Style #1, Art #3).
+- Bugs: the first baby was announced as "in the Shop" while it hopped to its pen (since c199, FTUE #1); a star card could open a pen whose star can't be paid (QA #3); L3 to L5 in one go led past the Nursery; goodbye hops followed you into a visit; tank pills sat on faces; a blink cut 47–78% of the seal-family moves.
+- Art: resting land animals breathe (Art #1); the sea lion's ball flies from the water to its nose, bounces and drops back (Art #2); guests stand in a soft shadow, the ink pass had made it a black puddle (Style #2); foam in curves off the sand, rock layers that meet, round lawn patches (Style #3). Only the coast on the screen is drawn now.
+- Words: "Collect coins 19/36 times"; no "New plot ready" toast (38–56% of toasts), the edge chip gets a burst of stars instead (Slop #2/#3). The album shows the missing animals first from 12 found, a found one opens its pen; a late Nursery is never near-empty (c215 Slop #3, Advocate #3).
+- Economy: the second Nursery is priced once, at 4 rounds, when it unlocks (Econ #1). Once a day the waiting job names an animal, not "Collect coins" (Advocate #2); breeding jobs pay at least 2% of a level for casual players from L20 and say "sure in N" when near (Loop #2). The 20 h rare day holds up to 3.5 visits a day (Econ #3). 60 more project goals after 430 (Loop #3). "Give a habitat its first star" was met at 10 s and paid 2,000 coins for nothing visible; it now asks for 2 stars (FTUE #2).
+  - Six a day, 6 runs: L25, whale 174–180 h, no Diamond by day 28. Not identical to c227: rares on day 14 are 27–40 (were 31–37), average 33.5 (was 33.8).
+  - First whale, visits a day 1 / 2 / 2 (9 h apart) / 3: 528 / 324 / 321 / 288 h on all 3 seeds.
+- Tests: 12 new checks and four old ones made real (medals on the real canvas, the exact Nursery price, tanks in the pill check, the cache limit). 12 protected lines were broken in copies and each made a check fail.
+- Speed: level with c227 in paired runs (zoom 1 36 against 32, zoomed out 29 against 29). For 2–3 s after a zoom the game runs at 11–40 fps while it makes 100+ pictures a second. That is the same in c224 and c227, and now the first item in the backlog.
+- Metrics, 14 days (c227 → c228): 19/19 PASS, L25, whale 174 h. No js errors. Smoke 125/125 → 138/138. fps 44 → 55, fps_z1 42 → 59, fps_z15 25 → 41. Slop 32/70/55 → 33/71/56, late Shop 96, Menu 81, toasts/session 0.7 → 0.6.
+
+## Council c227 — 2026-12-22 — average 8.81 (c224: 8.75)
+- Seats (c224 → c227): Econ 9 → 9, Loop 9.5 → 9.5, Art 8.5 → 9, FTUE 9 → 9, QA 7 → 7, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- QA stays at 7: c227 shipped two visible faults that its own new checks passed over. The rule from c225 needs one more half: test the real screen, not a copy drawn by the test.
+
 ## Cycle 227 — 2026-12-22 — three different bears, shaded medals, more help for casual players
 - Art (c224 Art, weakest):
   - Polar bear: long neck, small flat head, high rump. Brown bear: shoulder hump, dark legs, long claws, bushy cheeks. Pizzly: between the two, with brown legs. They shared one body before.

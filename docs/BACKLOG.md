@@ -12,6 +12,12 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c227 (everything high or med is done in c228 except these)
+- [high/M] (c228 measurement) After a zoom the game runs at 11–22 fps zoomed out and 26–43 at zoom 1 for 2–3 s: 100+ pictures a second, about 11 a frame, because each kind (animals, fences, decor, guests, buildings, tanks) has its own "always one" pass. One shared budget of ~8 ms a frame, soft stand-ins for the rest. Measure with a per-second fps list after the zoom; add it to the report
+- [med/M] (c227 Art, weakest) Ape babies are near copies of the adult; apes, penguin, kangaroo and the seal family sleep sitting up; the sea lion's neck is a column; the beluga's forehead is a lump; building-plot dirt mounds are flat
+- [med/M] (c218 Econ #3 rest) Trophy tiers (marble 1 round, gold plinth 2 rounds, L41/L43, no income). REVERT if anything before day 28 moves
+- [low/S] (c226/c227 measurement) Visits 9 h apart reach L10 at 57 h, 12 h apart at 48 h
+
 COUNCIL c224 (bugs and art first; done in c225: Art #1/#3, Style #2/#3 + stripes + sharp order, QA #1/#2/#3 + the three small bugs, Loop #1/#2, Slop #1/#2/#3)
 - [med/M] (c224 Advocate #2 rest) L21 still unlocks no animal, the album stands still for 10 visits at twice a day. Okapi at L21 failed in c227; try something without income at L21 (a landmark, a pen skin)
 
@@ -20,12 +26,9 @@ COUNCIL c221 (bugs and art first; done in c222: QA #1/#2/#3, Econ #1/#3 = Loop #
 
 COUNCIL c218 (bugs first; done in c219: Art #1/#2/#3, Style #1/#2/#3, FTUE #1/#3, QA #1/#2/#3, Slop #1, Advocate #1/#3; done in c220: FTUE #2, Econ #1, Slop #2; done in c221: Econ #2, Loop #1)
 - [med/S] (c218 Loop #3 = c215 Loop #2 = c209 Loop #1) 1 fixed goal instead of 2 while the job slot holds a family job more than 1 try from sure. Still pays (19 → 4 of 84 on seed 4242), but Diamond moves to day 28.0. REVERT if a target fails or Diamond < d28 on any of 3 seeds
-- [med/M] (c218 Econ #3 + Advocate #2) The zoo is finished on day 32–34: trophy tiers (marble 1 round, gold plinth 2 rounds, L41/L43, no income) and "Wild visitors 0/12" from projects after g47. REVERT if anything before day 28 moves
 
 COUNCIL c215 (bugs and art first; done in c217: Art #1/#2, Style #1/#2/#3; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
 - [high/S] (c215 Econ #2 rest = c209 Econ #2) Next point never offers families: U/C.families priced fee × tries left, "2 ✨ families", go 'families'. REVERT if Diamond < d28 on any seed (both policies)
-- [med/S] (c215 Slop #3) Weeks 3–4: a free Nursery lists 0–2 animals while families are open: under 4 listed, append own.filter(moreRare) soonest sure first, up to 6; drop the rule line once one rare and one crossbreed are found
-- [med/S] (c215 Advocate #3) Menu album: from 12 owned show the missing silhouettes first and fold the rest under "Found · N"; an owned chip closes the Menu and opens its pen
 COUNCIL c209 (bugs first; done in c215: FTUE #1 blocked card, Advocate #1 nests in Collect all + Breed again, Advocate #2 Menu badge, Slop #3 repeat rares; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Econ #1 wait timeline, QA extras pill padding + Expand board; done in c212: Art #1 acacia behind the animal, Style #2 junction props off pen fronts, Style #3 seal whiskers; done in c213: Style #1 sheet ink, Slop #1 rare-try strings; done in c214: Art #2 selected-pen ring):
 - [med/S] (c209 Loop #2) "sure in N" never reaches the phone card: a family job whose pair sits in a ready nest takes the card; its tap opens the ready nest holding that pair
 - [med/S] (c209 Econ #1 rest) Wait label: " · Collect" when ready pens already cover the need; "~Nh" past an hour (6 h window)
