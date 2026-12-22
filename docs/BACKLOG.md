@@ -13,8 +13,7 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c230 (done in c231: Style #1/#2/#3, Art #1/#3, Art #2 for dolphins and orcas, FTUE #1/#2/#3, QA #1/#2/#3, Advocate #1/#2, Loop #1/#2, Econ #1, Slop #1/#2/#3)
-- [med/S] (c230 Art #2 rest) Whale and beluga: raise the fluke and spout in the move. Shark: a fast half lap
-- [med/S] (c230 Art, weakest) The duck's steps are barely visible and the sleeping duckling stands; donkey, zebra, okapi and zonkey share one body; the floe is a flat cloud; hay pallet corners look broken
+- [med/S] (c230 Art, weakest, rest) Donkey, zebra, okapi and zonkey share one body; the floe is a flat cloud; hay pallet corners look broken
 - [low/S] (c230 Econ #3) late_unspent_coins has 1% slack while the same leftover is 0.32 of a round: add a target late_unspent_rounds max 0.5 beside it; delete reports/d28.md (from c149)
 - [med/S] (c231 measurement) The fps target is a single 1.5 s window right after a zoom out, and the same code gives 24 to 43: measure it three times and take the median, keep the target at 30
 - [low/S] (c230 Style rest) Hippo's hind leg steps at the rump, the hedgehog's ear is a button, the building sign's legs have no shadow

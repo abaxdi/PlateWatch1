@@ -62,12 +62,12 @@
   };
 
   // live spout over a cached whale sprite (same geometry as the vector draw)
-  A.spout = (c, art, x, y, size, t, dir) => {
-    const bw = art.t === 'whale'; if (!bw && !art.whale) return;
+  A.spout = (c, art, x, y, size, t, dir, now) => {
+    const bw = art.t === 'whale'; if (!bw && !art.whale && !now) return;
     const ph = (t % 6) / 6; if (ph >= .35) return;
     const u = size * art.s, h = Math.sin(ph / .35 * Math.PI) * u * .9, n = bw ? 7 : 6;
     c.save(); c.translate(x, y); c.scale(dir || 1, 1); c.fillStyle = 'rgba(220,240,255,.85)';
-    for (let i = 0; i < n; i++) { c.beginPath(); c.arc(u * (bw ? .56 : .4) + Math.sin(i * 1.7) * u * .15, -u * (bw ? .98 : .7) - h * (i / n), u * ((bw ? .07 : .08) + i * .015), 0, 7); c.fill(); }
+    for (let i = 0; i < n; i++) { c.beginPath(); c.arc(u * (bw ? .56 : now ? .5 : .4) + Math.sin(i * 1.7) * u * .15, -u * (bw ? .98 : now ? .9 : .7) - h * (i / n), u * ((bw ? .07 : .08) + i * .015), 0, 7); c.fill(); }
     c.restore();
   };
   // still sprite cache for zoomed-out views (keyed by species art, size and facing)

@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 233 — 2026-12-22 — moves for the big swimmers, a duck that waddles
+- Whale and beluga (c230 Art #2): in their move they spout, put the head under, lift the fluke high out of the water, slap it down with rings and drops. The spout belongs to the move now (the whale's ran on its own every 6 s, the beluga had none).
+- Shark: a fast dash along its loop with only the fins out and a wake behind; the extra way is added to the loop, so it never jumps or slides back.
+- An idle hop broke off a leap or a tail slap half way (also the c231 dolphins); a move now runs to its end.
+- Duck (c230 Art, weakest): one foot up, the body leaning over the other. The sleeping duckling sits on the straw.
+- Tests: 3 new checks, the duck added to the sleeping-babies check. Six protected lines were broken in copies, each made a check fail (the shark's fin only after the check measured against the water at its place).
+- Speed, three paired runs with c231: zoomed out 39 against 40, zoom 1 39 against 41, zoom 1.5 47 against 44.
+- Metrics, 14 days (c232 → c233): 19/19 PASS, L25, whale 174 h. No js errors. Smoke 162/162 → 165/165. fps 39 → 43, fps_z1 36 → 41, fps_z15 22 → 23. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 139, toasts/session 0.6 → 0.6. No rule or price changed.
+
 ## Cycle 232 — 2026-12-22 — choose the coat, a prize for the whole family, fair wild projects
 - Correction to c231 (it was pushed with this bug): the shortcut that draws a sharper picture smaller also caught portraits. When a pen's animal was on screen in close-up at the same size as its portrait, the portrait stayed empty and opening its panel threw an error. The playtest found it by luck in one run of this cycle. Portraits now always get their own picture, and the shortcut no longer mixes dry and in-water pictures. A new check draws all 180 portraits under that condition (c231: 180 empty, now 0).
 - Coats (c230 Advocate #3): once a pen has a rare, its panel has two small pictures, rare and normal; a tap changes the coat the pen shows (`h.coat`, one helper `Z.habArt`). Look only: pay, grade and families read `h.rare`. Saved, sent with the visit snapshot, a broken value is dropped on load.
