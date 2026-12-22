@@ -5,6 +5,25 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 231 — 2026-12-22 — the council c230 list: dolphins leap, animals turn, visitors for everyone
+- Corrections:
+  - c230 called its lower frame rate noise. It was not only noise (QA #2): the new building plot was drawn from vector parts every frame, also off the screen. Drawing cost 5–8 → 1.3 ms a frame, 0 off the screen (one picture per part and zoom step; only the shovel and the clods are live).
+  - c228 tied all eight wild visitors to 125–430 projects, so a player who comes twice a day met none in 60 days (Advocate #1, Loop #1, Econ #1). Now: 8 plots, 12 animals, L21, 10 projects, 20 projects, L36, L38, 430 projects. The Menu lists them with the next one's condition, a chip goes there, a tap says the name, and a home stays put when pens are built.
+  - c228's "Nursery 2" card said 1.5M until L14 and then cost about 390k (Slop #1). No price until the level comes.
+  - c230's litter rule made two open tabs move each other's litter for ever (7 and 6 loads in 12 s in the test, now 1 and 2) and took litter away from Sweeper Carts (QA #1).
+- Motion (Art #1, #2): a change of side is a turn of 0.2 s, not one mirrored frame; dolphins, wholphins and orcas leap out of the water with rings and drops; wild visitors blink and turn.
+- Labels (Art #3): pills keep off swimmers' faces too, and the edge chip slides off a face.
+- Style #1: the back coast had lost its sand, ink and foam beside the next plot on the very first screen; both side corners close; a flower clump was a ruled row. Style #2: one belly for 11 drawings that ends in points. Style #3: planks and crate throw the shadow of their own foot.
+- First session (FTUE #1–#3): from L4 the phone's card saves for the Nursery, not a plot; the level-up sheet shows up to three pictures, buildings first; pale texts are darker; waits under a minute in seconds, and a Shop button opens by itself when the coins are there.
+- Menu (Advocate #2, Slop #2): a missing animal shows its name and leads to its Shop card, or shows its level; pictures in closed folds are drawn last. Neighbours: no level behind the grade; Shop buttons say "In ~7m" (Slop #3).
+- Tests: 11 new checks and six old ones made stricter (plot pixels, litter guards, coast homes). 15 protected lines were broken in copies; each made a check fail, five of them only after the check was made sharper.
+- Speed, seven paired runs with c229: zoomed out 36 → 38, zoom 1 38 → 42, zoom 1.5 40 → 46. Two full playtests before the last one missed the fps target (28 and 27, target 30). That number is one 1.5 s window while the zoo still settles after a zoom out; in 17 paired runs of that window c229 gave 32 on average and c231 30, with 24 to 43 on the same c229 code. So right after a zoom out c231 may be slightly slower. Zooming out now draws a sharper picture smaller instead of making a new one (about 148 → 130 pictures in that window). Making fewer pictures per frame was tried too and dropped: no difference.
+- Metrics, 14 days (c230 → c231): 19/19 PASS, L25, whale 174 h. No js errors. Smoke 147/147 → 157/157. fps 40 → 34, fps_z1 34 → 35, fps_z15 19 → 28. Slop 33/71/56 → 33/71/56, late Shop 96, Menu meter 81 → 139 (a test zoo with many missing animals, which now have names; the bot's own day-14 Menu has 58 words), toasts/session 0.6 → 0.6.
+
+## Council c230 — 2026-12-22 — average 8.81 (c227: 8.81)
+- Seats (c227 → c230): Econ 9 → 9, Loop 9.5 → 9.5, Art 9 → 9, FTUE 9 → 9, QA 7 → 7, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- QA stays at 7 for the second time running: c230 shipped three regressions, and one new check passed with nothing drawn.
+
 ## Cycle 230 — 2026-12-22 — a real building site, litter where you look
 - Building plot (c227 Art): the three smooth mounds looked like bread rolls and one stood on the sign's legs. Now two rough heaps with clods and stones, a shovel at work, a wheelbarrow, planks and a crate, drawn with the animals' kit (`A.site` in js/objects.js).
 - The adult beluga has one round forehead with a short crease (it was a lump of its own).
