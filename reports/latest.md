@@ -15,17 +15,17 @@ Simulated 14 days. Final level 25, 971388 coins, 83 goals done.
 | species_owned | 36 | 16– | PASS |
 | sessions_without_progress_after_day3_pct | 0 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
-| late_unspent_coins | 1980970 | –2000000 | PASS |
-| late_unspent_rounds | 0.32 | –0.5 | PASS |
-| fps | 55 | 30– | PASS |
+| late_unspent_coins | 1980970 | –4000000 | PASS |
+| late_unspent_rounds | 0.32 | –0.4 | PASS |
+| fps | 49 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 47 | 30– | PASS |
+| fps_z1 | 44 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 0 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 116 · later_sessions_busy_pct 18 · album 41 · rares 40 · fixed_goals_out_h null · fps_z1_cold 39 · fps_z15 42 · fps_windows 47/55/58 48/47/44 30/42/44 · slop_words_start 33 · slop_words_shop 71 · slop_words_panel 56 · slop_words_shop_late 96 · slop_words_menu_d14 135 · toasts_per_session 0.6 · toast_avg_chars 17 · late_unspent_rounds 0.32 · statues 0 · litter_at_return_d10_14 0.8 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0.3 · grade_d1 23 · grade_d3 33 · grade_d7 47 · grade_d14 69 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 116 · later_sessions_busy_pct 18 · album 41 · rares 40 · fixed_goals_out_h null · fps_z1_cold 29 · fps_z15 39 · fps_windows 49/47/55 43/44/44 30/41/39 · slop_words_start 33 · slop_words_shop 71 · slop_words_panel 56 · slop_words_shop_late 96 · slop_words_menu_d14 135 · toasts_per_session 0.6 · toast_avg_chars 17 · late_unspent_rounds 0.32 · statues 0 · litter_at_return_d10_14 0.8 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0.3 · grade_d1 23 · grade_d3 33 · grade_d7 47 · grade_d14 69 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
 L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 102.00h · L20: 120.00h · L21: 132.00h · L22: 171.00h · L23: 207.00h · L24: 252.00h · L25: 294.00h
@@ -40,7 +40,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS tap habitat collects coins
 - PASS tap habitat (not ready) opens panel
 - PASS every goal tap keeps the camera valid
-- PASS a tap on any land animal, high on its body, opens its own pen ({"n":34,"bad":[],"mb":60})
+- PASS a tap on any land animal, high on its body, opens its own pen ({"n":34,"bad":[],"mb":55})
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow
 - PASS mobile: a shop card you cannot pay says how long the wait is, and fits ({"t":"In ~2m","fit":true})
@@ -64,7 +64,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS the Rare colours route picks a missing colour, and never a pair already in a nest (["hippo+hippo","orca+orca"])
 - PASS the family Breed card says when its rare is sure (["Breed Orangutan ✨ 2/4 · sure in 3",3])
 - PASS mobile, late: a family breed that cannot finish now never holds the card over a payable job (["orangutan","j203","j203","rarebreed"])
-- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,347,390])
+- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,332,390])
 - PASS mobile: a guest standing in front of a pen takes the tap (hops, opens nothing) ({"hop":true,"sheet":false})
 - PASS the first litter lesson is one marked piece that stays one when you pan ({"first":1,"hint":true,"panned":1,"card":true,"sheet":"Zoo grade · Bronze I","pulse":true})
 - PASS "Reach Bronze II" follows the litter goal and opens the grade sheet with Next point pulsing
@@ -87,16 +87,16 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS the last goal a level opens shows at once (L21 with g44/g46/g54 left: g54)
 - PASS a goal pinned twice in a save shows once (1 in g44,j1,j2)
 - PASS after Back no guest stands on a bush or fades out (0/0)
-- PASS two coin flights 0.8 s apart count up with no jump over 1/6 of a gain (max 5000, 0 falls, ends 140000)
+- PASS two coin flights 0.8 s apart count up with no jump over 1/6 of a gain (max 4000, 0 falls, ends 140000)
 - PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.57 5/5 5, Pebble Point 0.48 5/5 7, Sunfin Bay 0.7 5/5 3, Maple Hollow 0.52 5/5 7, Coral Cove 0.7 5/5 4)
 - PASS no sea crest is drawn on the land or a cliff face (0 of 452)
 - PASS trees round a pen stay solid when their crowns hide no animal (0 faded)
-- PASS a tree whose crown hides an animal eases to see-through, others stay solid (0.92 → 0.70, 0 others)
+- PASS a tree whose crown hides an animal eases to see-through, others stay solid (0.93 → 0.70, 0 others)
 - PASS the tree goal's first and "Another" previews start outside the pens' front rings ({"first":[8,10,false],"second":[7,10,false]})
 - PASS the shallows follow the zoo on screen across 3 visits and Backs (111111)
 - PASS a full grade row reads ✓, not 21/20 (✓)
 - PASS no litter is placed behind a baked lawn bush, at the same rate (0 of 150 in 50 rounds; visits 0/0 0/5 0/5 0/5 0/5)
-- PASS tutorial litter never lands on or behind a lawn bush (0 of 372)
+- PASS tutorial litter never lands on or behind a lawn bush (0 of 378)
 - PASS a Nursery baby pops its pen pill when it lands, not at the claim, and a stale pop adds no +1 (false,true,0)
 - PASS grade rows read ✓ only when really full (44/45 / 19/20 / ✓)
 - PASS neighbour zoos have a landmark and green walkway junctions (Lantern Isle L12 1/6, Pebble Point L11 1/5, Sunfin Bay L11 1/5, Maple Hollow L10 1/5, Coral Cove L9 1/4)
@@ -123,7 +123,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS only a first rare colour gets a toast ([false,true])
 - PASS phone: with every goal blocked the card shows the one that opens soonest, then stays put (["tB","tC","tC"])
 - PASS every animal off the screen has a picture ready ([0,11,29])
-- PASS a pinch paints the ground at most 9 times and no sharp animals ([[5,36,0],[4,30,0]])
+- PASS a pinch paints the ground at most 9 times and no sharp animals ([[5,30,0],[5,38,0]])
 - PASS after a zoom the ground is painted at most 12 times and ends sharp ([3,false])
 - PASS in the middle of a pinch everything is where it belongs ([[0,0],[0,0],[0,0],[0,0]])
 - PASS every sleeping baby is drawn whole ([90,[]])
@@ -134,10 +134,10 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS phone, level 4: the card saves for the Nursery, and the level sheet shows it and leads to it (["Build the Nursery+300 · +20 XP",800,405,{"lvl":4,"name":"Nursery"},["build:nursery","sp:kangaroo","sp:deer"],[true,true,true],true])
 - PASS a nest whose level has not come shows no price (Nursery 2 Level 14)
 - PASS Menu: visible portraits first, a missing animal leads to its Shop card, later ones name their level ([[51,0],13,4,[5,true],"kangaroo","kangaroo"])
-- PASS a Shop button says when, under a minute in seconds, then collects, then buys (["In ~10s",["Collect",false],["Buy",false]])
+- PASS a Shop button says when, under a minute in seconds; then one Collect all, then Buy (["In ~10s",["Collect all · +31k",false],["Buy",false]])
 - PASS a lion's pill keeps off the face of the otter in the tank before it ([0,60,0,60])
 - PASS the back coast has its sand strip all the way round on the first screen ([16,[]])
-- PASS an animal turns round through its turn picture, never flat as a card ([3,0,0.84])
+- PASS an animal turns round through its turn picture, never flat as a card ([5,0,0.97])
 - PASS a dolphin leaps clear of the water ([156,74])
 - PASS two open tabs leave each other in peace ([1,2] loads in 12 s)
 - PASS litter in reach of a Sweeper Cart is left to the cart ([4,true,true])
@@ -147,7 +147,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS bigger wild projects count more from the 125 goal on, not before ([120,false,[true,true,true,true],[121,126,122,true],false])
 - PASS every portrait is drawn, also when the same animal is on screen in close-up ([180,0,[]])
 - PASS the whale lifts its tail high, in one go even when an idle hop falls into it ([[88,0.56,1],0])
-- PASS the shark dashes with only the fin out and never jumps on its loop ([[114,30],[0.036,13.5]])
+- PASS the shark dashes with only the fin out and never jumps on its loop ([[114,36],[0.036,13.5]])
 - PASS the duck really waddles ([4723,4064,6061])
 - PASS the level-up sheet keeps both buttons on the screen and its pictures in one row, on five screens ([])
 - PASS a picture on the level sheet leads to that animal's Shop card (["zebra","zebra"])
@@ -156,22 +156,39 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS an animal that comes with a level: the sheet first, then its hop, no second announcement ([[1,0,"squirrel",false],"Level up! 21 +1 gem Squirrel moves in + ★7 for Elephant, Polar Bear & 19 more Next: Okapi "])
 - PASS Menu: a wild visitor chip brings you to it; a crossbreed chip opens the Nursery, or the Shop without one (["hedgehog",[true,true,true],["shop","nursery"]])
 - PASS neighbours stay near your own rare colours and do not lose theirs as they grow ([298,0,1])
-- PASS every leap and slap runs whole, on one side, with rings, drops and spout, also when the swim turns or the zoom steps in it; the shark leaves a wake ([6,[],"dolphin46 wholphin64 orca57 whale77 beluga65 shark228 dolphin78 wholphin78 orca78 whale88 beluga75 shark228"])
+- PASS every leap and slap runs whole, on one side, with rings, drops and spout, also when the swim turns or the zoom steps in it; the shark leaves a wake ([6,[],"dolphin41 wholphin59 orca66 whale83 beluga64 shark228 dolphin78 wholphin78 orca77 whale88 beluga75 shark228"])
 - PASS a leaping dolphin can be tapped ([["dolphin",true],111])
 - PASS animals turn on at most two of three walks and never get thinner than three quarters ([[1153,0.49],0.75,true]); a turn taken back runs back
 - PASS a plot being built is sand right to its edge (["3,1",[60,0]])
 - PASS from level 40 one long goal, two zoo jobs; before that two ([[1,3],2])
 - PASS from level 40 a bigger project costs less a point; points count from the 20th project on; the gem project leaves a piece ([[51000,51000,47600],true,[19,20,25],1])
 - PASS level 48: eight wild visitors and their young beside them, at home in the same place after a reload ([[16,true],true,"{}"])
-- PASS a Trophy gets a marble plinth from level 41 and a gold one from level 43, for one and two rounds, and nothing else changes ([["",false],["Marble plinth · 130k",129610,1000000000,0],{"one":[1,999870000,true,true],"at41":"","at43":"Gold plinth · 259k","poor":[true,false],"two":[true,2,2,false],"end":"","gain":[129610,0],"saved":2,"bad":0,"snap":2,"high":[122,138,150],"drawn":"gs_lion:2"}])
+- PASS a Trophy gets a marble plinth from level 41 and a gold one from level 43, for one and one and a half rounds, and nothing else changes ([["",false],["Marble plinth · 130k",129610,1000000000,0],{"one":[1,999870000,true,true],"at41":"","at43":"Gold plinth · 194k","poor":[true,false],"two":[true,2,1.5,false],"end":"","gain":[129610,0],"saved":2,"bad":0,"snap":2,"high":[122,138,150],"drawn":"gs_lion:2"}])
+- PASS Shop: one Collect all over the cards on every tab, no other wording, and the sheet is not built again every second ({"land":[1,0,0],"ocean":[1,0,0],"decor":[1,0,0],"build":[0,0,0],"after":[true,0,false]})
+- PASS level 41 shows the marble plinth under your own Trophy, whose panel opens on a tap, and says nothing to a zoo without one ([[false,false],[true,true],["Lion Trophy",true]])
+- PASS the phone's daily chip shows the animal and cuts nothing off ([])
+- PASS a diving seal and a dashing shark have a body under the water and foam round them ([["seal",true],["otter",true],["walrus",true],["shark",true]])
+- PASS an animal on its hind legs throws a short shadow, a stretching one a long one ([[0.61,0.59,0.57],1.17])
+- PASS a Trophy throws its shadow on the ground, not in its picture, and is gold all over ([[0,2712],[11700,345],[0,0,0]])
+- PASS wild visitors and their young look at you with two eyes ([2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2])
+- PASS a level picture leads to its Shop card, with full pens and with empty ones ([[0,"camel",true,true],[0,"polarbear",true,true],[0,"build",true,true],[1,"camel",true,true],[1,"polarbear",true,true],[1,"build",true,true]])
+- PASS the wait on Add and Expand counts down while the sheet is open, then Collect all takes over ([["Add Lion +5.2k · 18k · ~20s","Add Lion +5.2k · 18k · ~10s","Collect all · +17k",false],["Expand · 405 · ~20s","Expand · 405 · ~10s","Collect all · +960"]])
+- PASS a plinth waits for Collect all too, counts in the refund, and project prices are the real ones ([[true,false,true],[true,true],"10k,15k,35k 10000,15000,35000"])
+- PASS every baby is seen landing in its pen on a phone, named there and not in a toast ([[0.8,"lion",true,true,true,true],[0.8,"bunny",true,true,true,true],[0.8,"elephant",true,true,true,true],[1,"lion",true,true,true,true],[1,"bunny",true,true,true,true],[1,"elephant",true,true,true,true]])
+- PASS turning the phone keeps the pen, and the ghost you are placing, on the screen ([true,true,true,true,true,true])
+- PASS Trophies are placed apart, and from level 41 a card names the next plinth, opens it and pays ([0,false,"Marble plinth for the Lion Trophy",[true,"Lion Trophy"],true,"Gold plinth for the Lion Trophy",false])
+- PASS young wild visitors go with a parent that has to move ([16,3])
+- PASS the coin bubble rises with an animal that stands up ([["brownbear",4,-3],["redpanda",4,-3],["goat",4,-3],["fox",3,3]])
+- PASS fox, goat and polar bear move in their rhythm, a roar is held; a leap waits for its picture ([[20,20,30,10],0])
+- PASS the crown is in plain sight and the pill keeps off it; an unfinished plot has a sandy lip ([[68,64],[60,0],[95,0]])
 - PASS donkey, zebra and okapi have outlines of their own ([70,68,64]% the same)
 - PASS a crossbreed step says whose reward it is (["Liger: build a Tiger+8k · +4","Crossbreed a Liger+8k · +4"])
 - PASS "Collect coins" counts times, and a new plot out of view is no toast (["Collect coins 2 times","Collect coins 36 times",""])
-- PASS a guest stands in a soft shadow, not a black puddle ([1059,9])
+- PASS a guest stands in a soft shadow, not a black puddle ([1162,4])
 - PASS late album: the missing animals first, a found one opens its pen ([[13,0],"Lion habitat"])
 - PASS late Nursery: families that can still turn rare are offered, the surest first, without the rule line ([["zebra","lion"],false])
 - PASS a goal or a level brings one wild animal, shown and announced ([true,0,["crab"],"A Crab moved in",true,true])
-- PASS a tapped wild animal hops and opens nothing; all eight stand on free lawn and make way for a building ({"hop":15,"sheet":false,"all":8,"apart":8,"free":true,"moved":[true,8],"back":true,"coast":true,"pics":[1232,1403,1582,1782,1700,1516,1332,2470,570,581,668,786,717,657,573,1049]})
+- PASS a tapped wild animal hops and opens nothing; all eight stand on free lawn and make way for a building ({"hop":15,"sheet":false,"all":8,"apart":8,"free":true,"moved":[true,8],"back":true,"coast":true,"pics":[1239,1466,1655,1906,1708,1649,1362,2532,594,726,700,643,785,667,673,933]})
 - PASS once or twice a day: named rare pairs from L10, double job XP from L20, a crossbreed goal names the missing parent; others unchanged ([[true,false],[false,true],[60,30],["Build a Tiger habitat",true,"Crossbreed a Liger","Crossbreed a Liger"],"fund 30,decor 0,rarebreed 2"])
 - PASS two goal cards never ask for the same animal (["Build a Zebra habitat","Build a Donkey habitat","Build a Zebra habitat"])
 - PASS the second Nursery is priced once, at 4 rounds when it unlocks ([[1500000,200000,510000,510000],510000])
@@ -182,14 +199,14 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS phone card: never a goal you have met, no star you can't pay for yet (["Place a bench+40 · +15 XP","Place a bench+40 · +15 XP","Add a star to your Bunny habitat 100/120+120 · +10 XP"])
 - PASS the level-4 sheet leads to the Nursery it unlocks (["build","nursery","act","nursery"])
 - PASS a reopened zoo opens on its newest pen, a small one on the start plot ([[18,"monkey",195,492,0.8],[2,"duck",291,414,1]])
-- PASS phone, 24 pens: after 9 s at least 85% of steps and moves are drawn as such ([96,100,{"0":5500,"1":206,"2":199,"3":239,"4":1081,"5":750,"6":1122,"8":25},[1,1,1],"17 MB"])
+- PASS phone, 24 pens: after 9 s at least 85% of steps and moves are drawn as such ([95,100,{"0":5527,"1":220,"2":197,"3":242,"4":1101,"5":762,"6":1139,"8":7},[1,1,1],"17 MB"])
 - PASS a count pill rarely covers another animal's face, however they walk ([0,457,0])
 - PASS no two goals share an id
 - PASS waves keep off the next plot's sandbank ([0,0,0,0,0,0])
 - PASS a claimed baby follows the 20 h / 24 h rare day, from the last three days played ([true,false,true,true,false,true,true,false])
 - PASS the Menu says "next baby is rare" once, not on every chip ([1,135])
 - PASS a tank throws a shadow to its lower right ([null,143,184])
-- PASS a new pen is built in steps: dust, then the animal drops in last ({"near":143,"far":184,"dust":20,"first":351,"fell":80,"left":0,"age":true})
+- PASS a new pen is built in steps: dust, then the animal drops in last ({"near":143,"far":184,"dust":20,"first":362,"fell":80,"left":0,"age":true})
 - PASS land animals walk for real: every pen walks, feet keep pace with the ground, no jumps, facing the way they go ([null,[],[0.79,0.92],1,0])
 - PASS every finished picture of a move is whole, outline and all ([])
 - PASS the wolf howls, the fox dives, the red panda stands, lions and tigers roar with open eyes, the okapi eats leaves ({"howl":12,"rear":49,"dive":65,"stand":53,"roar":[1,0.98,0.99],"yawn":[0.47],"leaf":[332,-3],"up":[120,97],"sniff":28,"stretch":[52,0.5]})
@@ -210,7 +227,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS 360 px: every name in the place bar fits and the price is on the button ([55,[],[]])
 - PASS every animal and rare is drawn whole, in many tones, and its height table is right ([[],[],[]])
 - PASS plants and pen props are drawn whole and in many tones; guests face where they walk ([[],"front-right,front-left,back-left,back-right,front-right"])
-- PASS a guest facing left mirrors the right one, the back differs, and a crowd builds a few per frame ([[0,28],9])
+- PASS a guest facing left mirrors the right one, the back differs, and a crowd builds a few per frame ([[0,28],8])
 - PASS every rare and crossbreed looks different from its parents, and the ghost tree is the tree you get ([[],["1=1","2=2","0=0"]])
 - PASS shop and panel pictures fit their cards (all)
 - PASS fences are cached per animal, and the rare mark is drawn, not an emoji ([true,true])

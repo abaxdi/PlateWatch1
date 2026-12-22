@@ -5,6 +5,26 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 237 — 2026-12-22 — the council c236 list: links that lead somewhere, wild visitors with a face, a card for plinths
+- Bugs.
+  - From c234: with full pens, no link led to its Shop card any more (level pictures, goal cards, the Nursery). The card keeps its id now. The Decor tab built itself again every second; fixed.
+  - Turning the phone threw the zoo, and a ghost being placed, off the screen. What was in the middle stays there.
+  - The wait on Add and Expand stood at "~1m" for ever. It counts down, and when the full pens pay for it Collect all takes the button's place, on a Trophy's plinth too.
+  - A young wild visitor stayed behind when its parent had to move.
+- Shop: one "Collect all · +N" over the cards instead of a Collect on each (Slop #1). On phones the daily chip shows the animal; 10 of 45 names were cut at 320 px.
+- Births (Art #2): every welcomed baby is seen landing, the camera goes along (it was 8 of 61 on a phone), its name stands over the pen, no toast.
+- Plinths (Econ #1, Loop #1, Advocate #1): from level 41 a card names the next one and opens it; it pays .3 of the price. Gold costs 1.5 rounds (was 2). Shown on the level sheet under your own Trophy, not at all without one. Trophies are placed apart (38 of 45 touched).
+  - 56 days, six a day, seeds 12345, 777 and 4242: all 90 plinths done, no visit without a finished card in weeks 5 to 8, L49. Diamond, whale and days 14 and 28 as in c236. A first version also changed the order of cards before level 41 and moved Diamond on seed 12345 from day 28.6 to 29.0; limited to level 41 and up.
+- Art. A diving seal and a dashing shark have a body under the water and foam where they break it. Wild visitors look at you with two eyes, their young have drawings of their own. Animals on their hind legs throw a short shadow, statues throw theirs on the ground (it lay on the sea). Trophies are gold all over. The coin bubble rises with an animal that stands up.
+- Targets (Econ #3): late_unspent_coins 2M → 4M (half a day-14 round), late_unspent_rounds .5 → .4, so rounds decide.
+- Tests: 17 new checks. 30 protected lines were broken in copies: 23 were caught at once, 3 slipped through, 3 crashed the test instead of failing it, one break was not applied. The checks were mended and all 30 are caught. Not covered: plinths shown on a visit.
+- Speed, five paired runs with c236: zoomed out 45 against 42, zoom 1 48 against 48, zoom 1.5 53 against 53.
+- Metrics, 14 days (c236 → c237): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 184/184 → 201/201. fps 55 → 49, fps_z1 47 → 44, fps_z15 42 → 39. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.6 → 0.6.
+
+## Council c236 — 2026-12-22 — average 8.94 (c233: 8.81)
+- Seats (c233 → c236): Econ 9 → 9.5, Loop 9.5 → 9.5, Art 9 → 9, FTUE 8.5 → 9, QA 7.5 → 7.5, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- Three seats asked for a plinth card. QA: the c234 Collect button broke the Shop links in the most common state, and the check for them never tried full pens.
+
 ## Cycle 236 — 2026-12-22 — four more moves, better feet for Trophies
 - Moves (c233 Art #2 rest): the brown bear stands up and looks out, the goat rears, the polar bear lifts its nose and sniffs, the cheetah stretches with its eyes shut. Two species keep the yawn (snow leopard, pizzly), eight the graze.
 - Standing animals were cut at the top: the outline step allowed .8 unit above the standing picture, now 1.5. The old "no picture is cut" check reads the raw drawing, so it could not see this; a new one compares the finished picture with it, for both pictures of every move.

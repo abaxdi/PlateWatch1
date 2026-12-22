@@ -50,11 +50,11 @@
   "why": "the player should rarely be blocked by space"
  },
  "late_unspent_coins": {
-  "max": 2000000,
-  "why": "late game must keep giving coins something worth buying (cycle 5: measured as the PEAK over days 10-14, not the final value, so a hoard that was spent at the last minute still counts); c46: minus the price of the cheapest unlocked animal not yet owned (a save-up target is not hoarding)"
+  "max": 4000000,
+  "why": "c237 (c236 Econ #3): half a day-14 round; 2M was a quarter, and the same play gives 1.5 to 2.0M on three seeds. late_unspent_rounds decides. Late game must keep giving coins something worth buying (cycle 5: measured as the PEAK over days 10-14, not the final value, so a hoard that was spent at the last minute still counts); c46: minus the price of the cheapest unlocked animal not yet owned (a save-up target is not hoarding)"
  },
  "late_unspent_rounds": {
-  "max": 0.5,
+  "max": 0.4,
   "why": "c234 (c230 Econ #3): the same leftover in collect rounds; late income grows tenfold, so the coin number alone reads income as a hoard. Beside late_unspent_coins, not instead of it"
  },
  "fps": {

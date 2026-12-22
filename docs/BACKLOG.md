@@ -12,6 +12,15 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c236 (done in c237: Style #1/#2/#3 + gold sheep, Slop #1/#2/#3, QA #1/#2/#3, FTUE #1/#2, Art #1/#2, Art #3 faces and young, Econ #1/#2/#3, Loop #1, Advocate #1 card, #2)
+- [med/S] (c236 Advocate #3) A tap on a pen starts that animal's own move (R.act, gait stops and carries on from the same spot; sea animals start seaAct); Collect all keeps the plain hop. REVERT if "feet keep pace, no jumps" fails
+- [med/S] (c236 Loop #2) Days 2 to 4: 5 of 18 visits finish nothing. (a) stars 15/20/25 and rare colours 4/6 with the same total pay, (b) L10–17 a zoo job as third card when no goal is at 85%, (c) one tap per pen, one baby below L18; add dry_d1_7. REVERT if Diamond comes before day 28 on any of 3 seeds or final_level is not 25
+- [med/S] (c236 Loop #3, Advocate #1) Menu: "Trophies · 11/45" with one picture per Trophy on its foot; a tap goes there; from L41 the plinths counted too
+- [med/M] (c236 Art #3 rest) Wild visitors do something: beaver gnaws, squirrel nibbles, heron stabs, pelican opens its pouch, parrot spreads its wings, crab snaps, hedgehog curls up, flamingo swaps legs; and they breathe
+- [med/M] (c236 FTUE #3) Phone, after the first baby: all three goals save up for 4 minutes. When every goal is blocked for over 3 minutes, offer an Add that pays itself back in under half that wait ("Zebra: add a 2nd Fox"). REVERT if Zebra comes later or level5_min leaves 8–25
+- [low/S] (c236 Art, weakest) Brown bear and fox, half pose: a flat, straight seam under the head
+- [low/S] (c236 QA #3 rest) No check that plinths are shown on a visit
+
 COUNCIL c233 (done in c234: Style #1/#2/#3, Art #1/#3, FTUE #1/#2/#3, QA #1/#2/#3 + wild homes, Slop #1/#2/#3, Loop #1/#2/#3, Econ #1/#2, Advocate #1/#2, Advocate #3 without the tap)
 - [low/M] (c233 Art #2 rest) Eight hoofed animals still share one graze, two animals one yawn (snow leopard, pizzly)
 - [low/S] (c233 Advocate #3 rest) A tap on a neighbour's rare pen floats "Snow Walrus 4/4 · yours 1/4"
