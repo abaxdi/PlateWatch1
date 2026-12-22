@@ -13,7 +13,7 @@
 
   /* ---------- my public snapshot (what a visitor may see; no coins, gems, goals or save internals) ---------- */
   Z.snapshot = s => ({ v: 1, name: (s.social && s.social.name) || 'My Zoo', grade: Z.gradeBest(s), pts: Math.max(s.gradePts || 0, Z.gradePoints(s)) /* c157: the best grade, so being away costs no rank */, lvl: s.lvl, chunks: s.chunks.slice(),
-    habs: s.habs.map(h => [h.sp, h.x, h.y, h.n, h.stars || 0, h.rare || 0]), decor: s.decor.map(d => [d.t, d.x, d.y]), builds: s.builds.map(b => [b.t, b.x, b.y]), trash: s.trash.map(t => [t.x, t.y, t.k]) });
+    habs: s.habs.map(h => [h.sp, h.x, h.y, h.n, h.stars || 0, h.rare || 0, h.coat === 'n' ? 1 : 0]), decor: s.decor.map(d => [d.t, d.x, d.y]), builds: s.builds.map(b => [b.t, b.x, b.y]), trash: s.trash.map(t => [t.x, t.y, t.k]) });
 
   /* ---------- local adapter: five neighbour zoos that grow with you ---------- */
   const NB = [['n1', 'Coral Cove', 14, 1, .8], ['n2', 'Maple Hollow', 15, 4, .85], ['n3', 'Sunfin Bay', 16, 8, .9], ['n4', 'Pebble Point', 17, 14, .95], ['n5', 'Lantern Isle', 18, 24, .97]]; /* c171 (c168 Loop #1 / FTUE #3): [id, name, head start in points, day it closes by, long-run pace] */
@@ -105,7 +105,7 @@
     if (Z.R) Z.R.hops = []; /* c228 (c227 QA): a goodbye hop does not follow you to the neighbour */
     const prev = Z.visiting, real = prev ? prev.real : Z.S /* c159 QA #1: a second visit keeps the player's own zoo as the one to go back to */, st = Z.newState(), sn = z.snap, now = Z.now(); let id = 1e6;
     st.chunks = sn.chunks.slice(); st.lvl = sn.lvl;
-    st.habs = sn.habs.filter(([sp]) => Z.SP[sp]).map(([sp, x, y, n, stars, rare]) => ({ id: id++, sp, x, y, n, stars, rare, paid: 0, last: now }));
+    st.habs = sn.habs.filter(([sp]) => Z.SP[sp]).map(([sp, x, y, n, stars, rare, plain]) => ({ id: id++, sp, x, y, n, stars, rare, coat: plain ? 'n' : undefined, paid: 0, last: now }));
     st.decor = sn.decor.filter(([t]) => Z.DC[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.builds = sn.builds.filter(([t]) => Z.BD[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.trash = sn.trash.map(([x, y, k]) => ({ id: id++, x, y, k })); st.lastTrash = Infinity;

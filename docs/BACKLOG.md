@@ -13,8 +13,6 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c230 (done in c231: Style #1/#2/#3, Art #1/#3, Art #2 for dolphins and orcas, FTUE #1/#2/#3, QA #1/#2/#3, Advocate #1/#2, Loop #1/#2, Econ #1, Slop #1/#2/#3)
-- [med/M] (c230 Advocate #3) The first rare repaints the pen for good and the next three change nothing: two coat swatches (normal, rare) in the pen panel, look only (`h.coat`, one helper Z.showRare), a visible prize at 4/4 such as gold fence posts. REVERT if any bot metric moves
-- [med/S] (c230 Econ #2) Every wild project counts one, so the cheapest always wins: fundPts 1/2/5/1, only for gw and gx goals, respaced to 125/175/235/310/400/500/620/760, gx step 170. REVERT if two gw goals pay in one check-in on 3 seeds
 - [med/S] (c230 Art #2 rest) Whale and beluga: raise the fluke and spout in the move. Shark: a fast half lap
 - [med/S] (c230 Art, weakest) The duck's steps are barely visible and the sleeping duckling stands; donkey, zebra, okapi and zonkey share one body; the floe is a flat cloud; hay pallet corners look broken
 - [low/S] (c230 Econ #3) late_unspent_coins has 1% slack while the same leftover is 0.32 of a round: add a target late_unspent_rounds max 0.5 beside it; delete reports/d28.md (from c149)

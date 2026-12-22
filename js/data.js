@@ -171,11 +171,14 @@ window.Z = window.Z || {};
   ];
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;
+  // c232 (c230 Econ #2): from the 125 goal on, a project counts for what it costs (1, 2 or 5); every one counted 1, so five taps on the cheapest row beat everything. The goals up to 20 still count projects
+  Z.fundPts = (s = Z.S) => s.stats.fundPts > 0 ? s.stats.fundPts : s.stats.fund || 0;
+  Z.showRare = h => (h.rare || 0) > 0 && h.coat !== 'n'; Z.allRare = h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n; Z.habArt = h => Z.showRare(h) ? Z.rareArt(h.sp) : Z.SP[h.sp].art; // c232 (c230 Advocate #3): the coat a pen shows is the player's choice; pay, grade and families read h.rare
   Z.FUND = [
-    { id: 'small', name: 'Mangroves', k: .15, xpPct: .025 },
-    { id: 'mid', name: 'Turtle beach', k: .35, xpPct: .06 },
-    { id: 'big', name: 'Palm valley', k: .8, xpPct: .14 },
-    { id: 'pledge', name: 'Sea reserve', gems: 30, xpPct: .025 },
+    { id: 'small', name: 'Mangroves', pts: 1, k: .15, xpPct: .025 },
+    { id: 'mid', name: 'Turtle beach', pts: 2, k: .35, xpPct: .06 },
+    { id: 'big', name: 'Palm valley', pts: 5, k: .8, xpPct: .14 },
+    { id: 'pledge', name: 'Sea reserve', pts: 1, gems: 30, xpPct: .025 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 
@@ -290,14 +293,14 @@ window.Z = window.Z || {};
     { id: 'g32', lvl: 22, text: 'Give the Blue Whale tank 3 stars', chk: s => s.habs.some(h => h.sp === 'whale' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'whale') || {}).stars || 0), 3], r: { coins: 500000, gems: 20 } },
     { id: 'g41', lvl: 20, after: 'g40b', text: 'Fund 10 wild projects', chk: s => (s.stats.fund || 0) >= 10, prog: s => [s.stats.fund || 0, 10], r: { coins: 250000, gems: 10 } },
     { id: 'g47', lvl: 20, after: 'g41', text: 'Fund 20 wild projects', chk: s => (s.stats.fund || 0) >= 20, prog: s => [s.stats.fund || 0, 20], r: { coins: 400000, gems: 10 } }, // c225 (c224 Loop #2): the late zoo keeps a counted goal to come back for
-    { id: 'gw1', lvl: 40, after: 'g47', text: 'Fund 125 wild projects', chk: s => (s.stats.fund || 0) >= 125, prog: s => [s.stats.fund || 0, 125], r: { gems: 10 } },
-    { id: 'gw2', lvl: 40, after: 'gw1', text: 'Fund 150 wild projects', chk: s => (s.stats.fund || 0) >= 150, prog: s => [s.stats.fund || 0, 150], r: { gems: 10 } },
-    { id: 'gw3', lvl: 40, after: 'gw2', text: 'Fund 180 wild projects', chk: s => (s.stats.fund || 0) >= 180, prog: s => [s.stats.fund || 0, 180], r: { gems: 10 } },
-    { id: 'gw4', lvl: 40, after: 'gw3', text: 'Fund 215 wild projects', chk: s => (s.stats.fund || 0) >= 215, prog: s => [s.stats.fund || 0, 215], r: { gems: 10 } },
-    { id: 'gw5', lvl: 40, after: 'gw4', text: 'Fund 250 wild projects', chk: s => (s.stats.fund || 0) >= 250, prog: s => [s.stats.fund || 0, 250], r: { gems: 10 } },
-    { id: 'gw6', lvl: 40, after: 'gw5', text: 'Fund 300 wild projects', chk: s => (s.stats.fund || 0) >= 300, prog: s => [s.stats.fund || 0, 300], r: { gems: 10 } },
-    { id: 'gw7', lvl: 40, after: 'gw6', text: 'Fund 360 wild projects', chk: s => (s.stats.fund || 0) >= 360, prog: s => [s.stats.fund || 0, 360], r: { gems: 10 } },
-    { id: 'gw8', lvl: 40, after: 'gw7', text: 'Fund 430 wild projects', chk: s => (s.stats.fund || 0) >= 430, prog: s => [s.stats.fund || 0, 430], r: { gems: 10 } },
+    { id: 'gw1', lvl: 40, after: 'g47', text: 'Fund 125 wild projects', chk: s => Z.fundPts(s) >= 125, prog: s => [Z.fundPts(s), 125], r: { gems: 10 } },
+    { id: 'gw2', lvl: 40, after: 'gw1', text: 'Fund 175 wild projects', chk: s => Z.fundPts(s) >= 175, prog: s => [Z.fundPts(s), 175], r: { gems: 10 } },
+    { id: 'gw3', lvl: 40, after: 'gw2', text: 'Fund 235 wild projects', chk: s => Z.fundPts(s) >= 235, prog: s => [Z.fundPts(s), 235], r: { gems: 10 } },
+    { id: 'gw4', lvl: 40, after: 'gw3', text: 'Fund 310 wild projects', chk: s => Z.fundPts(s) >= 310, prog: s => [Z.fundPts(s), 310], r: { gems: 10 } },
+    { id: 'gw5', lvl: 40, after: 'gw4', text: 'Fund 400 wild projects', chk: s => Z.fundPts(s) >= 400, prog: s => [Z.fundPts(s), 400], r: { gems: 10 } },
+    { id: 'gw6', lvl: 40, after: 'gw5', text: 'Fund 500 wild projects', chk: s => Z.fundPts(s) >= 500, prog: s => [Z.fundPts(s), 500], r: { gems: 10 } },
+    { id: 'gw7', lvl: 40, after: 'gw6', text: 'Fund 620 wild projects', chk: s => Z.fundPts(s) >= 620, prog: s => [Z.fundPts(s), 620], r: { gems: 10 } },
+    { id: 'gw8', lvl: 40, after: 'gw7', text: 'Fund 760 wild projects', chk: s => Z.fundPts(s) >= 760, prog: s => [Z.fundPts(s), 760], r: { gems: 10 } },
     ...['rhino', 'polarbear', 'hippo', 'brownbear', 'orangutan', 'okapi', 'walrus', 'snowleopard', 'orca', 'shark', 'whale', 'pizzly', 'geep', 'sealion', 'beluga', 'bison', 'redpanda'].map(sp => { const p = Z.SPECIES.find(q => q.id === sp); return { id: 'f_' + sp, lvl: p.lvl, text: p.name + ' family 4', /* c134 Slop #2: reads 'to 2/4' on the card */ chk: s => ((s.habs.find(h => h.sp === sp) || {}).n || 0) >= 4, prog: s => [(s.habs.find(h => h.sp === sp) || {}).n || 0, 4], r: { coins: Math.round(p.cost * .5), gems: 3 } }; }), // c55 Loop #1: each late species brings a short family goal that leads into the Nursery
     { id: 'g54a', lvl: 19, text: 'Give a habitat 6 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 6), prog: s => [Math.min(6, Math.max(0, ...s.habs.map(h => h.stars || 0))), 6], r: { coins: 120000, gems: 6 } }, // c67 Loop #2: a step to ★7
     { id: 'g54', lvl: 21, after: 'g54a', text: 'Give a habitat 7 stars', chk: s => s.habs.some(h => (h.stars || 0) >= 7), prog: s => [Math.min(7, Math.max(0, ...s.habs.map(h => h.stars || 0))), 7], r: { coins: 200000, gems: 12 } }, // c52 Econ #1: the late star tiers get goals
@@ -309,7 +312,7 @@ window.Z = window.Z || {};
     { let prev = 'g48g'; for (let k = 1; k <= 6; k++) { /* c149 Econ #1: to 460; one pen per kind caps the zoo near 487 stars at L40 */ const n = 220 + 40 * k, id = 'g48s' + n; Z.GOALS.push({ id, after: prev, lvl: n >= 460 ? 40 : n >= 420 ? 37 : undefined /* c149 QA #1: the cap is 449 at L37, 487 at L40 */, text: 'Reach ' + n + ' habitat stars', chk: s => Z.totalStars(s) >= n, prog: s => [Z.totalStars(s), n], r: { coins: 100000, gems: Math.min(30, 12 + 3 * k) } }); prev = id; } Z.GOALS.push({ id: 'g48top', lvl: 40, after: prev, text: 'Every habitat at its top star', chk: s => s.habs.length >= 20 && s.habs.every(h => (h.stars || 0) >= Z.maxStars(h)), prog: s => [s.habs.filter(h => (h.stars || 0) >= Z.maxStars(h)).length, s.habs.length], r: { coins: 100000, gems: 40 } }); /* c149 Econ #1: the chain ends at a finish the player can reach */ } /* stars only: a parallel wild-project chain cut jobs 314 → 214 in 28 days, and in one chain its steps were already met (free 400k each) */
     let prev = 'g57'; for (const [st, L] of [[11, 35], [12, 37], [13, 40]]) { const id = 'g57s' + st; Z.GOALS.push({ id, lvl: L, after: prev, text: 'Give a habitat ' + st + ' stars', chk: s => s.habs.some(h => (h.stars || 0) >= st), r: { coins: 500000, gems: 30 } }); prev = id; }
   }
-  { let p = 'gw8'; for (let k = 1; k <= 60; k++) { const n = 430 + 90 * k, id = 'gx' + n; Z.GOALS.push({ id, lvl: 40, after: p, text: 'Fund ' + n + ' wild projects', chk: s => (s.stats.fund || 0) >= n, prog: s => [s.stats.fund || 0, n], r: { gems: 10 } }); p = id; } } // c228 (c227 Loop #3): the list ended on day 41 at six visits a day
+  { let p = 'gw8'; for (let k = 1; k <= 60; k++) { const id = 'gx' + (430 + 90 * k) /* the name old saves know */, n = 760 + 170 * k; Z.GOALS.push({ id, lvl: 40, after: p, text: 'Fund ' + n + ' wild projects', chk: s => Z.fundPts(s) >= n, prog: s => [Z.fundPts(s), n], r: { gems: 10 } }); p = id; } } // c228 (c227 Loop #3): the list ended on day 41 at six visits a day
   // c227 (c224 Loop #3): for players who come once or twice a day, a crossbreed goal names the step that is missing ('Build a Tiger habitat'); for everyone it moved a seed to L26 on day 14
   const buildText = k => 'Build a' + (/^[AEIOU]/.test(Z.SP[k].name) ? 'n ' : ' ') + Z.SP[k].name + (Z.SP[k].zone === 'ocean' ? ' tank' : ' habitat'), own0 = Z.GOALS.map(q => [q.id, q.text]); // the plain texts: two cards never ask for the same animal
   for (const [gid, hy] of [['g14', 'zonkey'], ['g20', 'liger'], ['g29', 'wholphin'], ['g29p', 'pizzly'], ['g29g', 'geep']]) { const g = Z.GOALS.find(q => q.id === gid), t0 = g.text, miss = () => { const s = Z.S, h = s && Z.slow && s.stats && (s.stats.last3 || []).length >= 3 /* not in the first three days: nobody's rhythm is known yet */ && Z.slow(s) && Z.HYBRIDS.find(x => x.r === hy); return h && Z.count(s, hy) < 1 && [h.a, h.b].find(k => !Z.count(s, k) && Z.SP[k].lvl <= s.lvl && !own0.some(([id, tx]) => tx === buildText(k) && !s.goals.includes(id))); };

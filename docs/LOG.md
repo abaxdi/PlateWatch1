@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 232 — 2026-12-22 — choose the coat, a prize for the whole family, fair wild projects
+- Correction to c231 (it was pushed with this bug): the shortcut that draws a sharper picture smaller also caught portraits. When a pen's animal was on screen in close-up at the same size as its portrait, the portrait stayed empty and opening its panel threw an error. The playtest found it by luck in one run of this cycle. Portraits now always get their own picture, and the shortcut no longer mixes dry and in-water pictures. A new check draws all 180 portraits under that condition (c231: 180 empty, now 0).
+- Coats (c230 Advocate #3): once a pen has a rare, its panel has two small pictures, rare and normal; a tap changes the coat the pen shows (`h.coat`, one helper `Z.habArt`). Look only: pay, grade and families read `h.rare`. Saved, sent with the visit snapshot, a broken value is dropped on load.
+- An all-rare family (4 of 4) has a golden ball on each corner post, fences and tanks, and one of them glints now and then. First tried as a small glint on the animal: hardly seen (once in six seconds) and sometimes on a face. The side balls first lay on the neighbour's animal (an otter's face); each corner is now drawn at its own depth. That last point was checked on pictures of a day-24 zoo with 36 all-rare pens, there is no automatic check for it.
+- Wild projects (c230 Econ #2): from the 125 goal on a project counts 1, 2 or 5 for what it costs (`stats.fundPts`; old saves start at their number of projects). Before, five taps on the cheapest row beat everything. Goals 125/175/235/310/400/500/620/760, then +170 each; up to 20 they count projects as before. The rows say ×2 and ×5 from then on.
+  - 44 days with the Breed button, seeds 12345/777/4242: days 14 and 28 as in c231 on seed 12345 (L25, 28 rares, L39, whale 177 h); no two of these goals in one visit; no visit without a goal card from day 28 on (0 of 96 each). The first one comes on day 28.6–29 (c231: 33.1 on seed 12345), the 760 one on day 40.5–41 (the 430 one came on 43.1).
+- Tests: 5 new checks; six protected lines were broken in copies, each made a check fail.
+- Speed, three paired runs with c231 (before the last two placement fixes): zoomed out 35 against 34, zoom 1 34 against 39, zoom 1.5 39 against 45.
+- Metrics, 14 days (c231 → c232): 19/19 PASS, L25, whale 174 h. No js errors. Smoke 157/157 → 162/162. fps 34 → 39, fps_z1 35 → 36, fps_z15 28 → 22. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 139, toasts/session 0.6 → 0.6.
+
 ## Cycle 231 — 2026-12-22 — the council c230 list: dolphins leap, animals turn, visitors for everyone
 - Corrections:
   - c230 called its lower frame rate noise. It was not only noise (QA #2): the new building plot was drawn from vector parts every frame, also off the screen. Drawing cost 5–8 → 1.3 ms a frame, 0 off the screen (one picture per part and zoom step; only the shovel and the clods are live).

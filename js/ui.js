@@ -204,6 +204,7 @@
     if (d.want) { const p = Z.SP[d.want]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + p.id + '"]'); if (c) { const cd = c.closest('.card'); cd.classList.add('pulse'); cd.scrollIntoView({ block: 'center' }); } return; } /* c231 */
     if (d.mate) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0), hy = Z.HYBRIDS.find(q => q.r === d.mate); if (!ns.length) return shop('build'); if (!n) return toast('All nests busy · ' + timeM(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good', 'reply'); bsel = hy && Z.count(Z.S, hy.a) && Z.count(Z.S, hy.b) && Z.S.album.includes(hy.r) ? [hy.a, hy.b] : []; return nursery(n); }
     if (d.wildgo) { const w = R.wilds().find(q => q.id === d.wildgo); close(); if (w) { R.centerOn(w.x, w.y); R.wildHop = { id: w.id, t0: performance.now() }; } return; }
+    if (d.coat) { const [id, k] = d.coat.split(':'), h = Z.S.habs.find(q => q.id === +id); if (h) { if (k === 'n') h.coat = 'n'; else delete h.coat; Z.ver++; R.bump[h.id] = performance.now(); if (Z.sfx && Z.sfx.pop) Z.sfx.pop(); habPanel(h); } return; } /* c232 */
     if (d.pen) { const h = Z.S.habs.find(q => q.sp === d.pen), ps = Z.SP[d.pen]; if (!h) return shop(ps.zone); close(); R.selected = h; R.centerOn((h.x + ps.w / 2) * T, (h.y + ps.h / 2) * T); habPanel(h); showPen(h); return; } /* c228 */
     if (d.hunt) { const ns = Z.S.builds.filter(b => b.t === 'nursery'), n = ns.find(b => !b.job) || ns.find(b => Z.breedLeft(b) === 0); if (!ns.length) return shop('build'); if (Z.count(Z.S, d.hunt) < 2) { const own = Z.S.habs.find(h => h.sp === d.hunt); if (own) { R.selected = own; { habPanel(own); showPen(own); return; } } const p = Z.SP[d.hunt]; shop(p.zone); const c = $('#sheetBody [data-buy-sp="' + d.hunt + '"]'); if (c) c.closest('.card').classList.add('pulse'); return; } /* c64 QA #2: build or fill first */ if (!n) return toast('All nests busy · ' + timeM(Math.min(...ns.map(b => Z.breedLeft(b)))), 'good', 'reply') /* c216 (c215 Slop #2): one wording */; bsel = Z.count(Z.S, d.hunt) >= 2 ? [d.hunt, d.hunt] : []; return nursery(n); }
     if (d.sound) { Z.sfx.set(!Z.sfx.on); return menu(); }
@@ -278,10 +279,10 @@
     if (!Z.S.habs.includes(h)) return close();
     const p = Z.SP[h.sp], cap = Z.habCap(h), full = h.n >= cap, left = Z.habLeft(h), inv = Z.S.inv[h.sp] || 0;
     const per = Math.round(p.inc * Z.effN(h) * Z.incomeMult(Z.S) * Z.starMult(h)), maxed = h.stars >= Z.maxStars(h), uc = Z.starLeft(h); /* c99: what is left after coins put in */ const starGoal = Z.activeGoals().some(g => /star|★/.test(g.text) && Z.spInText(g.text) === p); /* c149 QA #2 */ /* c122 FTUE #3: the star lesson makes ★ the gold button */
-    open(`<div class="hero"><canvas data-pv="${h.rare ? 'rare' : 'sp'}:${p.id}"></canvas><div><h2>${esc(p.name) + (p.zone === 'ocean' ? ' tank' : ' habitat')}</h2>${stars(h.stars || 0, Z.maxStars(h))}
+    open(`<div class="hero"><canvas data-pv="${Z.showRare(h) ? 'rare' : 'sp'}:${p.id}"></canvas><div><h2>${esc(p.name) + (p.zone === 'ocean' ? ' tank' : ' habitat')}</h2>${stars(h.stars || 0, Z.maxStars(h))}
       <div class="stat"><span>×<b>${h.n}</b>/${cap}</span><span>+<b>${fmt(per)}</b> · <b data-left-hab="${h.id}"${left > 0 ? '' : ' data-ready="1"'}>${left > 0 ? time(left) : 'Ready!'}</b></span></div></div></div>
       <div class="meter"><i data-meter-hab="${h.id}" style="width:${(1 - left / (p.cyc * 1000)) * 100}%"></i></div>
-      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} ×${Math.min(h.rare, h.n)} · +50% coins each${h.rare < h.n && h.n >= 2 && chainOpen() ? ' · ' + rareOdds(h.sp) : '' /* c132 */}</p>` : ''}
+      ${h.rare ? `<p class="hint">✨ ${esc(Z.RARE[h.sp].name)} ×${Math.min(h.rare, h.n)} · +50% coins each${h.rare < h.n && h.n >= 2 && chainOpen() ? ' · ' + rareOdds(h.sp) : '' /* c132 */}</p><div class="coats">${[['r', 'rare', Z.RARE[h.sp].name], ['n', 'sp', p.name]].map(([k, pv, nm]) => `<button data-coat="${h.id}:${k}" aria-label="${esc(nm)}" aria-pressed="${(k === 'r') === Z.showRare(h)}"><canvas data-pv="${pv}:${p.id}"></canvas></button>`).join('')}</div>` : ''}
       ${Z.babies(h) ? `<p class="hint">${Z.babies(h)} growing up (${time(Z.growLeft(h))}) · half pay</p>` : ''}
       ${(() => { const rr = !h.rare && Z.RARE[h.sp] && h.n >= 2 && Z.S.builds.some(b => b.t === 'nursery') && rareOdds(h.sp) !== '1 in 12' ? '✨ ' + rareOdds(h.sp) : '' /* c73 Slop #3: same rule as the Album */, fill = h.n >= Z.BUY_MAX && h.n < cap && !(Z.S.stats.bred > 0) /* c81 Slop #2: only until the first baby */ ? (cap - h.n > 1 ? '3rd & 4th' : '4th') + ' from the Nursery' : ''; return rr || fill ? `<p class="hint">${[fill, rr].filter(Boolean).join(' · ')}</p>` : ''; })()} 
       <div class="row">
@@ -383,8 +384,8 @@
   function wildPanel() {
     const s = Z.S;
     if (s.lvl < Z.FUND_LVL) return open(`<h2>Wild projects</h2><p>Reach level ${Z.FUND_LVL} to help wild animals with your coins.</p>`);
-    open(`<h2>Wild projects · ${s.stats.fund || 0}</h2>
-      ${Z.FUND.map(p => { const c = Z.fundCost(p.id), poor = p.gems ? p.gems > s.gems : c > s.coins; return `<div class="row fundrow"><span><b>${esc(p.name)}</b><br><small>+${fmt(Z.fundXp(p.id))} XP</small></span><button class="act" data-fund="${p.id}" ${poor ? 'disabled' : ''}>${p.gems ? gemIc + p.gems : coinIc + fmt(c)}</button></div>`; }).join('')}
+    const late = s.goals.includes('g47'); /* c232: from the 125 goal on a bigger project counts more */ open(`<h2>Wild projects · ${late ? Z.fundPts(s) : s.stats.fund || 0}</h2>
+      ${Z.FUND.map(p => { const c = Z.fundCost(p.id), poor = p.gems ? p.gems > s.gems : c > s.coins; return `<div class="row fundrow"><span><b>${esc(p.name)}${late && p.pts > 1 ? ' ×' + p.pts : ''}</b><br><small>+${fmt(Z.fundXp(p.id))} XP</small></span><button class="act" data-fund="${p.id}" ${poor ? 'disabled' : ''}>${p.gems ? gemIc + p.gems : coinIc + fmt(c)}</button></div>`; }).join('')}
       <div class="row"><button class="ghost" data-menu="1">Back</button></div>`, wildPanel);
   }
   function decorPanel(o) {

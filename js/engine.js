@@ -454,7 +454,7 @@
     if (s.lvl < Z.FUND_LVL) return no('Wild projects open at level ' + Z.FUND_LVL);
     const c = Z.fundCost(id), e = pay(c, p.gems); if (e) return no(e);
     const xp = Z.fundXp(id); let grew = null;
-    s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
+    s.stats.fundPts = Z.fundPts(s) + (p.pts || 1); s.stats.fund = (s.stats.fund || 0) + 1; s.stats.fundCoins = (s.stats.fundCoins || 0) + c; Z.addXp(xp);
     { const t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id], nw = s.stats.wildPlaced || 0, /* c64 QA #1: counts pieces ever placed, so a removed one stays removed */ sp = t && nw < 12 && Z.findSpot(1, 1, 'land', [{ x: 0, y: 0 }, { x: C.mapW, y: 0 }, { x: 0, y: C.mapH }, { x: C.mapW, y: C.mapH }][nw % 4]); /* c61 QA #1: at most 12, placed toward the island's corners, away from pen space; removable */ if (sp) { s.decor.push({ id: s.nextId++, t, x: sp.x, y: sp.y }); s.stats.wildPlaced = nw + 1; clearTrashUnder(sp.x, sp.y, 1, 1); }
       else if (t && nw >= 12) { const gw = s.decor.filter(d => Z.DC[d.t] && Z.DC[d.t].wild && (d.g || 0) < 3).sort((a, b) => (a.g || 0) - (b.g || 0) || a.id - b.id), w = gw.find(d => d.t === t) || gw[0]; /* c85 QA #3: the funded project's own kind first */ if (w) { w.g = (w.g || 0) + 1; grew = w; } } /* c82 Econ #1 / Loop #3: after 12 pieces, each project grows one (3 stages) */ } /* c60 Loop #1: each project leaves scenery on the island */
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp, grew });
@@ -560,7 +560,7 @@
         if (!int(h.stars) || h.stars < 0) h.stars = 0; if (!int(h.n) || h.n < 1) h.n = 1; if (!num(h.paid) || h.paid < 0) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1); if (h.stars > Z.MAX_STARS + 8) h.stars = Z.MAX_STARS + 8; /* c148: ★13 at L40 */ /* c103: ★10 at L32; c146 Econ #2c: ★11 opens at L35, so a ★11 pen no longer loses a star on reload */ if (!num(h.starPaid) || h.starPaid < 0) h.starPaid = 0; /* c100 QA #3 */ /* c52 QA #1: ★9 is the ceiling since c51 */ /* stars a player owns are kept when tier caps change (c16: refunding them gave +8M on an old save); caps apply only to new upgrades */ if (!int(h.n) || h.n < 1) h.n = 1; if (h.n > Z.habCap(h)) { const v = (h.n - Z.habCap(h)) * Z.SP[h.sp].cost; S.coins += v; h.paid = Math.max(0, h.paid - v); h.n = Z.habCap(h); } if (!num(h.last)) h.last = Z.now();
         if (!num(h.paid)) h.paid = Z.SP[h.sp].hybrid ? 0 : Z.habCost(h.sp) + Z.SP[h.sp].cost * (h.n - 1);
         h.kids = Array.isArray(h.kids) ? h.kids.filter(num).slice(0, h.n) : [];
-        h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0;
+        h.rare = num(h.rare) ? Math.max(0, Math.min(h.n, Math.floor(h.rare))) : 0; if (h.coat !== 'n') delete h.coat;
         if (h.n > Z.habCap(h)) { const x = h.n - Z.habCap(h), c = Z.SP[h.sp].hybrid ? 0 : Z.SP[h.sp].cost * Math.max(0, x - (h.kids || []).length); S.coins += c; /* only bought animals are refunded */ h.paid = Math.max(0, h.paid - c); h.n = Z.habCap(h); h.rare = Math.min(h.rare, h.n); h.kids = h.kids.slice(-h.n); } // c25: one animal per habitat; extra animals are refunded at full price
         if (!S.album.includes(h.sp)) S.album.push(h.sp);
       }
@@ -569,7 +569,7 @@
       S.stats.wildPlaced = Math.max(+S.stats.wildPlaced || 0, (Array.isArray(S.decor) ? S.decor : []).filter(d => d && Z.DC[d.t] && Z.DC[d.t].wild).length); /* c67 QA #2: old saves keep their cap */
       S.pity = S.pity && typeof S.pity === 'object' ? Object.fromEntries(Object.entries(S.pity).filter(([k, v]) => has(Z.RARE, k) && int(v) && v >= 0).map(([k, v]) => [k, Math.min(v, Z.PITY)])) : {};
       { const seen = new Set(); S.stats.goalPin = (Array.isArray(S.stats.goalPin) ? S.stats.goalPin : []).filter(e => e && typeof e.id === 'string' && Z.GOALS.some(g => g.id === e.id) && !seen.has(e.id) && seen.add(e.id)).slice(0, 3).map(e => ({ id: e.id, p0: num(+e.p0) ? Math.max(0, Math.min(1, +e.p0)) : 0 })); } /* c189 (c188 QA #1): known ids, once each, at most 3 */
-      S.stats.fund = Math.max(0, Math.floor(+S.stats.fund || 0)); S.stats.fundCoins = Math.max(0, +S.stats.fundCoins || 0);
+      S.stats.fund = Math.max(0, Math.floor(+S.stats.fund || 0)); if (S.stats.fundPts != null) S.stats.fundPts = Math.max(S.stats.fund, Math.floor(+S.stats.fundPts || 0)); S.stats.fundCoins = Math.max(0, +S.stats.fundCoins || 0);
       Z.clampClocks();
       if (!dry) try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded
       return true;
