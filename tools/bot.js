@@ -164,7 +164,7 @@
   // per: check-ins a day. 6 is the standard; 3, 2 and 1 are players who come less often (c221)
   B.schedule = (days, per = 6) => {
     const out = [{ at: 0, len: 1200 }];
-    const day = { 6: [0, 3, 6, 9, 12, 15], 4: [0, 4, 9, 14], 3: [0, 6, 14] /* c222: a normal night (0/6/12 made it 12 h and hid a tie with 2 a day) */, 2: [0, 12], 1: [0] }[per] || [0, 3, 6, 9, 12, 15];
+    const day = { 6: [0, 3, 6, 9, 12, 15], 4: [0, 4, 9, 14], 3: [0, 6, 14] /* c222: a normal night (0/6/12 made it 12 h and hid a tie with 2 a day) */, 2: [0, 12], 1: [0], 29: [0, 9] /* c226: before and after work */ }[per] || [0, 3, 6, 9, 12, 15];
     (per === 6 ? [2, 4, 7, 10, 13] : day.slice(1)).forEach(h => out.push({ at: h * 3600, len: 300 }));
     for (let d = 1; d < days; d++) day.forEach(h => out.push({ at: d * 86400 + h * 3600, len: 300 }));
     return out;

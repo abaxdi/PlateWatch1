@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 226 — 2026-12-22 — babies say goodbye, trees stand among the guests, better phone cards
+- Babies (c224 Art #2): a baby whose pen is full hops from the nest to the path, shows a heart, turns and leaves; its coins fly from there. Before, it vanished in one frame (93 of 125 births on days 10–14). Collect all staggers up to four.
+- Lawn trees and tall cone bushes (c224 Style #1) stand among the guests, so nobody stands on a tree top. They stay baked into the lawn; one is drawn again in depth order only while a guest is behind it, or always on the coast. The first version drew all of them every frame and was slower in 5 of 6 paired readings (about 7% zoomed out, 12% at zoom 1).
+- A zoo with six pens or more opens on its newest pen, at zoom .8 on phones (c224 Advocate #1).
+- Phone card: a goal you have already met is not shown (FTUE #1), a star you can't pay for yet does not hold the card, and "Add a star to your Bunny habitat" counts "100/120" (FTUE #2). Nothing pulses that can't be tapped.
+- The level sheet opens the building that level unlocks before any animal: the Nursery at L4 (FTUE #3).
+- Econ #1: for players who come once or twice a day the second round starts at 7.5 h. Visits 9 h apart (new schedule `PER=29`): first whale 345 h on 3 seeds, level with 12 h apart (336–348 h); the council measured 408 h. Three a day: 288 h (was 288–302 h), L10 at 38 h (was 48 h).
+- Taps: a guest in plain sight behind a pen's back fence hops; before, the pen opened, because its bare ground was under the finger. About 115 guest taps a run: the misses left had an animal, a Nursery or a tank in front.
+- Tried and dropped: paying goals that are already met in the same pass. It moved six a day (L26 on day 14 on one seed, Diamond on day 27.6), also when limited to below L10. The fix is display-only, and six a day is identical on 6 runs.
+- Tests: 5 new checks; each of the six lines they protect was broken in a copy and made its check fail (two did not at first, so that check was rewritten). The guest tap check picked guests behind animals now and then; it no longer does. One older card check assumed an unpayable star goal holds the card; it now starts from a payable one and still fails when its line is broken.
+- Metrics, 14 days (c225 → c226): 19/19 PASS, L25, whale 180 h. No js errors. Smoke 116/116 → 121/121. fps 49 → 30, fps_z1 53 → 50, fps_z15 34 → 22. The fps reading swings with the machine: 26 to 49 today. Three alternating pairs, new against c225: zoomed out 41/34/39 against 43/27/31, zoom 1 55/43/35 against 42/44/40. Slop 32/70/55 → 32/70/55, late Shop 96, Menu 81, toasts/session 0.7 → 0.7.
+
 ## Cycle 225 — 2026-12-22 — council c224 bugs, one light for every shadow, a build moment
 - Corrections to c224:
   - "Animals that really walk" was mostly not visible: on a phone, the standing picture replaced 88% of walk frames and 93% of move frames in the first 5 s, and still about half after 25 s (Art #1). All 40 species queued for pictures while 18 were on screen, one picture every six frames.

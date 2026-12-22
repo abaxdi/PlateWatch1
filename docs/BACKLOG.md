@@ -13,13 +13,6 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c224 (bugs and art first; done in c225: Art #1/#3, Style #2/#3 + stripes + sharp order, QA #1/#2/#3 + the three small bugs, Loop #1/#2, Slop #1/#2/#3)
-- [high/S] (c224 Art #2) A baby welcomed into a full pen vanishes in one frame (93 of 125 births on days 10–14): on 'released' with d.bred push an R.hops entry with hid null to the nearest path tile; on landing a heart, a turn, it shrinks away; the coins fly from there; Collect all staggers 120 ms, at most 4
-- [high/S] (c224 Style #1) Guests stand on tree tops and foam crosses trunks: grove trees are baked flat into the lawn. Draw them as depth-sorted items (about 8 a frame), tall cone bushes the same way
-- [high/S] (c224 FTUE #1) The phone card asks for something already built ("Build a Goat habitat"): repeat the Z.checkGoals pass while a goal completed (cap 3); pulse only enabled buttons
-- [high/S] (c224 Advocate #1) A reopened game shows the day-one corner: with 6+ pens open on the newest pen at zoom ~.8
-- [high/S] (c224 Econ #1) Two visits 8–9 h apart earn a third less than 12 h apart: 2nd round from 7.5 h when Z.slow(s) and playDays > 2; add a 0/9 schedule. REVERT if a six-a-day number moves or the 3-a-day whale is under 150 h
-- [med/S] (c224 FTUE #2) Star goals never count as blocked: goalBlocked/blockedFor for non-job star goals, "100/120" on the card
-- [med/S] (c224 FTUE #3 = c106 FTUE #3) The level-4 sheet leads away from the Nursery it unlocks: a building unlocked at this level that can be paid beats the animal tab
 - [med/S] (c224 Loop #3) A crossbreed goal with a missing parent shows that step ("Build a Tiger habitat 42k/49k"). REVERT if final_level ≠ 25 (seed 777 plain ended at L26)
 - [med/S] (c224 Econ #2) Once a day runs out of stars at L26: job XP ×2 from L20 when Z.slow(s). REVERT if a six-a-day target moves
 - [med/S] (c224 Econ #3) Nursery 2 costs 10–12 rounds at L14: min(1.5M, max(200k, 2.5 × zooIncome)). REVERT if a six-a-day number moves with either policy
