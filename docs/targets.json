@@ -53,6 +53,10 @@
   "max": 2000000,
   "why": "late game must keep giving coins something worth buying (cycle 5: measured as the PEAK over days 10-14, not the final value, so a hoard that was spent at the last minute still counts); c46: minus the price of the cheapest unlocked animal not yet owned (a save-up target is not hoarding)"
  },
+ "late_unspent_rounds": {
+  "max": 0.5,
+  "why": "c234 (c230 Econ #3): the same leftover in collect rounds; late income grows tenfold, so the coin number alone reads income as a hoard. Beside late_unspent_coins, not instead of it"
+ },
  "fps": {
   "min": 30,
   "why": "smooth on a laptop"

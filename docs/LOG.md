@@ -5,6 +5,26 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 234 — 2026-12-22 — the council c233 list: animals turn with a whole face, small phones, a Collect button
+- Turn (c233 Style #1, Art #1): the c231 turn squeezed the whole animal to 45% width. Four-legged animals now have a turn picture of their own (body foreshortened, head whole); all others never get narrower than 75%. Every second walk goes on the same way, so turns per walk went from 0.99 to 0.49. A turn taken back runs back from where it is.
+- Donkey, zebra, okapi and zonkey have builds of their own (c230 Art, weakest): outlines overlap 70/68/64% (c233: 86/84/77%). The okapi has a sloping back, no mane, two short horns.
+- All-rare pens: one crown on the front post instead of four golden balls that lay on trees and trophies. The pill keeps off it.
+- Building plot: sand right to its edge and a sandy lip; the grass comes with the finished plot. Ice floe, hay corners, the hippo's hind leg, the hedgehog's ear, shadows under the sign's legs.
+- Bugs. The level sheet (from c231) pushed its buttons off small phones and landscape: fixed, checked on five screens. "In ~10s" in the Shop never ended, because an open sheet keeps the player from collecting: it turns into "Collect". Leaps and slaps keep one side and survive a zoom step, and a leaping animal can be tapped. Wild visitors keep their home after a reload.
+- Phone, level 4: the card says "Breed a baby animal" until the first baby is on its way. Pictures on the level sheet lead to the Shop card.
+- From level 40 one long goal instead of two (Loop #1, Econ #1): at two visits a day, visits that finish nothing in week 8 went from 8 of 14 to 0 of 14 (seeds 12345 and 777). On its own it never made Diamond later (seven seeds).
+- Wild projects: "+5 projects" instead of "×5"; points count once the sheet says so (the count jumped from 19 to 100); from level 40 the biggest costs least a point; the Sea reserve leaves a piece too.
+  - With the Sea reserve piece, Diamond is earlier on six of seven seeds (plain bot) and later on one (777: day 31.4, was 30.5). The piece has no appeal and no income, only its place shifts other things. Levels on days 14 and 28 are the same on all seven. Kept.
+- Levels 41 to 48 bring the young of the eight wild visitors. A visitor that comes with a level is shown after the level sheet and is no longer announced twice.
+- A full pen with one rare says "Rose Elephant 1/4 · sure in 3" and keeps its Breed button. Neighbours have at most your rare colours + 2 and one golden pen more than you, and keep them (one zoo over ten visits: 53 lost before, now 0; another still loses one).
+- Tests: 15 new checks, 6 rewritten. 33 protected lines were broken in copies, one at a time. On the first try 27 of 32 were caught, one break was not applied (wrong text in the script) and 4 slipped through; those 4 checks were sharpened, and now all 33 are caught. The Sweeper Cart check failed once in the full run; its control waited too short a time (a piece that finds only guests in its way is tried again a second later), now it waits.
+- Speed, three paired runs with c233: zoomed out 49 against 47, zoom 1 52 against 50, zoom 1.5 59 against 57.
+- Metrics, 14 days (c233 → c234): 20/20 PASS (new target late_unspent_rounds 0.32, at most 0.5), L25, whale 174 h. No js errors. Smoke 165/165 → 180/180. fps 43 → 46, fps_z1 41 → 44, fps_z15 23 → 28. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.6 → 0.6.
+
+## Council c233 — 2026-12-22 — average 8.81 (c230: 8.81)
+- Seats (c230 → c233): Econ 9 → 9, Loop 9.5 → 9.5, Art 9 → 9, FTUE 9 → 8.5, QA 7 → 7.5, Advocate 9.5 → 9.5, Style 8.5 → 8.5, Slop 9 → 9.
+- FTUE fell because of the c231 level sheet on small phones. Style and Art both named the c231 turn first. QA broke eight lines that no check noticed.
+
 ## Cycle 233 — 2026-12-22 — moves for the big swimmers, a duck that waddles
 - Whale and beluga (c230 Art #2): in their move they spout, put the head under, lift the fluke high out of the water, slap it down with rings and drops. The spout belongs to the move now (the whale's ran on its own every 6 s, the beluga had none).
 - Shark: a fast dash along its loop with only the fins out and a wake behind; the extra way is added to the loop, so it never jumps or slides back.

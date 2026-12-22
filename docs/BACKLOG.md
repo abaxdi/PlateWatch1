@@ -12,11 +12,15 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c233 (done in c234: Style #1/#2/#3, Art #1/#3, FTUE #1/#2/#3, QA #1/#2/#3 + wild homes, Slop #1/#2/#3, Loop #1/#2/#3, Econ #1/#2, Advocate #1/#2, Advocate #3 without the tap)
+- [med/M] (c233 Art #2) 11 species share one yawn, 10 one graze: redraw pictures 5 and 6 only. Wolf howls, fox pounces, lion and tiger roar with open eyes, red panda stands with raised paws, okapi munches leaves; red panda tail bands square to the tail
+- [med/M] (c233 Econ #3) Trophies: marble plinth L41 (1 round), gold plinth L43 (2 rounds), no income, no appeal. REVERT if anything before L41 changes
+- [low/S] (c233 Advocate #3 rest) A tap on a neighbour's rare pen floats "Snow Walrus 4/4 · yours 1/4"
+- [low/S] (c234) One neighbour zoo loses one rare when a pen finds no room on its new island; apes, seals and swimmers have no turn picture (they narrow to 75%)
+
 COUNCIL c230 (done in c231: Style #1/#2/#3, Art #1/#3, Art #2 for dolphins and orcas, FTUE #1/#2/#3, QA #1/#2/#3, Advocate #1/#2, Loop #1/#2, Econ #1, Slop #1/#2/#3)
-- [med/S] (c230 Art, weakest, rest) Donkey, zebra, okapi and zonkey share one body; the floe is a flat cloud; hay pallet corners look broken
-- [low/S] (c230 Econ #3) late_unspent_coins has 1% slack while the same leftover is 0.32 of a round: add a target late_unspent_rounds max 0.5 beside it; delete reports/d28.md (from c149)
+- [low/S] (c230 Econ #3 rest) delete reports/d28.md (from c149)
 - [med/S] (c231 measurement) The fps target is a single 1.5 s window right after a zoom out, and the same code gives 24 to 43: measure it three times and take the median, keep the target at 30
-- [low/S] (c230 Style rest) Hippo's hind leg steps at the rump, the hedgehog's ear is a button, the building sign's legs have no shadow
 
 COUNCIL c227 (everything high or med is done in c228 except these)
 - [low/M] (c229 measurement) For 1.5 s after zooming out the game still runs at 39–51 fps: about 70 guest pictures and 30 lawn tiles are drawn sharp. Prepare guests off screen like the animals
@@ -33,11 +37,9 @@ COUNCIL c218 (bugs first; done in c219: Art #1/#2/#3, Style #1/#2/#3, FTUE #1/#3
 COUNCIL c215 (bugs and art first; done in c217: Art #1/#2, Style #1/#2/#3; done in c216: Econ #1 = Loop #1 = Advocate #1 = QA #3 nest plan, Econ #2 Diamond part, Econ #3 = Loop #3 button policy runs, QA #1, QA #2 = Advocate #2 rare reveals, Art #3, Slop #2 b–d, QA extra: answers after a skipped day)
 COUNCIL c209 (bugs first; done in c215: FTUE #1 blocked card, Advocate #1 nests in Collect all + Breed again, Advocate #2 Menu badge, Slop #3 repeat rares; done in c211: QA #1 dive, QA #2 pair pick, QA #3 = Econ #1 wait timeline, QA extras pill padding + Expand board; done in c212: Art #1 acacia behind the animal, Style #2 junction props off pen fronts, Style #3 seal whiskers; done in c213: Style #1 sheet ink, Slop #1 rare-try strings; done in c214: Art #2 selected-pen ring):
 - [med/S] (c209 Loop #2) "sure in N" never reaches the phone card: a family job whose pair sits in a ready nest takes the card; its tap opens the ready nest holding that pair
-- [med/S] (c209 Econ #1 rest) Wait label: " · Collect" when ready pens already cover the need; "~Nh" past an hour (6 h window)
 - [med/S] (c209 Econ #3 + Loop #3 = c203 Econ #3) playtest plays on to day 28 on the same page: grade_d21/d28, diamond_day, families_d21/d28, dry_checkins_d14_28, np_stars_only_pct, wait_label_ratio; delete the stale reports/d28.md
 - [med/S] (c209 FTUE #2) Tapping a card waiting on a timer opens a gem-only sheet: a 'reply' toast ("Plot ready in 14m", "Baby Bunny in 1m 50s"); open the sheet only with a coin action (Finish now stays inside sheets: owner's call)
 - [low/S] (c209 FTUE #3) The first baby's screen pushes "Welcome · again": while stats.bred === 0 show only "Welcome the baby"; pulse [data-claim]
-- [med/S] (c209 Advocate #3 = c191/c197 Advocate #3) Neighbour zoos show impossible rares: all-rare pens ≤ your families + 1, rare pens ≤ your colours + 2, same r() order
 - [med/S] (c209 Art #3) Gift in a visit gets no world feedback: a gift-box chip flies to the middle, hearts over 3 nearby guests with a hop
 COUNCIL c203 (bugs first; done in c205: QA #1 = Loop #1 family job on the phone card (fin part), QA #2 chips vs HUD, QA #3 guest taps in front of pens + c199 spark check; done in c206: Art #1 + Style #1 sea lion head, Art #2 dolphin/shark dive; done in c207: Style #2 ink UI kit, Style #3 landmark variety, Slop #1 tank goal text; done in c208: FTUE #1 wait times, Art #3 acacia; done in c209: Loop #1 rest 'sure in N', Slop #2 busy toast + reply key; done in c210: Loop #2 + Advocate #2 rare try shown before a visit):
 - [med/S] (c203 Econ #3 + Loop #3 = c191/c197 Econ #3) d28 report: playtest 28 writes reports/d28.md/json (3 seeds, family bot + daily social pass), per-day columns, card_same_pct_d14_28, diamond_day, unused_rare_tries; run before each council
