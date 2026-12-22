@@ -3,7 +3,7 @@
 
 Format: [impact/effort] item — source/evidence
 
-Tested-failed, do not retry: late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
+Tested-failed, do not retry: Okapi at L21 with xpNeed ×1.10 from L23 (c227: L26 on 2 of 3 seeds, Diamond day 27.5); paying already-met goals in the same pass (c226: L26, Diamond day 27.6); late sinks that add stars (c150: star slots from wild projects, late_unspent 3.83M → 4.01M; c149: ★12/★13 two levels earlier, 3.71M → 3.94M — stars raise income); twins (c146: final L26, L10 24h → 13h, whale 159h); Pizzly at L21 (c143: final L26); (c128 Econ #2, 21 days × 3 seeds): payback star cap from L19 (c125/c109 Econ #1); xpNeed ×1.1^(L−24) (c125 Econ #3); Lv 20+ goals pay ≥ .2 round (c119 Econ #3); late goal coins .3–.5 round (c73/c79/c88/c97/c106). c122 Econ #3 (1.08) is the same mechanism, untested.
 
 OWNER PRIORITY (2026-12-07), in this order, before council items:
 1. [done c155] Zoo grade (Bronze I → Diamond, HUD medal, sheet, gems per grade)
@@ -13,12 +13,7 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 COUNCIL c224 (bugs and art first; done in c225: Art #1/#3, Style #2/#3 + stripes + sharp order, QA #1/#2/#3 + the three small bugs, Loop #1/#2, Slop #1/#2/#3)
-- [med/S] (c224 Loop #3) A crossbreed goal with a missing parent shows that step ("Build a Tiger habitat 42k/49k"). REVERT if final_level ≠ 25 (seed 777 plain ended at L26)
-- [med/S] (c224 Econ #2) Once a day runs out of stars at L26: job XP ×2 from L20 when Z.slow(s). REVERT if a six-a-day target moves
-- [med/S] (c224 Econ #3) Nursery 2 costs 10–12 rounds at L14: min(1.5M, max(200k, 2.5 × zooIncome)). REVERT if a six-a-day number moves with either policy
-- [med/S] (c224 Advocate #2) L21 unlocks no animal: Okapi to L21 with xpNeed ×1.10 from L23 (3 seeds: L25, whale 174–177 h; rares −3 to −6). REVERT if final_level ≠ 25
-- [med/S] (c224 Advocate #3) Once a day the phone card is "Welcome 2 babies" for two weeks: allow the named rarebreed job from L10 for slow players and block 'breed' while rarePick finds a pair
-- [low/M] (c224 Art, weakest) polarbear, brownbear and pizzly share one body; seal, sealion, walrus, turtle moves are small nods; floe, turtlenest and medals are flat
+- [med/M] (c224 Advocate #2 rest) L21 still unlocks no animal, the album stands still for 10 visits at twice a day. Okapi at L21 failed in c227; try something without income at L21 (a landmark, a pen skin)
 
 COUNCIL c221 (bugs and art first; done in c222: QA #1/#2/#3, Econ #1/#3 = Loop #1 = Advocate #2, Style #1, Style #3 without the sandbank, the ghost size of Art #3, Slop #2)
 - [low/S] (c221 QA) BOT.schedule starts at 00:00, so the 04:00 day change gives rare visitors an extra play day; start at 08:00. Taps on the empty corner of a palm, bench or nursery box (3%): use solid() on decor too

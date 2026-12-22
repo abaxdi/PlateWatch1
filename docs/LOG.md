@@ -5,6 +5,20 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 227 — 2026-12-22 — three different bears, shaded medals, more help for casual players
+- Art (c224 Art, weakest):
+  - Polar bear: long neck, small flat head, high rump. Brown bear: shoulder hump, dark legs, long claws, bushy cheeks. Pizzly: between the two, with brown legs. They shared one body before.
+  - The seal waves, the sea lion juggles a ball, the walrus throws its head back, the turtle takes a full stroke; these four and the otter take longer turns in their own rhythm.
+  - Medals are shaded like the coin: striped ribbon, bevelled disc, raised star, a cut gem for diamond, laurel for the top two. The floe is a thick block of ice with a snow cap; the turtle nest a mound with a rope fence and a shell.
+- Once or twice a day (`Z.slow`), six a day identical on 6 runs:
+  - Jobs from L20 pay double XP (Econ #2). From L10 the short job names a pair that can still turn up rare instead of "Welcome 2 babies" (Advocate #3).
+  - A crossbreed goal names the missing parent, "Build a Tiger habitat 42k/49k" (Loop #3). Not in the first three days and never next to a card for the same animal.
+  - First whale on 3 seeds (c226 → c227): twice a day 336–348 → 324–336 h, 9 h apart 345 → 336 h, once a day 552 → 528–552 h. Visits 9 h apart reach L10 later: 48 → 57 h.
+- For everyone: the second Nursery costs 2.5 collect rounds, 200k to 1.5M, instead of a flat 1.5M (Econ #3). It changed nothing for the six-a-day bot.
+- Tested, failed, not shipped: Okapi at L21 with xpNeed ×1.10 from L23 (c224 Advocate #2): L26 on day 14 on 2 of 3 seeds, 39–40 rares, Diamond on day 27.5 once. The crossbreed step for everyone: L26 on one seed.
+- Tests: 4 new checks; six protected lines were broken in copies and each made its check fail. The picture check let an empty picture pass (found when the Pizzly did not draw at all during this cycle); it now fails.
+- Metrics, 14 days (c226 → c227): 19/19 PASS, L25, whale 180 h. No js errors. Smoke 121/121 → 125/125. fps 30 → 44, fps_z1 50 → 42, fps_z15 22 → 25. Slop 32/70/55 → 32/70/55, late Shop 96, Menu 81, toasts/session 0.7 → 0.7.
+
 ## Cycle 226 — 2026-12-22 — babies say goodbye, trees stand among the guests, better phone cards
 - Babies (c224 Art #2): a baby whose pen is full hops from the nest to the path, shows a heart, turns and leaves; its coins fly from there. Before, it vanished in one frame (93 of 125 births on days 10–14). Collect all staggers up to four.
 - Lawn trees and tall cone bushes (c224 Style #1) stand among the guests, so nobody stands on a tree top. They stay baked into the lawn; one is drawn again in depth order only while a guest is behind it, or always on the coast. The first version drew all of them every frame and was slower in 5 of 6 paired readings (about 7% zoomed out, 12% at zoom 1).

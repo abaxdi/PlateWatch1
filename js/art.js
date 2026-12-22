@@ -114,7 +114,7 @@
         g.setTransform(1, 0, 0, 1, 0, 0); const wk = sprIds.get(art) + '|0' /* one waterline for every pose */, us0 = u * sc; let ya = -1, yb = -1; const wc = WLC.get(wk); if (wc) { ya = Math.round(wc[0] * us0); yb = Math.round(wc[1] * us0); } else { const dd = g.getImageData(0, 0, cv.width, cv.height).data; for (let yy = 0; yy < cv.height && ya < 0; yy++) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { ya = yy; break; } for (let yy = cv.height - 1; yy >= 0 && yb < 0; yy--) for (let xx = 3; xx < cv.width * 4; xx += 16) if (dd[yy * cv.width * 4 + xx] > 8) { yb = yy; break; } if (ya >= 0) WLC.set(wk, [ya / us0, yb / us0]); } /* c174 (perf): rows read once per animal and pose (facing does not move them) */ wlY = ya < 0 ? fy - u * WL * sc : ya + (yb - ya) * (art.wl || .55); const wl = wlY; /* c41: waterline 55% down the body, whatever the species' float height */ g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(58,166,214,0)'; /* c41 Style #1: waterline at mid-body; c109 Art #1: no tint here, one tint pass later (no double wash) */ g.fillRect(0, wl, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
       }
       // bold silhouette: stamp the sprite 8 times around, fill that dark, then put the sprite back on top
-      const r = Math.min(2.4, Math.max(1.6, u * .05)) * sc /* c89 Style #2: one ink weight for big and small */, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d'), kb0 = CROPS.get(sprIds.get(art) + '|' + (dir < 0 ? -1 : 1) + '|0'); if (kb0) { const m = .3, q = u * sc; og.beginPath(); og.rect((kb0[0] - m) * q, (kb0[1] - m) * q, (kb0[2] - kb0[0] + 2 * m) * q, (kb0[3] - kb0[1] + 2 * m) * q); og.clip(); } /* c217: only the animal's own box, not the whole canvas */
+      const r = Math.min(2.4, Math.max(1.6, u * .05)) * sc /* c89 Style #2: one ink weight for big and small */, ol = document.createElement('canvas'); ol.width = cv.width; ol.height = cv.height; const og = ol.getContext('2d'), kb0 = CROPS.get(sprIds.get(art) + '|' + (dir < 0 ? -1 : 1) + '|0'); if (kb0) { const m = fr >= 5 ? .8 : .3 /* c227: a move may reach further (a ball in the air was cut) */, q = u * sc; og.beginPath(); og.rect((kb0[0] - m) * q, (kb0[1] - m) * q, (kb0[2] - kb0[0] + 2 * m) * q, (kb0[3] - kb0[1] + 2 * m) * q); og.clip(); } /* c217: only the animal's own box, not the whole canvas */
       for (let k8 = 0; k8 < 8; k8++) og.drawImage(cv, Math.cos(k8 * Math.PI / 4) * r, Math.sin(k8 * Math.PI / 4) * r);
       og.globalCompositeOperation = 'source-in'; og.fillStyle = '#2b1b12'; og.fillRect(0, 0, ol.width, ol.height); og.globalCompositeOperation = 'source-over'; og.drawImage(cv, 0, 0);
       if (sea) { const wl = wlY, ink = document.createElement('canvas'); ink.width = ol.width; ink.height = ol.height; ink.getContext('2d').drawImage(ol, 0, 0);
@@ -279,19 +279,7 @@
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
     A.curPx = px; if (id === 'nursery') { if (busy) A.building(c, 'nursery:baby', x, y, T, t, busy); A.buildingCached(c, 'nursery:front', x, y, T, t, null, px); } /* c142: baby between the back and front fences */
   };
-  A.medal = (c, x, y, r, tier) => { /* c155; c161 (c159 Art #2): inked like every sprite, five tiers that differ in shape, not only colour */
-    const col = { bronze: ['#e39a58', '#a8642c', '#f4c08c'], silver: ['#e6ecf2', '#8f9cab', '#ffffff'], gold: ['#ffd23f', '#c99512', '#fff0a8'], platinum: ['#c9f4ef', '#4fa9a1', '#ffffff'], diamond: ['#a8e6ff', '#3a86c8', '#ffffff'] }[tier] || ['#e39a58', '#a8642c', '#f4c08c'];
-    const ink = '#3b2a1a', lw = Math.max(1.2, r * .12), cy = y + r * .18, R0 = r * .82;
-    c.lineJoin = 'round'; c.lineWidth = lw; c.strokeStyle = ink;
-    const rib = (dx, colr) => { c.fillStyle = colr; c.beginPath(); c.moveTo(x + dx - r * .28, y - r * 1.05); c.lineTo(x + dx + r * .1, y - r * 1.05); c.lineTo(x + dx * .2 + r * .12, cy - R0 * .55); c.lineTo(x + dx * .2 - r * .16, cy - R0 * .55); c.closePath(); c.fill(); c.stroke(); };
-    rib(-r * .3, '#e8545a'); rib(r * .3, '#3f8fd0');
-    if (tier === 'platinum' || tier === 'diamond') { c.fillStyle = col[1]; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; c.beginPath(); c.ellipse(x + Math.cos(a) * R0 * 1.02, cy + Math.sin(a) * R0 * 1.02, R0 * .2, R0 * .11, a, 0, 7); c.fill(); } } /* laurel ring for the top two */
-    c.fillStyle = col[1]; c.beginPath(); c.arc(x, cy, R0, 0, 7); c.fill(); c.stroke();
-    c.fillStyle = col[0]; c.beginPath(); c.arc(x, cy, R0 * .76, 0, 7); c.fill();
-    if (tier === 'diamond') { const g = R0 * .5; c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x - g, cy - g * .3); c.lineTo(x - g * .5, cy - g * .8); c.lineTo(x + g * .5, cy - g * .8); c.lineTo(x + g, cy - g * .3); c.lineTo(x, cy + g); c.closePath(); c.fill(); c.lineWidth = lw * .8; c.stroke(); c.beginPath(); c.moveTo(x - g, cy - g * .3); c.lineTo(x + g, cy - g * .3); c.moveTo(x - g * .25, cy - g * .8); c.lineTo(x, cy + g); c.lineTo(x + g * .25, cy - g * .8); c.stroke(); }
-    else { c.fillStyle = col[1]; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? R0 * .22 : R0 * .5; c.lineTo(x + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); c.fill(); }
-    c.fillStyle = col[2]; c.globalAlpha = .7; c.beginPath(); c.ellipse(x - R0 * .38, cy - R0 * .4, R0 * .16, R0 * .1, -.6, 0, 7); c.fill(); c.globalAlpha = 1;
-    if (tier === 'bronze' || tier === 'silver' || tier === 'gold') { c.strokeStyle = ink; c.lineWidth = lw; c.beginPath(); c.arc(x, cy, R0, 0, 7); c.stroke(); } };
+  /* c227: A.medal lives in objects.js */
   A.heart = (c, x, y, r) => {
     c.fillStyle = '#ff5c8a'; c.beginPath(); c.moveTo(x, y + r * .8);
     c.bezierCurveTo(x - r * 1.4, y - r * .2, x - r * .6, y - r * 1.2, x, y - r * .4);
