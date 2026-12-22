@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 244 — 2026-12-22 — water and coast (all six art points of council c242)
+- Whale and beluga on their heads (Art #1): under water the body is as solid and blue as a resting swimmer's, foam runs where the tilted body breaks the surface, a ring spreads when the head goes under. It was cut with a ruler, with the sea floor showing through.
+- A tap on a tank (Art #2) no longer lifts the water: the water line rose 14 to 18 px with the hop, now at most 2. The swimmer squashes on the surface and sends out a ring.
+- Babies in the nest (Art #3) sleep on while you zoom; they stood awake under their own Zz until the sharp picture was there.
+- The turtle (Style #1) fits its tank (1.35 times a seal's size, now 1.08) and no swimmer is drawn over the front rail.
+- The shark's wake (Style #2) is tapered swells on the water; it was white bars through the fins.
+- Inner corners of the coast (Style #3): the plot in front keeps its sand and ink right into the corner, and the cliff's foot no longer sticks out as a stub.
+- The turtle rides higher, so its coin bubble moved up 6 px, for all swimmers.
+- Tests: 5 new checks, all five fail on c243; 8 protected lines broken in copies, all caught (the wake once its shade could be told from the spray).
+- Six paired speed runs with c243: zoomed out 46 against 46, zoom 1 51 against 48, zoom 1.5 53 against 52.
+- Metrics, 14 days (c243 → c244): 20/20 PASS, L25, whale 171 h. No js errors. Smoke 237/237 → 242/242. fps 50 → 52, fps_z1 46 → 43, fps_z15 45 → 45. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.5 → 0.5. No rule or price changed.
+
 ## Cycle 243 — 2026-12-22 — the Menu, level 21, and what c240 broke
 - Menu (c239 Advocate #2, Slop #2): six missing rares, the nearest first, then "+17"; a found one opens its pen and says "3/4"; after 45 colours the heading counts all-rare families, those at 3/4 first. Wild visitors fold from seven on, the next one stays in sight. Menu words on day 14: 135 → 111.
 - Level 21 (c239 and c242 Econ #2, #1): XP need rose 3.1 times in one step; now 2.1, 2.0, 2.1. Seeds 777, 4242 and 99 stood at level 26 on day 14, only the test's own seed passed; now eight of eight games stand at 25.7 to 25.95, and the playtest plays two more seeds. Visits without a result on days 14 to 28: 2, 6 and 7 of 84 → 2, 1 and 2. Whale 174 → 171 h, Diamond day 28.6 to 29.4.

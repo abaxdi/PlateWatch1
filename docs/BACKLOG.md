@@ -12,13 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1)
-- [high/S] (c242 Art #1) Whale and beluga headstand: a ruler cut with a see-through head; solid blue body and foam
-- [high/S] (c242 Style #1) The turtle is too big for its tank and the front rail breaks over its face
-- [med/S] (c242 Art #2) A tap on a tank lifts the water with the animal
-- [med/S] (c242 Art #3) Babies in the nest stand up awake after a zoom
-- [med/S] (c242 Style #2) The shark's wake: bars through the fins
-- [med/S] (c242 Style #3) Cliffs end in a raw cut at the inner corners
+COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1; done in c244: Art #1/#2/#3, Style #1/#2/#3)
 - [high/S] (c242 Loop #1) The green Breed button ignores the "X family 4" card: in `Z.nestPlan` breed a goal family with 3 of 4 first. Tested: longest wait 25 → 9 visits. REVERT if L26 before 336 h or Diamond before day 28
 - [high/S] (c242 Advocate #1) One new rare colour from Collect all is off the screen in 18 of 22 cases on a phone: `seeHop` instead of a toast when nothing is open
 - [high/M] (c242 Advocate #2) From day 10 the Shop has nothing worth buying and never mentions stars: up to four star cards by payback ("Elephant ★3 · +75k/day"). REVERT if late Shop words go above 110
