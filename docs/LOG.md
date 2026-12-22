@@ -10,6 +10,9 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Trophies, the golden elephant and the stone lion (Style #3) have the dark outline every other figure has, with a soft shadow on the plinth. The elephant's glint sits on its ear, not on its eye.
 - Moves (Art #3): whenever the picture changes into or out of a move, it is 7% taller for an instant and settles in 130 ms, in the pens and for wild visitors (not for beats under .3 s). Heron, pelican and flamingo work twice instead of holding still for 1.8 s; the curled hedgehog breathes; nobody turns round in the middle of a move.
 - Tests: 7 new checks, among them the ones QA found missing (breathing, the crab's side step, folding, camera and Shop card after a tap, "reduce motion"); 16 protected lines broken in copies, all caught. The foam check needed three tries: it first counted flowers getting sharper; now it compares the same moment with and without foam.
+- Follow-up the same day: beside a wolf the gold outline was thinner than the animals' own; it now has their line weight (the check measures it).
+- The playtest took 9:43, 542 s of it in one lane. That lane is cut into five and three workers share the lanes: 4:29 to 4:45, the same 226 checks. The first run cut off by a time limit looked like a crashed lane; it was the limit.
+- The two-tabs check now asks for no reload at all once both tabs have settled, and moves a piece of litter itself (it depended on a guest doing so).
 - Nine paired speed runs with c241: zoomed out 39 against 37, zoom 1 41 against 39, zoom 1.5 42 against 44 (single runs 27 to 54).
 - Metrics, 14 days (c241 → c242): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 219/219 → 226/226. fps 48 → 32, fps_z1 37 → 44, fps_z15 34 → 40. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.5 → 0.5. No rule or price changed.
 
