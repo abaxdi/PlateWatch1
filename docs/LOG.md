@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 224 — 2026-12-22 — animals that really walk, and one signature move per family
+- Walking (Art #2): each land animal takes a short real walk (20–32 px/s), then rests 4–6 s. `R.gait` picks the picture from the ground covered, not from the clock, so the feet cover 0.88–0.98 of the ground they should (they ran about ten times too fast). Every pen walks; 8 of 32 never did. Animals face the way they go, and their feet stay on the ground while they stand.
+- Signature moves, two new pictures per animal (halfway, full), every other rest:
+  - Hoofed animals graze with the mane following the neck; the giraffe chews a sprig. Cats, dogs, bears and the red panda yawn; the panda eats bamboo; the hippo opens wide; the elephant lifts its trunk.
+  - The gorilla beats its chest, the other apes scratch their head. The duck pecks, the penguin flaps, the bunny folds an ear. Whales, dolphins and the shark swing the tail; seals look up.
+- Shop › Decor (Slop #1): normal decor first, then one Trophy and "+N Trophies · Show". With all 45 families rare the tab has 96 words; the council counted 441 with 42 trophies. "All-rare family" is gone. New report-only meter `slop_words_shop_late`.
+- Rare babies (Loop #2, Advocate #3): "a day without a rare makes the next one rare" counts 20 h for players who come at most 2.5 times a day; they missed it by minutes. 3 seeds, rares on day 14: once a day 6–7 → 10–13, twice a day 8–10 → 13–15. Six a day is identical on 6 runs.
+- Menu (Slop #3): a missing rare shows its hint only when it is at most 3 tries away.
+- Style #3 rest: the sandbank lies behind the lawn, so it never covers a tree top, and it is baked instead of drawn every frame.
+- Tests: 3 new smoke checks, all fail on the c223 code. The new pose check found the shark had no move.
+- Metrics, 14 days (c223 → c224): 19/19 PASS, L25, whale 180 h, unchanged. No js errors. Smoke 105/105 → 108/108. fps 38 → 50, fps_z1 56 → 56, fps_z15 33 → 33. Slop 32/70/55 → 32/70/55, toasts/session 0.7 → 0.7.
+
 ## Cycle 223 — 2026-12-22 — real babies, and a phone goal card you can act on
 - Babies (Art #1, asked for by both art seats): all 45 species have their own baby drawing (`Z.kidArt`, a `kid` flag in js/beasts.js) instead of a shrunken adult.
   - Big head and eyes, short legs, short neck, round body. No mane, antlers, tusks, horns, beard or silver back. Yellow ducklings, grey penguin chicks, chubby calves.
