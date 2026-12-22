@@ -145,7 +145,7 @@
     async gift(id) { const r = await A.gift(id); Z.save(); return r; }, /* (gift only stamps the player's social block, which lives on the real zoo; Z.save writes the real zoo during a visit) */
     inbox: () => A.inbox(),
     async claim(ids) { if (Z.visiting) return { coins: 0, cleaned: 0, n: 0 }; /* c159 QA #1: never credit the visited zoo */ const got = await A.claim(ids), s = Z.S; let coins = 0, cleaned = 0, care = null;
-      for (const g of got) { if (g.kind === 'care') { care = { from: g.from, rareTry: Z.social.rareTry() }; if (!care.rareTry) coins += roundOf(s); /* one more round */ } else if (g.kind === 'gift') coins += Math.round(roundOf(s) * .01); else { const k = Math.min(g.n || 1, s.trash.length); s.trash.splice(0, k); cleaned += k; coins += Math.round(roundOf(s) * .0015) * (g.n || 1); } }
+      for (const g of got) { if (g.kind === 'care') { care = { from: g.from, rareTry: Z.social.rareTry(), litter: s.trash.splice(0) }; Z.ver++; /* c255 (c254 Advocate #3): looked after means clean too */ if (!care.rareTry) coins += roundOf(s); /* one more round */ } else if (g.kind === 'gift') coins += Math.round(roundOf(s) * .01); else { const k = Math.min(g.n || 1, s.trash.length); s.trash.splice(0, k); cleaned += k; coins += Math.round(roundOf(s) * .0015) * (g.n || 1); } }
       s.coins += coins; Z.save(); Z.checkGrade(); return { coins, cleaned, n: got.length, care }; },
     rename(name) { const n = String(name || '').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 20); if (n.length < 3) return { ok: false, err: 'Use 3–20 letters or digits' }; me().name = n; Z.save(); return { ok: true, name: n }; },
   };

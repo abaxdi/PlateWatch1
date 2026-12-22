@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 255 — 2026-12-22 — what council c254 found
+- The browser's Back button could undo a zoo (c254 QA #1): a page kept in the browser's memory wrote its old zoo over the newer one when it came back. Reproduced: 3 pens and 500M coins became 2 pens and 1,000 coins. A page that becomes visible now reads first and takes what is stored. Older than c252.
+- Sea in the middle of the lawn (c254 Art #1, Style #2): a pen on the last wild tile of a plot made the plot's old picture drop 70 px until the new one was painted. It was in the loop's own screenshot 11 and nobody but the council saw it. In a test with six purchases: 5 with sea before, 0 now.
+- A new tank is built from whole walls of glass (c254 Art #2, Style #1, QA #2): sand floor, two back walls, two front walls, each inked and see-through, then the water. The c254 version was an opaque block that fell in slices, with the swimmer's shadow on it before there was a swimmer, and with the fences behind it drawn across its front.
+- The view stands still as soon as the Shop or a pen closes (c254 FTUE #1); it slid away under the finger for .8 s. In two tap runs of twelve minutes a ready pen was out of view 3 and 1 times (4 and 0 in c253).
+- Greetings (c254 QA #3): one left from yesterday no longer costs today's, a tap on the coin bubble or on a leaping dolphin counts. After a break the neighbour is announced also when the page slept meanwhile, and has cleaned the litter (Advocate #3). The first family's breeding card can take the phone's one card.
+- Words (c254 Slop #1 to #3): "Sell for 1.2M? Loses ★2, 1 rare, 1.2M paid in" names what this pen has; Claim says the gift, not the line above it, and no "+0"; gems have their icon on every button; the bin "Stops litter nearby".
+- The hippo stands on four legs (c254 Style #3). The browser tab has a paw coin.
+- Tests: 11 new checks, 5 adapted; 21 protected lines broken in copies, all caught; the tank lines three times in a row.
+- Metrics, 14 days (c254 → c255): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 296/296 → 307/307. fps 38 → 49, fps_z1 36 → 40, fps_z15 34 → 38; script time on one identical zoo is the same in three pairs. Slop 33/71/56 → 33/71/56, late Shop 96 → 94, Menu 111, toasts/session 0.6 → 0.6.
+
+## Council c254 — 2026-12-22 — average 9.06 (c251: 9.06)
+- Economy 9.5, Loop 9.5, Art 9, First-time 9.5, QA 8, Advocate 9.5, Style 8.5, Slop 9. Every seat held its score.
+- Why it stood still: c252 to c254 fixed the c251 list, but three of the new things were wrong in turn (the tank as a block of ice, a view that slides under the finger, a first family that skips people who come three or four times a day). Three seats found the last one on their own.
+- Lesson: a rule for one kind of player is measured with the kinds next to it; a new moment is looked at at 80, 185 and 293 ms, not only at its end; the loop's own screenshots are read for faults, not only for the thing just built.
+
 ## Cycle 254 — 2026-12-22 — a tank that is built, a first golden family
 - A new tank is built like a pen (c251 Art #1 rest): its glass drops in from the middle outwards in a third of a second, then the water rises, then the animal falls in.
 - Someone who comes once or twice a day (c251 Advocate #3) gets a first all-rare family: from day 10 the breeding card stays with the pen that has the most rares, while another nest looks for a missing colour. In six games it is there on day 15 to 17.5; before, it came on day 30.5 and 32.5 in the two games that were followed for 36 days, and in none of six by day 28. Day 28 moves by -.08 of a level and -1.7 rares on average (single games: up to 4 rares either way).
