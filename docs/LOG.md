@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 254 — 2026-12-22 — a tank that is built, a first golden family
+- A new tank is built like a pen (c251 Art #1 rest): its glass drops in from the middle outwards in a third of a second, then the water rises, then the animal falls in.
+- Someone who comes once or twice a day (c251 Advocate #3) gets a first all-rare family: from day 10 the breeding card stays with the pen that has the most rares, while another nest looks for a missing colour. In six games it is there on day 15 to 17.5; before, it came on day 30.5 and 32.5 in the two games that were followed for 36 days, and in none of six by day 28. Day 28 moves by -.08 of a level and -1.7 rares on average (single games: up to 4 rares either way).
+- The first version of that rule left 9 of 108 visits without a result for players who follow the cards twice a day (0 before): the card paid only when a rare was born, and "sure in 3" is days away for them. It pays at every try now, as the card for a missing colour does: 0 of 108.
+- Breeding cards of levels 18 to 24 pay at least .04 of a round also while a small goal is open; star cards below level 25 pay .22 of their star, not .3 (c251 Econ #1). Day 14 at six visits a day: 25.53 to 25.88 in eight runs (25.52 to 25.82 before, four runs).
+- Tests: 3 new checks, 1 adapted; 13 protected lines broken in copies, all caught. One was caught only now and then at first, because a guest behind the tank has it drawn a second time; without guests it is caught 6 of 6 times.
+- Metrics, 14 days (c253 → c254): 20/20 PASS, L25, whale 168 → 168 h, unspent rounds .33 → 0.2. No js errors. Smoke 293/293 → 296/296. fps 33 → 38, fps_z1 32 → 36, fps_z15 37 → 34; the machine was slow, four pairs on one identical zoo gave no difference larger than their own spread. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 253 — 2026-12-22 — coming back, and people to meet
 - Back after two days or more (c251 Loop #1): "Coral Cove looked after your zoo", once per break. The first Collect all (or Claim in Neighbours) brings one rare try for the family you are finishing, or one more round when there is none. A night away brings nothing extra, and staying away costs nothing.
 - The neighbour card (c251 Loop #3, Advocate #2) comes again four days after a help, up to level 41. It takes the phone's one card for its visit, and it counts as one of three invitations only once it was seen (10 of 13 had lain under "2 more goals").

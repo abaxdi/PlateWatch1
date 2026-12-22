@@ -48,3 +48,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c251) Compare speed on one saved zoo in both versions: after a change of goals or prices the bot builds another zoo, and the two scenes are not the same.
 - (c252) Look at a change of drawing at zoom 1 and device pixel ratio 1 too: that is where a desktop opens, and there pictures are copied without smoothing. Anything that destroys (sell, remove, erase) asks twice, .6 s apart.
 - (c253) After any guard is added to a fix, measure the fix again the way it was first measured: the guard may have switched it off (the camera that shows all pens did nothing for one full run, and every check was green).
+- (c254) A broken line that is caught once is not proof: break it several times. A check that looks at pixels must hold the guests still (`R.visitors.push = () => 0`), they cover samples and change what is drawn.

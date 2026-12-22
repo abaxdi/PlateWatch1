@@ -12,11 +12,8 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c251 (bugs and art first; done in c252: Style #1/#2/#3, Art #1/#2/#3 without the glass of the tank dropping in, QA #1/#2/#3 + the small ones, Slop #1/#2/#3, FTUE #1, Advocate #1; done in c253: Loop #1/#2/#3, Advocate #2, FTUE #2; FTUE #3 tried and dropped: with a second Sheep and Fox 22 of 328 visits in week 1 ended without a result, without them 4)
-- [med/S] (c251 Econ #1) Breed jobs from level 18: at least .04 of a round; star jobs below level 25 .3 → .22. REVERT if final_level is over 25 on 12345, 777 or 4242
-- [med/S] (c251 Advocate #3) Twice-a-day players without an all-rare family from day 10: one breeding job that finishes the pen with the most rares. REVERT if day 28 moves by more than .3 of a level or rares by more than 3
+COUNCIL c251 (bugs and art first; done in c252: Style #1/#2/#3, Art #1/#2/#3 without the glass of the tank dropping in, QA #1/#2/#3 + the small ones, Slop #1/#2/#3, FTUE #1, Advocate #1; done in c253: Loop #1/#2/#3, Advocate #2, FTUE #2; FTUE #3 tried and dropped: with a second Sheep and Fox 22 of 328 visits in week 1 ended without a result, without them 4; done in c254: Art #1 rest, Advocate #3, Econ #1)
 - [low/S] (c251 Econ #2) Animals from level 27: 3.3 instead of 2.2 in `Z.habCost`. REVERT over 4 of 84 empty visits on days 14–28 or day 28 below 37.5
-- [low/M] (c251 Art #1 rest) The glass of a new tank drops in piece by piece, like a fence
 - [low/S] (c251 QA, lines nobody watches) plinth height in goldFaces, nearest floors first, the 14 ms cap, litter left over when positions changed, a met goal that is also pinned
 
 
