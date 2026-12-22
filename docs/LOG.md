@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 250 — 2026-12-22 — painted from the first picture, and a Shop that opens in the right place
+- A full zoo is painted from its first picture (c248 Style #3): pen floors, lawn and paths come from small painted copies until the sharp ones are ready; it opened on flat colours for about a second and a half. At most 14 ms a frame go into the small lawn pieces. Only pens in view get a floor painted, the nearest to the middle first.
+- Level sheet (c248 FTUE #1): "Open shop" is gold only when the card it opens can be bought; at level 3 with 136 or 211 coins it led to a grey Sheep.
+- Shop: with a Nursery to save for it opens on Build, not on a Bench for 60 (c248 Econ #1); locked animals stand after everything that can be bought, and a disabled button looks disabled (c248 Slop #2).
+- A phone held sideways shows the first Shop with its title and the Buy button (c248 FTUE #3).
+- XP (c248 Econ #2): level 26 needed 5M less than level 25; now 25, 24, 23, 22, 21, 20M. Day 28 in three games: level 37.91, 37.96, 38.02 (before 37.96, 38.18, 38.02). A longer fade (24.5, 24, 23, 22, 21M) was tried and dropped: 37.52 and 37.88.
+- Correction to cycle 249: "chance, not a rule change" was wrong. Storing the wait in every nest changed the games: with that one rule off, three games matched cycle 248 rare for rare. A promised time is now kept only when the player was shown it; day 14 has the same rares as in cycle 248 again (32, 34 and 26 in three games).
+- Tests: 5 new checks, all of them fail on cycle 249; 10 protected lines broken in copies, all caught. An error in the report now names its place. "Two open tabs leave each other in peace" failed once in the first of three full runs, and passed in the two after it, three times alone and nine times under load.
+- Metrics, 14 days (c249 → c250): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 268/268 → 273/273. fps 48 → 52, fps_z1 38 → 46, fps_z15 33 → 44. Ten alternating pairs gave zoom 1 46 before and 42 now; script time per frame, which the machine disturbs less, was 8.0–9.8 ms before and 6.9–7.6 ms now (one run of four with a hiccup: 13.6), no repaints of the ground in a still view. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 111, toasts/session 0.5 → 0.6.
+
 ## Cycle 249 — 2026-12-22 — what cycle 248 promised and did not keep, and five moves
 - Council c248 (after cycle 248): Econ 9.5, Loop 9, Art 9, FTUE 9, QA 7.5, Advocate 9.5, Style 8.5, Slop 9 = 8.88 (c245 8.88). Economy +.5 (the star cards cost nothing any more), Loop −.5: two additions of c248 were wrong, seen by four seats.
 - "Help Maple Hollow" (QA #1, Advocate #2, Econ #3, Loop #2): it paid only at some later purchase, and my own check hid that by calling the pay function itself. Now it pays on Back, counts pieces (2/5), keeps the rest of the litter for a second visit that day, and pays .04 of a round (was .10). One piece and Back no longer uses up the day's rare try. Ignored, the card leaves after a day and stays away for three.

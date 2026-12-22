@@ -304,12 +304,13 @@
   const HIC = new Map(), ANY = new Map(); let bakeBudget = 2; // ≤2 floor/chunk bakes per frame; otherwise reuse any cached scale
   const vk = () => Z.visiting ? 'v' + Z.visiting.id + ':' : ''; /* c217 (c215 Art, Style #1): a visit never borrows your own zoo's lawn, and a pen never another animal's fence */
   const anySet = (k, cv) => { ANY.delete(k); ANY.set(k, cv); if (ANY.size > 120) ANY.delete(ANY.keys().next().value); }; // latest canvas per chunk / pen only
+  const SMALL = new Map(); // one small painted floor per ground and pen size, shared by all pens
+  function floorS(sp, w, h) { const k = sp.ground + '|' + w + '|' + h; let cv = SMALL.get(k); if (cv) return cv; const sc = .34; cv = document.createElement('canvas'); cv.width = Math.ceil((w + h) * T * K1 * sc); cv.height = Math.ceil((w + h) * T * K2 * sc); const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, 5); SMALL.set(k, cv); return cv; }
   function isoHab(sp, x, y, w, h, seed) {
     const sc = Z.art.step(R.cam.z * dpr0), bk = sp.id + '|' + w + '|' + h + '|' + seed, k = bk + '|' + sc;
     let cv = HIC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get('h' + seed + sp.id);
-      if (!cv) { const a = P(x * T, y * T), b = P((x + w) * T, y * T), d = P((x + w) * T, (y + h) * T), e = P(x * T, (y + h) * T); // flat placeholder for one frame
-        c.fillStyle = (Z.art.GROUND && Z.art.GROUND[sp.ground] || ['#9ccf6a'])[0]; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.fill(); return; } }
+      if (!cv) cv = floorS(sp, w, h); } /* c250 (c248 Style #3): a small painted floor until its own is ready; a full zoo opened on flat colours for a second and a half */
     if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
       cv = document.createElement('canvas'); cv.width = Math.ceil((w + h) * T * K1 * sc); cv.height = Math.ceil((w + h) * T * K2 * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, h * T * K1 * sc, 0); Z.art.habitat(g, sp, 0, 0, w, h, T, 0, seed);
@@ -342,8 +343,9 @@
     for (const o of habs) { const x0 = o.x * T, y0 = o.y * T, x1 = x0 + o.w * T, y1 = y0 + o.h * T; if (Z.SP[o.o.sp].zone === 'ocean') add(K[0], x0, y0, x1, y1, TANK_H * 1.15); else { add(K[1], x1 - 2, y0, x1, y1, T * .38); add(K[1], x0, y0, x0 + 2, y1, T * .38); } }
     for (const d of Z.S.decor) { const gs = /^gs_/.test(d.t); if (!gs && d.t !== 'statue' && d.t !== 'gstatue') continue; const hs = (gs ? [.36, .41, .44][d.pl || 0] : d.t === 'statue' ? .6 : .69) * T, m = gs ? .28 : .76, x = (d.x + m) * T, y = (d.y + m) * T; add(K[1], x - hs, y - hs, x + hs, y + hs, gs ? [46, 56, 64][d.pl || 0] : 58); } // c237 (c236 Style #3): statues too; baked into their picture, they lay on the sea
     c.fillStyle = 'rgba(38,52,30,.26)'; c.fill(K[0]); c.fillStyle = 'rgba(38,52,30,.17)'; c.fill(K[1]); c.restore(); }
+  let loMs = 0; // time spent in this frame on small lawn pieces
   function chunkGround(cx, cy, paved) {
-    const n = C.chunk, sc = Z.art.step(R.cam.z * dpr0), un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
+    const n = C.chunk; let sc = Z.art.step(R.cam.z * dpr0), lo = false; const un = Z.unlocked(cx * n, cy * n), M = 3, sea = Z.isWater(cx * n);
     const bld = !un && !!Z.S.land && Z.S.land.key === cx + ',' + cy; if (!un && !bld) return; // the island is only what you own: the rest is sea; a plot being built shows as a sandbank
     const pck = cx + ',' + cy + '|' + un + bld; let pce = PVC.get(pck); // c132: pv and the neighbour ring are recomputed only when the state changes (Z.ver), not every frame (~140 paved() calls per chunk)
     if (!pce || pce.v !== Z.ver) { let pv = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const gx = cx * n + x, gy = cy * n + y; pv += paved(gx, gy) ? 1 : un && paved.wild && paved.wild(gx, gy) && hash(gx * 7 + 3, gy * 5 + 1) < (cellK(gx, gy) < .25 ? .8 : cellK(gx, gy) < .45 ? .5 : .05) ? 2 : 0; /* c144 (c143 Style #1): decided per 3×3 cell: groves, meadows, open lawn (was an even 42% scatter) */ } // 2 = unused lawn that gets a bush, flowers or a rock
@@ -354,12 +356,11 @@
     const bk = cx + ',' + cy + '|' + un + bld + '|' + pv + rg, k = cx + ',' + cy + '|' + un + bld + '|' + sc + '|' + pv + rg;
     let cv = CGC.get(k);
     if (!cv && (bakeBudget <= 0 || Z.art.over())) { R.fell = true; cv = ANY.get(vk() + 'c' + cx + ',' + cy);
-      if (!cv) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T);
-        c.fillStyle = sea ? '#52bce4' : '#86c95a'; c.strokeStyle = c.fillStyle; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.closePath(); c.fill(); c.stroke(); return; } } // placeholder: grass tint with a 1px overlap, no seams
-    if (!cv) { bakeBudget--; Z.art.baked++; const b0 = performance.now();
+      if (!cv && loMs > 14) { const a = P(cx * n * T, cy * n * T), b = P((cx + 1) * n * T, cy * n * T), d = P((cx + 1) * n * T, (cy + 1) * n * T), e = P(cx * n * T, (cy + 1) * n * T); c.fillStyle = c.strokeStyle = '#92d264'; c.lineWidth = 2; c.beginPath(); for (const q of [a, b, d, e]) c.lineTo(q.x, q.y); c.closePath(); c.fill(); c.stroke(); return; } /* plain green for a frame or two on a slow phone */ if (!cv) { lo = true; sc = .3; } } /* c250 (c248 Style #3): never seen before and no time left in this frame: the same lawn and paths, painted small */
+    if (!cv) { if (!lo) { bakeBudget--; Z.art.baked++; } const b0 = performance.now();
       cv = document.createElement('canvas'); cv.width = Math.ceil((2 * n * T * K1 + M * 2) * sc); cv.height = Math.ceil((2 * n * T * K2 + M * 2 + TM) * sc);
       const g = cv.getContext('2d'); g.setTransform(sc * K1, sc * K2, -sc * K1, sc * K2, (n * T * K1 + M) * sc, (M + TM) * sc);
-      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      if (lo) { g.fillStyle = '#92d264'; g.fillRect(-3.5, -3.5, n * T + 7, n * T + 7); } else for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
         const gx = cx * n + x, gy = cy * n + y, wtr = Z.isWater(gx), hv = hash(gx, gy);
         g.fillStyle = wtr ? '#4fc0e0' : '#92d264'; /* c219: one green under the patches (the per-tile shades drew a checkerboard) */
         g.fillRect(x * T - (x ? 0 : 3), y * T - (y ? 0 : 3), T + (x === n - 1 ? 3 : .6) + (x ? 0 : 3), T + (y === n - 1 ? 3 : .6) + (y ? 0 : 3));
@@ -420,13 +421,12 @@
             if (hv < .2) Z.art.stamp(g, 'tree', q.x - TT / 2, q.y - TT * .85, TT, (hv * 97 | 0) % 2, sc); else if (hv < .29) Z.art.stamp(g, 'bush', q.x - TT / 2, q.y - TT * .85, TT, 0, sc); else Z.art.prop(g, 'rock', q.x, q.y, T * .55, 0); }
         }
       }
-      for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q);
-      CGC.set(k, cv); cv.bk = bk; cv.sc = sc; anySet(vk() + 'c' + cx + ',' + cy, cv); Z.art.bakeMs += performance.now() - b0;
+      cv.bk = bk; cv.sc = sc; anySet(vk() + 'c' + cx + ',' + cy, cv); if (lo) loMs += performance.now() - b0; else { for (const q of [...CGC.keys()]) if (q.startsWith(cx + ',' + cy + '|') && q !== k) CGC.delete(q); CGC.set(k, cv); Z.art.bakeMs += performance.now() - b0; }
     }
     const q = P(cx * n * T, cy * n * T); c.drawImage(cv, q.x - n * T * K1 - M, q.y - M - TM, cv.width / cv.sc, cv.height / cv.sc);
   }
   function draw(t, wide) { // wide (c229): only paint the ground, for a view a little wider than the screen
-    if (!wide) { Z.art.sprBudget = 4; bakeBudget = 2; Z.art.baked = 0; Z.art.bakeMs = 0; Z.art.firstMs = 0; Z.art.tick++; Z.art.best = Z.art.wantK; Z.art.wantK = null; Z.art.wantP = -1e9; }
+    if (!wide) { loMs = 0; Z.art.sprBudget = 4; bakeBudget = 2; Z.art.baked = 0; Z.art.bakeMs = 0; Z.art.firstMs = 0; Z.art.tick++; Z.art.best = Z.art.wantK; Z.art.wantK = null; Z.art.wantP = -1e9; }
     if (!wide) { const n0 = performance.now(), z0 = R.zLast; if (z0 !== R.cam.z) { if (z0) R.zAt = n0; R.zLast = R.cam.z; R.zOut = R.cam.z < z0; } Z.art.hold = R.zAt > 0 && n0 - R.zAt < 130; if (Z.art.hold) { Z.art.sprBudget = 0; bakeBudget = 0; const g = R.gcam, cm = R.cam, x0 = cm.x, y0 = cm.y, z1 = cm.z; if (R.zOut && z1 !== z0 && g && g.key === R.zooKey && !(z1 >= g.z && x0 >= g.x && y0 >= g.y && x0 + W / z1 <= g.x + W / g.z && y0 + H / z1 <= g.y + H / g.z && n0 - R.gpaintAt < 250)) { cm.z = z1 / 1.25; cm.x = x0 + W / 2 / z1 - W / 2 / cm.z; cm.y = y0 + H / 2 / z1 - H / 2 / cm.z; try { draw(t, 1); } finally { cm.x = x0; cm.y = y0; cm.z = z1; } } } } /* c229: while the zoom is moving nothing is drawn sharp (it is for a size that is gone in the next frame); 20 fps in a pinch */
     const z = R.cam.z, e = Math.round(-R.cam.x * z * dpr), f = Math.round(-R.cam.y * z * dpr); /* c217: the camera moves in whole pixels, so neighbouring sprites never shimmer against each other */
     const exact = Math.abs(z * dpr - Z.art.step(z * dpr0)) < .001; c.imageSmoothingEnabled = !exact; /* c217 (perf): sprites baked for this very scale are copied, not resampled: 31 → 45 fps at play zoom on the test host, and sharper */
@@ -468,6 +468,7 @@
     const objs = Z.objects().filter(o => o.x + o.w >= x0 && o.x <= x1 && o.y + o.h >= y0 && o.y <= y1);
     const habs = objs.filter(o => o.k === 'hab');
     { const n2 = performance.now(); R.flip = R.flip || {}; if (!R.idleAt) R.idleAt = n2 + 4000; if (n2 > R.idleAt) { R.idleAt = n2 + 4000 + Math.random() * 3000; const land = habs, pk = land[Math.floor(Math.random() * land.length)]; if (pk) { R.bump[pk.o.id] = n2; if (Z.SP[pk.o.sp].zone !== 'ocean') R.flip[pk.o.id] = n2 + 2000; /* c112 Art #2: sea animals get idle beats too (no turn) */ const b = R.bubble(pk.o); floatIso(b.x, b.y + 24, '♥', '#ff6b8b'); } } } /* c56 Art #1: an idle beat every 4–7 s: one animal hops, turns round, a heart floats */
+    const floors = (() => { const vw = W / R.cam.z / 2, vh = H / R.cam.z / 2, mx = R.cam.x + vw, my = R.cam.y + vh, L = []; for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') continue; const q = P((o.x + o.w / 2) * T, (o.y + o.h / 2) * T), r2 = (o.w + o.h) * T / 2, dx = Math.abs(q.x - mx), dy = Math.abs(q.y - my); if (dx < vw + r2 * K1 && dy < vh + r2 * K2) L.push([Math.hypot(dx, dy * 2), o, sp]); } return L.sort((a, b) => a[0] - b[0]); })(); /* c250 (c248 Style #3): only the pens in view get a floor painted (12 of 32 lay off a phone's screen), the nearest to the middle first */
     // ---- static ground layer, cached as one screen image until the camera or the zoo changes (c21 perf: pixel fill dominated) ----
     { const zooKey = [W, H, dpr, Z.S.chunks.length, Z.S.land ? Z.S.land.key : '', Z.visiting ? 1 : 0, Z.S.habs.length, Z.S.decor.length, Z.S.builds.length, Z.objects().reduce((a, o) => (a * 31 + o.x * 97 + o.y * 13 + o.w + (o.o.id || 0) + (o.o.pl || 0) * 7) % 1e9, 7), Z.S.habs.reduce((a, h) => a + (h.stars || 0), 0)].join('|'), sig = [R.cam.x, R.cam.y, z, zooKey].join('|'); R.zooKey = zooKey;
       const cvW = c.canvas.width, cvH = c.canvas.height;
@@ -476,7 +477,7 @@
       const stretch = !wide && paint && Z.art.hold && gc && gc.key === zooKey && kz > 1 && kz < 1.5 && performance.now() - R.gpaintAt < 250 && gdx <= 0 && gdy <= 0 && gdx + cvW * kz >= cvW && gdy + cvH * kz >= cvH; if (stretch) paint = false; // c229: zooming in shows the last ground picture stretched, painted again four times a second; zooming out, the picture was painted wider beforehand
       if (paint && !Z.art.hold && sig === R.gview && performance.now() - R.gpaintAt < 250) { // c229: the view stands still and only some floors are not drawn sharp yet: make them off screen, two a frame, instead of painting the whole ground again every frame (16 ms each for 2–3 s after a zoom)
         if (!R.g1) { const q = document.createElement('canvas'); q.width = q.height = 1; R.g1 = q.getContext('2d'); } const prev = c; c = R.g1; R.fell = false;
-        try { for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); else isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } } finally { c = prev; }
+        try { for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved); for (const [, o, sp] of floors) isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); } } finally { c = prev; }
         paint = !R.fell; } // all there: one last paint, all sharp
       if (paint) { R.gview = sig; R.gcam = { x: R.cam.x, y: R.cam.y, z, key: zooKey }; R.gpaintAt = performance.now(); R.gpaints = (R.gpaints || 0) + 1; const g = R.gcv.getContext('2d'), prev = c; c = g; c.imageSmoothingEnabled = !exact; R.fell = false;
         try { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cvW, cvH);
@@ -518,7 +519,7 @@
     for (let cy = Math.floor(y0 / C.chunk); cy * C.chunk < y1; cy++) for (let cx = Math.floor(x0 / C.chunk); cx * C.chunk < x1; cx++) chunkGround(cx, cy, paved);
     c.restore();
     ground();
-    upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone !== 'ocean') isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); } ground();
+    upright(); for (const [, o, sp] of floors) isoHab(sp, o.x, o.y, o.w, o.h, o.o.id); ground();
     castAll(habs); upright(); for (const o of habs) { const sp = Z.SP[o.o.sp]; if (sp.zone === 'ocean') tankFull(sp, o); } ground(); /* c225 (c221 Style #2): floors, then what tanks and fences throw on them and on the paving, then the tanks */ // floors baked; a tank is one image with its walls (c173: back in the bake; it is drawn again in depth order only when something stands behind it) // floors baked; a tank is one image with its walls
         } finally { c = prev; }
         R.gsig = R.fell ? '' : sig; } // a frame that used a placeholder or another resolution is redrawn next frame

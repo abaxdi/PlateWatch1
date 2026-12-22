@@ -12,15 +12,9 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c248 (bugs and art first; done in c249: QA #1/#2/#3 + both small ones, Loop #1/#2, Advocate #1/#2/#3, Slop #1/#3, Econ #3, Art #1/#2/#3, Style #1/#2)
-- [high/S] (c248 FTUE #1) From level 3 on the gold "Open shop" of the level sheet often leads to a grey card: `can ?` → `(nsp || nbd || (ndc && !lvA)) ?`
-- [med/S] (c248 Econ #1) From level 20 the Shop opens on 60-coin benches while a Nursery is to be saved for: `buyTab` ends on Build then
-- [med/S] (c248 Slop #2, Econ #1) Shop: a waiting star card looks like a live button (.ghost[disabled]); locked animals come after the star cards
-- [med/M] (c248 Style #3) A full zoo opens on flat, unpainted pen floors: a small painted floor per ground and size, shared; pens in view first
+COUNCIL c248 (bugs and art first; done in c249: QA #1/#2/#3 + both small ones, Loop #1/#2, Advocate #1/#2/#3, Slop #1/#3, Econ #3, Art #1/#2/#3, Style #1/#2; done in c250: FTUE #1/#3, Econ #1/#2, Slop #2, Style #3)
 - [med/S] (c248 FTUE #2) Level 3 on a phone: 126–194 s with nothing to do; goals "Add a second Duck", "Add a second Goat". REVERT if level5_min leaves 8–25 or final_level is not 25
-- [med/S] (c248 FTUE #3) Phone held sideways: the first Shop's title is cut off, Buy lies below the screen (one CSS line)
 - [med/S] (c248 Loop #3) Until the player has helped once, the neighbour card from level 10 as the third short card. REVERT if final_level is not 25
-- [low/S] (c248 Econ #2) Level 26 needs less XP than 25: fade 25, 24.5, 24, 23, 22, 21M. REVERT if day 14 leaves 25.5–25.99
 - [low/S] (c248 Loop #2 rest) A bot from level 41 that ignores neighbours and one that helps
 - [low/S] (c248 Art, weakest) A pen label covers the golden lion's face; both arms of the standing bear and red panda hang on one side
 
