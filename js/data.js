@@ -260,12 +260,16 @@ window.Z = window.Z || {};
     { id: 'g50', lvl: 12, after: 'g49', text: 'Album: 28 animals', chk: s => s.album.length >= 28, prog: s => [s.album.length, 28], r: { coins: 80000, gems: 8 } },
     { id: 'g30', lvl: 25 /* c91 Loop #1 / Advocate #1: opens when every species can be had (Geep L26) */, after: 'g50', text: 'Album: 41 animals', chk: s => s.album.length >= 41, prog: s => [s.album.length, 41], /* c147: today's set; the full album is g30b */ r: { coins: 300000, gems: 20 } },
     { id: 'g30b', lvl: 33, after: 'g30', text: 'Album: ' + Z.SPECIES.length + ' animals' /* c149 Slop #2: same wording as the steps before */, chk: s => s.album.length >= Z.SPECIES.length, prog: s => [s.album.length, Z.SPECIES.length], r: { coins: 3000000, gems: 40 } }, /* c147: with the four late animals */
-    { id: 'g31', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 200000, gems: 10 } },
+    // c238 (c236 Loop #2): 10 to 25 stars and 2 to 6 rares were days apart, so days 2 to 4 had visits that finished nothing; the same pay in steps
+    { id: 'g31p', after: 'g27', text: 'Reach 15 habitat stars', chk: s => Z.totalStars(s) >= 15, prog: s => [Z.totalStars(s), 15], r: { coins: 30000, gems: 3 } },
+    { id: 'g31q', after: 'g31p', text: 'Reach 20 habitat stars', chk: s => Z.totalStars(s) >= 20, prog: s => [Z.totalStars(s), 20], r: { coins: 50000, gems: 3 } },
+    { id: 'g31', after: 'g31q', text: 'Reach 25 habitat stars', chk: s => Z.totalStars(s) >= 25, prog: s => [Z.totalStars(s), 25], r: { coins: 120000, gems: 4 } },
     { id: 'g46a', lvl: 18, after: 'g16', text: 'Own 32 plots', chk: s => s.chunks.length >= 32, prog: s => [s.chunks.length, 32], r: { coins: 50000, gems: 4 } },
     { id: 'g46b', lvl: 18, after: 'g46a', text: 'Own 36 plots', chk: s => s.chunks.length >= 36, prog: s => [s.chunks.length, 36], r: { coins: 60000, gems: 5 } },
     { id: 'g31a', after: 'g31', text: 'Reach 32 habitat stars', chk: s => Z.totalStars(s) >= 32, prog: s => [Z.totalStars(s), 32], r: { coins: 60000, gems: 5 } },
     { id: 'g34', lvl: 18, text: 'Give the Orca tank 3 stars' /* c207 (c203 Slop #1): read 'Orca tank to 0/3 stars' */, chk: s => s.habs.some(h => h.sp === 'orca' && h.stars >= 3), prog: s => [Math.min(3, (s.habs.find(h => h.sp === 'orca') || {}).stars || 0), 3], r: { coins: 150000, gems: 5 } },
-    { id: 'g36', after: 'g35', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 150000, gems: 10 } },
+    { id: 'g36p', after: 'g35', text: 'Find 4 rare colours', chk: s => (s.rares || []).length >= 4, prog: s => [(s.rares || []).length, 4], r: { coins: 50000, gems: 4 } },
+    { id: 'g36', after: 'g36p', text: 'Find 6 rare colours', chk: s => (s.rares || []).length >= 6, prog: s => [(s.rares || []).length, 6], r: { coins: 100000, gems: 6 } },
     { id: 'g43', after: 'g36', text: 'Find 8 rare colours', chk: s => (s.rares || []).length >= 8, prog: s => [(s.rares || []).length, 8], r: { coins: 300000, gems: 12 } },
     { id: 'g51', after: 'g43', text: 'Find 12 rare colours', chk: s => (s.rares || []).length >= 12, prog: s => [(s.rares || []).length, 12], r: { coins: 300000, gems: 14 } },
     { id: 'g51a', after: 'g51', text: 'Find 15 rare colours', chk: s => (s.rares || []).length >= 15, prog: s => [(s.rares || []).length, 15], r: { coins: 150000, gems: 8 } },

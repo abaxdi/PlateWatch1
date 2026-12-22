@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 238 — 2026-12-22 — a tap starts the animal's own move, days 2 to 4 have something to finish
+- Tap (c236 Advocate #3): the wolf howls, the bear stands up, the dolphin leaps within .4 s of a tap; before, one tap in ten waited over 10 s. Each pen has its own clock (`R.clk`, `R.startAct`): it stops for the move, so the walk goes on from the same spot; a swimmer's is put forward. Collect all keeps the plain hop.
+- Nobody looks round in the middle of a move any more (an idle turn could fall into it).
+- Days 2 to 4 (c236 Loop #2): steps at 15 and 20 stars and at 4 rare colours, same total pay; at levels 10 to 17 a zoo job as third card when no goal is close; "Collect coins" asks for one round, "Welcome a baby" for one.
+  - Visits on days 2 to 4 that finish nothing, eight seeds: 40 → 9 of 144 with the Breed button, 41 → 9 of 144 for the plain bot.
+  - Stop rule met on the way: the plain bot came to level 26 on day 14. It stood at 25.97 before. The shorter jobs now pay half and the extra card no XP and 40% of the coins: average day-14 level 26.01 against 25.99 over eight seeds, 25.88 on the seed of the playtest. One Breed-button game of eight is at level 26 on day 14.
+  - Diamond, eight seeds: day 28.1 to 28.6 (c237: 28.0 to 29.0). Two and three visits a day as before.
+- Bug: the pinned plot chip lay on the phone's goal cards for about a second when the list grew. It gives way at once.
+- Tests: 2 new checks, 14 protected lines broken in copies, all caught (two after the check was mended). Two older checks failed once each in full runs. One needs a rare-family job that a random game does not always have, now it makes one; the other had found the chip bug above. New report lines dry_d1_7 and dry_d2_4.
+- Speed, nine paired runs with c237: zoomed out 37 against 37, zoom 1 42 against 42, zoom 1.5 41 against 44, with 34 to 53 between runs.
+- Metrics, 14 days (c237 → c238): 20/20 PASS, L25, whale 174 h. No js errors. Smoke 201/201 → 203/203. fps 49 → 40, fps_z1 44 → 43, fps_z15 39 → 36. Slop 33/71/56 → 33/71/56, late Shop 96, Menu 135, toasts/session 0.6 → 0.5.
+
 ## Cycle 237 — 2026-12-22 — the council c236 list: links that lead somewhere, wild visitors with a face, a card for plinths
 - Bugs.
   - From c234: with full pens, no link led to its Shop card any more (level pictures, goal cards, the Nursery). The card keeps its id now. The Decor tab built itself again every second; fixed.

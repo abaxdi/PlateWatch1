@@ -1,6 +1,6 @@
 # Playtest report
 
-Simulated 14 days. Final level 25, 971388 coins, 83 goals done.
+Simulated 14 days. Final level 25, 1639426 coins, 86 goals done.
 
 | Metric | Value | Target | |
 |---|---|---|---|
@@ -15,23 +15,23 @@ Simulated 14 days. Final level 25, 971388 coins, 83 goals done.
 | species_owned | 36 | 16– | PASS |
 | sessions_without_progress_after_day3_pct | 0 | –60 | PASS |
 | stuck_no_space | 0 | –5 | PASS |
-| late_unspent_coins | 1980970 | –4000000 | PASS |
-| late_unspent_rounds | 0.32 | –0.4 | PASS |
-| fps | 49 | 30– | PASS |
+| late_unspent_coins | 1901378 | –4000000 | PASS |
+| late_unspent_rounds | 0.34 | –0.4 | PASS |
+| fps | 40 | 30– | PASS |
 | js_errors | 0 | –0 | PASS |
 | smoke_failures | 0 | –0 | PASS |
 | album_pct | 91 | 90– | PASS |
-| fps_z1 | 44 | 30– | PASS |
+| fps_z1 | 43 | 30– | PASS |
 | zero_spend_d10_14_pct | 0 | –40 | PASS |
 | no_star_no_buy_d10_14_pct | 0 | –15 | PASS |
 
-Report-only: stuck_no_buy_strict 4 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 116 · later_sessions_busy_pct 18 · album 41 · rares 40 · fixed_goals_out_h null · fps_z1_cold 29 · fps_z15 39 · fps_windows 49/47/55 43/44/44 30/41/39 · slop_words_start 33 · slop_words_shop 71 · slop_words_panel 56 · slop_words_shop_late 96 · slop_words_menu_d14 135 · toasts_per_session 0.6 · toast_avg_chars 17 · late_unspent_rounds 0.32 · statues 0 · litter_at_return_d10_14 0.8 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0.3 · grade_d1 23 · grade_d3 33 · grade_d7 47 · grade_d14 69 · grade_d21 null · grade_d28 null
+Report-only: stuck_no_buy_strict 0 · zero_buy_sessions_d10_14_pct 90 · late_buys_avg_d10_14 0.13 · later_sessions_buys_avg 0.71 · jobs_done 127 · later_sessions_busy_pct 18 · album 41 · rares 29 · fixed_goals_out_h null · fps_z1_cold 26 · fps_z15 36 · fps_windows 31/41/40 43/44/36 24/36/44 · slop_words_start 33 · slop_words_shop 71 · slop_words_panel 56 · slop_words_shop_late 96 · slop_words_menu_d14 135 · toasts_per_session 0.5 · toast_avg_chars 19 · late_unspent_rounds 0.34 · statues 0 · litter_at_return_d10_14 1 · hud_grade_drops_on_return 0 · live_steps_below_best_d10_14 0 · grade_d1 23 · grade_d3 35 · grade_d7 44 · grade_d14 64 · grade_d21 null · grade_d28 null
 
 ## Level reached at (hours)
-L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 72.00h · L17: 78.00h · L18: 87.00h · L19: 102.00h · L20: 120.00h · L21: 132.00h · L22: 171.00h · L23: 207.00h · L24: 252.00h · L25: 294.00h
+L1: 0.00h · L2: 0.01h · L3: 0.13h · L4: 0.24h · L5: 0.27h · L6: 2.00h · L7: 4.01h · L8: 7.07h · L9: 13.00h · L10: 24.00h · L11: 30.00h · L12: 33.00h · L13: 39.00h · L14: 51.00h · L15: 57.00h · L16: 63.00h · L17: 75.00h · L18: 87.00h · L19: 102.00h · L20: 120.00h · L21: 132.00h · L22: 171.00h · L23: 216.00h · L24: 255.00h · L25: 297.00h
 
 ## Firsts (hours)
-goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:g3: 0.00h · goal:g2: 0.01h · goal:g5: 0.03h · goal:g38: 0.03h · goal:g37: 0.10h · hab:donkey: 0.10h · goal:g7: 0.13h · hab:goat: 0.13h · goal:g8: 0.21h · hab:penguin: 0.21h · goal:g9: 0.23h · chunk:0,1: 0.23h · goal:g12a: 0.24h · goal:g7b: 0.24h · goal:g10: 0.24h · nursery: 0.24h · breed:goat+goat: 0.24h · goal:g12b: 0.27h · hab:sheep: 0.27h · goal:g5b: 0.27h · goal:g13: 0.27h · hab:fox: 0.27h · goal:g11: 0.28h · breed:donkey+donkey: 0.28h · rare:goat: 2.00h · breed:sheep+sheep: 2.00h · chunk:1,0: 2.00h · breed:fox+fox: 2.04h · goal:g12: 4.00h · hab:zebra: 4.00h · chunk:2,0: 4.03h · breed:zebra+donkey: 7.00h · hab:deer: 7.00h · hab:kangaroo: 7.00h · chunk:3,1: 7.03h · goal:g16: 10.00h · goal:g14: 10.00h · place:zonkey: 10.00h · hab:monkey: 10.00h · breed:deer+deer: 13.00h · hab:panda: 13.00h · chunk:3,2: 13.03h · breed:zebra+zebra: 24.00h · goal:g15: 24.00h · hab:lion: 24.00h · chunk:2,3: 24.05h · rare:zebra: 27.00h · goal:g6: 27.00h · goal:g23: 27.00h · hab:gorilla: 27.00h · chunk:1,3: 27.07h · breed:kangaroo+kangaroo: 30.00h · goal:g17: 30.00h · hab:seal: 30.00h · chunk:0,2: 30.00h · goal:g24: 33.00h · hab:giraffe: 33.00h · goal:g25: 33.00h · hab:wolf: 33.00h · goal:g35: 33.00h · goal:g27: 33.00h · chunk:0,0: 33.00h · breed:monkey+monkey: 36.00h · hab:tiger: 39.00h · chunk:3,0: 39.00h · breed:lion+tiger: 48.00h · goal:g18: 48.00h · hab:elephant: 48.00h · goal:g49: 48.00h · hab:chimp: 48.00h · chunk:3,3: 48.00h · goal:g20: 51.00h · place:liger: 51.00h · hab:cheetah: 51.00h · breed:liger+liger: 54.00h · goal:g26: 54.00h · hab:polarbear: 54.00h · chunk:0,3: 54.00h · rare:liger: 57.00h · breed:chimp+chimp: 57.00h · goal:g19: 57.00h · hab:dolphin: 57.00h · breed:dolphin+dolphin: 60.00h · hab:camel: 60.00h · hab:otter: 60.00h · goal:g50: 60.00h · hab:turtle: 60.00h · chunk:4,1: 60.00h · breed:polarbear+polarbear: 72.00h · goal:g28: 72.00h · hab:shark: 72.00h · chunk:4,2: 72.00h · goal:g31: 75.00h · nest2: 75.00h · breed:elephant+elephant: 75.00h · breed:otter+otter: 78.00h · hab:rhino: 78.00h · chunk:2,4: 78.00h · breed:rhino+rhino: 81.00h · goal:g31a: 81.00h · goal:f_polarbear: 81.00h · rare:rhino: 84.00h · breed:turtle+turtle: 84.00h · breed:shark+shark: 84.00h · hab:hippo: 84.00h · breed:hippo+hippo: 87.00h · goal:g48: 87.00h · chunk:1,4: 87.00h · rare:turtle: 96.00h · goal:g21: 96.00h · hab:orca: 96.00h · rare:kangaroo: 99.00h · goal:g36: 99.00h · goal:f_hippo: 99.00h · breed:dolphin+orca: 99.00h · goal:g29: 102.00h · place:wholphin: 102.00h · breed:orca+orca: 102.00h · chunk:4,0: 102.00h · goal:f_shark: 105.00h · breed:wholphin+wholphin: 105.00h · goal:f_orca: 108.00h · breed:camel+camel: 108.00h · hab:brownbear: 108.00h · goal:g48a: 108.00h · rare:camel: 111.00h · breed:brownbear+brownbear: 111.00h · breed:seal+seal: 120.00h · hab:orangutan: 120.00h · goal:f_brownbear: 123.00h · breed:orangutan+orangutan: 123.00h · goal:g54a: 123.00h · chunk:4,3: 123.00h · rare:orangutan: 129.00h · goal:g43: 129.00h · goal:f_orangutan: 129.00h · breed:wolf+wolf: 129.00h · chunk:3,4: 129.00h · goal:g39: 129.00h · rare:wolf: 132.00h · breed:panda+panda: 132.00h · goal:g48b: 132.00h · goal:g54: 135.00h · chunk:0,4: 135.00h · breed:tiger+tiger: 144.00h · rare:brownbear: 147.00h · rare:tiger: 147.00h · breed:lion+lion: 147.00h · rare:lion: 150.00h · goal:g51: 150.00h · breed:cheetah+cheetah: 150.00h · goal:g40: 150.00h · chunk:5,1: 150.00h · rare:deer: 156.00h · breed:gorilla+gorilla: 156.00h · goal:g48c: 156.00h · breed:giraffe+giraffe: 168.00h · nest3: 168.00h · chunk:5,2: 168.00h · breed:zonkey+zonkey: 171.00h · breed:penguin+penguin: 174.00h · goal:g22: 174.00h · hab:whale: 174.00h · rare:penguin: 174.05h · breed:duck+duck: 174.05h · rare:polarbear: 177.00h · goal:g51a: 177.00h · breed:bunny+bunny: 177.00h · chunk:4,4: 177.00h · rare:duck: 177.03h · breed:whale+whale: 177.03h · goal:f_rhino: 180.00h · goal:f_whale: 183.00h · hab:okapi: 183.00h · goal:g32: 192.00h · breed:okapi+okapi: 195.00h · chunk:2,5: 195.00h · goal:f_okapi: 201.00h · chunk:1,5: 201.00h · goal:g40a: 201.00h · rare:donkey: 201.03h · rare:cheetah: 204.00h · goal:g52: 204.00h · chunk:5,0: 207.00h · rare:dolphin: 216.00h · nest4: 216.00h · hab:walrus: 216.00h · rare:fox: 216.06h · goal:g48d: 219.07h · rare:whale: 222.00h · goal:g52a: 222.00h · rare:wholphin: 222.00h · breed:walrus+walrus: 222.00h · rare:shark: 225.00h · rare:okapi: 225.00h · goal:f_walrus: 228.00h · rare:elephant: 231.00h · goal:g53: 231.00h · goal:g34: 231.00h · goal:g40b: 231.00h · chunk:5,3: 240.00h · rare:hippo: 243.00h · rare:orca: 249.00h · rare:walrus: 252.00h · chunk:3,5: 252.00h · breed:polarbear+brownbear: 255.00h · hab:snowleopard: 255.00h · goal:g48e: 255.00h · goal:g41: 255.00h · goal:g46a: 264.00h · goal:g29p: 264.00h · place:pizzly: 264.00h · breed:snowleopard+snowleopard: 264.00h · rare:monkey: 267.00h · rare:chimp: 267.00h · goal:g53a: 267.00h · breed:pizzly+pizzly: 267.00h · chunk:0,5: 267.00h · rare:snowleopard: 270.00h · goal:f_snowleopard: 270.00h · rare:otter: 270.00h · goal:f_pizzly: 273.00h · rare:gorilla: 273.00h · rare:seal: 279.00h · rare:panda: 279.00h · rare:zonkey: 291.00h · chunk:5,4: 291.00h · rare:bunny: 291.07h · rare:sheep: 294.08h · breed:goat+sheep: 297.00h · goal:g48f: 297.00h · goal:g55: 297.00h · chunk:4,5: 297.00h · goal:g29g: 300.00h · goal:g30: 300.00h · place:geep: 300.00h · breed:geep+geep: 303.00h · chunk:6,1: 303.00h · goal:g46b: 312.00h · goal:f_geep: 312.00h · rare:giraffe: 315.00h · chunk:6,2: 315.00h · chunk:2,6: 321.00h · rare:pizzly: 324.00h · chunk:1,6: 327.00h
+goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:g3: 0.00h · goal:g2: 0.01h · goal:g5: 0.03h · goal:g38: 0.03h · goal:g37: 0.10h · hab:donkey: 0.10h · goal:g7: 0.13h · hab:goat: 0.13h · goal:g8: 0.21h · hab:penguin: 0.21h · goal:g9: 0.23h · chunk:0,1: 0.23h · goal:g12a: 0.24h · goal:g7b: 0.24h · goal:g10: 0.24h · nursery: 0.24h · breed:goat+goat: 0.24h · goal:g12b: 0.27h · hab:sheep: 0.27h · goal:g5b: 0.27h · goal:g13: 0.27h · hab:fox: 0.27h · goal:g11: 0.28h · breed:donkey+donkey: 0.28h · rare:goat: 2.00h · breed:sheep+sheep: 2.00h · chunk:1,0: 2.00h · breed:fox+fox: 2.04h · goal:g12: 4.00h · hab:zebra: 4.00h · chunk:2,0: 4.03h · breed:zebra+donkey: 7.00h · hab:deer: 7.00h · hab:kangaroo: 7.00h · chunk:3,1: 7.03h · goal:g16: 10.00h · goal:g14: 10.00h · place:zonkey: 10.00h · hab:monkey: 10.00h · breed:deer+deer: 13.00h · hab:panda: 13.00h · chunk:3,2: 13.03h · breed:zebra+zebra: 24.00h · goal:g15: 24.00h · hab:lion: 24.00h · chunk:2,3: 24.05h · rare:zebra: 27.00h · goal:g6: 27.00h · goal:g23: 27.00h · hab:gorilla: 27.00h · chunk:1,3: 27.05h · breed:kangaroo+kangaroo: 30.00h · goal:g17: 30.00h · hab:seal: 30.00h · hab:wolf: 30.00h · chunk:0,2: 30.02h · goal:g24: 33.00h · hab:giraffe: 33.00h · goal:g25: 33.00h · chunk:0,0: 33.00h · goal:g35: 33.00h · goal:g27: 33.00h · breed:monkey+monkey: 36.00h · hab:tiger: 39.00h · hab:chimp: 39.00h · chunk:3,0: 39.08h · breed:lion+tiger: 48.00h · goal:g18: 48.00h · hab:elephant: 48.00h · goal:g49: 48.00h · chunk:3,3: 48.00h · goal:g20: 51.00h · place:liger: 51.00h · hab:cheetah: 51.00h · breed:liger+liger: 54.00h · goal:g26: 54.00h · hab:polarbear: 54.00h · chunk:0,3: 54.00h · rare:liger: 57.00h · breed:chimp+chimp: 57.00h · goal:g19: 57.00h · hab:dolphin: 57.00h · goal:g31p: 57.00h · goal:g31q: 57.01h · hab:camel: 57.01h · breed:dolphin+dolphin: 60.00h · hab:otter: 60.00h · goal:g50: 60.00h · hab:turtle: 60.00h · chunk:4,1: 60.00h · goal:g28: 63.00h · hab:shark: 63.00h · breed:polarbear+polarbear: 72.00h · hab:rhino: 72.00h · goal:g31: 72.00h · chunk:4,2: 72.00h · goal:g31a: 75.00h · goal:f_polarbear: 78.00h · breed:rhino+rhino: 78.00h · nest2: 78.00h · chunk:2,4: 78.00h · breed:elephant+elephant: 78.00h · hab:hippo: 81.00h · rare:rhino: 84.00h · goal:f_rhino: 84.00h · goal:g36p: 84.00h · breed:hippo+hippo: 84.00h · breed:otter+otter: 84.00h · goal:g48: 87.00h · goal:g21: 87.00h · hab:orca: 87.00h · chunk:1,4: 87.00h · goal:f_hippo: 96.00h · breed:dolphin+orca: 96.00h · goal:g29: 99.00h · place:wholphin: 99.00h · breed:orca+orca: 99.00h · breed:turtle+turtle: 99.00h · breed:wholphin+wholphin: 102.00h · hab:brownbear: 102.00h · chunk:4,0: 102.05h · goal:f_orca: 105.00h · goal:g48a: 105.00h · breed:brownbear+brownbear: 108.00h · breed:shark+shark: 108.00h · rare:brownbear: 111.00h · breed:camel+camel: 111.00h · goal:f_shark: 120.00h · hab:orangutan: 120.00h · chunk:4,3: 120.00h · breed:orangutan+orangutan: 123.00h · breed:seal+seal: 123.00h · goal:g54a: 123.00h · goal:g39: 123.00h · goal:g48b: 126.00h · chunk:3,4: 126.00h · breed:wolf+wolf: 126.06h · goal:f_orangutan: 129.00h · chunk:0,4: 132.00h · rare:fox: 132.06h · goal:g36: 132.06h · breed:panda+panda: 135.00h · breed:tiger+tiger: 135.00h · goal:g54: 135.00h · breed:lion+lion: 150.00h · chunk:5,1: 153.00h · breed:cheetah+cheetah: 156.00h · goal:g48c: 156.00h · goal:g40: 156.00h · rare:polarbear: 159.00h · breed:gorilla+gorilla: 168.00h · nest3: 168.00h · breed:giraffe+giraffe: 168.00h · breed:zonkey+zonkey: 171.00h · chunk:5,2: 171.00h · breed:duck+duck: 174.00h · goal:g22: 174.00h · hab:whale: 174.00h · breed:penguin+penguin: 174.03h · breed:bunny+bunny: 174.07h · goal:f_brownbear: 180.00h · breed:whale+whale: 180.00h · chunk:4,4: 180.00h · hab:okapi: 183.00h · goal:f_whale: 192.00h · chunk:2,5: 192.00h · rare:wholphin: 195.00h · goal:g43: 195.00h · breed:okapi+okapi: 195.00h · goal:g32: 195.00h · rare:whale: 198.00h · rare:lion: 201.00h · goal:f_okapi: 201.00h · chunk:1,5: 201.02h · chunk:5,0: 207.02h · rare:orangutan: 216.00h · rare:hippo: 216.00h · goal:g51: 216.00h · nest4: 216.00h · chunk:5,3: 216.00h · rare:okapi: 219.00h · goal:g48d: 219.00h · goal:g40a: 219.00h · hab:walrus: 222.00h · rare:duck: 222.03h · breed:walrus+walrus: 225.00h · rare:elephant: 228.00h · goal:g51a: 228.00h · goal:f_walrus: 231.00h · rare:dolphin: 231.00h · rare:orca: 231.00h · goal:g34: 231.00h · rare:otter: 240.00h · goal:g52: 240.00h · goal:g40b: 246.00h · rare:turtle: 249.00h · rare:shark: 249.00h · goal:g48e: 252.00h · chunk:3,5: 252.00h · rare:walrus: 255.00h · goal:g52a: 255.00h · breed:polarbear+brownbear: 255.00h · hab:snowleopard: 255.00h · goal:g46a: 264.00h · goal:g29p: 264.00h · place:pizzly: 264.00h · goal:f_pizzly: 264.00h · breed:snowleopard+snowleopard: 267.00h · breed:pizzly+pizzly: 267.00h · chunk:0,5: 270.00h · goal:f_snowleopard: 273.00h · goal:g41: 273.00h · chunk:5,4: 276.00h · rare:penguin: 276.05h · rare:kangaroo: 288.00h · rare:camel: 291.00h · rare:deer: 291.00h · goal:g53: 291.00h · chunk:4,5: 291.00h · rare:pizzly: 294.00h · rare:snowleopard: 297.00h · goal:g48f: 297.00h · goal:g55: 297.00h · chunk:6,1: 297.00h · breed:goat+sheep: 300.00h · goal:g46b: 303.00h · goal:g29g: 303.00h · goal:g30: 303.00h · place:geep: 303.00h · chunk:6,2: 303.00h · breed:geep+geep: 312.00h · chunk:2,6: 312.00h · goal:g47: 312.00h · goal:f_geep: 315.00h · chunk:1,6: 318.00h · rare:donkey: 321.03h · chunk:6,0: 324.00h · rare:monkey: 327.00h
 
 ## Smoke tests
 - PASS shop opens
@@ -40,7 +40,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS tap habitat collects coins
 - PASS tap habitat (not ready) opens panel
 - PASS every goal tap keeps the camera valid
-- PASS a tap on any land animal, high on its body, opens its own pen ({"n":34,"bad":[],"mb":55})
+- PASS a tap on any land animal, high on its body, opens its own pen ({"n":34,"bad":[],"mb":54})
 - PASS mobile: touch-tap habitat keeps its panel open
 - PASS mobile: no horizontal overflow
 - PASS mobile: a shop card you cannot pay says how long the wait is, and fits ({"t":"In ~2m","fit":true})
@@ -61,14 +61,14 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS neighbours move within 3 points for a zoo made at 00:30 or 23:00 (max 0)
 - PASS Next point never offers what cannot be done now (Next point: Lv 1 · Bunny)
 - PASS the HUD grade bar shows best points to the next step (43% / 43%)
-- PASS the Rare colours route picks a missing colour, and never a pair already in a nest (["hippo+hippo","orca+orca"])
-- PASS the family Breed card says when its rare is sure (["Breed Orangutan ✨ 2/4 · sure in 3",3])
-- PASS mobile, late: a family breed that cannot finish now never holds the card over a payable job (["orangutan","j203","j203","rarebreed"])
-- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,332,390])
-- PASS mobile: a guest standing in front of a pen takes the tap (hops, opens nothing) ({"hop":true,"sheet":false})
+- PASS the Rare colours route picks a missing colour, and never a pair already in a nest (["otter+otter","turtle+turtle"])
 - PASS the first litter lesson is one marked piece that stays one when you pan ({"first":1,"hint":true,"panned":1,"card":true,"sheet":"Zoo grade · Bronze I","pulse":true})
 - PASS "Reach Bronze II" follows the litter goal and opens the grade sheet with Next point pulsing
+- PASS the family Breed card says when its rare is sure (["Breed Pizzly ✨ 3/4 · sure in 3",3])
+- PASS mobile, late: a family breed that cannot finish now never holds the card over a payable job (["pizzly","f_bison","f_bison","goal"])
+- PASS mobile: a top-pinned building chip clears the goal cards and the +1 try chip stays on screen ([false,362,390,8,null])
 - PASS Next point counts appeal to the next point and its pulsing card adds one ({"t":"Next point: 1 appeal","card":"tree","gain":1,"t2":"Next point: 2 appeal at 25/30","ap2":4})
+- PASS mobile: a guest standing in front of a pen takes the tap (hops, opens nothing) ({"hop":true,"sheet":false})
 - PASS Next point at level 12 never points at gem decor (tree)
 - PASS the neighbour gap closes 1:1 with points earned in the same block, opened or not (11 → 9)
 - PASS Next point with only litter left to win back names what adds the new point (Next point: clean 3 litter + Lv 2 · Donkey)
@@ -77,26 +77,26 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS a spend during the coin count-up leaves the pill on the real total (3k / 3k)
 - PASS a species you sold is not offered as a new animal (ok)
 - PASS check-ins 1 h 55 or 2 h 05 apart give the 5th neighbour pass within a day (14.24 / 14.26)
-- PASS mobile, late: a job that can finish now takes the one card from a multi-day goal ({"kind":"rarebreed","before":"g48f","after":"j96","isJob":true,"lvl":24,"another":"Another · 35"})
+- PASS two tabs: an Add right after the other tab loads is kept in both tabs and the save (2/2/2)
+- PASS mobile, late: a job that can finish now takes the one card from a multi-day goal ({"kind":"rarebreed","before":"g48f","after":"j105","isJob":true,"lvl":24,"another":"Another · 35"})
 - PASS the appeal route's tree offers "Another" while the appeal goal is open (Another · 35)
 - PASS mobile: a tapped guest hops (and opens nothing) ({"hop":true,"sheet":false})
-- PASS two tabs: an Add right after the other tab loads is kept in both tabs and the save (2/2/2)
-- PASS mobile: a toast never covers an open Menu or Shop sheet, and a pinned building chip sits flush on the screen edge ({"#menuBtn":13,"#shopBtn":46,"chip":50})
-- PASS mobile: an affordable Build beats a sticky "Reach 30 appeal" card; the appeal goal opens with one card pulsing ({"before":"g13","after":"g8","pulse":1,"pop":true,"bigFloat":0})
-- PASS a baby that joins its pen pops the pen pill, with no big ×N float (true, 0)
 - PASS the last goal a level opens shows at once (L21 with g44/g46/g54 left: g54)
 - PASS a goal pinned twice in a save shows once (1 in g44,j1,j2)
 - PASS after Back no guest stands on a bush or fades out (0/0)
-- PASS two coin flights 0.8 s apart count up with no jump over 1/6 of a gain (max 4000, 0 falls, ends 140000)
-- PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.57 5/5 5, Pebble Point 0.48 5/5 7, Sunfin Bay 0.7 5/5 3, Maple Hollow 0.52 5/5 7, Coral Cove 0.7 5/5 4)
+- PASS two coin flights 0.8 s apart count up with no jump over 1/6 of a gain (max 5000, 0 falls, ends 140000)
 - PASS no sea crest is drawn on the land or a cliff face (0 of 452)
 - PASS trees round a pen stay solid when their crowns hide no animal (0 faded)
-- PASS a tree whose crown hides an animal eases to see-through, others stay solid (0.93 → 0.70, 0 others)
+- PASS a tree whose crown hides an animal eases to see-through, others stay solid (0.92 → 0.70, 0 others)
+- PASS mobile: a toast never covers an open Menu or Shop sheet, and a pinned building chip sits flush on the screen edge ({"#menuBtn":13,"#shopBtn":46,"chip":50})
 - PASS the tree goal's first and "Another" previews start outside the pens' front rings ({"first":[8,10,false],"second":[7,10,false]})
+- PASS mobile: an affordable Build beats a sticky "Reach 30 appeal" card; the appeal goal opens with one card pulsing ({"before":"g13","after":"g8","pulse":1,"pop":true,"bigFloat":0})
+- PASS a baby that joins its pen pops the pen pill, with no big ×N float (true, 0)
 - PASS the shallows follow the zoo on screen across 3 visits and Backs (111111)
 - PASS a full grade row reads ✓, not 21/20 (✓)
 - PASS no litter is placed behind a baked lawn bush, at the same rate (0 of 150 in 50 rounds; visits 0/0 0/5 0/5 0/5 0/5)
-- PASS tutorial litter never lands on or behind a lawn bush (0 of 378)
+- PASS mobile: every visit opens at zoom ≤ .7 with all litter and 2+ whole pens in view (Lantern Isle 0.57 5/5 5, Pebble Point 0.48 5/5 7, Sunfin Bay 0.7 5/5 3, Maple Hollow 0.52 5/5 7, Coral Cove 0.7 5/5 4)
+- PASS tutorial litter never lands on or behind a lawn bush (0 of 380)
 - PASS a Nursery baby pops its pen pill when it lands, not at the claim, and a stale pop adds no +1 (false,true,0)
 - PASS grade rows read ✓ only when really full (44/45 / 19/20 / ✓)
 - PASS neighbour zoos have a landmark and green walkway junctions (Lantern Isle L12 1/6, Pebble Point L11 1/5, Sunfin Bay L11 1/5, Maple Hollow L10 1/5, Coral Cove L9 1/4)
@@ -112,9 +112,9 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS Breed keeps the button for 10 s; neighbours answer a gift sent two days ago, and several thanks share one chip ([true,5,["Neighbours +845"]])
 - PASS a pen left half a day pays 2 rounds, a full day 3, and its bubble says so (["1,1,2,2,3 1,2 1,2",[2,3],true])
 - PASS from level 10, a player who comes once or twice a day has a short job on the third card (2+1 2+1 3+0 / 3+0)
-- PASS each extra visit a day earns clearly more (day-14 round, M: 0.77 2.37 3.1 5.33)
+- PASS each extra visit a day earns clearly more (day-14 round, M: 0.77 2.37 3.26 5.16)
 - PASS the first baby is seen landing and is never "in the Shop" ([true,[3,"",true]])
-- PASS a star card opens a pen whose star can be paid ([true,"Reach 5/25 habitat stars+200k · +10",[false,true]])
+- PASS a star card opens a pen whose star can be paid ([true,"Reach 5/25 habitat stars+120k · +4",[false,true]])
 - PASS two levels at once still lead to the Nursery ([5,"nursery"])
 - PASS a resting animal breathes with its feet in place; sea moves run whole, the ball without a jump ([[19,0],[[24,0,true],[27,0,true],[9,0,true]],[0.1,0]])
 - PASS the picture cache stays under its limit when every animal is drawn large (118 MB)
@@ -123,7 +123,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS only a first rare colour gets a toast ([false,true])
 - PASS phone: with every goal blocked the card shows the one that opens soonest, then stays put (["tB","tC","tC"])
 - PASS every animal off the screen has a picture ready ([0,11,29])
-- PASS a pinch paints the ground at most 9 times and no sharp animals ([[5,30,0],[5,38,0]])
+- PASS a pinch paints the ground at most 9 times and no sharp animals ([[4,32,0],[3,36,0]])
 - PASS after a zoom the ground is painted at most 12 times and ends sharp ([3,false])
 - PASS in the middle of a pinch everything is where it belongs ([[0,0],[0,0],[0,0],[0,0]])
 - PASS every sleeping baby is drawn whole ([90,[]])
@@ -156,7 +156,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS an animal that comes with a level: the sheet first, then its hop, no second announcement ([[1,0,"squirrel",false],"Level up! 21 +1 gem Squirrel moves in + ★7 for Elephant, Polar Bear & 19 more Next: Okapi "])
 - PASS Menu: a wild visitor chip brings you to it; a crossbreed chip opens the Nursery, or the Shop without one (["hedgehog",[true,true,true],["shop","nursery"]])
 - PASS neighbours stay near your own rare colours and do not lose theirs as they grow ([298,0,1])
-- PASS every leap and slap runs whole, on one side, with rings, drops and spout, also when the swim turns or the zoom steps in it; the shark leaves a wake ([6,[],"dolphin41 wholphin59 orca66 whale83 beluga64 shark228 dolphin78 wholphin78 orca77 whale88 beluga75 shark228"])
+- PASS every leap and slap runs whole, on one side, with rings, drops and spout, also when the swim turns or the zoom steps in it; the shark leaves a wake ([6,[],"dolphin41 wholphin67 orca61 whale75 beluga59 shark228 dolphin74 wholphin78 orca78 whale88 beluga75 shark228"])
 - PASS a leaping dolphin can be tapped ([["dolphin",true],111])
 - PASS animals turn on at most two of three walks and never get thinner than three quarters ([[1153,0.49],0.75,true]); a turn taken back runs back
 - PASS a plot being built is sand right to its edge (["3,1",[60,0]])
@@ -180,11 +180,13 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS young wild visitors go with a parent that has to move ([16,3])
 - PASS the coin bubble rises with an animal that stands up ([["brownbear",4,-3],["redpanda",4,-3],["goat",4,-3],["fox",3,3]])
 - PASS fox, goat and polar bear move in their rhythm, a roar is held; a leap waits for its picture ([[20,20,30,10],0])
-- PASS the crown is in plain sight and the pill keeps off it; an unfinished plot has a sandy lip ([[68,64],[60,0],[95,0]])
+- PASS the crown is in plain sight and the pill keeps off it; an unfinished plot has a sandy lip ([[68,64],[60,0],[87,0]])
+- PASS a tap starts the animal's own move where it stands, once, and it goes on from there without a jump; Collect all does not ([4,[["wolf",253,2.2,1,0,false,13],["brownbear",270,2.2,0,0,false,0],["dolphin",257,1.3,0,0,false,0],["shark",358,1.2,1,0,false,11]],[true,true,true,true]])
+- PASS levels 10 to 17: with three goals far off the third card is a zoo job, with one close it is not; steps pay the same in all, old zoos have them done ({"far":"g13,g31q,job","xp":0,"near":"g13,g31q,g36","low":"g13,g31q,g36","old":true,"pay":["200000,10","150000,10"],"jobs":[14,14,"Welcome a baby"]})
 - PASS donkey, zebra and okapi have outlines of their own ([70,68,64]% the same)
 - PASS a crossbreed step says whose reward it is (["Liger: build a Tiger+8k · +4","Crossbreed a Liger+8k · +4"])
 - PASS "Collect coins" counts times, and a new plot out of view is no toast (["Collect coins 2 times","Collect coins 36 times",""])
-- PASS a guest stands in a soft shadow, not a black puddle ([1162,4])
+- PASS a guest stands in a soft shadow, not a black puddle ([613,12])
 - PASS late album: the missing animals first, a found one opens its pen ([[13,0],"Lion habitat"])
 - PASS late Nursery: families that can still turn rare are offered, the surest first, without the rule line ([["zebra","lion"],false])
 - PASS a goal or a level brings one wild animal, shown and announced ([true,0,["crab"],"A Crab moved in",true,true])
@@ -199,14 +201,14 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS phone card: never a goal you have met, no star you can't pay for yet (["Place a bench+40 · +15 XP","Place a bench+40 · +15 XP","Add a star to your Bunny habitat 100/120+120 · +10 XP"])
 - PASS the level-4 sheet leads to the Nursery it unlocks (["build","nursery","act","nursery"])
 - PASS a reopened zoo opens on its newest pen, a small one on the start plot ([[18,"monkey",195,492,0.8],[2,"duck",291,414,1]])
-- PASS phone, 24 pens: after 9 s at least 85% of steps and moves are drawn as such ([95,100,{"0":5527,"1":220,"2":197,"3":242,"4":1101,"5":762,"6":1139,"8":7},[1,1,1],"17 MB"])
+- PASS phone, 24 pens: after 9 s at least 85% of steps and moves are drawn as such ([96,100,{"0":5466,"1":215,"2":200,"3":239,"4":1089,"5":744,"6":1121,"8":4},[1,1,1],"17 MB"])
 - PASS a count pill rarely covers another animal's face, however they walk ([0,457,0])
 - PASS no two goals share an id
 - PASS waves keep off the next plot's sandbank ([0,0,0,0,0,0])
 - PASS a claimed baby follows the 20 h / 24 h rare day, from the last three days played ([true,false,true,true,false,true,true,false])
 - PASS the Menu says "next baby is rare" once, not on every chip ([1,135])
 - PASS a tank throws a shadow to its lower right ([null,143,184])
-- PASS a new pen is built in steps: dust, then the animal drops in last ({"near":143,"far":184,"dust":20,"first":362,"fell":80,"left":0,"age":true})
+- PASS a new pen is built in steps: dust, then the animal drops in last ({"near":143,"far":184,"dust":20,"first":355,"fell":80,"left":0,"age":true})
 - PASS land animals walk for real: every pen walks, feet keep pace with the ground, no jumps, facing the way they go ([null,[],[0.79,0.92],1,0])
 - PASS every finished picture of a move is whole, outline and all ([])
 - PASS the wolf howls, the fox dives, the red panda stands, lions and tigers roar with open eyes, the okapi eats leaves ({"howl":12,"rear":49,"dive":65,"stand":53,"roar":[1,0.98,0.99],"yawn":[0.47],"leaf":[332,-3],"up":[120,97],"sniff":28,"stretch":[52,0.5]})
@@ -227,7 +229,7 @@ goal:g1: 0.00h · hab:bunny: 0.00h · goal:g4: 0.00h · hab:duck: 0.00h · goal:
 - PASS 360 px: every name in the place bar fits and the price is on the button ([55,[],[]])
 - PASS every animal and rare is drawn whole, in many tones, and its height table is right ([[],[],[]])
 - PASS plants and pen props are drawn whole and in many tones; guests face where they walk ([[],"front-right,front-left,back-left,back-right,front-right"])
-- PASS a guest facing left mirrors the right one, the back differs, and a crowd builds a few per frame ([[0,28],8])
+- PASS a guest facing left mirrors the right one, the back differs, and a crowd builds a few per frame ([[0,28],9])
 - PASS every rare and crossbreed looks different from its parents, and the ghost tree is the tree you get ([[],["1=1","2=2","0=0"]])
 - PASS shop and panel pictures fit their cards (all)
 - PASS fences are cached per animal, and the rare mark is drawn, not an emoji ([true,true])
