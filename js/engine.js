@@ -343,8 +343,10 @@
     const room = r => { const h = pen(r); return !!h && h.n < Z.habCap(h); }, miss = r => !!Z.RARE[r] && !R0.includes(r), family = r => { const h = pen(r); return !!Z.RARE[r] && !!h && (h.rare || 0) < h.n; }, sure = r => Z.pityFor(r) - (pity[r] || 0), earn = r => Z.SP[r].inc / Z.SP[r].cyc;
     const can = (a, b) => { const r = Z.breedResult(a, b); return !!r && !taken.has(r) && Z.breedCost(r) <= left && !Z.canBreed(a, b) && (a === b || (room(r) && !((s.inv[r] || 0) > 0))); }; /* never the same baby in two nests; a crossbreed only with room for it */
     const own = Z.ownedSpecies(), best = (f, cmp) => own.filter(r => f(r) && can(r, r)).sort(cmp)[0], jb = (s.jobs || []).find(j => j.k === 'rarebreed' && j.sp);
+    const gf = Z.activeGoals().filter(g => /^f_/.test(g.id)).map(g => g.id.slice(2)); /* c245 (c242 Loop #1): 'Snow Leopard family 4' stood at 3 of 4 for 27 visits while the button bred others */
     for (const n of nests) { if (n.job) continue; const l = n.last; let p = null, r;
       if (jb && can(jb.sp, jb.sp)) p = [jb.sp, jb.sp]; /* the animal the goal card names */
+      else if (r = gf.find(q => room(q) && pen(q).n >= 3 && can(q, q))) p = [r, r];
       else if (l && can(l.a, l.b) && (l.a !== l.b || room(l.a) || miss(l.a))) p = [l.a, l.b]; /* the last pair while it still has something to give */
       else { const hy = Z.HYBRIDS.find(h => s.album.includes(h.r) && Z.count(s, h.r) < 2 && can(h.a, h.b)); /* a second of a crossbreed you already found (new ones stay yours to discover) */
         if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, (x, y) => sure(x) - sure(y) || (pen(x).n - (pen(x).rare || 0)) - (pen(y).n - (pen(y).rare || 0))))) p = [r, r]; }
@@ -584,9 +586,9 @@
       return true;
     } catch (e) { return fail(); }
   };
-  Z.oldZoo = () => { try { const o = Z.S.lvl < 5 && Z.parseSave(localStorage.getItem(Z.SAVE_KEY + '-old')); return o || null; } catch (e) { return null; } }; /* c240: the zoo before 'Start a new zoo', offered until the new one is at level 5 */
-  Z.backToOld = () => { const o = Z.oldZoo(); if (!o) return false; Z.S = o; Z.clampClocks(); Z.ver++; Z.save(); Z.emit('reset'); return true; };
-  Z.reset = () => { if (!Z.noSave && Z.S.lvl >= 5) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
+  Z.oldZoo = () => { try { const o = Z.parseSave(localStorage.getItem(Z.SAVE_KEY + '-old')); return o && o.lvl > Z.S.lvl ? o : null; } catch (e) { return null; } }; /* c240: the zoo before 'Start a new zoo'; c245 (c242 Advocate #3): offered while it is the higher one (level 5 comes after a quarter of an hour) */
+  Z.backToOld = () => { const o = Z.oldZoo(); if (!o) return false; if (Z.S.lvl >= 5) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} /* they change places */ Z.S = o; Z.clampClocks(); Z.ver++; Z.save(); Z.emit('reset'); return true; };
+  Z.reset = () => { if (!Z.noSave && Z.S.lvl >= 5 && !Z.oldZoo() /* never over a higher one */) try { localStorage.setItem(Z.SAVE_KEY + '-old', JSON.stringify(Z.S)); } catch (e) {} Z.S = Z.newState(); Z.save(); Z.emit('reset'); };
   // a device clock moved backwards must not freeze timers
   Z.clampClocks = () => {
     const s = Z.S, now = Z.now();

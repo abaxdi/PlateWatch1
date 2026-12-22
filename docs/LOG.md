@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 245 — 2026-12-22 — stars in the Shop, a rare that is seen, real waits
+- Shop (c242 Advocate #2): when a tab has no animal to buy, it shows the four stars that pay back soonest, payable ones first: "Fox ★2 · +3.4k/day · 3.6k · Buy"; the Shop opens there. From day 10 it opened on 60-coin benches. From level 10 on; the playtest bot does not use the Shop.
+- One new rare colour from Collect all (Advocate #1) is seen landing in its pen: the camera goes there, no toast. Its pen was off the screen in 18 of 22 cases on a phone. Nothing moves for a repeated rare, or while a sheet or the place bar is open.
+- The green Breed button (Loop #1) completes the family on the goal card once one animal is missing.
+- Waits over an hour (Econ #2) read "~2h 30m", up to four hours; they said "1h+".
+- The way back to the old zoo (Advocate #3) stays while that zoo is the higher one; a second new start never overwrites it, and the two change places.
+- Pace: day 14 at level 25.7 to 25.95 in eight games, Diamond on day 29.0 to 29.1 in three, whale 171 h.
+- Tests: 4 new checks, 1 extended; 12 protected lines broken in copies, all caught (one by stopping the run). The Trophy shadow check counts a share of the picture now, because the game lowers its resolution on a busy machine.
+- Metrics, 14 days (c244 → c245): 20/20 PASS, L25. No js errors. Smoke 242/242 → 246/246. fps 52 → 53, fps_z1 43 → 49, fps_z15 45 → 45. Slop 33/71/56 → 33/71/56, late Shop 96 → 98, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 244 — 2026-12-22 — water and coast (all six art points of council c242)
 - Whale and beluga on their heads (Art #1): under water the body is as solid and blue as a resting swimmer's, foam runs where the tilted body breaks the surface, a ring spreads when the head goes under. It was cut with a ruler, with the sea floor showing through.
 - A tap on a tank (Art #2) no longer lifts the water: the water line rose 14 to 18 px with the hop, now at most 2. The swimmer squashes on the surface and sends out a ring.

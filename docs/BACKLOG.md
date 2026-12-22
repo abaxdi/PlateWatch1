@@ -12,12 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1; done in c244: Art #1/#2/#3, Style #1/#2/#3)
-- [high/S] (c242 Loop #1) The green Breed button ignores the "X family 4" card: in `Z.nestPlan` breed a goal family with 3 of 4 first. Tested: longest wait 25 → 9 visits. REVERT if L26 before 336 h or Diamond before day 28
-- [high/S] (c242 Advocate #1) One new rare colour from Collect all is off the screen in 18 of 22 cases on a phone: `seeHop` instead of a toast when nothing is open
-- [high/M] (c242 Advocate #2) From day 10 the Shop has nothing worth buying and never mentions stars: up to four star cards by payback ("Elephant ★3 · +75k/day"). REVERT if late Shop words go above 110
-- [med/S] (c242 Advocate #3) The way back to the old zoo ends at level 5, after a quarter of an hour: offer it while the stored zoo is the higher one, and swap the two
-- [med/S] (c242 Econ #2) "In 1h+" in weeks 2 and 3 although the wait is 2 to 2½ hours: look 4 h ahead, "In ~2h 30m"
+COUNCIL c242 (bugs and art first; done in c243: QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1; done in c244: Art #1/#2/#3, Style #1/#2/#3; done in c245: Loop #1, Advocate #1/#2/#3, Econ #2)
 - [med/S] (c242 Loop #2) Say when the next baby is sure to be rare ("✨ rare from 19:30") in the busy nest and the Menu
 - [low/S] (c242 Loop #3) The litter card at most once per check-in; report dry visits without litter jobs
 - [low/S] (c242 QA, lines nobody watches) asking the browser to keep the save, the clock fix of the old zoo, the 2 s limit on a waiting tap, an animal turning round in its move
