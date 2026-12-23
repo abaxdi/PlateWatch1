@@ -81,3 +81,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c279) A number on a card is checked in a zoo with everything in it (full decor, gold stars, rare colours). The star card's fault did not show in an empty test zoo.
 - (c279) A new kind of card or name is measured on the smallest phone for every species before it ships, not for one example.
 - (c279) The owner plays on a private artifact: "Wildtide Zoo (play)", slug `1c499825-3fc2-473f-9ce1-3d6e5c0a5053`. It is a copy of the repo with a slightly changed index.html (no manifest, no service worker, storage that may be blocked). Keep Z.SAVE_KEY, or the owner's zoo there is lost.
+- (c280) Animals lie down only where window.NAPS is set in a test (QUIET switches them off), so that older checks of standing animals stay steady. A new four-legged animal gets its lying picture by itself (picture 15); look at it with the others, and give it an angle in A.NAPT if its tail stands up.
+- (c280) A rule with chance in it is checked by setting the state by hand (four pens asleep at once), then watching; waiting for luck missed two of thirteen broken lines.
