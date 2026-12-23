@@ -107,7 +107,7 @@
         const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0];
         const reserve = Math.max(want ? Z.habCost(want.id) : 0, jobStarCost(s));
         const up = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)).map(h => {
-          const p = Z.SP[h.sp], gain = p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
+          const p = Z.SP[h.sp], gain = Z.goldStar && Z.goldStar(h) ? Z.starDaily(h, s) * .8 : p.inc * Z.collectsPerDay(p.cyc) * h.n * 0.2 * Z.incomeMult(s);
           return { h, c: Z.upgradeCost(h), v: gain / Z.upgradeCost(h) };
         }).filter(u => u.c <= s.coins * .8 - reserve).sort((a, b) => b.v - a.v)[0];
         { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), jh = jb && s.habs.find(h => h.sp === jb.sp); if (jh && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) <= s.coins && Z.upgradeHab(jh.id).ok /* c88 Loop #1: a player who taps the job pays in full */) { did++; session.ups = (session.ups || 0) + 1; session.stars = (session.stars || 0) + 1; continue; } if (jh && s.lvl >= 19 && (jh.stars || 0) < Z.maxStars(jh) && Z.starLeft(jh) > s.coins && s.coins > 2e5 && Z.chipIn(jh.id, Math.floor(s.coins * .9)).ok) { did++; session.chips = (session.chips || 0) + 1; } } /* c99: a player puts coins in toward the named star */ /* c85: a player taps the named star job */
