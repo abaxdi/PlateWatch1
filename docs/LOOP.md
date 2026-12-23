@@ -69,3 +69,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c272) Old and new are compared seed by seed (paired), twelve seeds: two seeds had said "two levels lost" where nothing is lost. An idea that was dropped for a number from few seeds deserves a second measurement.
 - (c273) A new button is also played by a bot that always presses it first. The normal bot knows what is good for it and hides what a button does to a trusting player.
 - (c273) A piece of scenery is looked at in a zoo beside paths, tanks and bushes, and drawn along the diagonals (iso() in js/objects.js); a front view reads as a sticker.
+- (c273) What happens on a visit is checked on all five islands, not on Coral Cove alone. A picture for the owner is taken from the last build and looked at before it is sent: that is how this fault was found.
