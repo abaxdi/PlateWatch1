@@ -109,7 +109,7 @@
     const prev = Z.visiting, real = prev ? prev.real : Z.S /* c159 QA #1: a second visit keeps the player's own zoo as the one to go back to */, st = Z.newState(), sn = z.snap, now = Z.now(); let id = 1e6;
     st.chunks = sn.chunks.slice(); st.lvl = sn.lvl;
     st.habs = sn.habs.filter(([sp]) => Z.SP[sp]).map(([sp, x, y, n, stars, rare, plain]) => ({ id: id++, sp, x, y, n, stars, rare, coat: plain ? 'n' : undefined, paid: 0, last: now }));
-    st.decor = sn.decor.filter(([t]) => Z.DC[t]).map(([t, x, y, pl]) => ({ id: id++, t, x, y, ...(Z.DC[t].gstat && (pl === 1 || pl === 2) ? { pl } : {}) }));
+    st.decor = sn.decor.filter(([t]) => Z.DC[t]).map(([t, x, y, pl]) => ({ id: id++, t, x, y, ...(Z.DC[t].gstat && (pl === 1 || pl === 2 || pl === 3) ? { pl } : {}) }));
     st.builds = sn.builds.filter(([t]) => Z.BD[t]).map(([t, x, y]) => ({ id: id++, t, x, y }));
     st.trash = sn.trash.map(([x, y, k]) => ({ id: id++, x, y, k })); st.lastTrash = Infinity;
     Z.visiting = { id: z.id, name: z.name, grade: z.grade, real, cleaned: 0, cam: prev ? prev.cam : { ...Z.R.cam } }; Z.S = st; Z.ver++; Z.R.visitors = [];

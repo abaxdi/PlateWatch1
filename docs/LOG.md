@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 262 — 2026-12-23 — the heavy five, a ring of flowers
+- The five heaviest animals move with the whole body (c260 Art #3). Share of the outline that changes: gorilla .07 → .57 (stands up and drums on its chest, the arms in turn), orangutan .09 → .46 (sits up, one long arm above its head), elephant .11 → .38 (a foot off the ground, the trunk above its head), rhino .11 → .36 (horn down, scrapes far back), hippo .09 → .30 (head thrown back, mouth wide open; the council had asked for .35). Twenty-two animals have the pictures in between now; no step changes more than .35.
+- Found on the way: every shape was painted only down to y = 2, so the lowest tooth of the open mouth stayed empty. The limit is 6 now.
+- A third step for the Trophies, "Flower ring" from level 47, two rounds each (c260 Loop #2): a wreath round the gold foot, in one of six colour sets by family. From day 54 on no coin had changed anything one could see. Seeds 777 and 58, 72 days: the first ring on day 60 and 57, 12 and 15 of 45 by the end; visits with a litter card from day 54 on 93 → 73 of 108 (seed 777); level 50 on day 66.6 and 67 (67 before).
+- Badges do not lie on each other any more. Zoomed out they are drawn larger: one to three pairs overlapped in the day-14 zoo, one to four in a tightly packed zoo of 34; none now in any of eight views. Faces: day-14 zoo .49 → .30 zoomed out on a desk, .22 → .22 on a phone; packed zoo zoomed out .95 → 1.30 and 1.40 → 2.11 badges on a face at a time, of 34, the price of it. I had measured with the size of zoom 1 first, found nothing and taken the rule out again; the screenshot was right.
+- Tests: 7 new checks, 1 adapted; 16 protected lines broken in copies, all caught (two only after the check was made stricter or put right).
+- Script time per frame c261 / c262 in turns: 3.5 / 3.6 ms and 7.2 / 7.0 ms, at zoom 1 and .6.
+- Metrics, 14 days (c261 → c262): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 355/355 → 362/362. Late unspent rounds .25 → 0.25. fps 54 → 56, fps_z1 49 → 52, fps_z15 48 → 48. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 261 — 2026-12-23 — what council c260 found
 - The tap that collects starts the animal's own move, on land, in a tank and on the coin bubble (Art #1); it got a hop and no more, though it is the commonest tap of the game. Collect all keeps the plain hop.
 - Animals keep their haunch and shoulder lines through every step of a move (Style #1; muscle ink left in the weakest picture, share of the standing one: lion .36 → 1.13, deer .33 → .74, goat .51 → .92, polar bear .47 → .91, panda .31 → .84); dark thighs keep their patch. The panda has one clean shoulder edge and dark ink on its dark legs (Style #2). Polar bear and pizzly have a high rump, a neck and the head above the back; reared up the neck is drawn in.

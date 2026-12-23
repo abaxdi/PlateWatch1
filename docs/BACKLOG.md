@@ -12,10 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c260 (bugs and art first; done in c261: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, Loop #1/#3, Econ #1/#2/#3, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3)
-- [low/S] (c261) Two badges can stand on top of each other between two pens (panda and monkey in reports/shots/08): the weight knows faces and coins, not the other badges
-- [med/M] (c260 Art #3) A pose each for gorilla (drums on its chest), hippo (mouth wide open), elephant (trunk up), rhino (horn down, scraping), orangutan (long arm overhead): .35 of the outline or more, with the pictures in between; update RISE
-- [high/M] (c260 Loop #2) From day 54 no coin changes anything one can see: a third step for the plinths, a ring of flowers in the colours of the family (`{ name: 'Flower bed', lvl: 47, k: 2 }`, `pl` 3 in engine, social, render). REVERT if level 50 comes more than a day later or the ring covers a badge or a face
+COUNCIL c260 (bugs and art first; done in c261: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, Loop #1/#3, Econ #1/#2/#3, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3; done in c262: Art #3, Loop #2)
 - [low/S] (c260 Art) The Wild projects sheet is the only buying list without a picture; the plot's price chip lies on an animal in 5 of 41 views
 
 
