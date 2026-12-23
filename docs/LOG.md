@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 256 — 2026-12-23 — the first golden family for everybody, a greeting that is a tap
+- The first all-rare family (c254 Econ #1 = Loop #1 = Advocate #1) now comes at about the same time whoever plays, three games each: once a day on day 16 to 18 (22 to 27 before), twice 15 to 17 (as before), three times 15 to 17 (23 to 26), four times 14 to 15 (20 to 22). People who come more often are not touched. Day 28 moves by -.1 of a level at one visit a day, not at all at two, +.03 at four.
+- Breeding cards give 1% of a level at three visits a day (c254 Econ #2; .04% before): day 28 there 28.8 → 29.2 (stop rule 30.2).
+- "Say hello to the Brown Bear" (c254 Advocate #2): the card only brings you to the pen and draws the ring. The greeting is the tap on the animal: it answers with its own move and a heart, the coins come, and no panel covers it. Hearts, idle ones too, start above the head, not between the eyes; for a bear that stands up they wait until it stands.
+- Phone (c254 FTUE #3): "Own 8 plots" does not hold the one card while a plot is being built, unless it is the eighth; no plot takes the card before the first baby, from level 3 on; the view goes back when "Building…" closes.
+- Tried and dropped (c254 FTUE #2): "Expand your island" only from level 3. Level 3 came after 168 instead of 264 s, but card-following players had 16 of 328 visits without a result in week 1, against 4 without it, and level 5 came later (714 for 684 s, 786 for 703 s). Its stop rule was 4.
+- Card-followers in the version that went out: 4 of 328 at six visits a day in week 1, 0 of 108 at two and 4 of 123 at three a day over two weeks (3 of 123 before).
+- Tests: 5 new checks, 2 adapted; 16 protected lines broken in copies, all caught.
+- Metrics, 14 days (c255 → c256): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 307/307 → 312/312. fps 49 → 53, fps_z1 40 → 44, fps_z15 38 → 36. Script time per frame on one identical zoo, seven pairs: 7.1 → 6.9 ms zoomed out, 9.1 → 9.5 at zoom 1, 6.6 → 7.3 zoomed in; single readings spread from 5.7 to 8.1 there, so no difference is shown, but the next cycle looks again. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 255 — 2026-12-22 — what council c254 found
 - The browser's Back button could undo a zoo (c254 QA #1): a page kept in the browser's memory wrote its old zoo over the newer one when it came back. Reproduced: 3 pens and 500M coins became 2 pens and 1,000 coins. A page that becomes visible now reads first and takes what is stored. Older than c252.
 - Sea in the middle of the lawn (c254 Art #1, Style #2): a pen on the last wild tile of a plot made the plot's old picture drop 70 px until the new one was painted. It was in the loop's own screenshot 11 and nobody but the council saw it. In a test with six purchases: 5 with sea before, 0 now.
