@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 276 — 2026-12-23 — Amber Island, second pass: its own pens, a way there that is not lost, cards that do not run out (council c275)
+- Council c275 (on the new island above all): Econ 9, Loop 9.5, Art 8.5, FTUE 9, QA 8.5, Advocate 9, Style 9, Slop 9; average 8.94 (c272: 9.13). The half points were lost on the island: its pens were those of the main zoo, its late goals waited for levels it never reaches, and after "Later" nothing on a phone led there.
+- Pens (Art #1, Style #1): new floors of clay and sage, red rock instead of grey. Colour distance of an animal to its floor: Hyena 16 → 26, Fennec Fox 17 → 27, Meerkat 21 → 26, Warthog 21 → 41. A check keeps every animal there at 25 or more. In the main zoo Cheetah (13 → 23) and Giraffe got the same grass.
+- The Crocodile lies in a pool that fills its pen: its picture has a waterline like the swimmers in the tanks, a tap brings the snap with splashes. Its eyes stay on its head. The Meerkat runs on four legs and stands up when it stops. The Ostrich's far wing rises behind the back. The candelabra tree has a trunk and air between its arms (Art #2, Style #2/#3).
+- The way (Advocate #3, FTUE #2, Slop #2): the boat button is there from level 15 on, with the level of the zoo it leads to. The level sheet of 15 shows the boat and "Sail there", so there is one sheet, not two. The row in the Menu is gone. The first island goes by the name of your own zoo everywhere.
+- The crossing shows the coast you leave and the coast you reach. The first time you land at the jetty and the view glides to the lawn (Art #3).
+- What waits over there is counted by its coins, not by its pens; a baby shows as a heart. The coin above the boat answers a tap (Advocate #3, QA #2).
+- Goals (Econ #1, Loop #1, Advocate #1, FTUE #1): in the first minutes "Add a second Meerkat / Fennec Fox / Warthog" and "Reach level 3 / 4"; stars and plots from level 4. Greeting an animal from level 10, litter from 10, a named star from 12 (the best buy that costs up to 1.6 rounds), plinths at 19, 21 and 23, one long goal at a time from 14.
+- Visits that finish nothing, test player, six a day, c275 → now: days 3 to 7 12/24 → 0/24, week 2 14/42 → 12/42, week 3 30/42 → 16/42 (second seed 23/42), week 4 35/42 → 0/42. Two a day: days 3 to 21 7/36 → 0/36. Level 5 after 8 minutes (11). Weeks 2 and 3 wait for the new animals.
+- Faults (QA #1/#3): a level reached just before sailing never got its sheet; an idle window could still undo a purchase in another one after a pause; a second island that cannot be read now comes from the copy; each island sells only its own animals; a page the phone dropped comes back on the island you were on (FTUE #3).
+- Words that were not true on the island are gone: "two kinds: crossbreed" in its Nursery, "a partner zoo" (Slop #1).
+- Phone bar: with four buttons from level 15 on, the pictures on the Breed button were cut off; they are smaller now (checked at five widths). Three voices evened out (ostrich, gazelle, crocodile).
+- Tests: 9 new checks; 29 lines broken in copies, all noticed (two by a crash). The first two full runs failed three and two checks: one was the phone bar (fixed), the others measure time and pass alone; under the same load the old game fails one of them as often (1 of 9 each). The third run is clean.
+- Metrics, 14 days (c275 → c276): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 466/466 → 475/475. Late unspent rounds .29 → 0.29. fps 55, fps_z1 51, fps_z15 54. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 113 → 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 275 — 2026-12-23 — Amber Island, a second zoo (owner, 2026-12-23: "Start the other island. Tab 2 had another island … focus on that for now")
 - Read about the model: Tap Zoo 2 opened a second, African-themed zoo at level 14 plus a crossbreed (Adweek, Gamezebo). Nothing found says what its zoos share. Ours is original: own name, animals, art and rules.
 - From level 15 a sailing boat lies at a jetty on the front coast. A tap sails across; after the first crossing a boat button stands beside the Menu, with a gold dot when coins or a baby wait on the other island. A sheet announces it once.

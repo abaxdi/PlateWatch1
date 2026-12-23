@@ -13,10 +13,17 @@ PERF (from c173; c174 did the bake side): steady z1 at full resolution on this h
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
 AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
-- [high/L] (owner) More animals for levels 12 to 20: Caracal and Serval with their crossbreed Caraval, Wildebeest, Leopard, and one or two more; then the visits of week 2 have something to finish
+- [high/L] (owner, c275 Econ #2, Advocate #1) Six more animals on the odd levels 11 to 21, almost flat prices (26k, 30k, 35k, 42k, 50k, 60k; 7200 s, then 9000 s; 3x3, herd 3): Caracal, Serval, their crossbreed Caraval, Wildebeest, Leopard and two more. Rising prices gave a 40M round on day 7. No animal closer than 25 to its floor. REVERT if Amber's round passes the main zoo's before day 21
+- [med/S] (c275 Econ #3) Together with those animals: from the sixth star on a star lifts the whole island by 1.4% and costs the same for every animal; today Meerkat ★11 costs 2.4M for +15. REVERT if the last round moves by more than 5%
+- [high/M] (owner, c275 Loop #3, Advocate #2, Art #3) The waterhole, on the first land from level 4 or 5: one or two of your own animals drink there, others each time you come; a tap plays their moves; each pair of species is one picture ("Waterhole 5/28"). Nothing is ever missed. REVERT if more than half of the finished cards of a week are waterhole cards
+- [high/M] (owner, c275 Loop #2, Econ #2b, Advocate #3c) The link between the islands: a baby raised on one for a card on the other, or a crossbreed of Fox and Fennec Fox. Pay always as a share of a round of the island that receives it, once a day. REVERT if the main zoo's day 28 moves by more than .2 of a level
 - [high/M] (owner) Free animals of its own on the golden lawn, met by goals, as at home
-- [med/M] (owner) One thing only this island has (a waterhole where the animals come to drink, one after the other)
-- [med/S] (owner) A gift between the islands, so each is worth more with the other
+- [med/S] (c275 Loop #1d) Two report-only numbers in the playtest: visits without a finished card and empty goal lists on the island
+- [med/S] (c276) Checks that measure time fail by chance when the machine is busy (first pictures of a full zoo, pinch, bubble over a standing animal, tap that starts a move): run their block once more alone before calling it a failure, and say so in the report
+- [low/S] (c275 Art) Smallest moves of the main zoo: okapi, wolf, bison, penguin; the Sea Lion's face slides to the rim of its head in its move. Animals still close to their floor: camel 18, snow leopard 19, polar bear 22, lion, rhino 23, liger 24
+
+COUNCIL c275 (bugs and art first; done in c276: Art #1, Art #2, Art #3 without the waterhole, Style #1/#2/#3, QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1, Loop #1a/b, Loop #2 the button, Advocate #1 without fewer Nurseries, Advocate #3a/b)
+
 
 COUNCIL c272 (bugs and art first; done in c273: Econ #1, Advocate #1, QA #1/#2/#3, Style #1/#2/#3, Art #1/#3, Art #2 without the owl's mangrove rule for new pieces, Slop #1/#2, the Back row of Slop #3, FTUE #1/#3, Loop #1 by a card that shows the count; done in c274: Advocate #2, Loop #2/#3, FTUE #2)
 - [med/S] (c272 Econ #2) Once a day, levels 23 to 26 are the slowest of the game because card XP halves at level 25. Keep .03 for Z.visits <= 1.5. REVERT if day 56 at one visit a day passes level 33

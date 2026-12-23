@@ -125,6 +125,11 @@
     // keep the builders busy first (c18 Econ: donations ate the coins and the island stopped at 35/56)
     if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5 || (s.lvl >= Z.FUND_LVL && Z.chunkInfo().cost <= s.coins)) expand('land');
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
+    if (Z.isle && s.lvl >= 10) { // c276: the second island has no projects; Trophies and plinths once nothing better is open
+      const free = s.coins - (s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) ? jobStarCost(s) : 0);
+      for (const d of Z.DECOR.filter(d => d.gstat && Z.statueOpen(d.gstat) && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > free * .7) break; const at = Z.trophySpot(); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.statues = (session.statues || 0) + 1; }
+      for (const g of Z.activeGoals()) { const j = g.job && s.jobs.find(q => q.id === g.id && q.k === 'plinth'), o = j && s.decor.find(d => d.t === 'gs_' + j.sp), p = o && Z.plinthNext(o); if (p && p.cost <= s.coins && Z.raisePlinth(o.id).ok) { did++; session.plinths = (session.plinths || 0) + 1; } }
+    }
     if (s.lvl >= Z.FUND_LVL) {
       const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(jobStarCost(s), want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0, !want && Z.bdOwned('nursery') && Z.bdOwned('nursery') < Z.bdMax(Z.BD.nursery) ? Z.bdCost(Z.BD.nursery) : 0); /* c45 Econ #2: save for the next nest once no new species is waiting */
       for (const d of Z.DECOR.filter(d => d.big && d.lvl <= s.lvl && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > s.coins - reserve) break; const at = Z.findSpot(3, 3, 'land'); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.big = (session.big || 0) + 1; } // c266

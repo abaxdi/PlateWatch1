@@ -48,7 +48,7 @@ window.Z = window.Z || {};
       art: { real: 0.9, t: 'quad', b: '#f08a24', l: '#fde8cf', a: '#2a1a10', ears: 'round', stripes: '#2a1a10', tail: 'long', s: 0.9 } },
     { id: 'lion', name: 'Lion', zone: 'land', lvl: 8, cost: 5000, w: 3, h: 3, cap: 1, herd: 3, cyc: 3600, inc: 340, xp: 11, ground: 'savanna',
       art: { real: 0.9, t: 'quad', b: '#e0a94f', l: '#f6dcae', a: '#9a5a1e', ears: 'round', mane: 'lion', tail: 'tuft', s: 0.95 } },
-    { id: 'giraffe', name: 'Giraffe', zone: 'land', lvl: 9, cost: 7500, w: 4, h: 4, cap: 1, herd: 3, cyc: 5400, inc: 480, xp: 14, ground: 'savanna',
+    { id: 'giraffe', name: 'Giraffe', zone: 'land', lvl: 9, cost: 7500, w: 4, h: 4, cap: 1, herd: 3, cyc: 5400, inc: 480, xp: 14, ground: 'steppe',
       art: { real: 1.25, t: 'quad', b: '#f2c260', l: '#fbe4ad', a: '#9c5b22', ears: 'pointy', spots: '#a8642a', neck: 1, horns: 1, s: 1.0 } },
     { id: 'elephant', name: 'Elephant', zone: 'land', lvl: 11, cost: 15000, w: 4, h: 4, cap: 1, herd: 3, cyc: 7200, inc: 700, xp: 18, ground: 'dirt',
       art: { real: 1.3, t: 'quad', b: '#a3afba', l: '#cdd5dc', a: '#6b7885', ears: 'fan', trunk: 1, chunky: 1, s: 1.35 } },
@@ -68,7 +68,7 @@ window.Z = window.Z || {};
       art: { real: 0.75, t: 'quad', b: '#7c8896', l: '#eef1f4', a: '#3a424c', ears: 'pointy', tail: 'brush', tipC: '#3a424c', snout: 'wedge', s: 0.85 } },
     { id: 'chimp', name: 'Chimpanzee', zone: 'land', lvl: 8, cost: 5500, w: 3, h: 3, cap: 1, herd: 3, cyc: 3600, inc: 360, xp: 11, ground: 'jungle',
       art: { real: 0.75, t: 'ape', b: '#4a382c', l: '#6b5444', a: '#2e2219', face: '#e2bf96', ears: 'c', s: 0.72 } },
-    { id: 'cheetah', name: 'Cheetah', zone: 'land', lvl: 9, cost: 8000, w: 3, h: 3, cap: 1, herd: 3, cyc: 5400, inc: 500, xp: 14, ground: 'savanna',
+    { id: 'cheetah', name: 'Cheetah', zone: 'land', lvl: 9, cost: 8000, w: 3, h: 3, cap: 1, herd: 3, cyc: 5400, inc: 500, xp: 14, ground: 'steppe',
       art: { real: 0.8, t: 'quad', b: '#efc35a', l: '#fbecc4', a: '#2a1a10', ears: 'round', spots: '#2a1a10', tail: 'long', s: 0.9 } },
     { id: 'camel', name: 'Camel', zone: 'land', lvl: 10, cost: 11000, w: 3, h: 3, cap: 1, herd: 3, cyc: 6300, inc: 600, xp: 16, ground: 'sand',
       art: { real: 1.05, t: 'quad', b: '#d6aa6a', l: '#efd4a6', a: '#8a6236', ears: 'round', hump: 1, neck: 'camel', s: 1.05 } },
@@ -175,7 +175,7 @@ window.Z = window.Z || {};
   Z.DC = {}; Z.DECOR.forEach(d => (Z.DC[d.id] = d));
 
   Z.BUILDINGS = [
-    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000], [26, 6000000], [32, 8000000]] /* c134 Loop #3: Nursery 6 at L32 */ /* c103: Nursery 5; c109 Loop #3: at L26 */ /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
+    { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000], [26, 6000000], [32, 8000000]] /* c134 Loop #3: Nursery 6 at L32 */ /* c103: Nursery 5; c109 Loop #3: at L26 */ /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
   ];
   Z.WLAND = [{ id: 'meadow', name: 'Flower Meadow' }, { id: 'pond', name: 'Reed Pond' }, { id: 'pines', name: 'Pine Wood' }, { id: 'dunes', name: 'Sand Dunes' }]; Z.WLAND_PTS = 40; Z.WLAND_MORE = 4; /* each one takes a little longer than the last */ // c268: what the projects make of an empty plot, once every piece is grown up
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
