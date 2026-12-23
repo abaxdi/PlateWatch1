@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 268 — 2026-12-23 — wild land, and a race that goes on (council c266, Advocate #1, Loop #2)
+- Once every piece of the wild projects is grown up (the 48th project), 40 project points turn the empty plot farthest out into wild land: Flower Meadow, Reed Pond, Pine Wood or Sand Dunes (js/wildland.js). Each one takes 4 points more than the last, no two alike lie side by side. It is painted into the lawn, takes no tile, pays nothing; one can still build on it. An older zoo gets its first one with the next project.
+- The projects panel shows the land and its count ("Reed Pond 12/44"), the rows say +1, +2, +5; when a plot is done the view goes there.
+- When it comes (bot, seed 12345): six visits a day 22 plots from day 25 to 59, three a day 17 from day 34 to 69, two a day 9 from day 51 on, one a day the first on day 56.
+- The neighbour race goes on: after a full day in 1st place the lowest neighbour moves away and a new island comes in four points ahead and stands still until passed (eight new names). Passes at one visit a day until day 60 (12 in all), at two until day 51, three until day 42, six until day 32; never less than two days apart. It was over by day 18 to 24.
+- Found while testing: the ground picture did not know about wild land; with a still camera it would have shown only after the next move.
+- fps with 24 wild plots 60, without 60 (zoom .7).
+- Tests: 5 new checks, 2 adapted (one threshold was too tight for a loaded machine); 20 lines broken in copies, all noticed (four only after the checks were made stricter, three by a crash of the block).
+- Metrics, 14 days (c267 → c268): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 401/401 → 406/406. Late unspent rounds .21 → 0.21. fps 44, fps_z1 53, fps_z15 46. Slop 33/71/56 → 33/71/56, late Shop 102 → 102, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 267 — 2026-12-23 — what council c266 found
 - Invitation cards of the big scenery (Loop #1/#3, Slop #1/#2, QA #1, Econ #1/#2; my fault of c266): the card shows price and purse ("Place the Lily Pond 579k/3.2M"), its hour starts once it can be paid, a piece refused twice no longer hides the next one nor stands before the plinth card. The Shop lists all open pieces, first. The level sheet leads to the piece it announces and is gold only when it can be paid. Trophy cards show their price too.
 - The Lily Pond opens at level 26 and the Rose Maze at 28 (Econ #3): 25 to 27 was the longest wait of weeks 3 and 4.

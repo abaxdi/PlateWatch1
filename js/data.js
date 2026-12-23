@@ -173,6 +173,7 @@ window.Z = window.Z || {};
   Z.BUILDINGS = [
     { id: 'nursery', name: 'Nursery', lvl: 4, cost: 800, w: 2, h: 2, xp: 20, max: 1, more: [[14, 1500000], [20, 3000000], [23, 4000000], [26, 6000000], [32, 8000000]] /* c134 Loop #3: Nursery 6 at L32 */ /* c103: Nursery 5; c109 Loop #3: at L26 */ /* c55: prices rise in order; nest 4 at L23 serves the rare hunt (QA #3, Econ #3) */, desc: 'Breed babies and crossbreeds' } /* c42 Econ #1: a 2nd nest at L14 (1.5M), a 3rd at L20 (3M), a 4th at L23 (4M) */,
   ];
+  Z.WLAND = [{ id: 'meadow', name: 'Flower Meadow' }, { id: 'pond', name: 'Reed Pond' }, { id: 'pines', name: 'Pine Wood' }, { id: 'dunes', name: 'Sand Dunes' }]; Z.WLAND_PTS = 40; Z.WLAND_MORE = 4; /* each one takes a little longer than the last */ // c268: what the projects make of an empty plot, once every piece is grown up
   // Wild projects (Menu, from L20): cost scales with one round of zoo income, pays XP (the uncapped late coin sink)
   Z.FUND_LVL = 20;
   // c232 (c230 Econ #2): from the 125 goal on, a project counts for what it costs (1, 2 or 5); every one counted 1, so five taps on the cheapest row beat everything. The goals up to 20 still count projects
