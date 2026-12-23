@@ -80,3 +80,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c277, owner) Every animal, on any island and on the lawn, carries the name of a real wild species that fits its drawing (Killer Whale, not Whale). No dogs, no farm animals. Goal texts name animals in words and are read back (Z.spInText), so rename in the data and in the goals together; the ids stay.
 - (c279) A number on a card is checked in a zoo with everything in it (full decor, gold stars, rare colours). The star card's fault did not show in an empty test zoo.
 - (c279) A new kind of card or name is measured on the smallest phone for every species before it ships, not for one example.
+- (c279) The owner plays on a private artifact: "Wildtide Zoo (play)", slug `1c499825-3fc2-473f-9ce1-3d6e5c0a5053`. It is a copy of the repo with a slightly changed index.html (no manifest, no service worker, storage that may be blocked). Keep Z.SAVE_KEY, or the owner's zoo there is lost.
