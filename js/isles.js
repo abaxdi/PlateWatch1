@@ -11,10 +11,10 @@
     land('fennec', 'Fennec Fox', 2, 150, 2, 3, 90, 'clay', { real: .62, t: 'quad', b: '#ecc78f', l: '#fff6e4', a: '#6b4a30', s: .62 }),
     land('warthog', 'Warthog', 3, 400, 2, 2, 300, 'sage', { real: .75, t: 'quad', b: '#a9826a', l: '#d2b39b', a: '#4a3128', s: .72 }),
     land('ostrich', 'Ostrich', 4, 900, 3, 3, 720, 'savanna', { real: 1.0, t: 'bird', b: '#38322f', l: '#fbf6ec', a: '#e8a08e', s: .86, half: .92 }),
-    land('gazelle', 'Gazelle', 5, 1300, 3, 3, 900, 'savanna', { real: .85, t: 'quad', b: '#d99a58', l: '#fffaf0', a: '#4c2f1c', s: .84 }),
-    land('hyena', 'Hyena', 6, 4000, 3, 3, 2400, 'clay', { real: .8, t: 'quad', b: '#c4a37a', l: '#e8d3b0', a: '#3b2a20', spots: '#4a3426', s: .86 }),
-    land('lemur', 'Lemur', 8, 10000, 3, 3, 3600, 'jungle', { real: .72, t: 'ape', b: '#9b98a0', l: '#fbfaf6', a: '#2b2630', face: '#f7f4ee', s: .74 }),
-    land('crocodile', 'Crocodile', 10, 24000, 4, 3, 6300, 'river', { real: 1.1, t: 'hopper', wade: 1, wl: .6, b: '#6f9a4c', l: '#eadf9e', a: '#3f5f2e', s: .98, half: 1.5 }),
+    land('gazelle', 'Thomson’s Gazelle', 5, 1300, 3, 3, 900, 'savanna', { real: .85, t: 'quad', b: '#d99a58', l: '#fffaf0', a: '#4c2f1c', s: .84 }),
+    land('hyena', 'Spotted Hyena', 6, 4000, 3, 3, 2400, 'clay', { real: .8, t: 'quad', b: '#c4a37a', l: '#e8d3b0', a: '#3b2a20', spots: '#4a3426', s: .86 }),
+    land('lemur', 'Ring-tailed Lemur', 8, 10000, 3, 3, 3600, 'jungle', { real: .72, t: 'ape', b: '#9b98a0', l: '#fbfaf6', a: '#2b2630', face: '#f7f4ee', s: .74 }),
+    land('crocodile', 'Nile Crocodile', 10, 24000, 4, 3, 6300, 'river', { real: 1.1, t: 'hopper', wade: 1, wl: .6, b: '#6f9a4c', l: '#eadf9e', a: '#3f5f2e', s: .98, half: 1.5 }),
   ];
   const RARE = {
     meerkat: { name: 'Snow Meerkat', b: '#efe9df', l: '#ffffff', a: '#6d5c50' }, fennec: { name: 'Rose Fennec', b: '#e98f8f', l: '#ffe9e4', a: '#7d2f3c' },
