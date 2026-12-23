@@ -12,6 +12,25 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c260 (bugs and art first)
+- [high/S] (c260 QA #1) An ignored first Trophy card stays for good: dealt during its rest it has no `ask`
+- [med/S] (c260 QA #2, Advocate #2, Loop #3, Econ #3) One day for card and pill: `Z.day = Z.zooDay`; the card is drawn again when its sum changes; not one of the last three animals
+- [med/S] (c260 QA #3) A star day keeps its pill beside a greeting card; nine lines of c260 nobody watched
+- [high/S] (c260 Art #1) The tap that collects starts the animal's own move
+- [med/S] (c260 Art #2, Style #3, Advocate #3) The heart of a greeting above its coins; goal cards solid
+- [med/M] (c260 Art #3) A pose each for gorilla (drums on its chest), hippo (mouth wide open), elephant (trunk up), rhino (horn down, scraping), orangutan (long arm overhead): .35 of the outline or more, with the pictures in between; update RISE
+- [high/S] (c260 Style #1) The haunch and shoulder lines stay on in a move; dark thighs keep their patch
+- [med/S] (c260 Style #2) The panda's shoulder band and the ink of its dark legs
+- [high/S] (c260 Loop #1, Econ #1) Half rounds for the late pens, so a fifth visit a day pays. REVERT if the 14-day run changes or five passes six on day 28
+- [high/S] (c260 Advocate #1, Econ #2) The second guided family up to 2.5 visits a day. REVERT if day 28 falls by more than .3 on average or the rares by more than 5
+- [high/M] (c260 Loop #2) From day 54 no coin changes anything one can see: a third step for the plinths, a ring of flowers in the colours of the family (`{ name: 'Flower bed', lvl: 47, k: 2 }`, `pl` 3 in engine, social, render). REVERT if level 50 comes more than a day later or the ring covers a badge or a face
+- [med/S] (c260 FTUE #1) Badges keep out from under coin bubbles
+- [med/S] (c260 FTUE #2) The second Goat before the Penguin. REVERT if more than 4 of 328 visits in week 1 end without a result
+- [med/S] (c260 FTUE #3) The phone's pill says what the tap pays
+- [med/S] (c260 Slop #1) One count of golden families; (Slop #2) a star day looks like one on a phone; (Slop #3) "Reload" as a sheet that stays
+- [low/S] (c260 Art) The Wild projects sheet is the only buying list without a picture; the plot's price chip lies on an animal in 5 of 41 views
+
+
 COUNCIL c257 (bugs and art first; done in c258: QA #1/#2/#3, FTUE #1/#2/#3, Art #1, Slop #1/#2/#3, Style #2/#3, Advocate #3; done in c259: Style #1, Art #2, Art #3; done in c260: Econ #1/#2/#3, Loop #1/#2, Advocate #1/#2)
 - [low/S] (c259) The first six frames of a full zoo: about 30 of 48 animals are still missing at frame 4 (27 in c258); four pictures a frame is the limit there
 - [low/S] (c257 QA #3, lines nobody watches) the idle heart that stays away from a coin bubble, the end of the greeting ring after 8 s, the glint of the lucky visitors, no in-between picture with reduced motion, the finished tank made ready during the build, `Z.wake` during a visit

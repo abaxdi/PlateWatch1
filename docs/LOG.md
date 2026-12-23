@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Council c260 — 2026-12-23 — average 9.19 (c257: 9.13)
+- Economy 9.5, Core Loop 9.5, Art 9, First-Time Experience 9.5, QA 8.5, Advocate 9.5, Style 9 (8.5 before), Slop 9.
+- Four seats found the same fault: the animal of the day changed at midnight UTC, so in New York card and pill named two animals. Three saw the heart of the greeting on top of its coins. Two measured that a fifth visit a day earned less than four, and that twice a day had become the slowest way to a second golden family.
+- QA: an ignored Trophy card of c260 came back without its time limit and stayed for good (82 of 120 visits in one game).
+- Art: collecting, the commonest tap, never started the animal's own move; gorilla, hippo, orangutan, rhino and elephant hardly move (.07 to .11 of the outline).
+- All points with evidence and fixes are in the backlog.
+
 ## Cycle 260 — 2026-12-23 — reasons to come back
 - A night of nine hours counts double for up to five visits a day, from the fifth day played (c257 Econ #1). Visits at 08/17/23, three seeds: day 28 at level 27.6 to 27.8 before (two seeds), 29.0 to 29.3 now; the third visit earned next to nothing before, now the round on day 14 is 1.59 times that of 08/17. A working day of nine hours does not count double.
 - Five visits a day get their first golden family on day 14.3 to 14.5 (17.3 to 18 before; Econ #2).
