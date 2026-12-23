@@ -6,7 +6,7 @@ existing game's names, characters, art or UI). Plain HTML/CSS/JS, no build step,
 This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing here relates to it.
 
 ## Layout
-- `index.html`, `css/game.css` (with its own font, `css/fredoka.woff2`), `manifest.webmanifest`, `icons/`
+- `index.html`, `css/game.css` (with its own font, `css/fredoka.woff2`), `manifest.webmanifest`, `icons/`, `sw.js` (the last complete copy, for a start without a network)
 - `js/data.js` — all content and balance numbers (species, decor, goals, ECON curves)
 - `js/engine.js` — state and rules, no DOM (the bot drives this API)
 - `js/art.js` — the sprite cache, portraits, pen floors, water, medals (no animals, plants or furniture)

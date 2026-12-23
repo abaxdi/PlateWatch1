@@ -70,3 +70,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c273) A new button is also played by a bot that always presses it first. The normal bot knows what is good for it and hides what a button does to a trusting player.
 - (c273) A piece of scenery is looked at in a zoo beside paths, tanks and bushes, and drawn along the diagonals (iso() in js/objects.js); a front view reads as a sticker.
 - (c273) What happens on a visit is checked on all five islands, not on Coral Cove alone. A picture for the owner is taken from the last build and looked at before it is sent: that is how this fault was found.
+- (c274) A rule that goes by the day (odd, even, weekday) needs the whole suite once with DAY_OFF=1, or the checks fail on another day than the one they were written on.
+- (c274) sw.js: anything the page needs must be asked for by its own address; a server need not answer for the bare folder. A new file the game loads later than its start has to be added to the list in js/ui.js, or it is missing offline.

@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 274 — 2026-12-23 — a start without a network, twelve wild animals to collect, a race that goes on (council c272: FTUE #2, Advocate #2, Loop #2/#3)
+- The game opens without a network (sw.js, over http only). The server is always asked first, without a time limit; the last copy that had loaded completely is used only when the server cannot be reached. A load that got half its files from the copy never becomes the copy.
+- Tested with a server that is switched off, gets a new version, and dies after five files: offline the saved zoo is there, online it is always the newest version, and after the broken load the last complete one.
+- Mole, Swan, Owl and Gull now belong to the "Wild visitors" (24 → 36 once the land has begun). The second plot of a kind calls the young one, the third the lucky one in gold. Four new drawings of young ones, each with its own move and a higher voice. The next one shows as a grey shape with its count, a tap in the Menu goes there, and "Find the Lucky Owl" can be a card.
+- Who comes once or twice a day gets a "Find the …" card every second day; there was none before.
+- The neighbour race goes on when the grade is full: from 99 points on every finished plot and every animal that came counts one more, for you only. Passes at six visits a day 9 → 16 (the last on day 32 → 69), three visits until day 71, two until day 67. Never less than 2.7 days apart after day 14. "You passed …" comes with a plot too; with a full grade "Pass …" leads to the projects.
+- Right before an animal of the wild land only low plants grow, over the plot's border too; the owlet had vanished behind a pine.
+- Balance: the bot plays the same game to the last digit at one, two and six visits a day.
+- Tests: 8 new checks, 7 adapted; 25 lines broken in copies, all noticed (three by a crash of the block).
+- The new rule goes by odd and even days, so four older checks would have failed tomorrow and passed again the day after. Found because one of them failed today by the same rule. `DAY_OFF=1 node tools/playtest.mjs 14` now plays tomorrow; the whole suite passed on both days.
+- Metrics, 14 days (c273 → c274): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 449/449 → 457/457. Late unspent rounds .29 → 0.29. fps 49, fps_z1 41, fps_z15 37. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 273 — 2026-12-23 — what council c272 found, and babies that move to a neighbour (council c269, Advocate #3)
 - The gold gift button (Econ #1, Advocate #1): it gave the whole purse while stars were for sale and earned Trophies stood unpaid. Now it keeps back every open Trophy and the star, plinth or big piece on a card, and gives one middle project at most while any star is left to buy. The whole purse is the plain button beside it.
 - A player who taps gold first on every visit (new bot mode, tools/bot.js `B.gold`): six visits a day, week 4: visits without a result 26 of 42 → 2, a round 12.2M → 18.4M (normal bot 18.7M); two visits a day, day 59: 32 Trophies (44 without the button; the council had counted 6).
