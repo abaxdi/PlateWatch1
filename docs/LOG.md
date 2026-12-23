@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 258 — 2026-12-23 — what council c257 found
+- The ×N ★S badges stand still (c257 Art #1, FTUE #3). Each pen gets one spot per layout, weighed against the whole walk of every neighbour, its own face, the Trophies and its own fence. One minute of the day-14 zoo: 20 slides before, 0 now; badges on a face .10 before, 0 now. In a zoo of 36 pens without a gap: 335 slides and .64 faces before, .23 now, with 1 to 3 moves at the start.
+- "Finish now" on a plot stays on the new plot and goes back to the pens after 1.4 s (QA #1, a fault of c256). The Sell sentence takes two lines on a narrow phone (QA #2). A save this page cannot read is never written over when the page comes back; the greeting heart waits for the picture of the standing bear, not for a timer (QA #3).
+- Phone: up to twelve pens come back into view when a sheet closes, six before (FTUE #1). The one card knows how soon the Album can move on (FTUE #2): card-followers have 4 of 328 visits without a result in week 1 and reach level 10 at the same hour as before.
+- A nest that says "This baby is rare" shows it (Advocate #3): in its rare coat, in the nest and in the Nursery; as a golden shape while the colour is still missing. The parents wear the coat of their pen.
+- The golden visitors are Lucky Crab to Lucky Pelican (Slop #1), in the gold of the Trophies, dark coats and white ones alike; visitor portraits have the ink ring (Style #2).
+- A new tank does not blink any more, its rising water has light and ripples; brown bear and pizzly keep their claws in the half pictures (Style #3).
+- Words (Slop #2, #3): "Next: Lucky Hedgehog · Lv 50", "★13 for 21 animals", "Marble plinth · Snow Leopard", gems with their icon on the level sheet; the Shop shows no tab bar for a single tab.
+- tools/speed.mjs (new): several versions take turns in one browser on a stepped clock. The old comparison gave 7.4 to 14.3 ms for one and the same version, so the small costs logged for c256 and c257 were never shown. With the new tool, script time per frame of c255 / c256 / c257 / c258: 4.6 / 4.4 / 4.5 / 3.9 ms zoomed in, 5.7 / 6.0 / 5.8 / 5.4 to 5.7 at zoom 1, 5.7 / 6.3 / 6.5 / 5.6 to 6.0 zoomed out.
+- Tests: 12 new checks, 2 adapted; 22 protected lines broken in copies, all caught. The full run found one more fault of the badges (a Trophy placed later was not seen).
+- Metrics, 14 days (c257 → c258): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 315/315 → 327/327. fps 31 → 39, fps_z1 37 → 30, fps_z15 38 → 22: the machine was slow, c257 read again in turns gave 31 and 33 / 30 and 30 / 23 and 25, c258 31 and 33 / 37 and 36 / 21 and 24. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Council c257 — 2026-12-23 — average 9.13 (c254: 9.06)
 - Economy 9.5, Loop 9.5, Art 9, First-time 9.5, QA 8.5 (+.5), Advocate 9.5, Style 8.5, Slop 9. The highest average so far; QA found nothing that loses a zoo, coins or a reward, for the first time in three councils.
 - Wrong in c255 to c257: "Finish now" on a plot turns the view away from the plot it has just finished (c256), the Sell sentence runs over its button at 360 px (c255), "Golden Crab" sounds like a rare colour (c257), and the picture in between went to the smaller of the two cuts (c257). The c256 rule for the first golden family stops at 4.5 visits a day, so five visits a day is now the slowest group.

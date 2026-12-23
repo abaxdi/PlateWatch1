@@ -50,7 +50,7 @@ button.gpart { display: flex; width: 100%; margin-top: 4px; gap: 8px; align-item
 .go, .ghost, .act { height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .go { background: var(--green); color: #fff; box-shadow: 0 4px 0 #2e8644; }
 .go[disabled] { background: #b9b2a5; box-shadow: 0 4px 0 #958e82; cursor: not-allowed; }
-.ghost { background: #efe4cf; }
+.tabs[hidden] { display: none; } .ghost { background: #efe4cf; } [data-sell][data-armed="1"] { white-space: normal; height: auto; min-height: 46px; padding: 6px 14px; line-height: 1.15; } /* c258 (c257 QA #2) */
 .act { background: var(--gold); box-shadow: 0 4px 0 var(--gold-d); }
 .act[disabled] { background: #ddd3c0; box-shadow: 0 4px 0 #bfb39b; color: #5c4d36; cursor: not-allowed; }
 

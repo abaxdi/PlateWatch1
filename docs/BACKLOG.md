@@ -12,19 +12,8 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c257 (bugs and art first)
-- [med/S] (c257 QA #1) Phone: "Finish now" on a plot must stay on the new plot, then go back after 1.4 s like Expand
-- [med/S] (c257 QA #2) Sell sentence at 360 px with the longest content (★12, 4 rare, 24M paid in)
-- [low/S] (c257 QA #3) `Z.wake` with a save it cannot read; the greeting heart on slow frames; unwatched: idle heart by a coin bubble, gem icon while it counts down, end of the greeting ring, glint, reduced motion, the tank picture made ready, wake during a visit
-- [high/S] (c257 FTUE #1) `fitPens` up to 12 pens (now 6); the span test already refuses zoos that do not fit. REVERT if the view moves after a drag
-- [high/S] (c257 FTUE #2) `blockedFor` knows the Album goal. REVERT if card-followers have more than 4 of 328 visits without a result in week 1, or level 10 comes later
-- [high/S] (c257 Art #1, FTUE #3) ×N ★S badges: one spot per layout, chosen against the neighbours' whole walk, pulled toward the own pen. REVERT if badges on a face exceed .3 on average or any slide happens without a layout change
-- [med/S] (c257 Slop #1) The golden visitors are "Lucky Crab" and so on: "Golden" names rare colours
-- [med/S] (c257 Slop #2) Level sheet: "Next: Lucky Hedgehog · Lv 50", "★13 for 21 animals", gems with their icon
-- [low/S] (c257 Slop #3) "Marble plinth · Snow Leopard"; no tab bar for a single tab
-- [med/S] (c257 Style #2) Visitor portraits in the level sheet and Menu need the dark ink ring; the gold of the Trophies, white turns pale gold
-- [med/S] (c257 Style #3) The tank blinks for 120 ms when the finished picture fades in; the rising water gets light and ripples. Also: brown bear and pizzly lose toes and claws in half pictures
-- [med/S] (c257 Advocate #3) A nest that promises a rare baby shows it in its coat (a gold silhouette if the colour is still missing), parents in the coat of their pen
+COUNCIL c257 (bugs and art first; done in c258: QA #1/#2/#3, FTUE #1/#2/#3, Art #1, Slop #1/#2/#3, Style #2/#3, Advocate #3)
+- [low/S] (c257 QA #3, lines nobody watches) the idle heart that stays away from a coin bubble, the end of the greeting ring after 8 s, the glint of the lucky visitors, no in-between picture with reduced motion, the finished tank made ready during the build, `Z.wake` during a visit
 - [high/M] (c257 Style #1) A full zoo opens with soft next to sharp animals: stand-ins at half the final scale, three sharp standing pictures a frame for 1.5 s, `R.fell` while a stand-in is drawn. REVERT if a pen is empty at frame 4 or fps_z1_cold falls below 20
 - [high/S] (c257 Art #2) A picture between standing and the half move for fox, pizzly, brown bear, red panda, goat, geep, deer (.32 to .71 of the outline in one frame). REVERT if one change stays above .45 (fox .55) or a frame costs .5 ms more
 - [med/M] (c257 Art #3) Real moves for polar bear (up), lion, tiger, liger (roar), panda (sits with bamboo), snow leopard (stretch): .03 to .06 of the outline now. REVERT if a raised head leaves bubble or badge on its face or fps_z1 falls below 30
