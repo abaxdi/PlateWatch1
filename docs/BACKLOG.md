@@ -12,10 +12,8 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c254 (bugs and art first; done in c255: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, FTUE #1, Slop #1/#2/#3, Advocate #3; done in c256: Econ #1/#2, Loop #1, Advocate #1, Advocate #2 without the photos, FTUE #3, the hearts of Art #3)
-- [med/M] (c254 Art #3) One in-between picture (.75) for fox, deer, goat, pizzly, brown bear, red panda, geep, zebra, zonkey and giraffe: they jump from the half to the full pose in one frame. REVERT if fps_z1 falls below 30 or a move starts later than .3 s after a tap.
+COUNCIL c254 (bugs and art first; done in c255: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, FTUE #1, Slop #1/#2/#3, Advocate #3; done in c256: Econ #1/#2, Loop #1, Advocate #1, Advocate #2 without the photos, FTUE #3, the hearts of Art #3; done in c257: Art #3, Loop #3)
 - [med/S] (c254 Loop #2) Six visits a day from level 41: after a greeting that was done the next animal asks again after 2.5 h, but only when today's neighbour is done or resting; every other one "Find the Heron". REVERT if helps in 14 days fall below 12 or the level moves by more than .1
-- [med/M] (c254 Loop #3) Levels 49 to 56 name something: one grown wild visitor each in a golden coat. Day 14 and day 28 must stay identical
 - [med/M] (c254 Advocate #2 rest) Each greeting puts a photo of the animal in its move into the Menu ("Photos 12/45"), from level 30
 
 

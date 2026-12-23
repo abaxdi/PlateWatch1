@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 257 — 2026-12-23 — moves without a cut, golden visitors
+- The big moves were a cut from the half to the full picture in one frame (c254 Art #3). Eleven animals (fox, deer, goat, geep, brown bear, pizzly, red panda, zebra, zonkey, giraffe, cheetah) now have one picture in between, mixed from both poses, shown for .07 s at every change, up and down. It is only used once it is drawn, so no move waits for it. The little settle comes with the full picture.
+- Mixing the folded arms of the bears as well made no measurable or visible difference (and a stub on the red panda); that code was taken out again.
+- Levels 49 to 56 each bring a golden visitor (c254 Loop #3): Golden Crab, Hedgehog, Squirrel, Heron, Beaver, Flamingo, Parrot, Pelican. Gold in light and shade over the same drawing, with their own eyes and a glint now and then. The level sheet, its "Next" line and the Menu row show them as they do for levels 41 to 48. No coins, income or XP: the 14-day game is the same.
+- Playtest: its longest lane had grown to 399 s; it is five lanes now, the whole run takes 6 min 12 s instead of 9 min 4 s with the same checks.
+- Tests: 3 new checks, 7 adapted (four count the visitors, two did not know the new picture, one needed more frames); 10 protected lines broken in copies, all caught.
+- Metrics, 14 days (c256 → c257): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 312/312 → 315/315. fps 53 → 31, fps_z1 44 → 37, fps_z15 36 → 38, on a slow machine. Script time per frame on one identical zoo, seven pairs: 8.7 → 9.1 ms zoomed out, 11.5 → 11.8 at zoom 1, 9.4 → 10.0 zoomed in; single readings spread by 5 ms. The 22 pictures more are drawn in the first seconds after a zoom. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.6 → 0.6.
+
 ## Cycle 256 — 2026-12-23 — the first golden family for everybody, a greeting that is a tap
 - The first all-rare family (c254 Econ #1 = Loop #1 = Advocate #1) now comes at about the same time whoever plays, three games each: once a day on day 16 to 18 (22 to 27 before), twice 15 to 17 (as before), three times 15 to 17 (23 to 26), four times 14 to 15 (20 to 22). People who come more often are not touched. Day 28 moves by -.1 of a level at one visit a day, not at all at two, +.03 at four.
 - Breeding cards give 1% of a level at three visits a day (c254 Econ #2; .04% before): day 28 there 28.8 → 29.2 (stop rule 30.2).
