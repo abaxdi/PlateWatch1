@@ -12,14 +12,9 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c257 (bugs and art first; done in c258: QA #1/#2/#3, FTUE #1/#2/#3, Art #1, Slop #1/#2/#3, Style #2/#3, Advocate #3; done in c259: Style #1, Art #2, Art #3)
+COUNCIL c257 (bugs and art first; done in c258: QA #1/#2/#3, FTUE #1/#2/#3, Art #1, Slop #1/#2/#3, Style #2/#3, Advocate #3; done in c259: Style #1, Art #2, Art #3; done in c260: Econ #1/#2/#3, Loop #1/#2, Advocate #1/#2)
 - [low/S] (c259) The first six frames of a full zoo: about 30 of 48 animals are still missing at frame 4 (27 in c258); four pictures a frame is the limit there
 - [low/S] (c257 QA #3, lines nobody watches) the idle heart that stays away from a coin bubble, the end of the greeting ring after 8 s, the glint of the lucky visitors, no in-between picture with reduced motion, the finished tank made ready during the build, `Z.wake` during a visit
-- [high/S] (c257 Econ #1) A night counts double from 9.5 h only, so a third visit at bedtime earns nothing (08/17/23 = day 14 at 22.5, 08/17 = 22.4). `Z.habRounds`: across 04:00, from 8.5 h, up to 5.2 visits a day, from day 5. Needs bot schedules that start at 08:00. REVERT if day 28 at 08/17/23 passes 30.2 or the 14-day playtest changes at all
-- [med/S] (c257 Econ #2) First golden family up to 5.2 visits a day (day 17 to 19 now at five); `5: [0, 3, 7, 11, 15]` in the bot. REVERT if six a day changes or it comes before day 12 at five
-- [high/S] (c257 Advocate #1 = Loop #2 = Econ #3) A second guided golden family: once a day it comes four weeks after the first. Three proposals measured; REVERT if day 28 falls by more than .3 of a level once a day, or the 40th rare comes more than 4 days later at any pace. The first Trophy card is not `last`
-- [med/S] (c257 Loop #1, c254 Loop #2) Greetings from the last golden family on (level 25+), again 2.5 h after one that was done, from level 41 only when no neighbour waits; every other one "Find the Heron". REVERT if helps in 14 days fall below 12 or level 41 moves by more than .5 days
-- [high/M] (c257 Advocate #2) Merge "Today: Tiger" with the greeting, from level 10: one daily animal, its bonus paid by the tap. Contradicts Loop #1 in part: decide with both measured
 
 
 COUNCIL c254 (bugs and art first; done in c255: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, FTUE #1, Slop #1/#2/#3, Advocate #3; done in c256: Econ #1/#2, Loop #1, Advocate #1, Advocate #2 without the photos, FTUE #3, the hearts of Art #3; done in c257: Art #3, Loop #3)

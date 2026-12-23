@@ -9,12 +9,14 @@
 
   // deterministic randomness so runs are comparable between cycles
   B.seed = n => { let x = n >>> 0 || 1; Z.rand = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
-  B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; B.lastHud = 0; };
+  B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1, B.from || 0 /* c260: 8 = the first visit of a day is at 08:00 */); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; B.lastHud = 0; };
 
   const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.starLeft(h) : 0; }; // c85: a player saves for the named star
   function act(session) {
     const s = Z.S; let did = 0;
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
+    if (!B.rude && Z.spotOpen(s) && !Z.spotStar(s)) Z.hello(Z.spotlight(s)); /* c260: the tap that Collect all used to spare */
+    for (const g of Z.activeGoals().slice(0, 3)) if (g.job) { Z.sawJob(g.id); const j = (s.jobs || []).find(q => q.id === g.id); if (!B.rude && j && j.k === 'hello') { Z.hello(j.sp); did++; } } /* c260: it sees the three cards, as the HUD tells the engine, and greets who asks for it */
     if ((s.jobs || []).some(j => j.k === 'fund') && Z.fundCost('mid') && Z.fundCost('mid') <= s.coins && Z.donate('mid').ok) { did++; session.funds = (session.funds || 0) + 1; } // c128 Econ #1: the fund job is done right after collecting
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }
     { const nb = s.decor.filter(d => d.t === 'bin').length, nc = s.decor.filter(d => d.t === 'sweeper').length, hs = s.habs; /* c157: a player buys bins and carts once litter is a chore */
@@ -167,7 +169,7 @@
   // per: check-ins a day. 6 is the standard; 3, 2 and 1 are players who come less often (c221)
   B.schedule = (days, per = 6) => {
     const out = [{ at: 0, len: 1200 }];
-    const day = { 6: [0, 3, 6, 9, 12, 15], 4: [0, 4, 9, 14], 3: [0, 6, 14] /* c222: a normal night (0/6/12 made it 12 h and hid a tie with 2 a day) */, 2: [0, 12], 1: [0], 29: [0, 9] /* c226: before and after work */ }[per] || [0, 3, 6, 9, 12, 15];
+    const day = { 6: [0, 3, 6, 9, 12, 15], 4: [0, 4, 9, 14], 3: [0, 6, 14] /* c222: a normal night (0/6/12 made it 12 h and hid a tie with 2 a day) */, 2: [0, 12], 1: [0], 29: [0, 9] /* c226: before and after work */, 5: [0, 3, 7, 11, 15], 39: [0, 9, 15], 49: [0, 5, 10, 15] /* c260: with a night of nine hours */ }[per] || [0, 3, 6, 9, 12, 15];
     (per === 6 ? [2, 4, 7, 10, 13] : day.slice(1)).forEach(h => out.push({ at: h * 3600, len: 300 }));
     for (let d = 1; d < days; d++) day.forEach(h => out.push({ at: d * 86400 + h * 3600, len: 300 }));
     return out;
