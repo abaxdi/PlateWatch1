@@ -10,7 +10,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - Mixing the folded arms of the bears as well made no measurable or visible difference (and a stub on the red panda); that code was taken out again.
 - Levels 49 to 56 each bring a golden visitor (c254 Loop #3): Golden Crab, Hedgehog, Squirrel, Heron, Beaver, Flamingo, Parrot, Pelican. Gold in light and shade over the same drawing, with their own eyes and a glint now and then. The level sheet, its "Next" line and the Menu row show them as they do for levels 41 to 48. No coins, income or XP: the 14-day game is the same.
 - Playtest: its longest lane had grown to 399 s; it is five lanes now, the whole run takes 6 min 12 s instead of 9 min 4 s with the same checks.
-- Tests: 3 new checks, 7 adapted (four count the visitors, two did not know the new picture, one needed more frames); 10 protected lines broken in copies, all caught.
+- Tests: 3 new checks, 6 adapted (four count the visitors, one did not know the new picture, one needed more frames); 10 protected lines broken in copies, all caught.
 - Metrics, 14 days (c256 → c257): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 312/312 → 315/315. fps 53 → 31, fps_z1 44 → 37, fps_z15 36 → 38, on a slow machine. Script time per frame on one identical zoo, seven pairs: 8.7 → 9.1 ms zoomed out, 11.5 → 11.8 at zoom 1, 9.4 → 10.0 zoomed in; single readings spread by 5 ms. The 22 pictures more are drawn in the first seconds after a zoom. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.6 → 0.6.
 
 ## Cycle 256 — 2026-12-23 — the first golden family for everybody, a greeting that is a tap
