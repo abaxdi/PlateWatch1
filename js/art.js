@@ -271,7 +271,7 @@
   };
   A.isoBox = (c, cx, by, hw, h, top, left, right) => { const hh = hw * .5; // c75 Style #2: an isometric plinth (two lit/shaded faces and a top), not a flat rectangle
     poly(c, [cx - hw, by - hh, cx, by, cx, by - h, cx - hw, by - hh - h], left); poly(c, [cx, by, cx + hw, by - hh, cx + hw, by - hh - h, cx, by - h], right); poly(c, [cx - hw, by - hh - h, cx, by - h, cx + hw, by - hh - h, cx, by - hh * 2 - h], top); };
-  const GOLD = {}; A.goldArt = sp => GOLD[sp] || (GOLD[sp] = Object.assign({}, Z.SP[sp].art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }, ...['stripes', 'spots', 'legStripes', 'tipC', 'woolC'].filter(k => Z.SP[sp].art[k]).map(k => ({ [k]: '#b8860b' })))); /* c151: one gold art object per species (the sprite cache keys on identity) */
+  const GOLD = {}; A.goldArt = sp => GOLD[sp] || (GOLD[sp] = Object.assign({}, Z.SP[sp].art, { b: '#f2c230', l: '#ffe27a', a: '#c99512' }, Z.SP[sp].art.face ? { face: '#ffdc78' } : {}, Z.SP[sp].art.woolC ? { woolC: '#ffe08a' } : {} /* c264 (c263 Art #3): faces and wool stayed dark brown in gold */, { gold: 1 }, ...['stripes', 'spots', 'legStripes', 'tipC'].filter(k => Z.SP[sp].art[k]).map(k => ({ [k]: '#b8860b' })))); /* c151: one gold art object per species (the sprite cache keys on identity) */
   A.decor = () => {}; // drawn in scenery.js (plants) and objects.js (everything built)
   A.building = (c, id, x, y, T, t, busy) => {
     L = Math.max(1, T * .03);

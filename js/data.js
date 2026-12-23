@@ -176,10 +176,10 @@ window.Z = window.Z || {};
   Z.showRare = h => (h.rare || 0) > 0 && h.coat !== 'n'; Z.allRare = h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n; Z.habArt = h => Z.showRare(h) ? Z.rareArt(h.sp) : Z.SP[h.sp].art; // c232 (c230 Advocate #3): the coat a pen shows is the player's choice; pay, grade and families read h.rare
   Z.PLINTHS = [null, { name: 'Marble plinth', lvl: 41, k: 1 }, { name: 'Gold plinth', lvl: 43, k: 1.5 /* c237 (c236 Econ #2): two rounds were in hand on one visit in four */ }, { name: 'Flower ring', lvl: 47, k: 2 } /* c262 (c260 Loop #2): from day 54 no coin changed anything one could see */]; // c236 (c233 Econ #3): a better foot for a Trophy, k = collect rounds; no income, no appeal
   Z.FUND = [
-    { id: 'small', pv: 'decor:mangrove:2', name: 'Mangroves', pts: 1, k: .15, xpPct: .025 },
-    { id: 'mid', pv: 'decor:turtlenest:2', name: 'Turtle beach', pts: 2, kl: .3, k: .35, xpPct: .06 },
-    { id: 'big', pv: 'decor:palmgrove:2', name: 'Palm valley', pts: 5, kl: .7 /* c234 (c233 Econ #2): from L40, when points decide, the bigger project is the better buy */, k: .8, xpPct: .14 },
-    { id: 'pledge', pv: 'sp:turtle', name: 'Sea reserve', pts: 1, gems: 30, xpPct: .025 },
+    { id: 'small', pv: 'decor:mangrove:2', name: 'Mangrove', pts: 1, k: .15, xpPct: .025 },
+    { id: 'mid', pv: 'decor:turtlenest:2', name: 'Turtle Nest', pts: 2, kl: .3, k: .35, xpPct: .06 },
+    { id: 'big', pv: 'decor:palmgrove:2', name: 'Palm Grove', pts: 5, kl: .7 /* c234 (c233 Econ #2): from L40, when points decide, the bigger project is the better buy */, k: .8, xpPct: .14 },
+    { id: 'pledge', name: 'Wild gift' /* c264 (c263 Slop #2): it showed a sea turtle that never came */, pts: 1, gems: 30, xpPct: .025 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 
@@ -327,10 +327,11 @@ window.Z = window.Z || {};
   Z.spInText = (t, f) => { t = String(t).toLowerCase(); return Z.SPECIES.filter(p => (!f || f(p)) && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies')))).sort((a, b) => b.name.length - a.name.length)[0]; }; /* c149 QA #2: longest match, so 'Sea Lion ★6' is the sea lion, not the lion */
   { /* c149 Loop #3: the rare-family goals were already met when they opened (g44, g45f1, g45f3, g45f6 in one tick, 4.5M at once); they now count families made all rare after the chain opens */
     const rfam = s => s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length, rfNew = s => rfam(s) - (Number.isFinite(s.stats.rfBase) ? s.stats.rfBase : (s.stats.rfBase = rfam(s)));
-    for (const [id, k] of [['g45f1', 1], ['g45f3', 2], ['g45f6', 4], ['g45f12', 8]]) { const g = Z.GOALS.find(q => q.id === id); if (!g) continue; const goal = s => (rfNew(s), s.stats.rfBase + k); /* c261 (c260 Slop #1): the card counted from a hidden start, 6/8 beside 15/20 and 15/45 */ Object.defineProperty(g, 'text', { get: () => 'All-rare families ' + (Z.S && Z.S.habs ? goal(Z.S) : k), enumerable: true }); g.chk = s => rfNew(s) >= k; g.prog = s => [rfam(s), goal(s)]; }
+    for (const [id, k] of [['g45f1', 1], ['g45f3', 2], ['g45f6', 4], ['g45f12', 8]]) { const g = Z.GOALS.find(q => q.id === id); if (!g) continue; const goal = s => (Number.isFinite(s.stats.rfBase) ? s.stats.rfBase : rfam(s)) + k; /* c264 (c263 Slop #1, Loop #1): it only reads; the text of every goal is read from level 18 on, that set the start to 0, and four goals paid at once */ /* c261 (c260 Slop #1): the card counted from a hidden start, 6/8 beside 15/20 and 15/45 */ Object.defineProperty(g, 'text', { get: () => 'All-rare families ' + (Z.S && Z.S.habs ? goal(Z.S) : k), enumerable: true }); g.chk = s => rfNew(s) >= k; g.prog = s => [rfam(s), goal(s)]; }
   }
   /* c145 (c143 FTUE #2): a 'Build a X habitat/tank' card shows have/price while the animal is not owned */
   for (const g of Z.GOALS) { const m = !g.prog && g.text.match(/^Build an? (.+) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name === m[1]); if (sp) g.prog = s => Z.count(s, sp.id) ? [1, 1] : [Math.min(s.coins, Z.habCost(sp.id)), Z.habCost(sp.id)]; }
+  { const g = Z.GOALS.find(q => q.id === 'g10'), c = () => Z.BD.nursery.cost; g.prog = s => s.builds.some(b => b.t === 'nursery') ? [1, 1] : [Math.min(s.coins, c()), c()]; } /* c264 (c263 FTUE #2): the one build card without a price; it held the phone's card for two minutes */
   /* c134 QA #2: any goal without a level waits for the highest unlock level of the animals its text names (a crossbreed counts as its parents), so no goal shows before its animal */
   for (const g of Z.GOALS) if (!g.lvl) { const t = g.text.toLowerCase(), named = Z.SPECIES.filter(p => t.includes(p.name.toLowerCase())); let L = 0; for (const p of named) { const hy = p.hybrid && Z.HYBRIDS.find(x => x.r === p.id); L = Math.max(L, p.lvl || 0, ...(hy ? [Z.SP[hy.a].lvl, Z.SP[hy.b].lvl] : [])); } if (L > 1) g.lvl = L; }
 })(window.Z);

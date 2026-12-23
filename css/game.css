@@ -7,7 +7,7 @@ LAYOUT: full-bleed world, HUD pills top, one big Shop button bottom, sheets slid
 */
 :root { --ink: #3b2a1a; --cream: #fff8ea; --gold: #ffc93c; --gold-d: #e0a10f; --teal: #19a7a0; --green: #43b05c; --red: #e8574a; --line: #e9dcc3; }
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #2f9ad0; font-family: Fredoka, 'Trebuchet MS', sans-serif; color: var(--ink); user-select: none; -webkit-user-select: none; }
+html, body { overscroll-behavior: none; margin: 0; height: 100%; overflow: hidden; background: #2f9ad0; font-family: Fredoka, 'Trebuchet MS', sans-serif; color: var(--ink); user-select: none; -webkit-user-select: none; }
 #world { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; cursor: grab; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -57,10 +57,10 @@ button.gpart { display: flex; width: 100%; margin-top: 4px; gap: 8px; align-item
 #sheet { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; }
 #sheet[hidden] { display: none; }
 .scrim { position: absolute; inset: 0; background: rgba(20,30,40,.35); }
-.panel { position: relative; width: min(760px, 100%); max-height: 82vh; overflow: auto; background: var(--cream); border-radius: 26px 26px 0 0; padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); animation: up .22s ease-out; }
+.panel { position: relative; width: min(760px, 100%); max-height: 82% /* c264 (c263 FTUE #1): vh counts the browser's own bar too, a phone held sideways lost the title and the x */; overscroll-behavior: contain; overflow: auto; background: var(--cream); border-radius: 26px 26px 0 0; padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); animation: up .22s ease-out; }
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
-.x { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background: #efe4cf; font-size: 26px; line-height: 1; }
+#sheet.stale .x { display: none; } .x { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background: #efe4cf; font-size: 26px; line-height: 1; }
 .panel h2 { margin: 0 50px 4px 0; font-size: 26px; line-height: 1.1; }
 .panel p { margin: 4px 0 12px; font-size: 16px; color: #6b5537; }
 .tabs { display: flex; gap: 6px; margin: 12px 0; overflow-x: auto; }
@@ -167,12 +167,12 @@ button.pulse { animation: btnPulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(
 @keyframes pillbump { 50% { transform: scale(1.15); } }
 
 /* phones: while a sheet or the place bar is open, toasts sit below the goal cards (c26 FTUE) */
-@media (max-width: 600px) { #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } #sheet:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } .panel { max-height: calc(100vh - 226px); } } /* sheet open: below the goal cards (c58 FTUE #3: they covered the new goal); c198 (c191 Slop #3): a sheet starts below the toast slot, so a toast never covers its title */
+@media (max-width: 600px) { #placebar:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } #sheet:not([hidden]) ~ #toasts { top: calc(max(10px, env(safe-area-inset-top)) + 162px); } .panel { max-height: calc(100% - 226px); } } /* sheet open: below the goal cards (c58 FTUE #3: they covered the new goal); c198 (c191 Slop #3): a sheet starts below the toast slot, so a toast never covers its title */
 
 .levelup { position: relative; } .confetti { position: absolute; inset: 0; pointer-events: none; overflow: visible; } .confetti i { position: absolute; top: -8px; width: 8px; height: 12px; border-radius: 2px; animation: conf 1.3s ease-out forwards; } @keyframes conf { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(170px) rotate(540deg); opacity: 0; } } /* c59 level-up confetti */
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 .album button.chip { cursor: pointer; color: inherit; font-family: inherit; } .album button.chip.unknown { color: #7d6647; } .album .chip small { color: #a8946f; font-weight: 600; margin-left: 2px; } /* c62 */
-@media (max-width: 600px) { .panel.shop { min-height: 62vh; } } /* c64 FTUE #3: shop tabs stay put */
+@media (max-width: 600px) { .panel.shop { min-height: 62%; } } /* c64 FTUE #3: shop tabs stay put */
 .spot { position: absolute; right: max(10px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 58px); color: #8a5a00; background: #fff4c2; border: 2px solid #e9b300; font-weight: 700; } /* c72 Spotlight chip, under the heart */
 #spotBtn[hidden] { display: none; } /* c73: .pill's display overrode hidden (empty chip on every screen) */
 .card.locked { opacity: 1; } .card.locked canvas { filter: grayscale(1) brightness(.92) contrast(1.15); } /* c201 (c197 Style #3): locked sprites keep their ink (opacity .55 turned it into a pale hairline); the Level chip says it is locked */ .card.locked b, .card.locked .meta, .card.locked .price { color: #6e5a3e; } /* c76 FTUE #2: locked cards readable (AA contrast) */
@@ -213,4 +213,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 @keyframes starpop { 0% { transform: translate(-50%, -50%) scale(.7); } 25% { transform: translate(-50%, -50%) scale(1.12); } 40%, 75% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -70%) scale(.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .starpop { animation-timing-function: step-end; } }
 .ghost[disabled] { background: #ddd3c0; color: #6f6149; cursor: not-allowed; } /* c250 (c248 Slop #2): it looked exactly like a live one */
-@media (max-height: 430px) { .panel.shop { max-height: calc(100vh - 10px); padding-top: 12px; } } /* c250 (c248 FTUE #3): a phone held sideways: the title was cut off, Buy lay below the screen */
+@media (max-height: 430px) { .panel.shop { max-height: calc(100% - 10px); padding-top: 12px; } } /* c250 (c248 FTUE #3): a phone held sideways: the title was cut off, Buy lay below the screen */

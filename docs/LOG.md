@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 264 — 2026-12-23 — what council c263 found
+- Reading a goal's text no longer starts its count (Slop #1, Loop #1, QA #1; my fault of c261). From level 18 on the text of every goal is read, that set the start of the golden-family goals to 0, and with the last rare colour all four paid at once, 7.5M coins and 70 gems. The text only reads now; a start that came too early is dropped from saves of c261 to c263. The old check had set the start by hand and could not see it.
+- The wolf howls in profile with its muzzle to the sky (Style #1, Art #2), the elephant's trunk swings outside its ear, the rhino stands on its own front legs (Style #2; its share of the outline .36 → .25), arms of gorilla and orangutan grow out of the shoulder, with fingers (Style #3). The bears show one row of claws, the polar bear's back has no kink, and gorilla, orangutan, duck and geep have a bright face or fleece as gold Trophies (Art #3). Most of the wolf, elephant and rhino drawing is the council's own tested patch.
+- A wild project is called after the piece it leaves (Mangrove, Turtle Nest, Palm Grove); the gem project is a "Wild gift" and shows the piece that comes next (Slop #2).
+- A zoo that could not be read says so on a sheet until the player answers (Slop #3). The "Reload the game" sheet of c261 can no longer be closed by a tap beside it, x or Escape; nothing was saved after that and nothing said so (QA #2). At Diamond the grade sheet asks for no next point.
+- Phones: heights in % instead of vh, so a browser's own bar no longer pushes the Shop's title and x off a phone held sideways (FTUE #1; tested without such a bar only). The Nursery card counts the coins (FTUE #2). "Another" tree stays while the grade still asks for appeal (FTUE #3). The price tag keeps off the pill of the day (QA #3: 10 of 41 views sideways in c263, none now in 26).
+- Every extra visit pays, after week 4 too: from level 33 late pens pay in tenths (Econ #1). First visit at 08:00, day 35, seeds 12345 / 777: three a day 34.4 / 34.2, four 40.7 / 39.9, five 41.8 / 41.5, six 42.2 / 42.4.
+- One rule for golden families: two are guided, for everybody (Econ #2). Six a day: first on day 14.1 / 13.5 (17.3 / 15.4 before); three a day: second on day 23.6 / 22.6 (24 to 26.6 in the council's games).
+- Tests: 12 new checks, 7 adapted; 22 protected lines broken in copies, all caught (three only after the checks were made stricter). First full run: 5 failed checks and fps_z1 29; read again in turns c263 gave 38 / 39 and c264 49 / 37, so it was the machine.
+- Metrics, 14 days (c263 → c264): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 365/365 → 376/376. Late unspent rounds .25 → 0.21. fps 50 → 50, fps_z1 44 → 43, fps_z15 48 → 45. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.5 → 0.5.
+
+## Council c263 — 2026-12-23 — average 9.19 (c260: 9.19)
+- Economy 9.5, Core Loop 9.5, Art 9, First-Time Experience 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9. Every seat held its score.
+- Three seats found the same reward fault of c261 (golden-family goals paid at once). It was the fault c149 had removed, and my new check hid it.
+- What holds the scores: at rest the animals hardly walk (9% of the time, 16 to 32 px); eight animals still hardly answer a tap; all 45 are mute; after week one there is nothing new to build and half the island is lawn; the nests have no job once every family is golden; the neighbour race stands still from day 20 on.
+
 ## Cycle 263 — 2026-12-23 — pictures in the lists, a price tag beside the animals
 - The Wild projects list has a picture for each project: mangrove, turtle nest, palms, sea turtle (c260 Art); it was the only buying list without one.
 - An animal you have tapped once shows its own move in the Animal album (c254 Advocate #2, the photos, without a new section or a word): the panda with its bamboo, the hippo with its mouth open.

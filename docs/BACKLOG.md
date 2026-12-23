@@ -12,6 +12,18 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c263 (bugs and art first; done in c264: QA #1/#2/#3, Style #1/#2/#3, Slop #1/#2/#3, FTUE #1/#2/#3, Econ #1/#2, Loop #1, Art #3 without the moving Trophies)
+- [high/M] (c263 Art #1) At rest the zoo is a field of standing stickers: walking 9% of the time, 16 to 32 px, pictures of 160 to 224 ms. Room from the real gap (pen width − animal width) × .3, at least 20 px (render.js, `Math.min(20, 11 + 2.2 * ...)`), the same number in `faceWalk` and `roam`; two half-step pictures. Target: walking at least 20% of the time, no walk picture over 110 ms. REVERT if faces under badges rise above .3 in the packed zoo or fps_z1 falls below 30
+- [high/M] (c263 Art #2) Moves for otter (.02, on its back with a shell), sea lion (.02, rears up and claps), seal (.05, banana), walrus (.05, chest out of the water), monkey (.10, both arms up), chimp (.11, claps, sitting), bunny (.13, up on its hind legs): .30 or more each with the pictures in between. After Collect all the three animals nearest the middle start their own move, 250 ms apart
+- [high/S] (c263 Advocate #2) A voice for each animal on a tap that starts its move: about ten voices from `tone()` and a low-pass filter (roar, howl, trumpet, bark, clicks, hoot, bray, bleat, quack, squeak), .6 s at most, no louder than the coin, one at a time, never on idle moves or Collect all
+- [high/M] (c263 Advocate #1) Seven big scenery pieces for the seven empty levels L28 to L40 (lily pond, rose maze, giant oak, waterfall, butterfly meadow, stone circle, balloon), 3×3 tiles, one each, .3 of a round, no income; one card "Place the Rose maze". Start with three. REVERT if day 28 falls by more than .2 or fps_z1 by more than 5
+- [high/M] (c263 Loop #2) Once every family is golden the Nursery is dead: one card a day "Raise a Panda", pays .08 round when the baby is welcomed, the baby leaves with the c226 goodbye. REVERT if level 50 comes more than a day earlier
+- [med/M] (c263 Loop #3) The neighbour race stands still from day 20 on: ranking points for Trophy steps, the cap of 94 lifted, a new island after a day in 1st place
+- [med/M] (c263 Advocate #3) A greeted animal gets a name from a fixed list ("Leo · Lion"). Owner should like the idea first: it adds words
+- [low/S] (c263 Econ #3) Late animals one level down (Sea Lion 26, Beluga 28, Bison 30, Red Panda 32). REVERT if visits without a result on days 14 to 28 pass 4 of 84
+- [low/M] (c263 Art #3 rest) From the marble plinth on a Trophy shows the animal's own move; the head zones in goldFaces must follow
+
+
 COUNCIL c260 (bugs and art first; done in c261: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, Loop #1/#3, Econ #1/#2/#3, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3; done in c262: Art #3, Loop #2; done in c263: the small ones of Art)
 
 
