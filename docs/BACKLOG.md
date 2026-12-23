@@ -12,13 +12,19 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c266 (bugs and art first; done in c267: Style #1/#2/#3, QA #1/#2/#3, Art #1/#2/#3, Slop #1/#2/#3, Loop #1 for the big pieces/#3, Econ #1/#2/#3, FTUE #1/#3, Advocate #2/#3)
+- [high/M] (c266 Advocate #1) After the 48th wild project nothing is placed and nothing grows, yet the projects take 39% of all coins by day 60, and over a third of the plots is bare lawn. Every 40 project points turn the empty plot nearest the coast into wild land (flower meadow, reed pond, pine wood, dunes), baked into the lawn, taking no tiles; the row shows it and "12/40", the camera goes there. c267 only renamed the row. REVERT if fps_z1 falls below 30 in turns
+- [high/M] (c266 Loop #2) The neighbour race is over by day 18 to 24 at every pace. After a full zoo day in 1st place the lowest neighbour leaves and a new island comes in at your points + 4 (at most 100) and stands still until it is passed. REVERT if two passes fall less than two days apart
+- [med/S] (c266 FTUE #2) The first 13 minutes on a phone are six waits of 76 to 139 s with nothing to tap. Litter every 40 s up to level 4 on day 1 brought the Nursery forward (731 → 638 s) but cost 1.2 to 2 levels by day 28 at four visits a day (c267, two seeds; without it nothing). Find out why before trying again, or give it no XP and no coins
+- [low/S] (c266 Loop #1, rest) The first Trophy card still lapses before it can be paid; holding it cost .23 of a level by day 28 (12 seeds, three visits a day)
+- [low/M] (c266 Art #2, rest) A guest on the swing, on the bridge or in the maze
+
+
 COUNCIL c263 (bugs and art first; done in c264: QA #1/#2/#3, Style #1/#2/#3, Slop #1/#2/#3, FTUE #1/#2/#3, Econ #1/#2, Loop #1, Art #3 without the moving Trophies; done in c265: Art #1, Art #2; done in c266: Advocate #2 and three pieces of Advocate #1)
 - [low/S] (c265) The price tag of the next plot lies on an animal in 3 of 41 views and on a face in 5 of 41 on a phone, now that animals walk further: weigh the places by how long an animal is there, not by the whole zone (tried in c266: no gain; the tag would have to leave the edge)
 - [med/M] (c263 Advocate #1, rest) Four more big scenery pieces, for levels 35, 37, 39 and 40: waterfall, butterfly meadow, stone circle, balloon. The first three (c266) cost no level
 - [high/M] (c263 Loop #2) Once every family is golden the Nursery is dead: one card a day "Raise a Panda", pays .08 round when the baby is welcomed, the baby leaves with the c226 goodbye. REVERT if level 50 comes more than a day earlier
-- [med/M] (c263 Loop #3) The neighbour race stands still from day 20 on: ranking points for Trophy steps, the cap of 94 lifted, a new island after a day in 1st place
 - [med/M] (c263 Advocate #3) A greeted animal gets a name from a fixed list ("Leo · Lion"). Owner should like the idea first: it adds words
-- [low/S] (c263 Econ #3) Late animals one level down (Sea Lion 26, Beluga 28, Bison 30, Red Panda 32). REVERT if visits without a result on days 14 to 28 pass 4 of 84
 - [low/M] (c263 Art #3 rest) From the marble plinth on a Trophy shows the animal's own move; the head zones in goldFaces must follow
 
 

@@ -214,3 +214,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 @media (prefers-reduced-motion: reduce) { .starpop { animation-timing-function: step-end; } }
 .ghost[disabled] { background: #ddd3c0; color: #6f6149; cursor: not-allowed; } /* c250 (c248 Slop #2): it looked exactly like a live one */
 @media (max-height: 430px) { .panel.shop { max-height: calc(100% - 10px); padding-top: 12px; } } /* c250 (c248 FTUE #3): a phone held sideways: the title was cut off, Buy lay below the screen */
+@media (max-height: 430px) { .panel.shop h2 { font-size: 20px; margin-bottom: 0; } #sheetBody > .shophead { margin: 0 0 4px; } #sheetBody > .shophead > .tabs { padding-top: 2px; padding-bottom: 2px; } } /* c267 (c266 FTUE #3): with the browser's bar in view Buy ended 3 px below the screen and the title scrolled away */

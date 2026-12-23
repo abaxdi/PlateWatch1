@@ -253,7 +253,7 @@
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
-    const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * (d.w > 2 ? .8 : .5), my = T * 1.2;
+    const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * (d.w > 2 ? 1 : .5), my = T * 1.2;
     let e = DGC.get(k); if (!e) for (const q of [1, 1.5, 2]) if (q > sc && (e = DGC.get(idv + '|' + T + '|' + q))) break; /* c231: a sharper picture is only drawn smaller */
     if (!e && (A.sprBudget <= 0 || A.over())) e = DGC.get(idv + '|' + T + '|any');
     if (!e) { A.sprBudget--; A.baked++; const b0 = performance.now(), cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
@@ -265,9 +265,9 @@
   const DBOX = new Map();
   A.decorBox = (idv, T) => {
     const [id, vs] = idv.split(':'), v = +vs || 0, k = idv + '|' + T; let e = DBOX.get(k); if (e) return e;
-    const d = Z.DC[id], mx = T * (d.w > 2 ? .8 : .5), my = T * 1.6, cv = document.createElement('canvas'); cv.width = Math.ceil(d.w * T + mx * 2); cv.height = Math.ceil(d.h * T + my + T * .3);
+    const d = Z.DC[id], mx = T * (d.w > 2 ? 1 : .5), my = T * 1.6, cv = document.createElement('canvas'); cv.width = Math.ceil(d.w * T + mx * 2); cv.height = Math.ceil(d.h * T + my + T * .3);
     const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0, v); const b = crop(cv);
-    e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height }; DBOX.set(k, e); return e;
+    e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height, cv: b.cv /* c267: the picture too, so a tap can ask for its pixels */ }; DBOX.set(k, e); return e;
   };
   A.isoBox = (c, cx, by, hw, h, top, left, right) => { const hh = hw * .5; // c75 Style #2: an isometric plinth (two lit/shaded faces and a top), not a flat rectangle
     poly(c, [cx - hw, by - hh, cx, by, cx, by - h, cx - hw, by - hh - h], left); poly(c, [cx, by, cx + hw, by - hh, cx + hw, by - hh - h, cx, by - h], right); poly(c, [cx - hw, by - hh - h, cx, by - h, cx + hw, by - hh - h, cx, by - hh * 2 - h], top); };

@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 267 — 2026-12-23 — what council c266 found
+- Invitation cards of the big scenery (Loop #1/#3, Slop #1/#2, QA #1, Econ #1/#2; my fault of c266): the card shows price and purse ("Place the Lily Pond 579k/3.2M"), its hour starts once it can be paid, a piece refused twice no longer hides the next one nor stands before the plinth card. The Shop lists all open pieces, first. The level sheet leads to the piece it announces and is gold only when it can be paid. Trophy cards show their price too.
+- The Lily Pond opens at level 26 and the Rose Maze at 28 (Econ #3): 25 to 27 was the longest wait of weeks 3 and 4.
+- Legs that open (Art #1): the two most different walk pictures differ by .10 to .39 of the outline (.06 to .39 before); apes swing arms and legs, the penguin waddles. Half as fast again, and off again sooner: walking 18% of the time (21% before).
+- The Style Director's own tested drawings (Style #1 to #3): hedges with a lumpy outline, an oak of many small puffs, a bridge from bank to bank; the bunny sits on its haunches; arms, paws and flippers that belong to their body.
+- A tapped big piece answers (Advocate #3, Art #2): the frog leaps from pad to pad, the owl flaps while the swing swings, butterflies rise.
+- Voices where a visit really taps (Advocate #2): the first of the three after Collect all, a new animal, a new rare colour, a portrait in the Menu, wild visitors. The first touch of a visit is heard (FTUE #1: a finger's pointerdown does not count as a user action); calm mode is not mute, the switch ends a voice at once (QA #3). iPhone untested.
+- Scenery is tapped where it is drawn (QA #2): beside the oak 2 of 49 taps on a goat went wrong, the air by its trunk 0 of 20 (20 of 20 before). The oak is not suggested in front of a pen.
+- A reward number waits below the goal cards (Art #3). A phone held sideways with a browser bar shows title and Buy (FTUE #3). The Elephant Statue is marble, gold on a base is a Trophy (Slop #3). A wild project names the piece it will grow, and none once all are grown.
+- Taken back: litter every 40 s in the first minutes (FTUE #2). Each fix was tested alone by its seat; together they cost 1.2 to 2 levels by day 28 at four visits a day, and this one was the reason. Holding the Trophy card too cost .23 (12 seeds), over the limit of .2.
+- What is left costs, day 28, 12 seeds: three visits a day 29.05 → 28.93 (±.06), six 38.09 → 38.00 (±.07).
+- Tests: 11 new checks, 6 adapted; 26 lines broken in copies, all noticed (three only after the checks were made stricter, two by a crash of the block).
+- Metrics, 14 days (c266 → c267): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 391/391 → 401/401. Late unspent rounds .21 → 0.21. fps 33, fps_z1 45, fps_z15 21; in turns c266 43 / 50, 38 / 47, 31 / 43 and c267 49 / 50, 47 / 36, 45 / 44. Slop 33/71/56 → 33/71/56, late Shop 98 → 102, Menu 111, toasts/session 0.5 → 0.5.
+
+## Council c266 — 2026-12-23 — average 9.19 (c263: 9.19)
+- Economy 9.5, Core Loop 9.5, Art 9, First-Time Experience 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9. Every seat held its score, for the third council in a row.
+- Five seats found the same fault of c266: the invitation cards. Dealt with an empty purse, gone before it is full (30 of 31), without a price, and one refused piece hid the other two for good, on the card and in the Shop.
+- What c265 brought and what it lacked: animals crossed the pen on legs that hardly opened (.06 to .09 of the outline), the bunny stood on a post, arms and flippers looked stuck on.
+- What holds the scores beyond that: funded projects leave nothing after the 48th (39% of all coins by day 60), over a third of the plots are bare lawn on day 60, the neighbour race is over by day 24, and the first 13 minutes on a phone are mostly waiting.
+- My checks protected the voices badly: with a stub in place of the sound six broken lines passed.
+
 ## Cycle 266 — 2026-12-23 — voices and big scenery (council c263, Advocate #1 and #2)
 - Every animal has a voice (js/voice.js, 15 kinds made of oscillators and noise, no sound files): roar, growl, howl, trumpet, bark, clicks, hoot, bray, bleat, quack, squeak, moo, song, bubbles, thump. Heard on a tap that starts a move, .25 s after it, one at a time; never on idle moves or Collect all; the Sound switch covers them.
 - Nobody here can hear them. `node tools/voices.mjs` renders each one and measures it: .24 to .6 s, twice one coin over the loudest eighth of a second (a coin lasts only .05 s), centre between 410 and 2600 Hz. It found one fault: repeated calls sounded at full volume before their start. A person should listen once.
