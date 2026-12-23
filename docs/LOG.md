@@ -5,6 +5,11 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Council c257 — 2026-12-23 — average 9.13 (c254: 9.06)
+- Economy 9.5, Loop 9.5, Art 9, First-time 9.5, QA 8.5 (+.5), Advocate 9.5, Style 8.5, Slop 9. The highest average so far; QA found nothing that loses a zoo, coins or a reward, for the first time in three councils.
+- Wrong in c255 to c257: "Finish now" on a plot turns the view away from the plot it has just finished (c256), the Sell sentence runs over its button at 360 px (c255), "Golden Crab" sounds like a rare colour (c257), and the picture in between went to the smaller of the two cuts (c257). The c256 rule for the first golden family stops at 4.5 visits a day, so five visits a day is now the slowest group.
+- Lessons: a button that closes a sheet has more than one way to close it, test the real button; a text is measured at 360 px with its longest content; a cut is measured over the whole move, not where the last review pointed.
+
 ## Cycle 257 — 2026-12-23 — moves without a cut, golden visitors
 - The big moves were a cut from the half to the full picture in one frame (c254 Art #3). Eleven animals (fox, deer, goat, geep, brown bear, pizzly, red panda, zebra, zonkey, giraffe, cheetah) now have one picture in between, mixed from both poses, shown for .07 s at every change, up and down. It is only used once it is drawn, so no move waits for it. The little settle comes with the full picture.
 - Mixing the folded arms of the bears as well made no measurable or visible difference (and a stub on the red panda); that code was taken out again.
