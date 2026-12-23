@@ -5,6 +5,21 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 271 — 2026-12-23 — late wild projects (council c269: Advocate #2, Econ #1/#2, Loop #3, Art #2)
+- One gift instead of three rows: while land grows, the projects sheet has one gold button that gives what the purse and the waiting coins hold, never more than the plot still needs, and "+1" beside it. The bar shows in gold how far the gift reaches.
+- The player picks what the next plot becomes: four pictures, one tap (no pond where a bench stands).
+- Every finished plot then calls its animal for half the points: Mole (Flower Meadow), Swan (Reed Pond, it swims), Owl (Pine Wood), Gull (Sand Dunes). New drawings, each with a second picture for its move, a voice and an answer to a tap. A zoo with plots from before gets their animals first; no point is lost.
+- Over every plot something flies: butterflies, dragonflies, small birds, gulls. A tap on the land sends up a flock. Off in calm mode.
+- The card names what comes next ("Grow the Reed Pond", "Call the Swan") instead of "Fund a wild project" for ever; same pay, still one gift.
+- A bigger project now grows as many pieces as it counts, and its better price starts when the pieces are full, not at level 40.
+- When it comes (bot, seed 12345, plots + animals by day 70): one visit a day 2 → 4 (the first on day 45 instead of 57), two 9 → 14, three 17 → 26, six 22 → 43. At six visits it was over on day 59; now it still goes on at day 70.
+- Balance: day 28 at six visits a day 37.90 → 37.82 (twelve seeds); level 50 on day 64.5 → 65.0 (one seed); one, two and three visits a day unchanged on day 28.
+- fps with 25 plots: 57 to 59 with animals and flyers, 59 to 60 without.
+- Tests: 11 new checks, 6 adapted; 26 lines broken in copies, all noticed (two by a crash of the block, two only after the checks were made stricter: one had looked into a closed sheet).
+- "Two open tabs" failed in one full run. The c270 version alone fails it in 2 of 12 runs, so it is not new: both test tabs save every .4 s, and one save can fall between the other's save and its reading. Only a piece of litter goes back to its place; the check now tries up to three times.
+- The slowest lane of the playtest (428 s) is three lanes now, the longest takes 197 s; the whole run 503 s.
+- Metrics, 14 days (c270 → c271): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 423/423 → 434/434. Late unspent rounds .21 → 0.21. fps 54, fps_z1 44, fps_z15 41. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 270 — 2026-12-23 — what council c269 found, Butterfly Garden and Stone Circle
 - Daily baby card (QA #1, Advocate #3, Slop #1): on a phone from level 40 it takes the one card while there is something to do; before, the long Fund goal kept it. The day of the card counts, not the day of the welcome (once a day it came every second day only). The Breed button breeds the card's animal, the ready nest shows one green Welcome, and one sees the baby leave.
 - Wild land (QA #2, Style #3, Art #2, Loop #2): something built in the reed pond makes it a reed bed without water. The ground picture knows the sea around the plot, so the sand no longer keeps a straight edge when the plot beside it is bought. Real dunes, a sand edge at the coast, no flowers cut in half. A loose tree does not keep a plot from turning wild, it only comes last.

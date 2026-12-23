@@ -64,3 +64,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c269) A revert rule names a day, so measure the day (when level 50 comes, several seeds), not the level on a fixed day: .2 of a level late in the game was more than a day. A card that is there to give a reason to visit pays coins, no XP.
 - (c270) A refused server is not a silent one: block a host by never answering, not by an error. Nothing outside the folder may be needed for the start.
 - (c270) A card is checked on a phone at the level where players meet it (one slot only from level 40 on), and over two days, not only on the day it is dealt.
+- (c271) A closed sheet keeps its content in the page: a check that looks for a button must also ask whether the sheet is open.
+- (c271) Shadows, rings and anything see-through are drawn beside a sprite, not in it: the outline is made from everything that is painted there.

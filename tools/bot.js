@@ -130,7 +130,7 @@
       for (const d of Z.DECOR.filter(d => d.gstat && Z.statueOpen(d.gstat) && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > (s.coins - reserve) * .7) break; const at = Z.trophySpot(); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.statues = (session.statues || 0) + 1; } // c151: a collector buys the gold statue of each all-rare family
       for (const g of Z.activeGoals()) { const j = g.job && s.jobs.find(q => q.id === g.id && q.k === 'plinth'), o = j && s.decor.find(d => d.t === 'gs_' + j.sp), p = o && Z.plinthNext(o); if (p && p.cost <= s.coins - reserve && Z.raisePlinth(o.id).ok) { did++; session.plinths = (session.plinths || 0) + 1; } } // c237: only the plinth the card names
       if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
-      for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
+      if (Z.wildNext()) { const r = Z.give((s.coins - reserve) * .97); if (r.ok) { did++; session.funds = (session.funds || 0) + r.n; } } else for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }
     // proactively expand if land is cramped
     if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5) expand('land'); // cramped, or cheap enough: keep the builders busy
