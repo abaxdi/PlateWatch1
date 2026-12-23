@@ -72,3 +72,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c273) What happens on a visit is checked on all five islands, not on Coral Cove alone. A picture for the owner is taken from the last build and looked at before it is sent: that is how this fault was found.
 - (c274) A rule that goes by the day (odd, even, weekday) needs the whole suite once with DAY_OFF=1, or the checks fail on another day than the one they were written on.
 - (c274) sw.js: anything the page needs must be asked for by its own address; a server need not answer for the bare folder. A new file the game loads later than its start has to be added to the list in js/ui.js, or it is missing offline.
+- (c275) Two islands: Z.S is the zoo on the screen, Z.root() the main one (saved, with isle2 inside). Whatever belongs to the main zoo only (neighbours, wild visitors, projects) asks Z.isle first. A list that differs per island goes into isles.js, never into a const taken at load. New animals of any island: drawing, TOPS, CAP, MID, voice, RARE; Z.ALLSP has them all.
+- (c275) The second island is played with `BOT.isle = 1` before BOT.reset().
+- (c275) The owner's focus is Amber Island until they say otherwise; the main game goes on beside it, one item a cycle.

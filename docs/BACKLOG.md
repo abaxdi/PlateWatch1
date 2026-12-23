@@ -12,6 +12,12 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
+- [high/L] (owner) More animals for levels 12 to 20: Caracal and Serval with their crossbreed Caraval, Wildebeest, Leopard, and one or two more; then the visits of week 2 have something to finish
+- [high/M] (owner) Free animals of its own on the golden lawn, met by goals, as at home
+- [med/M] (owner) One thing only this island has (a waterhole where the animals come to drink, one after the other)
+- [med/S] (owner) A gift between the islands, so each is worth more with the other
+
 COUNCIL c272 (bugs and art first; done in c273: Econ #1, Advocate #1, QA #1/#2/#3, Style #1/#2/#3, Art #1/#3, Art #2 without the owl's mangrove rule for new pieces, Slop #1/#2, the Back row of Slop #3, FTUE #1/#3, Loop #1 by a card that shows the count; done in c274: Advocate #2, Loop #2/#3, FTUE #2)
 - [med/S] (c272 Econ #2) Once a day, levels 23 to 26 are the slowest of the game because card XP halves at level 25. Keep .03 for Z.visits <= 1.5. REVERT if day 56 at one visit a day passes level 33
 - [low/S] (c272 Econ #3) From level 49 on XP need grows 1.2 a level while income is flat: level 56 on day 139 at six visits, 255 at three. 1.06 from level 48 on. REVERT if level 50 comes more than a day earlier

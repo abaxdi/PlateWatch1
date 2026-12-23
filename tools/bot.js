@@ -9,7 +9,7 @@
 
   // deterministic randomness so runs are comparable between cycles
   B.seed = n => { let x = n >>> 0 || 1; Z.rand = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
-  B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1, B.from || 0 /* c260: 8 = the first visit of a day is at 08:00 */); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; Z.S = Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; B.lastHud = 0; };
+  B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1, B.from || 0 /* c260: 8 = the first visit of a day is at 08:00 */); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; if (Z.setIsle) { Z.home = null; Z.setIsle(B.isle || 0); } /* c275: B.isle = 1 plays the second island */ Z.S = B.isle ? Z.newIsle() : Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; B.lastHud = 0; };
 
   const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.starLeft(h) : 0; }; // c85: a player saves for the named star
   function act(session) {

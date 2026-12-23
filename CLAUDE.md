@@ -8,9 +8,11 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 ## Layout
 - `index.html`, `css/game.css` (with its own font, `css/fredoka.woff2`), `manifest.webmanifest`, `icons/`, `sw.js` (the last complete copy, for a start without a network)
 - `js/data.js` — all content and balance numbers (species, decor, goals, ECON curves)
+- `js/isles.js` — Amber Island, the second zoo: its animals, goals and decor, and `Z.setIsle` that swaps the content lists (loaded after data.js; the state and `Z.sail` are in engine.js)
 - `js/engine.js` — state and rules, no DOM (the bot drives this API)
 - `js/art.js` — the sprite cache, portraits, pen floors, water, medals (no animals, plants or furniture)
 - `js/objects.js` — everything built: furniture, statues, fountain, nursery, pen toys, reefs, litter, coin and gem (loaded after scenery.js)
+- `js/amber.js` — what the second island looks like: its trees and scrub, the boat and the jetty (loaded after objects.js)
 - `js/scenery.js` — trees, plants, pen props and guests (loaded after beasts.js, uses its painting kit)
 - `js/beasts.js` — every animal (loaded after art.js; new animals need a drawing, a height in A.TOPS and maybe CAP / SEA)
 - `js/render.js` — world rendering, camera, input

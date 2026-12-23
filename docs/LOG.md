@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 275 — 2026-12-23 — Amber Island, a second zoo (owner, 2026-12-23: "Start the other island. Tab 2 had another island … focus on that for now")
+- Read about the model: Tap Zoo 2 opened a second, African-themed zoo at level 14 plus a crossbreed (Adweek, Gamezebo). Nothing found says what its zoos share. Ours is original: own name, animals, art and rules.
+- From level 15 a sailing boat lies at a jetty on the front coast. A tap sails across; after the first crossing a boat button stands beside the Menu, with a gold dot when coins or a baby wait on the other island. A sheet announces it once.
+- Amber Island is a zoo of its own: own land, coins, level, goals, grade, Nursery, rare colours, Trophies. Only the gems are shared. So the main zoo's balance is untouched.
+- Eight new animals, each with its own drawing, move, baby, sleeping baby, rare colour and voice: Meerkat (paw at its brow), Fennec Fox (stretches), Warthog (scrapes), Ostrich (spreads its wings), Gazelle (bounds), Hyena (laughs), Lemur (cheers, ringed tail), Crocodile (snaps).
+- The land: golden grass, red cliffs, clay paths, umbrella thorns, candelabra trees, dry grass, banded rocks. To buy: Acacia, Aloe, Termite Mound, Baobab.
+- How it works: isles.js holds the lists (animals, goals, decor, rare colours, levels), Z.setIsle swaps them, Z.sail (engine.js) swaps the state. The second state lies in the main save as isle2, passes the same checks on loading, and a damaged one does not cost the main zoo. Neighbours, wild visitors and wild projects stay at home. Two open tabs on two islands do not undo each other.
+- Pace, found with the test player (B.isle = 1): with the main zoo's numbers the first visit stalled (level 5 after 6 hours, the ostrich after 12). Now level 5 after 11 minutes at every rhythm; all eight animals after 33 h at six visits a day, 72 h at two. Every second level from 10 to 22 opens a star for all animals, each dearer than the last. Weak spot: at six visits a day 30 of 78 visits of the first two weeks finish nothing, because there are only eight animals. More follow.
+- Found by the new checks, true for the main zoo too: with the game open in two windows, a purchase in one could be undone by the other, because the notes the game makes by itself (which goal card is next) counted as newer changes. 4 of 12 runs under load were right before, 12 of 12 after.
+- Tests: 9 new checks, 1 adapted; 25 lines broken in copies, 24 noticed (one by a crash; not noticed: a meerkat whose feet stand still while it walks).
+- Metrics, 14 days (c274 → c275): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 457/457 → 466/466. Late unspent rounds .29 → 0.29. fps 45, fps_z1 43, fps_z15 41. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 111 → 113, toasts/session 0.5 → 0.5.
+
 ## Cycle 274 — 2026-12-23 — a start without a network, twelve wild animals to collect, a race that goes on (council c272: FTUE #2, Advocate #2, Loop #2/#3)
 - The game opens without a network (sw.js, over http only). The server is always asked first, without a time limit; the last copy that had loaded completely is used only when the server cannot be reached. A load that got half its files from the copy never becomes the copy.
 - Tested with a server that is switched off, gets a new version, and dies after five files: offline the saved zoo is there, online it is always the newest version, and after the broken load the last complete one.

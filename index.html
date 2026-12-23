@@ -32,6 +32,7 @@
   <button id="collectBtn" class="small gold" hidden>Collect all</button>
   <button id="shopBtn" class="big">Shop</button>
   <button id="menuBtn" class="small" aria-label="Menu">Menu</button>
+  <button id="isleBtn" class="small" aria-label="Sail" hidden><canvas data-pv="boat:0"></canvas></button>
 </nav>
 
 <div id="placebar" hidden>
@@ -49,13 +50,16 @@
 </div>
 
 <div id="toasts" aria-live="polite"></div>
+<div id="sail" hidden><canvas></canvas></div>
 
 <script src="js/data.js"></script>
+<script src="js/isles.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/art.js"></script>
 <script src="js/beasts.js"></script>
 <script src="js/scenery.js"></script>
 <script src="js/objects.js"></script>
+<script src="js/amber.js"></script>
 <script src="js/render.js"></script>
 <script src="js/wild.js"></script>
 <script src="js/wildland.js"></script>
