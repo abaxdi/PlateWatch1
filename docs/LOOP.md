@@ -87,3 +87,7 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c281) Whoever speaks up at the start goes through Z.afterTitle(f).
 - (c281) A change to an animal on the poster, the font or the coin: paint the title again (node tools/title.mjs) and look at it at four sizes.
 - (c281) Offline rendering of a whole tune hangs the browser: render six seconds at a time.
+- (c282) Sound is checked at the output (an analyser on what goes to the destination), never by the state of the player alone: four broken lines gave a silent game with all checks green.
+- (c282) A new switch must respect the old one: whoever had muted the game stays muted.
+- (c282) TTL.kb in index.html is the weight of js/ in kB; a check compares it, raise it when the scripts grow by more than 6%.
+- (c282) A lying picture is looked at large, hoofed animals above all: legs that go into the same mass() as the body disappear.

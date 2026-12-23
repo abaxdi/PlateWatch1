@@ -23,7 +23,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
-- `js/title.js` — the title page's last part (the page is in index.html and css/game.css; `node tools/title.mjs` paints `img/title.webp` and `img/logo.webp`)
+- `js/title.js` — the title page's last part (the page is in index.html and css/game.css; `node tools/title.mjs` paints `img/title.webp`, `img/blink.webp` and `img/logo.webp`)
 - `tools/` — playtest harness, bot, economy sweep
 - `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)
 - `docs/COUNCIL.md` — the six-seat review council

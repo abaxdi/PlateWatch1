@@ -1,6 +1,6 @@
 // Usage: node tools/tunes.mjs [root] [folder for .wav]   Renders the music and the sounds of nature without a loudspeaker: length, peak, loudness as the ear weighs it (against one coin), share of long notes that belong to their chord, clashes
 import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; import { fileURLToPath } from 'url'; const { chromium } = createRequire(import.meta.url)('playwright');
-const root = process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), wav = process.argv[3], b = await chromium.launch(), JOBS = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [0, -1], [1, -1]];
+const root = process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), wav = process.argv[3], b = await chromium.launch(), JOBS = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [0, -1], [1, -1]];
 const rows = await Promise.all([0, 1, 2, 3].map(async w => { const p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto('file://' + root + '/index.html?bot=1'); await p.waitForTimeout(300); const out = []; for (let i = w; i < JOBS.length; i += 4) out.push([i, await p.evaluate(one, [JOBS[i], !!wav])]); return out; })).then(L => L.flat().sort((a, c) => a[0] - c[0]).map(q => q[1]));
 async function one([[isle, pass], keep]) { const SR = 44100, M = Z.ambient, out = [], N = 4096;
   const A = f => { const q = f * f; return 1.2589 * 12194 ** 2 * q * q / ((q + 20.6 ** 2) * Math.sqrt((q + 107.7 ** 2) * (q + 737.9 ** 2)) * (q + 12194 ** 2)); };
