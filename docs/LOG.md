@@ -5,6 +5,27 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 273 — 2026-12-23 — what council c272 found, and babies that move to a neighbour (council c269, Advocate #3)
+- The gold gift button (Econ #1, Advocate #1): it gave the whole purse while stars were for sale and earned Trophies stood unpaid. Now it keeps back every open Trophy and the star, plinth or big piece on a card, and gives one middle project at most while any star is left to buy. The whole purse is the plain button beside it.
+- A player who taps gold first on every visit (new bot mode, tools/bot.js `B.gold`): six visits a day, week 4: visits without a result 26 of 42 → 2, a round 12.2M → 18.4M (normal bot 18.7M); two visits a day, day 59: 32 Trophies (44 without the button; the council had counted 6).
+- The project card says how far the plot is ("Fund the Reed Pond 13/40") instead of promising a pond after each gift (Slop #1, Loop #1).
+- Wild land (QA #1): only a plot with room sells its animal; the animal takes any free tile; a refused pond leaves the choice alone; "Level up!" waits until one has seen what came; damaged data is cleaned on load.
+- After Collect all no two numbers lie on each other beside the goal cards (QA #2, a fault of c270).
+- The neighbour card never names an island that has just left (QA #3). "Driftwood Key moved in · you are 2nd", "3 wins" (Slop #2). No Back row under the projects (Slop #3).
+- Art: Butterfly Garden in the angle of the zoo with hedges and soil, eight different stones, real dragonflies, no line where an arm joins the body, pink back in the app icon (Style #1/#2/#3); the tyre swing stands at the back of the pen, no longer across the face of monkey, panda and tiger; pines are drawn before the owl's stump; a flock starts at the rim of the plot (Art #1/#2).
+- The phone's Back button closes the sheet, the placing or the visit, and leaves only then (FTUE #1). On a slow line the paw coin waits instead of buttons that do nothing; the gift buttons fit 320 px (FTUE #3).
+- The baby of the daily card moves to a named neighbour. The Nursery says which, the list of neighbours shows small pictures of your babies, on a visit they play in the first view (one from the sea in a paddling pool) and answer a tap. Three on an island at most.
+- Balance: the normal bot plays the same game to the last digit (two seeds, day 28).
+- Tests: 12 new checks, 8 adapted; 30 lines broken in copies, all noticed (two by a crash of the block, four only after the checks were made stricter).
+- Metrics, 14 days (c272 → c273): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 437/437 → 449/449. Late unspent rounds .29 → 0.29. fps 51, fps_z1 51, fps_z15 47. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 111, toasts/session 0.5 → 0.5.
+
+## Council c272 — 2026-12-23 — average 9.13 (c269: 9.19)
+- Economy 9 (9.5), Core Loop 9.5, Art 9, First-Time Experience 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9.
+- The half point was lost by the gold gift button of c271: two seats found, independently, that it empties the purse while better things are for sale. My bot keeps a reserve, so my numbers could not show it.
+- Praised: the four animals on their plots, the first real choice of the late game, the gift logic (no point lost, double tap, two tabs).
+- Held back by: new pieces that ship with visible faults, one card that ticks "done" 18 times before the thing exists, no Back button and no start without a network.
+- For the first time a councillor's check of my checks came out better: 18 of 28 broken lines noticed (c269: 2 of 9).
+
 ## Cycle 272 — 2026-12-23 — the first minutes, and an app icon (council c269, FTUE #2 and #3)
 - Up to level 4 on the first day there is always one piece of litter to find: a new one 40 seconds after the last, never two at once.
 - First 15 minutes on a phone (two runs each, old → new): level 3 after 263/263 → 205/202 s, level 4 after 522/521 → 466/462 s, level 5 unchanged (684/683 → 662/687 s), actions 174/173 → 189/189.

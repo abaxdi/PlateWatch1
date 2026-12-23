@@ -18,6 +18,7 @@
     if (!B.rude && Z.spotOpen(s) && !Z.spotStar(s)) Z.hello(Z.spotlight(s)); /* c260: the tap that Collect all used to spare */
     for (const g of Z.activeGoals().slice(0, 3)) if (g.job) { Z.sawJob(g.id); const j = (s.jobs || []).find(q => q.id === g.id); if (!B.rude && j && j.k === 'hello') { Z.hello(j.sp); did++; } } /* c260: it sees the three cards, as the HUD tells the engine, and greets who asks for it */
     if ((s.jobs || []).some(j => j.k === 'fund') && Z.fundCost('mid') && Z.fundCost('mid') <= s.coins && Z.donate('mid').ok) { did++; session.funds = (session.funds || 0) + 1; } // c128 Econ #1: the fund job is done right after collecting
+    if (B.gold && Z.wildNext && Z.wildNext() && Z.goldPlan && (B.gold > 1 || Z.activeGoals().some(g => (s.jobs.find(j => j.id === g.id) || {}).k === 'fund'))) { const g = B.gold > 2 ? Z.givePlan() : Z.goldPlan(); if (g.ids.length && Z.give(g.cost).ok) did++; } /* c273: a player who taps the gold button first: 1 when the card asks, 2 on every visit, 3 the whole purse */
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }
     { const nb = s.decor.filter(d => d.t === 'bin').length, nc = s.decor.filter(d => d.t === 'sweeper').length, hs = s.habs; /* c157: a player buys bins and carts once litter is a chore */
       if (s.lvl >= 4 && nb < 4 && hs.length >= 4 && s.coins >= Z.DC.bin.cost * 4) { const h = hs[(nb * 7) % hs.length], p = Z.SP[h.sp], at = Z.findSpot(1, 1, 'land', { x: h.x + p.w, y: h.y + p.h }); if (at && Z.buyDecor('bin', at.x, at.y).ok) did++; }

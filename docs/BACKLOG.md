@@ -12,10 +12,19 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c272 (bugs and art first; done in c273: Econ #1, Advocate #1, QA #1/#2/#3, Style #1/#2/#3, Art #1/#3, Art #2 without the owl's mangrove rule for new pieces, Slop #1/#2, the Back row of Slop #3, FTUE #1/#3, Loop #1 by a card that shows the count)
+- [high/M] (c272 Advocate #2, Loop #3) Mole, Swan, Owl and Gull count in no collection and are the same every time. Add them to "Wild visitors" with a grey shape before; the second plot of a kind calls "Baby Mole" (kidOf size), the third a "Lucky Mole" (gold ramp of drawWild); Find cards may name one of each kind
+- [high/S] (c272 FTUE #2) The installed game does not open without a network. sw.js: ask the server first, keep each good answer, use the kept copy only when the server fails (no time limit, or old and new files mix). Only over http. REVERT if an online reload ever shows an older version
+- [med/S] (c272 Loop #2) The neighbour race ends when the grade is full (day 32 at six visits, 47 at three, 57 at two). From 99 points on count finished plots and called animals on top; drop the limit of 100 for late islands. REVERT if two passes are less than two days apart after day 14
+- [med/S] (c272 Econ #2) Once a day, levels 23 to 26 are the slowest of the game because card XP halves at level 25. Keep .03 for Z.visits <= 1.5. REVERT if day 56 at one visit a day passes level 33
+- [low/S] (c272 Econ #3) From level 49 on XP need grows 1.2 a level while income is flat: level 56 on day 139 at six visits, 255 at three. 1.06 from level 48 on. REVERT if level 50 comes more than a day earlier
+- [med/M] (c272 Advocate #3) From day 47 a plinth card on every visit, 135 in all. One card per five Trophies ("Marble plinths 2/5") with a moment at the fifth; the long goal counts "Wild plots 10/12" once land has begun. REVERT if any late visit ends without a finished card
+- [low/S] (c272 Slop #3) Two old screenshots (gemdec.png, gemshop.png) and reports/d28.md are tracked and used by nothing
+
+
 COUNCIL c269 (bugs and art first; done in c270: QA #1/#2/#3, Style #1/#2/#3, Art #1/#3 and the cut flowers of #2, Slop #1/#2/#3, Loop #1/#2, FTUE #1, Advocate #1, the Breed button and the Welcome of #3; done in c271: Advocate #2, Econ #1/#2, Loop #3, Art #2; Econ #3 no longer matters, the gold button gives all; done in c272: FTUE #2, FTUE #3 without the iPhone)
 - [med/M] (c272, owner should decide) Carry a zoo to another device or into an iPhone home-screen app: a code to copy in the Menu. It adds one row; without it an iPhone app would start empty, and Safari may delete the save after seven days without a visit
 - [low/S] (c271) After the last plot has its animal (six visits a day, about day 80) projects leave nothing again
-- [med/M] (c269 Advocate #3c) A raised baby moves to a neighbour and can be seen there on a visit
 
 
 COUNCIL c266 (bugs and art first; done in c267: Style #1/#2/#3, QA #1/#2/#3, Art #1/#2/#3, Slop #1/#2/#3, Loop #1 for the big pieces/#3, Econ #1/#2/#3, FTUE #1/#3, Advocate #2/#3; done in c268: Advocate #1, Loop #2)
@@ -69,7 +78,6 @@ COUNCIL c233 (done in c234: Style #1/#2/#3, Art #1/#3, FTUE #1/#2/#3, QA #1/#2/#
 - [low/S] (c234) One neighbour zoo loses one rare when a pen finds no room on its new island; apes, seals and swimmers have no turn picture (they narrow to 75%)
 
 COUNCIL c230 (done in c231: Style #1/#2/#3, Art #1/#3, Art #2 for dolphins and orcas, FTUE #1/#2/#3, QA #1/#2/#3, Advocate #1/#2, Loop #1/#2, Econ #1, Slop #1/#2/#3)
-- [low/S] (c230 Econ #3 rest) delete reports/d28.md (from c149)
 
 COUNCIL c227 (everything high or med is done in c228 except these)
 - [low/M] (c229 measurement) For 1.5 s after zooming out the game still runs at 39–51 fps: about 70 guest pictures and 30 lawn tiles are drawn sharp. Prepare guests off screen like the animals

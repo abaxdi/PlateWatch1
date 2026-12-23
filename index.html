@@ -9,8 +9,9 @@
 <meta name="theme-color" content="#2f9ad0">
 <script>/* c272: installed, the game opens like an app. Not on iPhone and iPad: there an app has a storage of its own, and the zoo built in Safari would be gone (they get the icon and keep opening in Safari). Not as a file either: Chrome would log an error */ if (/^http/.test(location.protocol) && !/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">');</script>
 <link rel="stylesheet" href="css/game.css">
+<style>/* c273 (c272 FTUE #3): on a slow line the buttons stood there for seconds and did nothing; the paw coin waits instead */ body.boot #hud, body.boot #bar { visibility: hidden; } body.boot::after { content: ''; position: fixed; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px; background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714.5%27 fill=%27%23ffc93c%27 stroke=%27%233b2a1a%27 stroke-width=%272%27/%3E%3Cg fill=%27%233b2a1a%27%3E%3Cellipse cx=%2716%27 cy=%2720.5%27 rx=%275.6%27 ry=%274.6%27/%3E%3Cellipse cx=%278.8%27 cy=%2715.2%27 rx=%272.3%27 ry=%273%27 transform=%27rotate(-24 8.8 15.2)%27/%3E%3Cellipse cx=%2713.2%27 cy=%2710.6%27 rx=%272.4%27 ry=%273.2%27/%3E%3Cellipse cx=%2718.8%27 cy=%2710.6%27 rx=%272.4%27 ry=%273.2%27/%3E%3Cellipse cx=%2723.2%27 cy=%2715.2%27 rx=%272.3%27 ry=%273%27 transform=%27rotate(24 23.2 15.2)%27/%3E%3C/g%3E%3C/svg%3E") center/cover; animation: boot 1.1s ease-in-out infinite; } @keyframes boot { 50% { transform: scale(1.12); } }</style>
 </head>
-<body>
+<body class="boot">
 <canvas id="world" aria-label="Your zoo"></canvas>
 
 <header id="hud">
@@ -62,5 +63,6 @@
 <script src="js/social.js"></script>
 <script src="js/voice.js"></script>
 <script src="js/ui.js"></script>
+<script>document.body.classList.remove('boot');</script>
 </body>
 </html>
