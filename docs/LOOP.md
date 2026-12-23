@@ -66,3 +66,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c270) A card is checked on a phone at the level where players meet it (one slot only from level 40 on), and over two days, not only on the day it is dealt.
 - (c271) A closed sheet keeps its content in the page: a check that looks for a button must also ask whether the sheet is open.
 - (c271) Shadows, rings and anything see-through are drawn beside a sprite, not in it: the outline is made from everything that is painted there.
+- (c272) Old and new are compared seed by seed (paired), twelve seeds: two seeds had said "two levels lost" where nothing is lost. An idea that was dropped for a number from few seeds deserves a second measurement.

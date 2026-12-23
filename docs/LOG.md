@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 272 — 2026-12-23 — the first minutes, and an app icon (council c269, FTUE #2 and #3)
+- Up to level 4 on the first day there is always one piece of litter to find: a new one 40 seconds after the last, never two at once.
+- First 15 minutes on a phone (two runs each, old → new): level 3 after 263/263 → 205/202 s, level 4 after 522/521 → 466/462 s, level 5 unchanged (684/683 → 662/687 s), actions 174/173 → 189/189.
+- Correction to c267: this rule was taken out there because it seemed to cost 1.2 to 2 levels by day 28. That was two seeds. Twelve paired seeds say +.21±.09 at three visits a day, +.12±.10 at four, +.07±.12 at six: nothing is lost.
+- App icon (the game's lion), colour of the browser bar, and a manifest: installed on Android or a computer the game opens like an app.
+- Not on iPhone and iPad: a home-screen app has a storage of its own there (WebKit bug 181849), so the zoo built in Safari would be gone. They get the icon and keep opening in Safari. App mode there needs a way to carry the zoo over first (backlog).
+- Tests: 3 new checks; 7 lines broken in copies, all noticed (one by a crash of the block).
+- Not tested on a real phone: the install itself. The browser's own reading of the manifest reports no error.
+- Metrics, 14 days (c271 → c272): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 434/434 → 437/437. Late unspent rounds .21 → 0.29. fps 54, fps_z1 44, fps_z15 38. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 271 — 2026-12-23 — late wild projects (council c269: Advocate #2, Econ #1/#2, Loop #3, Art #2)
 - One gift instead of three rows: while land grows, the projects sheet has one gold button that gives what the purse and the waiting coins hold, never more than the plot still needs, and "+1" beside it. The bar shows in gold how far the gift reaches.
 - The player picks what the next plot becomes: four pictures, one tap (no pond where a bench stands).

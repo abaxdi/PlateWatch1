@@ -12,10 +12,9 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c269 (bugs and art first; done in c270: QA #1/#2/#3, Style #1/#2/#3, Art #1/#3 and the cut flowers of #2, Slop #1/#2/#3, Loop #1/#2, FTUE #1, Advocate #1, the Breed button and the Welcome of #3; done in c271: Advocate #2, Econ #1/#2, Loop #3, Art #2; Econ #3 no longer matters, the gold button gives all)
+COUNCIL c269 (bugs and art first; done in c270: QA #1/#2/#3, Style #1/#2/#3, Art #1/#3 and the cut flowers of #2, Slop #1/#2/#3, Loop #1/#2, FTUE #1, Advocate #1, the Breed button and the Welcome of #3; done in c271: Advocate #2, Econ #1/#2, Loop #3, Art #2; Econ #3 no longer matters, the gold button gives all; done in c272: FTUE #2, FTUE #3 without the iPhone)
+- [med/M] (c272, owner should decide) Carry a zoo to another device or into an iPhone home-screen app: a code to copy in the Menu. It adds one row; without it an iPhone app would start empty, and Safari may delete the save after seven days without a visit
 - [low/S] (c271) After the last plot has its animal (six visits a day, about day 80) projects leave nothing again
-- [med/S] (c269 FTUE #2) Litter every 40 s up to level 4 on day 1: nine seeds at four visits a day cost .19 of a level by day 28, not 1.2 to 2 as measured in c267 with two seeds. Judge on twelve seeds at three, four and six visits. REVERT if day 28 falls by more than .2 or level5_min leaves 8-25
-- [med/S] (c269 FTUE #3) Home screen of a phone: manifest, apple-touch-icon, theme-color, standalone. No manifest link on file://
 - [med/M] (c269 Advocate #3c) A raised baby moves to a neighbour and can be seen there on a visit
 
 
