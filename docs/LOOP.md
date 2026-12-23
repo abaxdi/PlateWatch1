@@ -83,3 +83,7 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c279) The owner plays on a private artifact: "Wildtide Zoo (play)", slug `1c499825-3fc2-473f-9ce1-3d6e5c0a5053`. It is a copy of the repo with a slightly changed index.html (no manifest, no service worker, storage that may be blocked). Keep Z.SAVE_KEY, or the owner's zoo there is lost.
 - (c280) Animals lie down only where window.NAPS is set in a test (QUIET switches them off), so that older checks of standing animals stay steady. A new four-legged animal gets its lying picture by itself (picture 15); look at it with the others, and give it an angle in A.NAPT if its tail stands up.
 - (c280) A rule with chance in it is checked by setting the state by hand (four pens asleep at once), then watching; waiting for luck missed two of thirteen broken lines.
+- (c281) The title page is shown in a test page only with window.TITLE = 1 (QUIET switches it off) and never with ?bot=1. TTL.all in index.html is the number of scripts: a new script file raises it (a check counts).
+- (c281) Whoever speaks up at the start goes through Z.afterTitle(f).
+- (c281) A change to an animal on the poster, the font or the coin: paint the title again (node tools/title.mjs) and look at it at four sizes.
+- (c281) Offline rendering of a whole tune hangs the browser: render six seconds at a time.
