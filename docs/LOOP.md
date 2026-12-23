@@ -54,3 +54,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c258) An explanation is a guess until it is tested: "a guest born in the future" was wrong, the drawing call that filled the screen named the right line in a minute.
 - (c259) A check that fails only sometimes, or a broken line caught by the wrong check, means the check is loose: hold the clock still, switch idle behaviour off, and break the line again after changing the check.
 - (c260) A new goal card must step aside when it is ignored (`ask`, `till`, a rest): count visits without a result after day 14 as well, not only in week 1. The bot must do and see what a player does and sees, or its numbers lie. Test pages start at 10:00 (`watch`).
+- (c261) A fix with a revert rule is measured against that rule before it goes in, also in a full zoo and a small one: the weight that freed the badges in the first session put them on faces later.

@@ -228,6 +228,7 @@ window.Z = window.Z || {};
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g9', text: 'Expand your island', prog: s => s.land ? [1, 1] : [Math.min(s.coins, Z.chunkInfo().cost), Z.chunkInfo().cost] /* c140 FTUE #1: reads 'Expand your island 208/300' */, chk: s => s.chunks.length > 4 || !!s.land, /* done when the builders start: the timer is no wait on the goal list */ r: { coins: 200, gems: 1 } },
     { id: 'g7', text: 'Reach level 3', chk: s => s.lvl >= 3, prog: s => s.lvl >= 3 ? [1, 1] : s.lvl === 2 ? [Math.floor(s.xp), Z.xpNeed(2)] : [0, 1], r: { coins: 150, gems: 1 } },
+    { id: 'g12e', lvl: 2, after: 'g12d', text: 'Add a second Goat', chk: s => s.habs.some(h => h.sp === 'goat' && h.n >= 2), r: { coins: 120, xp: 10 } }, /* c261 (c260 FTUE #2): before the Penguin; the best buy of the first ten minutes was fourth in line */
     { id: 'g8', lvl: 3 /* c88 FTUE #1: not before Penguin unlocks */, text: 'Build a Penguin habitat', chk: s => Z.count(s, 'penguin') >= 1, r: { coins: 250, xp: 15 } },
     { id: 'g7b', after: 'g7' /* c122 FTUE #2: not while 'Reach level 3' is open */, text: 'Reach level 4', chk: s => s.lvl >= 4, prog: s => s.lvl >= 4 ? [1, 1] : s.lvl === 3 ? [Math.floor(s.xp), Z.xpNeed(3)] : [0, 1], r: { coins: 200 } },
     { id: 'g10', lvl: 4, text: 'Build the Nursery', chk: s => s.builds.some(b => b.t === 'nursery'), r: { coins: 300, xp: 20 } },
@@ -235,7 +236,6 @@ window.Z = window.Z || {};
     { id: 'g12a', lvl: 2, text: 'Build a Goat habitat', chk: s => Z.count(s, 'goat') >= 1, r: { coins: 150, xp: 20 } },
     { id: 'g12b', lvl: 3, text: 'Build a Sheep habitat', chk: s => Z.count(s, 'sheep') >= 1, r: { coins: 250, xp: 25 } },
     { id: 'g12d', lvl: 2, text: 'Add a second Duck', chk: s => s.habs.some(h => h.sp === 'duck' && h.n >= 2), r: { coins: 80, xp: 10 } }, /* c251 (c248 FTUE #2): two to three minutes at levels 2 and 3 with nothing on the list to do, and the coins for a second Duck in hand */
-    { id: 'g12e', lvl: 2, after: 'g12d', text: 'Add a second Goat', chk: s => s.habs.some(h => h.sp === 'goat' && h.n >= 2), r: { coins: 120, xp: 10 } },
     { id: 'g5b', text: 'Reach Bronze II', chk: s => Z.gradeBest(s) >= 1, prog: s => [Math.min(Z.GRADE_AT[1], Math.max(s.gradePts || 0, Z.gradePoints(s))), Z.GRADE_AT[1]], lvl: 3, r: { coins: 100 } }, /* c168 (c165 FTUE #1): the grade gets a first goal; c169 (c168 FTUE #2 / Econ #1): after the Sheep, when 5 animals make it 0–1 points away; coins only (the +10 XP put seed 4242 at L26) */
     { id: 'g12', lvl: 5, text: 'Build a Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
     { id: 'g13', lvl: 5 /* c251: at level 2 it was the phone's one card and took every coin for twelve trees; level 3 came three minutes later */, text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
@@ -327,7 +327,7 @@ window.Z = window.Z || {};
   Z.spInText = (t, f) => { t = String(t).toLowerCase(); return Z.SPECIES.filter(p => (!f || f(p)) && (t.includes(p.name.toLowerCase()) || t.includes(p.name.toLowerCase().replace(/y$/, 'ies')))).sort((a, b) => b.name.length - a.name.length)[0]; }; /* c149 QA #2: longest match, so 'Sea Lion ★6' is the sea lion, not the lion */
   { /* c149 Loop #3: the rare-family goals were already met when they opened (g44, g45f1, g45f3, g45f6 in one tick, 4.5M at once); they now count families made all rare after the chain opens */
     const rfam = s => s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length, rfNew = s => rfam(s) - (Number.isFinite(s.stats.rfBase) ? s.stats.rfBase : (s.stats.rfBase = rfam(s)));
-    for (const [id, k] of [['g45f1', 1], ['g45f3', 2], ['g45f6', 4], ['g45f12', 8]]) { const g = Z.GOALS.find(q => q.id === id); if (!g) continue; g.text = k > 1 ? 'New all-rare families ' + k : 'New all-rare family'; /* c149 Slop #3 */ g.chk = s => rfNew(s) >= k; g.prog = s => [Math.max(0, rfNew(s)), k]; }
+    for (const [id, k] of [['g45f1', 1], ['g45f3', 2], ['g45f6', 4], ['g45f12', 8]]) { const g = Z.GOALS.find(q => q.id === id); if (!g) continue; const goal = s => (rfNew(s), s.stats.rfBase + k); /* c261 (c260 Slop #1): the card counted from a hidden start, 6/8 beside 15/20 and 15/45 */ Object.defineProperty(g, 'text', { get: () => 'All-rare families ' + (Z.S && Z.S.habs ? goal(Z.S) : k), enumerable: true }); g.chk = s => rfNew(s) >= k; g.prog = s => [rfam(s), goal(s)]; }
   }
   /* c145 (c143 FTUE #2): a 'Build a X habitat/tank' card shows have/price while the animal is not owned */
   for (const g of Z.GOALS) { const m = !g.prog && g.text.match(/^Build an? (.+) (habitat|tank)$/), sp = m && Z.SPECIES.find(p => p.name === m[1]); if (sp) g.prog = s => Z.count(s, sp.id) ? [1, 1] : [Math.min(s.coins, Z.habCost(sp.id)), Z.habCost(sp.id)]; }

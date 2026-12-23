@@ -5,6 +5,22 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 261 — 2026-12-23 — what council c260 found
+- The tap that collects starts the animal's own move, on land, in a tank and on the coin bubble (Art #1); it got a hop and no more, though it is the commonest tap of the game. Collect all keeps the plain hop.
+- Animals keep their haunch and shoulder lines through every step of a move (Style #1; muscle ink left in the weakest picture, share of the standing one: lion .36 → 1.13, deer .33 → .74, goat .51 → .92, polar bear .47 → .91, panda .31 → .84); dark thighs keep their patch. The panda has one clean shoulder edge and dark ink on its dark legs (Style #2). Polar bear and pizzly have a high rump, a neck and the head above the back; reared up the neck is drawn in.
+- The heart of a greeting rises above its coins all the way (three seats); goal cards are as solid as the pills (Style #3).
+- An ignored first Trophy card asks three times and is gone, one from an old save too (QA #1: it stayed for good in c260). The greeting card shows the sum it pays now (QA #2), a star day keeps its pill beside it (QA #3).
+- One day for everybody: the animal of the day changes at 04:00 local time, not at midnight UTC (four seats), and is none of the last three.
+- A fifth visit a day pays: late pens pay in half rounds (Loop #1, Econ #1). First visit at 08:00, day 28, seeds 12345 / 777: 35.2 / 34.0 → 37.4 / 36.8 at five a day; four a day 35.6 / 34.7 now, six 38.1 / 38.2.
+- Twice a day the second golden family comes on day 21 to 24 (six seeds; before day 30 to 33 in five of them and later than day 35 in one). Level on day 28 -.09 on average (one seed -.60), on day 35 +.11; rares on day 28 33 instead of 38, on day 35 the same.
+- Badges keep out from under the coins (FTUE #1): none covered with four or six pens (1 and 2 before), two with eight (4 before). The proposed weight put badges on faces in a full zoo (1.2 instead of .0), so there faces come first: .12.
+- The second Goat is offered before the Penguin (FTUE #2). The phone's pill says what the tap pays, "★ −20%" on a star day, and a heart over the animal shows where to tap (FTUE #3, Slop #2).
+- One count of golden families, "All-rare families 4/5" on the card and 4 on the grade sheet (Slop #1). A save this page cannot read brings a sheet with one button that stays (Slop #3).
+- First week, cards followed: 4 of 328 visits without a result (3 before; 4 is the limit), 0 of 68 at two a day.
+- Tests: 17 new checks, 6 adapted; 25 protected lines broken in copies, all caught (three only after the checks were made stricter: the tap in them was a greeting).
+- Script time per frame c260 / c261 in turns: 3.3 / 3.3 ms at zoom 1.
+- Metrics, 14 days (c260 → c261): 20/20 PASS, L25, whale 171 → 168 h. No js errors. Smoke 338/338 → 355/355. Late unspent rounds .27 → 0.25. The standard bot has 3 visits without a result from day 2 to 14 (0 before) in this one game. fps 56 → 54, fps_z1 54 → 49, fps_z15 55 → 48. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Council c260 — 2026-12-23 — average 9.19 (c257: 9.13)
 - Economy 9.5, Core Loop 9.5, Art 9, First-Time Experience 9.5, QA 8.5, Advocate 9.5, Style 9 (8.5 before), Slop 9.
 - Four seats found the same fault: the animal of the day changed at midnight UTC, so in New York card and pill named two animals. Three saw the heart of the greeting on top of its coins. Two measured that a fifth visit a day earned less than four, and that twice a day had become the slowest way to a second golden family.
