@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 265 — 2026-12-23 — animals that use their pens (council c263, Art #1 and #2)
+- Animals walk as far as their pen has room (`R.room`), not 20 px: reach 32 → 80 px (median), walking 9% → 21% of the time, none over a fence. Two half-step pictures (12, 13): a walk picture stands 80 ms, not 160 (at rest and zoomed in; on a phone after about half a minute).
+- Where a walking head meets a badge the animal is drawn in front of it. Badges stay where they are.
+- Seven new moves (share of the outline that changes): seal .05 → .37 (a banana, waving), sea lion .02 → .31 (rears up and claps under the ball), walrus .05 → .34 (chest out, arms wide), otter .02 → .54 (on its back, knocks on its shell), monkey .10 → .70 (jumps, both arms up), chimp .11 → .41 (claps, sitting), bunny .13 → .42 (sits up). All with pictures in between, the seal family now too. The coin of a walrus rises with it.
+- An arm grows out of the body without a disc at the shoulder (gorilla and orangutan too).
+- After Collect all the three animals nearest the middle do their move, 250 ms apart.
+- Found on the way: an animal could still be turning round when its move began, and the turn cut into it (old). It finishes the turn first.
+- The price tag of the next plot pays for the longer walks: on an animal in 3 of 41 views at both sizes (1 before), on a face in 5 of 41 on a phone (3 before).
+- Speed: the first version cost 10 fps at zoom 1.5 for half a minute, while the new pictures were painted (24 / 20 against 36 / 30). They come last now, one in seven frames: 46 to 47 again. tools/speed.mjs waited too short for the pictures, it does not any more. Memory of the pictures 70 → 86 MB on a computer, 79 → 104 on a phone (limit 120).
+- Tests: 8 new checks, 9 adapted; 22 protected lines broken in copies, all caught (one after its check was made stricter). Open: the pill check of level 12 missed its tap in 2 of about 40 runs under load, not since; it now records where camera and bubble were.
+- Metrics, 14 days (c264 → c265): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 376/376 → 384/384. Late unspent rounds .21 → 0.21. fps 50 → 49, fps_z1 43 → 46, fps_z15 45 → 44. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 264 — 2026-12-23 — what council c263 found
 - Reading a goal's text no longer starts its count (Slop #1, Loop #1, QA #1; my fault of c261). From level 18 on the text of every goal is read, that set the start of the golden-family goals to 0, and with the last rare colour all four paid at once, 7.5M coins and 70 gems. The text only reads now; a start that came too early is dropped from saves of c261 to c263. The old check had set the start by hand and could not see it.
 - The wolf howls in profile with its muzzle to the sky (Style #1, Art #2), the elephant's trunk swings outside its ear, the rhino stands on its own front legs (Style #2; its share of the outline .36 → .25), arms of gorilla and orangutan grow out of the shoulder, with fingers (Style #3). The bears show one row of claws, the polar bear's back has no kink, and gorilla, orangutan, duck and geep have a bright face or fleece as gold Trophies (Art #3). Most of the wolf, elephant and rhino drawing is the council's own tested patch.
