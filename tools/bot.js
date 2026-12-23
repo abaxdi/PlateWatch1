@@ -125,6 +125,7 @@
     // keep the builders busy first (c18 Econ: donations ate the coins and the island stopped at 35/56)
     if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5 || (s.lvl >= Z.FUND_LVL && Z.chunkInfo().cost <= s.coins)) expand('land');
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
+    if (Z.isle && Z.waterhole) { /* c279 */ const d = Z.DC.waterhole; if (s.lvl >= d.lvl && !Z.waterhole(s) && s.coins >= d.cost * 1.5) { const at = Z.findSpot(3, 3, 'land'); if (at && Z.buyDecor(d.id, at.x, at.y).ok) did++; } if (!B.rude && Z.drinkers(s)) for (const i of [0, 1]) { const r = Z.drink(i); if (r && r.pair) { did++; session.met = (session.met || 0) + 1; } } }
     if (Z.isle && s.lvl >= 10) { // c276: the second island has no projects; Trophies and plinths once nothing better is open
       const free = s.coins - (s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) ? jobStarCost(s) : 0);
       for (const d of Z.DECOR.filter(d => d.gstat && Z.statueOpen(d.gstat) && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > free * .7) break; const at = Z.trophySpot(); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.statues = (session.statues || 0) + 1; }

@@ -18,6 +18,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/render.js` — world rendering, camera, input
 - `js/wild.js` — free animals: visitors on the lawn (one per late goal) and the one that lives on each finished plot of wild land (loaded after render.js)
 - `js/wildland.js` — wild land: what late projects make of empty plots, baked into the lawn (loaded after wild.js)
+- `js/water.js` — the waterhole of Amber Island: who drinks there, which pairs have met (loaded after wildland.js; the pond itself is drawn in amber.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `tools/` — playtest harness, bot, economy sweep

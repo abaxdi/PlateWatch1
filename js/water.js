@@ -1,0 +1,30 @@
+/* Wildtide Zoo — the waterhole of Amber Island (c279, owner's second island; council c275 Loop #3, Advocate #2, Art #3).
+   Two of your own animals come to drink. A tap greets them; once both are greeted, that pair of species has met. Others come two hours later, never before you have greeted these: nothing is missed.
+   Rules first, then where the two stand (render.js draws them, the pond itself is in amber.js). Loaded after wildland.js. */
+(function (Z) {
+  const R = Z.R, T = Z.CFG.tile, WAIT = 2.2 * 36e5;
+  const obj = q => q && typeof q === 'object' && !Array.isArray(q) ? q : {};
+  const hole = (s = Z.S) => s.decor.find(d => d.t === 'waterhole'), pair = (a, b) => [a, b].sort().join('+'), here = k => !!Z.SP[k] && !!Z.SP[k].isle;
+  const list = s => Object.keys(obj(s.stats.meet)).filter(k => { const [a, b, x] = k.split('+'); return !x && a < b && here(a) && here(b); });
+  Z.waterhole = hole;
+  Z.meetAll = () => { const n = Z.isleSet(1).SPECIES.length; return n * (n - 1) / 2; };
+  Z.meets = (s = Z.S) => list(s).length;
+  // how many others a species has met
+  Z.metBy = (sp, s = Z.S) => list(s).filter(k => k.split('+').includes(sp)).length;
+  // the next two: a pair that has not met, of those that have met the fewest; when all have met, the pair seen least often
+  const pick = (s, own) => { const M = obj(s.stats.meet), n = {}, turn = +s.stats.meetN || 0; for (const k of list(s)) for (const q of k.split('+')) n[q] = (n[q] || 0) + 1; let best = null, bs = 1e9;
+    own.forEach((a, i) => own.slice(i + 1).forEach((b, j) => { const v = (+M[pair(a, b)] || 0) * 1000 + (n[a] || 0) + (n[b] || 0) + ((i * 7 + j * 13 + turn * 5) % 11) * .09; if (v < bs) { bs = v; best = [a, b]; } })); return best || own.slice(0, 1); };
+  Z.drinkers = (s = Z.S) => { if (Z.visiting || !s.isle || !hole(s)) return null; const own = [...new Set(s.habs.map(h => h.sp))].filter(here), now = Z.now(); if (!own.length) return null; let w = s.stats.wh;
+    const good = w && Array.isArray(w.who) && Array.isArray(w.hi) && w.who.length && w.who.length < 3 && w.who.every(k => own.includes(k)) && (w.who.length === 2 || own.length === 1); if (good && w.done > now) w.done = now; /* a clock that was set back */
+    if (!good || (w.done && now - w.done >= WAIT)) w = s.stats.wh = { who: pick(s, own), hi: [0, 0], done: 0 }; return w; };
+  // a tap on one of them: null = nobody there, otherwise what it brought
+  Z.drink = i => { const s = Z.S, w = Z.drinkers(s), sp = w && w.who[i]; if (!sp) return null; Z.hello(sp); if (w.hi[i]) return { sp }; w.hi[i] = 1; const zi = Z.zooIncome(s), out = { sp, coins: Math.max(5, Math.round(zi * .01)) };
+    if (w.who.every((_, k) => w.hi[k])) { w.done = Z.now(); if (w.who.length === 2) { const k = pair(...w.who), M = s.stats.meet = obj(s.stats.meet); out.pair = w.who.slice(); out.fresh = !M[k]; M[k] = Math.min(99, (+M[k] || 0) + 1); s.stats.meetN = (+s.stats.meetN || 0) + 1; out.coins += Math.max(20, Math.round(zi * (out.fresh ? .05 : .02))); if (out.fresh && Z.meets(s) % 5 === 0) { out.gems = 1; s.gems++; } } }
+    s.coins += out.coins; s.stats.coinsEarned = (s.stats.coinsEarned || 0) + out.coins; Z.emit('drink', out); Z.checkGoals(); Z.save(); return out; };
+  Z.JOBS.push({ k: 'water', text: () => 'See who is at the waterhole', n: () => 1, ok: s => { const w = !!s.isle && Z.drinkers(s); return !!w && w.who.length === 2 && !w.done && s.goals.includes('a_meet1') /* until then a goal of its own says it */; }, stat: s => +s.stats.meetN || 0, pay: s => Math.round(Z.zooIncome(s) * .06 / 100) * 100 });
+
+  // where they stand: at the left and the right rim, facing the water; a crocodile lies in it
+  R.drink = () => { const w = Z.drinkers(), o = w && hole(); if (!o) return []; const m = R.iso((o.x + 1.5) * T, (o.y + 1.5) * T); return w.who.map((sp, i) => { const h = Z.S.habs.find(q => q.sp === sp), art = Z.habArt(h), wade = !!Z.SP[sp].art.wade, size = 36, u = size * art.s, sd = i ? 1 : -1; return { i, sp, art, size, u, wade, sips: Z.SP[sp].art.t === 'quad' /* it has a picture with its head down */, dir: -sd, hi: !!w.hi[i], x: m.x + sd * (wade ? 34 : 84 + u * 1.05), y: m.y + (wade ? 12 : i ? 13 : -3), top: (Z.art.topU(art) || 1.5) * u, z: m.y + .6 + i * .1 }; }); };
+  R.drinkHit = ip => (R.drink() || []).slice().reverse().find(q => Math.abs(ip.x - q.x) < q.u * (q.wade ? 1.7 : 1.15) && ip.y < q.y + 8 && ip.y > q.y - q.top - (q.hi ? 0 : 30));
+  R.drinkTap = {};
+})(window.Z);

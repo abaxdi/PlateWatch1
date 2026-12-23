@@ -15,12 +15,19 @@ ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scener
 AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
 - NAMES (owner, 2026-12-23): real wild species, as specific as Woodpecker or Humpback Whale; no dogs, no farm animals
 - [med/M] (owner's own examples) A Woodpecker on a trunk (free animal, wild land) and a Humpback Whale (tank or free in the sea)
-- [high/M] (owner, c275 Loop #3, Advocate #2, Art #3) The waterhole, on the first land from level 4 or 5: one or two of your own animals drink there, others each time you come; a tap plays their moves; each pair of species is one picture ("Waterhole 5/28"). Nothing is ever missed. REVERT if more than half of the finished cards of a week are waterhole cards
+- [high/M] (c278 Loop #2, Econ #2/#3) What comes after level 23 on the island. Free wild animals at its blank levels 24, 25, 27, 28, 29 (Helmeted Guineafowl, Rock Hyrax, Leopard Tortoise, Lilac-breasted Roller, Dung Beetle), and wild projects from level 26 (FUND_LVL 99 → 26) that turn empty plots into its own kinds of land (tall grass, red kopje, acacia grove, mud pan). REVERT if levels 24 to 28 move by more than half a day, week 3 or 4 has more dry visits, or more than 1 round lies unused on day 35
+- [high/L] (c278 Advocate #1) "Open the gate": a golden pen at ★8 loses its front fence and gets two empty plots as its range, in place of its ★9 and ★10. Still one big animal with its badge
 - [high/M] (owner, c275 Loop #2, Econ #2b, Advocate #3c) The link between the islands: a baby raised on one for a card on the other, or a crossbreed of Fox and Fennec Fox. Pay always as a share of a round of the island that receives it, once a day. REVERT if the main zoo's day 28 moves by more than .2 of a level
 - [high/M] (owner) Free animals of its own on the golden lawn, met by goals, as at home
 - [med/S] (c275 Loop #1d) Two report-only numbers in the playtest: visits without a finished card and empty goal lists on the island
 - [med/S] (c276) Checks that measure time fail by chance when the machine is busy (first pictures of a full zoo, pinch, bubble over a standing animal, tap that starts a move): run their block once more alone before calling it a failure, and say so in the report
 - [low/S] (c275 Art) Smallest moves of the main zoo: okapi, wolf, bison, penguin; the Sea Lion's face slides to the rim of its head in its move. Animals still close to their floor: camel 18, snow leopard 19, polar bear 22, lion, rhino 23, liger 24
+
+COUNCIL c278 (bugs and art first; done in c279: Style #1/#2/#3, Art #1, Art #3, QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1, Loop #1, Loop #3 without gems spent on the island, Advocate #2/#3)
+- [high/M] (c278 Art #2) No grown four-legged animal ever lies down. One more picture "rest" (legs × .3, neck × .62, eyes shut) for twelve of them, one rest in four, never more than a third of the pens; a tap or a ready coin wakes it. Not for elephant, giraffe, birds, apes, bears. REVERT if fps_z1 drops by more than 3 or a coin bubble covers a lying face. Tried by the seat: nap.diff
+- [low/S] (c278 QA) Lines no check watches: celebrations kept across a crossing, the crocodile falling dry when placed, its snap splashes, hay at the back rail
+- [low/S] (c278 QA) A level sheet that waits on the other island is gone after a reload
+- [low/S] (c278 Art) Three or four rosettes on the Leopard's tail instead of bars; giraffe and deer haunches
 
 COUNCIL c275 (bugs and art first; done in c278: Econ #2 without the boat's cargo, Econ #3; done in c276: Art #1, Art #2, Art #3 without the waterhole, Style #1/#2/#3, QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Econ #1, Loop #1a/b, Loop #2 the button, Advocate #1 without fewer Nurseries, Advocate #3a/b)
 

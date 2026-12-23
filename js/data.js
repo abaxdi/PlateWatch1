@@ -141,7 +141,7 @@ window.Z = window.Z || {};
     { a: 'lion', b: 'tiger', r: 'liger', hint: 'two big cats' },
     { a: 'dolphin', b: 'orca', r: 'wholphin', hint: 'two clever sea hunters' },
     { a: 'polarbear', b: 'brownbear', r: 'pizzly', hint: 'two big bears, one white' },
-    { a: 'goat', b: 'sheep', r: 'geep', hint: 'two farmyard climbers, one woolly' },
+    { a: 'goat', b: 'sheep', r: 'geep', hint: 'two horned mountain climbers' },
   ];
 
   Z.DECOR = [
@@ -204,22 +204,22 @@ window.Z = window.Z || {};
 
   // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)
   Z.RARE = { sealion: { name: 'Golden Sea Lion', b: '#c9a05a', l: '#ecd8a8', a: '#7a5a2a' }, beluga: { name: 'Blush Beluga', b: '#f3b4c6', l: '#ffe6ec', a: '#c47f92' } /* c219: a clear pink */, bison: { name: 'White Bison', b: '#ece6da', l: '#fffaf2', a: '#8a8070' }, redpanda: { name: 'Shadow Red Panda', b: '#5a3a2e', l: '#c9a88e', a: '#24160f' }, /* c147 */ zonkey: { name: 'Cream Zonkey', b: '#e8ddc8', l: '#fbf6ea', a: '#5a4a3a', legStripes: '#8a7a68' }, liger: { name: 'White Liger', b: '#f2ece0', l: '#fffaf2', a: '#8a7a6a', stripes: '#d6cbb8' }, wholphin: { name: 'Pearl Wholphin', b: '#d8e2ea', l: '#f6f9fb', a: '#8a9aa8' }, pizzly: { name: 'Cocoa Pizzly', b: '#6b4630', l: '#c9a27a', a: '#3a2416', tips: '#e9d9c2' } /* c219: silver-tipped */, geep: { name: 'Black Geep', b: '#3e3834', l: '#5e5650', a: '#d8c9a8', woolC: '#4a4440' }, /* c143 Loop #2: the crossbreeds have rare colours too (41 in all) */
-    bunny: { name: 'Golden Cottontail', b: '#f0c45a', l: '#fff1c4' }, duck: { name: 'Mandarin Duck', b: '#e88a4a', l: '#fde2c8', a: '#d94a2b' },
-    donkey: { name: 'Cream Onager', b: '#e9dcc3', l: '#fbf5ea', a: '#a08a6a' }, penguin: { name: 'Royal Penguin', b: '#5f82bf', a: '#ffb52e', royal: 1 } /* c219: slate-blue with gold brows */,
+    bunny: { name: 'Golden Cottontail', b: '#f0c45a', l: '#fff1c4' }, duck: { name: 'Copper Mallard', b: '#e88a4a', l: '#fde2c8', a: '#d94a2b' },
+    donkey: { name: 'Cream Onager', b: '#e9dcc3', l: '#fbf5ea', a: '#a08a6a' }, penguin: { name: 'Sapphire Emperor', b: '#5f82bf', a: '#ffb52e', royal: 1 } /* c219: slate-blue with gold brows */,
     kangaroo: { name: 'Ruby Kangaroo', b: '#b44a32', l: '#e8b39b' }, zebra: { name: 'Golden Zebra', b: '#f5dc8c', l: '#fff3cf', stripes: '#7a4a1e', a: '#7a4a1e' },
     goat: { name: 'Black Goat', b: '#3a3532', l: '#5a5450', a: '#d8c9a8' }, sheep: { name: 'Black Bighorn', b: '#564e4c', l: '#cfc4b6', a: '#2e2826' } /* c113 Art #2: charcoal wool, no white belly, face still readable */, fox: { name: 'Silver Fox', b: '#4a4e55', l: '#e6e8ea', a: '#2a2c30' } /* c129 (c128 Art #1): charcoal with a frosted tail tip, not the wolf's grey */,
-    deer: { name: 'White Deer', b: '#f1ece2', l: '#ffffff', spots: '#d9cfbd', a: '#8a7a68' }, monkey: { name: 'Golden Monkey', b: '#d99a3a', l: '#f2c77a', a: '#8a5a1a' }, wolf: { name: 'Arctic Wolf', b: '#f2f2ee', l: '#ffffff', a: '#9aa0a6' },
+    deer: { name: 'White Deer', b: '#f1ece2', l: '#ffffff', spots: '#d9cfbd', a: '#8a7a68' }, monkey: { name: 'Golden Capuchin', b: '#d99a3a', l: '#f2c77a', a: '#8a5a1a' }, wolf: { name: 'Arctic Wolf', b: '#f2f2ee', l: '#ffffff', a: '#9aa0a6' },
     chimp: { name: 'Bonny Chimp', b: '#8f8b96', l: '#c4c0c9', a: '#5c5963', face: '#f6dfc8' } /* c219: a silver coat (it was the same brown) */, cheetah: { name: 'King Cheetah', b: '#f0c878', l: '#fff3d6', spots: '#3a2210', king: 1 } /* c219: the real king pattern, stripes along the back */, camel: { name: 'White Camel', b: '#f0e6d2', l: '#fbf6ea', a: '#b8a888' },
-    rhino: { name: 'Storm Rhino', b: '#5f7286', l: '#93a3b4', a: '#38434f' } /* c137 Art #2: slate blue, not a second pale bear */, hippo: { name: 'Pink Hippo', b: '#d98aa0', l: '#f3c4d0', a: '#a85a72' } /* c136: a deeper rose, less candy */, brownbear: { name: 'Cinnamon Bear', b: '#b8683a', l: '#e2a878', a: '#4a2a18' } /* c120 Art #1: rust, not the Polar Bear's cream */,
+    rhino: { name: 'Storm Rhino', b: '#5f7286', l: '#93a3b4', a: '#38434f' } /* c137 Art #2: slate blue, not a second pale bear */, hippo: { name: 'Pink Hippo', b: '#d98aa0', l: '#f3c4d0', a: '#a85a72' } /* c136: a deeper rose, less candy */, brownbear: { name: 'Cinnamon Grizzly', b: '#b8683a', l: '#e2a878', a: '#4a2a18' } /* c120 Art #1: rust, not the Polar Bear's cream */,
     orangutan: { name: 'Pale Orangutan', b: '#e8c8a4', l: '#f8e6d0', a: '#a07850' } /* c120 Art #1: pale peach, not the Golden Monkey's gold */, otter: { name: 'Golden Otter', b: '#c8a050', l: '#ecd49a', a: '#6a5020' },
     okapi: { name: 'Pale Okapi', b: '#9a7a62', l: '#c4a48a' }, walrus: { name: 'Snow Walrus', b: '#e8e2dc', l: '#ffffff', a: '#9a8a80' }, snowleopard: { name: 'Black Snow Leopard', b: '#3a3a40', l: '#5a5a60', spots: '#1a1a1e', a: '#dcdcd6' },
     gorilla: { name: 'Silver Gorilla', b: '#9a9a9e', l: '#d7d7da', a: '#4a4a50', face: '#6e6e74' },
     panda: { name: 'Snow Panda', b: '#ffffff', a: '#8a5a3a' }, tiger: { name: 'White Tiger', b: '#f3f0e8', l: '#ffffff', stripes: '#3a3a44', a: '#3a3a44' },
     lion: { name: 'White Lion', b: '#efe2c6', l: '#fbf4e4', a: '#e4cf9e' }, giraffe: { name: 'Pale Giraffe', b: '#f7e9c6', l: '#fff8e6', spots: '#c79a62' },
-    elephant: { name: 'Rose Elephant', b: '#c9a8ad', l: '#e8d2d5', a: '#9d7f84' }, polarbear: { name: 'Glacier Bear', b: '#c8d8e6', l: '#f2f7fb', a: '#5a6a7a' } /* c120 Art #1: blue-grey, not the Pizzly's cream-brown */,
-    seal: { name: 'Spotted Seal', b: '#c9c3b4', l: '#efe9dc', a: '#7a705e' }, turtle: { name: 'Golden Turtle', b: '#d8b24a', l: '#f0da8e', a: '#8a6a1e' },
-    dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Lemon Shark', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
-    orca: { name: 'Snow Orca', b: '#f4f1ea', l: '#ffffff', a: '#4c5a66' } /* c109 QA #3: ivory with dark patches, readable in the tank */, whale: { name: 'Pale Whale', b: '#e4e6e2', l: '#ffffff', a: '#9aa3a6' } /* c105 Art #1: pale ivory-grey, not blue on blue water */,
+    elephant: { name: 'Rose Elephant', b: '#c9a8ad', l: '#e8d2d5', a: '#9d7f84' }, polarbear: { name: 'Frost Polar Bear', b: '#c8d8e6', l: '#f2f7fb', a: '#5a6a7a' } /* c120 Art #1: blue-grey, not the Pizzly's cream-brown */,
+    seal: { name: 'Sandy Harbour Seal', b: '#c9c3b4', l: '#efe9dc', a: '#7a705e' }, turtle: { name: 'Golden Turtle', b: '#d8b24a', l: '#f0da8e', a: '#8a6a1e' },
+    dolphin: { name: 'Pink Dolphin', b: '#f2a3b6', l: '#fde4ea', a: '#d77891' }, shark: { name: 'Golden Great White', b: '#cdb75e', l: '#f6efcf', a: '#8f7c32' },
+    orca: { name: 'Snow Killer Whale', b: '#f4f1ea', l: '#ffffff', a: '#4c5a66' } /* c109 QA #3: ivory with dark patches, readable in the tank */, whale: { name: 'Pale Whale', b: '#e4e6e2', l: '#ffffff', a: '#9aa3a6' } /* c105 Art #1: pale ivory-grey, not blue on blue water */,
   };
   Z.rareChance = 1 / 12; Z.PITY = 12; Z.pityFor = sp => Z.S && (Z.S.rares || []).includes(sp) ? 3 /* c139 (c137 Advocate #2): a found rare comes back within 3 tries, so whole rare families are reachable */ : Z.SP[sp] && Z.SP[sp].lvl >= 13 ? 8 : Z.PITY; /* c65: 6 → 8; c67 Loop #1: no album-complete switch (it dumped 11 rares in 33h); a 24h drought guard instead */ // big animals, and every animal once the album is complete // big animals breed slowly: their rare comes within 6 tries
   const KA = {}, KIDC = { duck: { b: '#ffd95c', a: '#f0902a', l: '#fff0b0' }, penguin: { b: '#8d97a8', l: '#f6f8fb' }, gorilla: { b: '#6b6360' }, sealion: { b: '#a87a58', l: '#d9b48e' } }; Z.kidArt = (sp, rare) => { const k = sp + (rare ? '|r' : ''); return KA[k] || (KA[k] = Object.assign({}, rare ? Z.rareArt(sp) : Z.SP[sp].art, rare ? {} : KIDC[sp], { kid: 1 })); }; // c223: a baby's own look (yellow ducklings, grey penguin chicks)

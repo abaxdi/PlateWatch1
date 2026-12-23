@@ -14,15 +14,15 @@
     land('gazelle', 'Thomson’s Gazelle', 5, 1300, 3, 3, 900, 'savanna', { real: .85, t: 'quad', b: '#d99a58', l: '#fffaf0', a: '#4c2f1c', s: .84 }),
     land('hyena', 'Spotted Hyena', 6, 4000, 3, 3, 2400, 'clay', { real: .8, t: 'quad', b: '#c4a37a', l: '#e8d3b0', a: '#3b2a20', spots: '#4a3426', s: .86 }),
     land('lemur', 'Ring-tailed Lemur', 8, 10000, 3, 3, 3600, 'jungle', { real: .72, t: 'ape', b: '#9b98a0', l: '#fbfaf6', a: '#2b2630', face: '#f7f4ee', s: .74 }),
-    land('crocodile', 'Nile Crocodile', 10, 24000, 4, 3, 6300, 'river', { real: 1.1, t: 'hopper', wade: 1, wl: .6, b: '#6f9a4c', l: '#eadf9e', a: '#3f5f2e', s: .98, half: 1.5 }),
-    // c278 (c275 Econ #2): one on every odd level, at almost the same price: with rising prices, as at home, the island earned more than the main zoo after a week. payMul .95: with the island's own 1.7 it still did on day 7
-    land('serval', 'Serval', 11, 26000, 3, 3, 7200, 'steppe', { real: .8, t: 'quad', b: '#e6b45e', l: '#fff3da', a: '#3a2a1c', spots: '#3a2a1c', s: .82 }, { payMul: .95 }),
-    land('wildebeest', 'Blue Wildebeest', 13, 30000, 3, 3, 9000, 'savanna', { real: 1.0, t: 'quad', b: '#7f7f8a', l: '#a9a6a8', a: '#2e2a2c', s: .95 }, { payMul: .95 }),
-    land('caracal', 'Caracal', 15, 35000, 3, 3, 9000, 'sage', { real: .8, t: 'quad', b: '#cf8148', l: '#ffeed8', a: '#2b1d16', s: .86 }, { payMul: .95 }),
-    land('caraval', 'Caraval', 15, 34000, 3, 3, 9000, 'steppe', { real: .8, t: 'quad', b: '#dc9a50', l: '#fff0d8', a: '#33221a', spots: '#6e4022', s: .85 }, { hybrid: 1, payMul: .95 }),
-    land('aardvark', 'Aardvark', 17, 42000, 3, 3, 9000, 'sage', { real: .8, t: 'quad', b: '#cda28e', l: '#f0d8c8', a: '#7d5a4e', s: .86, half: 1.42 }, { payMul: .95 }),
-    land('secretarybird', 'Secretary Bird', 19, 50000, 3, 3, 9000, 'savanna', { real: .9, t: 'bird', b: '#b9c0ca', l: '#f8f7f3', a: '#2b2930', face: '#f0843a', leg: '#e6b596', s: .84, half: .95 }, { payMul: .95 }),
-    land('leopard', 'African Leopard', 21, 60000, 3, 3, 9000, 'jungle', { real: .92, t: 'quad', b: '#e9ad4a', l: '#fff2d8', a: '#4a2c16', spots: '#4a2c16', s: .92 }, { payMul: .95 }),
+    land('crocodile', 'Nile Crocodile', 10, 24000, 4, 3, 6300, 'river', { real: 1.1, t: 'hopper', wade: 1, wl: .6, b: '#6f9a4c', l: '#eadf9e', a: '#3f5f2e', s: .98, half: 1.5 }, { payMul: 1.05 }),
+    // c278 (c275 Econ #2): one on every odd level, at almost the same price: with rising prices, as at home, the island earned more than the main zoo after a week. payMul 1: with the island's own 1.7 it still did on day 7. c279 (c278 Econ #1): .95 and a crocodile at 1.7 made the crocodile the best animal of the island; now each one earns more than those before it
+    land('serval', 'Serval', 11, 26000, 3, 3, 7200, 'steppe', { real: .8, t: 'quad', b: '#e6b45e', l: '#fff3da', a: '#3a2a1c', spots: '#3a2a1c', s: .82 }, { payMul: 1 }),
+    land('wildebeest', 'Blue Wildebeest', 13, 30000, 3, 3, 9000, 'savanna', { real: 1.0, t: 'quad', b: '#7f7f8a', l: '#a9a6a8', a: '#2e2a2c', s: .95 }, { payMul: 1 }),
+    land('caracal', 'Caracal', 15, 35000, 3, 3, 9000, 'sage', { real: .8, t: 'quad', b: '#cf8148', l: '#ffeed8', a: '#2b1d16', s: .86 }, { payMul: 1 }),
+    land('caraval', 'Caraval', 15, 34000, 3, 3, 9000, 'steppe', { real: .8, t: 'quad', b: '#dc9a50', l: '#fff0d8', a: '#33221a', spots: '#6e4022', s: .85 }, { hybrid: 1, payMul: 1 }),
+    land('aardvark', 'Aardvark', 17, 42000, 3, 3, 9000, 'sage', { real: .8, t: 'quad', b: '#cda28e', l: '#f0d8c8', a: '#7d5a4e', s: .86, half: 1.42 }, { payMul: 1 }),
+    land('secretarybird', 'Secretary Bird', 19, 50000, 3, 3, 9000, 'savanna', { real: .9, t: 'bird', b: '#b9c0ca', l: '#f8f7f3', a: '#2b2930', face: '#f0843a', leg: '#e6b596', s: .84, half: .95 }, { payMul: 1 }),
+    land('leopard', 'African Leopard', 21, 60000, 3, 3, 9000, 'jungle', { real: .92, t: 'quad', b: '#e9ad4a', l: '#fff2d8', a: '#4a2c16', spots: '#4a2c16', s: .92 }, { payMul: 1 }),
   ];
   const RARE = {
     meerkat: { name: 'Snow Meerkat', b: '#efe9df', l: '#ffffff', a: '#6d5c50' }, fennec: { name: 'Rose Fennec', b: '#e98f8f', l: '#ffe9e4', a: '#7d2f3c' },
@@ -37,6 +37,7 @@
     { id: 'acaciat', name: 'Acacia', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12 },
     { id: 'aloe', name: 'Aloe', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12 },
     ...keep(['bench', 'lamp', 'bin', 'fountain', 'palm']),
+    { id: 'waterhole', name: 'Waterhole', lvl: 5, cost: 1500, hole: 1, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 }, // c279 (water.js)
     { id: 'mound', name: 'Termite Mound', lvl: 6, cost: 300, w: 1, h: 1, xp: 6, appeal: 6, max: 12 },
     { id: 'baobab', name: 'Baobab', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25, max: 3 },
     ...keep(['sweeper', 'arch', 'rainbow']),
@@ -57,12 +58,14 @@
     build('ostrich', { coins: 500, xp: 60 }), build('gazelle', { coins: 700, xp: 80 }), build('hyena', { coins: 1200, xp: 120 }), build('lemur', { coins: 2500, xp: 200 }), build('crocodile', { coins: 5000, gems: 3 }),
     build('serval', { coins: 8000, xp: 250 }), build('wildebeest', { coins: 9000, xp: 300 }), build('caracal', { coins: 10000, xp: 350 }), { id: 'a_mix', lvl: 15, text: 'Crossbreed a Caraval', chk: s => Z.count(s, 'caraval') + (s.inv.caraval || 0) >= 1, r: { coins: 30000, gems: 5 } }, build('aardvark', { coins: 12000, xp: 400 }), build('secretarybird', { coins: 14000, xp: 450 }), build('leopard', { coins: 18000, gems: 5 }),
     ...chain('a_star', [5, 10, 15, 20, 25, 32, 40, 48, 56, 64, 72, 80, 88, 96, 110, 125, 140, 160, 12 * N], n => 'Reach ' + n + ' habitat stars', stars, (n, i) => ({ coins: Math.round(2000 * Math.pow(1.75, Math.min(i, 13)) * Math.pow(1.2, Math.max(0, i - 13)) / 100) * 100, gems: 2 + (Math.min(i, 14) >> 1) })),
+    { id: 'a_water', lvl: 5, text: 'Place the Waterhole', chk: s => !!Z.waterhole(s), prog: s => Z.waterhole(s) ? [1, 1] : [Math.min(s.coins, Z.DC.waterhole.cost), Z.DC.waterhole.cost], r: { coins: 500, gems: 1 } },
+    ...chain('a_meet', [1, 5, 15, 30, 50, 75, N * (N - 1) / 2], n => n === 1 ? 'Greet both at the waterhole' : n + ' pairs at the waterhole', s => Z.meets(s), (n, i) => ({ coins: 1500 * Math.pow(4, i), gems: 1 + i })).map((g, i) => i ? g : { ...g, after: 'a_water' }),
     ...chain('a_plot', [8, 14, 20], n => 'Own ' + n + ' plots', s => s.chunks.length, (n, i) => ({ coins: 3000 * Math.pow(4, i), gems: 3 + i })),
-    ...chain('a_rare', [1, 2, 4, 6, 9, 12].filter(n => n < N).concat(N), n => n === 1 ? 'Find a rare colour' : 'Find ' + n + ' rare colours', rares, (n, i) => ({ coins: 5000 * Math.pow(2.4, i), gems: 3 + 2 * i })),
+    ...chain('a_rare', [1, 2, 4, 6, 9, 12].filter(n => n < N).concat(N), n => n === 1 ? 'Find a rare colour' : 'Find ' + n + ' rare colours', rares, (n, i) => ({ coins: 5000 * Math.pow(2.4, i), gems: 3 + 2 * i })).map((g, i) => i ? g : { ...g, lvl: 4, after: 'a_nest' }), // c279 (c278 FTUE #1): it stood there from the first minute and led to a Nursery that opens at level 4
     { id: 'a_album', lvl: Math.max(...SPECIES.map(p => p.lvl)), text: 'Album: ' + N + ' animals', chk: s => s.album.length >= N, prog: s => [s.album.length, N], r: { coins: 20000, gems: 10 } },
     ...chain('a_fam', [1, 3, 6, 10, N], n => 'All-rare families ' + n, fam, (n, i) => ({ coins: 200000 * (i + 1), gems: 10 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_rare6' }),
   ].map(g => { if (g.id === 'a_star5' || g.id === 'a_plot8') g.lvl = 4; if (g.after === undefined) delete g.after; return g; });
-  const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t))]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); // as Z.maxStars gives them
+  const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t) && +l < 24)]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); // as Z.maxStars gives them
 
   const SETS = [null, { SPECIES, HYBRIDS: [{ a: 'serval', b: 'caracal', r: 'caraval', hint: 'two cats with fine ears' }], DECOR, GOALS, RARE, LVL_EXTRA: EXTRA, FUND_LVL: 99, WILDS: [], WVARS: [] }];
   { const L = Z.SPECIES; Z.SPECIES = SPECIES; Z.applyEcon(); Z.SPECIES = L; }
