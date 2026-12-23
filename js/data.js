@@ -176,10 +176,10 @@ window.Z = window.Z || {};
   Z.showRare = h => (h.rare || 0) > 0 && h.coat !== 'n'; Z.allRare = h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n; Z.habArt = h => Z.showRare(h) ? Z.rareArt(h.sp) : Z.SP[h.sp].art; // c232 (c230 Advocate #3): the coat a pen shows is the player's choice; pay, grade and families read h.rare
   Z.PLINTHS = [null, { name: 'Marble plinth', lvl: 41, k: 1 }, { name: 'Gold plinth', lvl: 43, k: 1.5 /* c237 (c236 Econ #2): two rounds were in hand on one visit in four */ }, { name: 'Flower ring', lvl: 47, k: 2 } /* c262 (c260 Loop #2): from day 54 no coin changed anything one could see */]; // c236 (c233 Econ #3): a better foot for a Trophy, k = collect rounds; no income, no appeal
   Z.FUND = [
-    { id: 'small', name: 'Mangroves', pts: 1, k: .15, xpPct: .025 },
-    { id: 'mid', name: 'Turtle beach', pts: 2, kl: .3, k: .35, xpPct: .06 },
-    { id: 'big', name: 'Palm valley', pts: 5, kl: .7 /* c234 (c233 Econ #2): from L40, when points decide, the bigger project is the better buy */, k: .8, xpPct: .14 },
-    { id: 'pledge', name: 'Sea reserve', pts: 1, gems: 30, xpPct: .025 },
+    { id: 'small', pv: 'decor:mangrove:2', name: 'Mangroves', pts: 1, k: .15, xpPct: .025 },
+    { id: 'mid', pv: 'decor:turtlenest:2', name: 'Turtle beach', pts: 2, kl: .3, k: .35, xpPct: .06 },
+    { id: 'big', pv: 'decor:palmgrove:2', name: 'Palm valley', pts: 5, kl: .7 /* c234 (c233 Econ #2): from L40, when points decide, the bigger project is the better buy */, k: .8, xpPct: .14 },
+    { id: 'pledge', pv: 'sp:turtle', name: 'Sea reserve', pts: 1, gems: 30, xpPct: .025 },
   ];
   Z.BD = {}; Z.BUILDINGS.forEach(b => (Z.BD[b.id] = b));
 

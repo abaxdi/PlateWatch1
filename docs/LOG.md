@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 263 — 2026-12-23 — pictures in the lists, a price tag beside the animals
+- The Wild projects list has a picture for each project: mangrove, turtle nest, palms, sea turtle (c260 Art); it was the only buying list without one.
+- An animal you have tapped once shows its own move in the Animal album (c254 Advocate #2, the photos, without a new section or a word): the panda with its bamboo, the hippo with its mouth open.
+- The price tag of the next plot keeps off the animals (c260 Art), not only off faces. Views with the tag on an animal for more than a third of the time, one view per pen of the day-14 zoo: 10 → 1 of 41 on a desk, 10 → 0 on a phone, once the view has stood still for three seconds. On a face: 3 → 1 on a desk, 2 → 3 on a phone. The tag knows the zone a pen's animal walks in, not the animal, so it does not slide after it.
+- Tests: 3 new checks, all fail on c262; 6 protected lines broken in copies, all caught (two after the check was made stricter). A line of mine that no check could miss was not needed and went out.
+- Script time per frame c262 / c263 in turns: 4.5 / 4.7 ms (median), 6.4 / 6.0 (mean) at zoom 1.
+- Metrics, 14 days (c262 → c263): 20/20 PASS, L25, whale 168 → 168 h. No js errors. Smoke 362/362 → 365/365. Late unspent rounds .25 → 0.25. fps 56 → 50, fps_z1 52 → 44, fps_z15 48 → 48. Slop 33/71/56 → 33/71/56, late Shop 94, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 262 — 2026-12-23 — the heavy five, a ring of flowers
 - The five heaviest animals move with the whole body (c260 Art #3). Share of the outline that changes: gorilla .07 → .57 (stands up and drums on its chest, the arms in turn), orangutan .09 → .46 (sits up, one long arm above its head), elephant .11 → .38 (a foot off the ground, the trunk above its head), rhino .11 → .36 (horn down, scrapes far back), hippo .09 → .30 (head thrown back, mouth wide open; the council had asked for .35). Twenty-two animals have the pictures in between now; no step changes more than .35.
 - Found on the way: every shape was painted only down to y = 2, so the lowest tooth of the open mouth stayed empty. The limit is 6 now.

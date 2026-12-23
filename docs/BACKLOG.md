@@ -12,8 +12,7 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
-COUNCIL c260 (bugs and art first; done in c261: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, Loop #1/#3, Econ #1/#2/#3, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3; done in c262: Art #3, Loop #2)
-- [low/S] (c260 Art) The Wild projects sheet is the only buying list without a picture; the plot's price chip lies on an animal in 5 of 41 views
+COUNCIL c260 (bugs and art first; done in c261: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, Loop #1/#3, Econ #1/#2/#3, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3; done in c262: Art #3, Loop #2; done in c263: the small ones of Art)
 
 
 COUNCIL c257 (bugs and art first; done in c258: QA #1/#2/#3, FTUE #1/#2/#3, Art #1, Slop #1/#2/#3, Style #2/#3, Advocate #3; done in c259: Style #1, Art #2, Art #3; done in c260: Econ #1/#2/#3, Loop #1/#2, Advocate #1/#2)
@@ -22,7 +21,6 @@ COUNCIL c257 (bugs and art first; done in c258: QA #1/#2/#3, FTUE #1/#2/#3, Art 
 
 
 COUNCIL c254 (bugs and art first; done in c255: QA #1/#2/#3, Art #1/#2, Style #1/#2/#3, FTUE #1, Slop #1/#2/#3, Advocate #3; done in c256: Econ #1/#2, Loop #1, Advocate #1, Advocate #2 without the photos, FTUE #3, the hearts of Art #3; done in c257: Art #3, Loop #3)
-- [med/M] (c254 Advocate #2 rest) Each greeting puts a photo of the animal in its move into the Menu ("Photos 12/45"), from level 30
 
 
 COUNCIL c251 (bugs and art first; done in c252: Style #1/#2/#3, Art #1/#2/#3 without the glass of the tank dropping in, QA #1/#2/#3 + the small ones, Slop #1/#2/#3, FTUE #1, Advocate #1; done in c253: Loop #1/#2/#3, Advocate #2, FTUE #2; FTUE #3 tried and dropped: with a second Sheep and Fox 22 of 328 visits in week 1 ended without a result, without them 4; done in c254: Art #1 rest, Advocate #3, Econ #1)
