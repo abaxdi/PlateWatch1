@@ -25,6 +25,7 @@
     // nursery
     const nests = s.builds.filter(b => b.t === 'nursery'); /* c42: every nest */
     for (const n of nests) if (n.job && Z.breedLeft(n) === 0) { Z.claimBaby(n.id); did++; }
+    { const hj = Z.activeGoals().some(g => g.job && /^Raise /.test(g.text)) && s.jobs.find(j => j.k === 'home'), free = hj && !nests.some(n => n.job && n.job.r === hj.sp) && nests.find(n => !n.job); if (free && Z.startBreed(free.id, hj.sp, hj.sp).ok) { did++; session.home = (session.home || 0) + 1; } } // c269
     if (B.button && Z.nestPlan && Z.manyNests()) { /* c216 (c215 Econ #3, Loop #3): a player who trusts the green Breed button; crossbreeds not found yet are still made by hand */
       const hy = Z.HYBRIDS.find(h => !s.album.includes(h.r) && !Z.canBreed(h.a, h.b) && Z.breedCost(h.r) < s.coins * .5 && !nests.some(n => n.job && n.job.r === h.r)), free = nests.find(n => !n.job); if (hy && free && Z.startBreed(free.id, hy.a, hy.b).ok) { did++; mark('breed:' + hy.a + '+' + hy.b); }
       const r = Z.breedAll(); if (r.ok) { did += r.n; B.log.taps = (B.log.taps || 0) + 1; } }

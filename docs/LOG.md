@@ -5,6 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 269 — 2026-12-23 — a job for the Nursery, Waterfall and Hot-Air Balloon (council c263, Loop #2 and part of Advocate #1)
+- Once every family is golden, one card a day asks for a baby ("Raise a Polar Bear"), another animal each day. It opens a free nest with the pair chosen, pays .08 round when the baby is welcomed, and the baby moves on to a partner zoo.
+- The card first gave XP as well: level 50 came 1.1 days earlier at six visits a day (64.7 → 63.6, six seeds), over the limit of one day set in the backlog. Now it pays coins only: 64.8 → 64.7 (ten seeds). The bot does it about 45 times by day 72, the first on day 26 or 27.
+- Two more big pieces: Waterfall (level 30; tapped, a rainbow and a jumping fish) and Hot-Air Balloon (level 37; tapped, it rises on its ropes). Both levels opened nothing before. A tall piece is no longer suggested in front of another big piece.
+- Two new sounds (burner, water), measured against the coin; tools/voices.mjs also reads the wild voices now.
+- Balance (twelve seeds, measured before the XP was taken out): day 28 at three visits a day 28.93 → 28.94, at six 38.00 → 37.94.
+- Tests: 3 new checks, 4 adapted (five pieces instead of three; the older block with a golden zoo holds the new card back); 13 lines broken in copies, all noticed (one by a crash of the block).
+- Metrics, 14 days (c268 → c269): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 406/406 → 409/409. Late unspent rounds .21 → 0.21. fps 48, fps_z1 51, fps_z15 21 (37 and 48 in the two runs before; old and new take the same 2.2 ms a picture at that zoom). Slop 33/71/56 → 33/71/56, late Shop 102 → 106, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 268 — 2026-12-23 — wild land, and a race that goes on (council c266, Advocate #1, Loop #2)
 - Once every piece of the wild projects is grown up (the 48th project), 40 project points turn the empty plot farthest out into wild land: Flower Meadow, Reed Pond, Pine Wood or Sand Dunes (js/wildland.js). Each one takes 4 points more than the last, no two alike lie side by side. It is painted into the lawn, takes no tile, pays nothing; one can still build on it. An older zoo gets its first one with the next project.
 - The projects panel shows the land and its count ("Reed Pond 12/44"), the rows say +1, +2, +5; when a plot is done the view goes there.

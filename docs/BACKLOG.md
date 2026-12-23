@@ -20,8 +20,7 @@ COUNCIL c266 (bugs and art first; done in c267: Style #1/#2/#3, QA #1/#2/#3, Art
 
 COUNCIL c263 (bugs and art first; done in c264: QA #1/#2/#3, Style #1/#2/#3, Slop #1/#2/#3, FTUE #1/#2/#3, Econ #1/#2, Loop #1, Art #3 without the moving Trophies; done in c265: Art #1, Art #2; done in c266: Advocate #2 and three pieces of Advocate #1)
 - [low/S] (c265) The price tag of the next plot lies on an animal in 3 of 41 views and on a face in 5 of 41 on a phone, now that animals walk further: weigh the places by how long an animal is there, not by the whole zone (tried in c266: no gain; the tag would have to leave the edge)
-- [med/M] (c263 Advocate #1, rest) Four more big scenery pieces, for levels 35, 37, 39 and 40: waterfall, butterfly meadow, stone circle, balloon. The first three (c266) cost no level
-- [high/M] (c263 Loop #2) Once every family is golden the Nursery is dead: one card a day "Raise a Panda", pays .08 round when the baby is welcomed, the baby leaves with the c226 goodbye. REVERT if level 50 comes more than a day earlier
+- [med/M] (c263 Advocate #1, rest) Two or three more big scenery pieces, for levels 35, 39 and 40: butterfly meadow, stone circle. The first five (c266, c269) cost no level
 - [med/M] (c263 Advocate #3) A greeted animal gets a name from a fixed list ("Leo · Lion"). Owner should like the idea first: it adds words
 - [low/M] (c263 Art #3 rest) From the marble plinth on a Trophy shows the animal's own move; the head zones in goldFaces must follow
 

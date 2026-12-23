@@ -162,7 +162,9 @@ window.Z = window.Z || {};
     // c266 (c263 Advocate #1): seven levels from 28 to 40 opened nothing but two animals. No income, no appeal, no XP; one each, a fixed share of a round (Z.BIGK)
     { id: 'lilypond', name: 'Lily Pond', lvl: 26 /* c267 (c266 Econ #3): 25 to 27 was the longest wait of weeks 3 and 4 */, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 },
     { id: 'rosemaze', name: 'Rose Maze', lvl: 28, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 },
+    { id: 'waterfall', name: 'Waterfall', lvl: 30, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 }, // c269
     { id: 'giantoak', name: 'Giant Oak', lvl: 34, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 },
+    { id: 'balloon', name: 'Hot-Air Balloon', lvl: 37, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 }, // c269
     { id: 'mangrove', name: 'Mangrove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 }, // c60: left on the island by a funded wild project (not in the shop, not sold)
     { id: 'turtlenest', name: 'Turtle Nest', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
     { id: 'palmgrove', name: 'Palm Grove', lvl: 99, cost: 0, w: 1, h: 1, xp: 0, appeal: 0, wild: 1 },
