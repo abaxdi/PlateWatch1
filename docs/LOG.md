@@ -5,6 +5,28 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 270 — 2026-12-23 — what council c269 found, Butterfly Garden and Stone Circle
+- Daily baby card (QA #1, Advocate #3, Slop #1): on a phone from level 40 it takes the one card while there is something to do; before, the long Fund goal kept it. The day of the card counts, not the day of the welcome (once a day it came every second day only). The Breed button breeds the card's animal, the ready nest shows one green Welcome, and one sees the baby leave.
+- Wild land (QA #2, Style #3, Art #2, Loop #2): something built in the reed pond makes it a reed bed without water. The ground picture knows the sea around the plot, so the sand no longer keeps a straight edge when the plot beside it is bought. Real dunes, a sand edge at the coast, no flowers cut in half. A loose tree does not keep a plot from turning wild, it only comes last.
+- Rewards on a phone rise beside the goal cards instead of on the animal's head, and stay below the Today pill (Art #1).
+- A tapped big piece plays in full colour (Art #3). The balloon is painted at the size of the screen and throws a shadow; the Waterfall's bushes stand behind the crest; both turn see-through only when they cover an animal (Style #2).
+- Raised arms and flippers join the body without a ring (Style #1).
+- Neighbour race (QA #3, Advocate #1): "Driftwood Key moved in · 2nd of 6" once, days in 1st place are kept in the list ("1st ×3"), an island that has moved away still answers help and gifts, damaged race marks are dropped on load.
+- Levels 38 and 39 have a long goal (Loop #1): the Fund chain starts at 38 instead of 40.
+- The game starts without Google's font server (FTUE #1): the font (Fredoka, SIL Open Font License) ships in css/, 30 kB. A server that never answered had kept the page empty.
+- Projects sheet: "+1 project / +2 projects / +5 projects" once the land has run out; the long goal shows 1984/2120 instead of 2k/2.1k; "moves to a partner zoo" without a price (Slop #1/#2/#3).
+- Two more big pieces: Butterfly Garden (level 35; tapped, a swarm rises) and Stone Circle (level 39; tapped, its signs light up one after another), with a soft chime. A big piece is no longer suggested right behind a pen, where a tank hid half of it.
+- Tests: 14 new checks, 4 adapted; 32 lines broken in copies, among them the seven the QA seat found unwatched: 31 noticed (three by a crash of the block), the last one is guarded by a second line.
+- Balance, twelve seeds, day 28: two visits a day 26.90 → 26.90, six 37.92 → 37.90.
+- Metrics, 14 days (c269 → c270): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 409/409 → 423/423. Late unspent rounds .21 → 0.21. fps 49, fps_z1 42, fps_z15 31. Slop 33/71/56 → 33/71/56, late Shop 106 → 106, Menu 111, toasts/session 0.5 → 0.5.
+
+## Council c269 — 2026-12-23 — average 9.19 (c266: 9.19)
+- Economy 9.5, Core Loop 9.5, Art 9, First-Time Experience 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9. Every seat held its score, for the fourth council in a row.
+- Praised by nearly everyone: wild land, the Waterfall, the neighbour race. Criticised: the new things shipped with visible faults and thin checks (7 of 9 broken lines passed).
+- Seven of the eight seats name the late wild projects in some form: one card for ever, three rows that are the same offer, land that runs out by day 55 at six visits a day and starts only on day 55 at one.
+- New and old at once: the page waited for Google's font server; no check had ever let a server stay silent.
+- Correction to c269: the Raise card pays .10 round, not .08 (no card pays less). The first one on day 26 or 27 holds for six visits a day with the Breed button only; at three it is day 47, at two day 62.
+
 ## Cycle 269 — 2026-12-23 — a job for the Nursery, Waterfall and Hot-Air Balloon (council c263, Loop #2 and part of Advocate #1)
 - Once every family is golden, one card a day asks for a baby ("Raise a Polar Bear"), another animal each day. It opens a free nest with the pair chosen, pays .08 round when the baby is welcomed, and the baby moves on to a partner zoo.
 - The card first gave XP as well: level 50 came 1.1 days earlier at six visits a day (64.7 → 63.6, six seeds), over the limit of one day set in the backlog. Now it pays coins only: 64.8 → 64.7 (ten seeds). The bot does it about 45 times by day 72, the first on day 26 or 27.

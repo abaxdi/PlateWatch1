@@ -249,7 +249,7 @@
   };
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
-  const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove', 'fountain', 'rainbow', 'lighthouse', 'gstatue', 'lilypond', 'rosemaze', 'giantoak', 'waterfall', 'balloon']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
+  const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove', 'fountain', 'rainbow', 'lighthouse', 'gstatue', 'lilypond', 'rosemaze', 'giantoak', 'waterfall', 'balloon', 'butterbed', 'stonering']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */

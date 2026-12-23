@@ -62,3 +62,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c267) Sound is checked on a page without ?bot=1 and before anything was evaluated on it: page.evaluate counts as a user action and hides a voice that a real first touch does not wake.
 - (c268) Whatever is painted into the ground picture belongs in its key (zooKey in js/render.js); otherwise it only shows after the camera has moved. Check it with a still camera.
 - (c269) A revert rule names a day, so measure the day (when level 50 comes, several seeds), not the level on a fixed day: .2 of a level late in the game was more than a day. A card that is there to give a reason to visit pays coins, no XP.
+- (c270) A refused server is not a silent one: block a host by never answering, not by an error. Nothing outside the folder may be needed for the start.
+- (c270) A card is checked on a phone at the level where players meet it (one slot only from level 40 on), and over two days, not only on the day it is dealt.

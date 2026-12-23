@@ -12,15 +12,22 @@ OWNER PRIORITY (2026-12-07), in this order, before council items:
 PERF (from c173; c174 did the bake side): steady z1 at full resolution on this host is ~24–33 fps and raster-bound across every layer (toggling land/sea animals, clips, guests or decor each moves it less than the ±5 run-to-run noise). Left: fewer pixels per frame at full resolution (e.g. bake the static pen fences and props into the ground layer, draw guests only on visible tiles, skip the sea crests under the HUD), each A/B'd on 6+ samples.
 ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scenery.js, js/objects.js). Next council: Art and Style score it from scratch again.
 
+COUNCIL c269 (bugs and art first; done in c270: QA #1/#2/#3, Style #1/#2/#3, Art #1/#3 and the cut flowers of #2, Slop #1/#2/#3, Loop #1/#2, FTUE #1, Advocate #1, the Breed button and the Welcome of #3)
+- [high/M] (c269 Advocate #2, Econ #1/#3) Late wild projects are one card for ever, five taps a visit and three rows that are the same offer. While `Z.wildNext()` exists: one gold button that gives what the purse holds ("Give 51M · +18"), a tap on the land picture picks the next landscape, the card is the plot itself ("Reed Pond 31/44"). A project grows p.pts pieces (once a day the first plot came on day 50 instead of 55). REVERT if day 28 moves by more than .2 or level 50 comes more than a day earlier
+- [high/M] (c269 Loop #3, Econ #2) Wild land runs out on day 55 at six visits a day. Then the points go to the oldest plot, which gets a resident (heron on the pond, squirrel or hedgehog in the pines, crab on the dunes, a bird in the meadow); no income, no XP
+- [med/M] (c269 Art #2) Wild land does not move and does not answer a tap: butterflies over the meadow, dragonflies over the pond, a tap sends up eight (c269/art/art269.patch, wildLive); pines and dunes need well-drawn birds first
+- [med/S] (c269 FTUE #2) Litter every 40 s up to level 4 on day 1: nine seeds at four visits a day cost .19 of a level by day 28, not 1.2 to 2 as measured in c267 with two seeds. Judge on twelve seeds at three, four and six visits. REVERT if day 28 falls by more than .2 or level5_min leaves 8-25
+- [med/S] (c269 FTUE #3) Home screen of a phone: manifest, apple-touch-icon, theme-color, standalone. No manifest link on file://
+- [med/M] (c269 Advocate #3c) A raised baby moves to a neighbour and can be seen there on a visit
+
+
 COUNCIL c266 (bugs and art first; done in c267: Style #1/#2/#3, QA #1/#2/#3, Art #1/#2/#3, Slop #1/#2/#3, Loop #1 for the big pieces/#3, Econ #1/#2/#3, FTUE #1/#3, Advocate #2/#3; done in c268: Advocate #1, Loop #2)
-- [med/S] (c266 FTUE #2) The first 13 minutes on a phone are six waits of 76 to 139 s with nothing to tap. Litter every 40 s up to level 4 on day 1 brought the Nursery forward (731 → 638 s) but cost 1.2 to 2 levels by day 28 at four visits a day (c267, two seeds; without it nothing). Find out why before trying again, or give it no XP and no coins
 - [low/S] (c266 Loop #1, rest) The first Trophy card still lapses before it can be paid; holding it cost .23 of a level by day 28 (12 seeds, three visits a day)
 - [low/M] (c266 Art #2, rest) A guest on the swing, on the bridge or in the maze
 
 
 COUNCIL c263 (bugs and art first; done in c264: QA #1/#2/#3, Style #1/#2/#3, Slop #1/#2/#3, FTUE #1/#2/#3, Econ #1/#2, Loop #1, Art #3 without the moving Trophies; done in c265: Art #1, Art #2; done in c266: Advocate #2 and three pieces of Advocate #1)
 - [low/S] (c265) The price tag of the next plot lies on an animal in 3 of 41 views and on a face in 5 of 41 on a phone, now that animals walk further: weigh the places by how long an animal is there, not by the whole zone (tried in c266: no gain; the tag would have to leave the edge)
-- [med/M] (c263 Advocate #1, rest) Two or three more big scenery pieces, for levels 35, 39 and 40: butterfly meadow, stone circle. The first five (c266, c269) cost no level
 - [med/M] (c263 Advocate #3) A greeted animal gets a name from a fixed list ("Leo · Lion"). Owner should like the idea first: it adds words
 - [low/M] (c263 Art #3 rest) From the marble plinth on a Trophy shows the animal's own move; the head zones in goldFaces must follow
 
