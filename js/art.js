@@ -249,11 +249,11 @@
   };
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
-  const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove', 'fountain', 'rainbow', 'lighthouse', 'gstatue']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
+  const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove', 'fountain', 'rainbow', 'lighthouse', 'gstatue', 'lilypond', 'rosemaze', 'giantoak']) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
     const [id, vs] = idv.split(':'), v = +vs || 0;
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
-    const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * .5, my = T * 1.2;
+    const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * (d.w > 2 ? .8 : .5), my = T * 1.2;
     let e = DGC.get(k); if (!e) for (const q of [1, 1.5, 2]) if (q > sc && (e = DGC.get(idv + '|' + T + '|' + q))) break; /* c231: a sharper picture is only drawn smaller */
     if (!e && (A.sprBudget <= 0 || A.over())) e = DGC.get(idv + '|' + T + '|any');
     if (!e) { A.sprBudget--; A.baked++; const b0 = performance.now(), cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
@@ -265,7 +265,7 @@
   const DBOX = new Map();
   A.decorBox = (idv, T) => {
     const [id, vs] = idv.split(':'), v = +vs || 0, k = idv + '|' + T; let e = DBOX.get(k); if (e) return e;
-    const d = Z.DC[id], mx = T * .5, my = T * 1.6, cv = document.createElement('canvas'); cv.width = Math.ceil(d.w * T + mx * 2); cv.height = Math.ceil(d.h * T + my + T * .3);
+    const d = Z.DC[id], mx = T * (d.w > 2 ? .8 : .5), my = T * 1.6, cv = document.createElement('canvas'); cv.width = Math.ceil(d.w * T + mx * 2); cv.height = Math.ceil(d.h * T + my + T * .3);
     const g = cv.getContext('2d'); A.decor(g, id, mx, my, T, 0, v); const b = crop(cv);
     e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height }; DBOX.set(k, e); return e;
   };

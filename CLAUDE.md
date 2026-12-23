@@ -15,6 +15,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/beasts.js` — every animal (loaded after art.js; new animals need a drawing, a height in A.TOPS and maybe CAP / SEA)
 - `js/render.js` — world rendering, camera, input
 - `js/wild.js` — wild visitors: free animals on the lawn, one per late wild-project goal (loaded after render.js)
+- `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `tools/` — playtest harness, bot, economy sweep
 - `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)

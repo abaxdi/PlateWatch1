@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 266 — 2026-12-23 — voices and big scenery (council c263, Advocate #1 and #2)
+- Every animal has a voice (js/voice.js, 15 kinds made of oscillators and noise, no sound files): roar, growl, howl, trumpet, bark, clicks, hoot, bray, bleat, quack, squeak, moo, song, bubbles, thump. Heard on a tap that starts a move, .25 s after it, one at a time; never on idle moves or Collect all; the Sound switch covers them.
+- Nobody here can hear them. `node tools/voices.mjs` renders each one and measures it: .24 to .6 s, twice one coin over the loudest eighth of a second (a coin lasts only .05 s), centre between 410 and 2600 Hz. It found one fault: repeated calls sounded at full volume before their start. A person should listen once.
+- Three big scenery pieces for levels that opened nothing: Lily Pond (28), Rose Maze (30), Giant Oak (34). Three tiles by three, one of each, .3 of a round, no income, no appeal, no XP. One card "Place the Lily Pond" per piece; ignored it comes back once, two days later, and then leaves the slot. The Shop lists one of them at a time, from two levels before.
+- First visit at 08:00, two seeds, day 28: three a day 29.1 / 29.1 → 29.0 / 29.1, six a day 38.5 / 38.6 → 38.6 / 38.7 (limit was a loss of .2).
+- Tried and taken back: weighing the places of the next plot's price tag by how long an animal stands there. 3, 3, 1, 6 of 41 views before, 4, 3, 1, 6 after; along those edges nothing is free.
+- Tests: 7 new checks, 4 blocks prepared (their level-41 zoos got the invitation card); 19 lines broken in copies, 18 caught (one after the check was widened), one was a second guard for the same thing.
+- The last full run read fps 27 (limit 30), the machine was slow that hour; read again in turns: c265 40 and 36, c266 45 and 38. Script time per frame is equal (3.8 against 4.0 ms).
+- In a small zoo the pictures in between are painted at twice the pace (c265 made them wait there too, for nothing).
+- Metrics, 14 days (c265 → c266): 20/20 PASS (fps as read again), L25, whale 168 h. No js errors. Smoke 384/384 → 391/391. Late unspent rounds .21 → 0.21. fps 49 → 45 / 38, fps_z1 46 → 42 / 41, fps_z15 44 → 27 / 35 (c265 in the same minutes: 40 / 36, 37 / 44, 27 / 41). Slop 33/71/56 → 33/71/56, late Shop 94 → 98, Menu 111, toasts/session 0.5 → 0.5.
+
 ## Cycle 265 — 2026-12-23 — animals that use their pens (council c263, Art #1 and #2)
 - Animals walk as far as their pen has room (`R.room`), not 20 px: reach 32 → 80 px (median), walking 9% → 21% of the time, none over a fence. Two half-step pictures (12, 13): a walk picture stands 80 ms, not 160 (at rest and zoomed in; on a phone after about half a minute).
 - Where a walking head meets a badge the animal is drawn in front of it. Badges stay where they are.
