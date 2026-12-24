@@ -1,0 +1,11 @@
+// node tools/lab/broken.mjs <folder> <list.json> [numbers]
+// Does a check notice when the line it protects is broken? The list: [{ "name", "file", "from", "to", "check": "text in the block of the playtest" }]. Each line is broken in a copy, one at a time, and its block runs there.
+// First the blocks run on the good version: a check that fails there would "notice" everything.
+import fs from 'fs'; import os from 'os'; import path from 'path'; import { spawnSync, spawn } from 'child_process'; import { fileURLToPath } from 'url';
+const [dir, list, ...only] = process.argv.slice(2), root = path.resolve(dir), here = path.dirname(fileURLToPath(import.meta.url)), M = JSON.parse(fs.readFileSync(list, 'utf8')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'broken-'));
+const run = (d, keys) => new Promise(done => { let out = ''; const p = spawn('node', [here + '/block.mjs', d, ...keys]); p.stdout.on('data', q => out += q); p.on('close', () => done(out)); });
+const good = await run(root, [...new Set(M.map(m => m.check))]), wrong = good.split('\n').filter(l => /^FAIL/.test(l)); if (wrong.length || !/^PASS/m.test(good)) { console.log('the good version fails, nothing was tested:\n' + (wrong.join('\n') || good).slice(0, 1500)); process.exit(1); }
+const Q = M.map((m, i) => [m, i]).filter(([, i]) => !only.length || only.includes(String(i))), miss = [];
+await Promise.all([0, 1, 2].map(async w => { const d = path.join(tmp, 'v' + w); while (Q.length) { const [m, i] = Q.shift(); fs.cpSync(root, d, { recursive: true, filter: f => !/(^|\/)(\.git|reports|docs|node_modules)$/.test(f) }); const f = path.join(d, m.file), s = fs.readFileSync(f, 'utf8'), n = s.split(m.from).length - 1;
+  let say; if (n !== 1) say = 'NOT BROKEN, the text stands there ' + n + ' times'; else { fs.writeFileSync(f, s.replace(m.from, () => m.to)); if (/\.m?js$/.test(f) && spawnSync('node', ['--check', f]).status) say = 'NOT BROKEN, a syntax error'; else { const o = await run(d, [m.check]); say = /^FAIL/m.test(o) ? 'noticed' : 'NOT NOTICED'; } } if (say !== 'noticed') miss.push(i); console.log(i, m.name + ':', say); } }));
+console.log(miss.length ? 'look at ' + miss.join(' ') : 'all noticed'); process.exit(miss.length ? 1 : 0);

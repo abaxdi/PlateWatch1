@@ -1,0 +1,14 @@
+// node tools/lab/fence.mjs <folder> <ids|all> [part/of]
+// How far the picture of a land animal reaches past the two side corners of its own pen, at rest and in its move, in tiles. Wants 0 0.
+import path from 'path';
+import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)('playwright'), [dir, ids = 'all', part = '0/1'] = process.argv.slice(2), root = path.resolve(dir), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 700, height: 700 }, deviceScaleFactor: 1 }); p.on('pageerror', e => console.log('ERR', e.message)); await p.addInitScript(() => { window.QUIET = 1; }); await p.goto('file://' + root + '/index.html?bot=1'); await p.waitForTimeout(600);
+const out = await p.evaluate(async ([ids, part]) => { const T = 64, R = Z.R, A = Z.art, raf = () => new Promise(q => requestAnimationFrame(q)), wait = ms => new Promise(q => setTimeout(q, ms)), res = [];
+  Z.S.lvl = 40; Z.S.stats.isleTold = 1; Z.S.goals = Z.GOALS.map(g => g.id); Z.board(1); Z.board(0); let L = []; for (const i of [0, 1]) for (const q of Z.isleSet(i).SPECIES) if (q.zone !== 'ocean') L.push([i, q.id]); if (ids !== 'all') L = L.filter(q => ids.split(',').includes(q[1])); const [a, n] = part.split('/').map(Number); L = L.filter((_, i) => i % n === a);
+  for (const [i, id] of L) { Z.board(i); const s = Z.S; s.lvl = 40; s.stats.isleTold = 1; s.goals = Z.GOALS.map(g => g.id); s.jobs = []; s.trash = []; s.decor = []; s.chunks = Z.LAND_ORDER.slice(0, 9).concat(Z.CFG.startChunks); const q = Z.SP[id]; s.habs = []; Z.ver++; const at = Z.findSpot(q.w, q.h, q.zone), h = { id: s.nextId++, sp: id, x: at.x, y: at.y, n: 3, rare: 0, stars: 2, last: Z.now() + 9e8, paid: 1 }; s.habs = [h]; Z.ver++; Z.closeSheet(); R.cam.z = 1;
+    const cx = R.iso(h.x * T, (h.y + q.h) * T).x, rx = R.iso((h.x + q.w) * T, h.y * T).x, over = () => { const e = R.box && R.box[h.id]; if (!e) return 0; const x0 = e.x - e.e.ox, x1 = x0 + e.e.w; return Math.max(0, cx - x0, x1 - rx) / T; };
+    const mid = () => R.centerOn((h.x + q.w / 2) * T, (h.y + q.h / 2) * T); for (let k = 0; k < 9; k++) { mid(); await wait(100); } let rest = 0, act = 0; const X = R.iso((h.x + q.w / 2) * T, (h.y + q.h / 2) * T).x; // starts where it stands furthest to one side
+    const t1 = performance.now(); let far = 0; while (performance.now() - t1 < 5200) { await raf(); far = Math.max(far, Math.abs(R.apos[h.id].x - X)); rest = Math.max(rest, over()); } const t2 = performance.now(); while (performance.now() - t2 < 9000 && !(Math.abs(R.apos[h.id].x - X) >= far * .92 && R.startAct(h))) await raf(); const t3 = performance.now(); let wr = null; while (performance.now() - t3 < 2600) { await raf(); const o = over(); if (performance.now() - t3 > 340 && o > act) { act = o; wr = R.box[h.id].e.fr; } }
+    res.push([id, +rest.toFixed(2), +act.toFixed(2), wr]); }
+  return res; }, [ids, part]);
+console.log(out.map(q => q.join(' ')).join('\n')); await b.close();

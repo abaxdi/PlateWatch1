@@ -39,6 +39,7 @@ done and verified; then end the cycle. Never stop the loop on your own.
 - `tools/bot.js` — the simulated player. If the council says the bot doesn't play like a human, improve the bot.
 - `tools/sweep.mjs '<json grid of Z.ECON overrides>' [days]` — fast economy sweeps without screenshots.
 - `docs/targets.json` — pacing/quality targets with reasons.
+- `tools/lab/` (c300) — small tools for one question each, usage in their first lines: `islands.mjs` (both islands, day by day), `week1.mjs` (thirteen seeds), `block.mjs` (some blocks of the playtest only), `broken.mjs` (does a check notice a broken line), `moves.mjs`, `steps.mjs`, `fence.mjs`, `pens.mjs` (animals: large, how far a step goes, how far they reach, filmed in their pens). The container is thrown away after a while: a tool worth using twice belongs here, not in a scratch folder.
 
 ## New checks must be able to fail (c225)
 Break the one line a new check protects, in a copy, and see the check fail. Failing on the old commit is not enough: a guard like `if (!R.gait) return` makes every check "fail" there without testing anything. Check what is drawn or paid, not what a helper function would answer. Use the real screen: the c227 medal check drew its own copy and missed that the real one was cut (c228). Never call a lower fps noise without paired runs at every zoom that dropped, and measure the drawing cost of anything new that is drawn every frame (c231).
@@ -109,3 +110,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c298) What moves with an animal (its coin, its sign) is tapped in the checks while the animal moves, and where it hung a moment ago.
 - (c299) An animal that is given away is income for ever: one Mallard after two hours moved level 10 by eleven hours. Give something to look at instead.
 - (c299) A number of the council belongs to its own test player. Rebuild that player whole before judging the idea; half of it gave the opposite answer.
+- (c300) A new thing is tried in the state a player will find it in: the egg was filmed in an empty zoo with no coin ready, and in every real zoo a coin lay on it. Set `last: 0` for all pens around before filming.
+- (c300) What a card says and what it pays are compared by finishing the card, never by calling the function that says it.
+- (c300) A time that depends on the player's visits (`drinkers`) is also tested with the other page open in between: the test player has no HUD that asks.

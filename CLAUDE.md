@@ -29,7 +29,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `js/title.js` — the title page's last part (the page is in index.html and css/game.css; `node tools/title.mjs` paints `img/title.webp`, `img/blink.webp` and `img/logo.webp`)
-- `tools/` — playtest harness, bot, economy sweep
+- `tools/` — playtest harness, bot, economy sweep; `tools/lab/` — small tools for one question each (both islands, week 1, some blocks of the playtest, broken lines, moves of animals)
 - `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)
 - `docs/COUNCIL.md` — the six-seat review council
 - `docs/targets.json`, `docs/LOG.md`, `docs/BACKLOG.md`
