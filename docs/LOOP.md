@@ -91,3 +91,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c282) A new switch must respect the old one: whoever had muted the game stays muted.
 - (c282) TTL.kb in index.html is the weight of js/ in kB; a check compares it, raise it when the scripts grow by more than 6%.
 - (c282) A lying picture is looked at large, hoofed animals above all: legs that go into the same mass() as the body disappear.
+- (c283) A plot of lawn is one picture that ends at its left and right corner: nothing wider than a tile may stand on those two tiles (A.wildOn clamps acacias and oat grass).
+- (c283) A check that fails once is looked into with a recorder in the test, not repeated until it passes: the cause was the test's own clock.
+- (c283) What a list entry can do belongs into the entry (Z.WLAND: wet, raw, high, fly, snd, at), never into its number: both islands use the same rules with other lists.

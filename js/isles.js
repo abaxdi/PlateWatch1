@@ -2,7 +2,7 @@
    Amber Island is a zoo of its own: its own land, coins, level, animals and goals; only the gems are shared. The main zoo's numbers stay as they are.
    Its state lives inside the main save (s.isle2). Sailing (Z.sail, engine.js) swaps the content lists below, so every rule reads the island you are on. */
 (function (Z) {
-  const KEYS = ['SPECIES', 'HYBRIDS', 'DECOR', 'GOALS', 'RARE', 'LVL_EXTRA', 'FUND_LVL', 'WILDS', 'WVARS'];
+  const KEYS = ['SPECIES', 'HYBRIDS', 'DECOR', 'GOALS', 'RARE', 'LVL_EXTRA', 'FUND_LVL', 'WILDS', 'WVARS', 'WLAND'];
   Z.ISLES = [{ id: 'home' /* it goes by the name of the player's own zoo */ }, { id: 'amber', name: 'Amber Island', lvl: 15, coins: 600, xp0: .6, xpk: 1.3, star: [1, .35], pay: 1.7 }]; /* found with the test player: eight animals must carry what 45 do on the main island. coins = in the purse on landing, xp0/xpk = length of the levels up to 5 / after, star = price of ★6 and what each further one adds (in rounds of collecting), pay = income of an animal against one of the same level at home */
   const land = (id, name, lvl, cost, w, herd, cyc, ground, art, o = {}) => ({ id, name, zone: 'land', lvl, cost, w, h: w, cap: 1, herd, cyc, inc: 1, xp: 1, payMul: Z.ISLES[1].pay, ground, isle: 1, ...(lvl <= 3 ? { starter: 1 } : {}), art, ...o });
   // prices and rhythms are those of the main zoo's animals of the same level, so the pace is known
@@ -42,6 +42,7 @@
     { id: 'baobab', name: 'Baobab', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25, max: 3 },
     ...keep(['sweeper', 'arch', 'rainbow']),
   ];
+  for (const p of SPECIES) if (p.cyc >= 7200) p.late = 1; // c283 (c281 Econ #1): after a longer gap they pay up to 1.6 rounds (Z.habRounds); a third visit a day earned nothing here
   for (const p of SPECIES) DECOR.push({ id: 'gs_' + p.id, name: p.name + ' Trophy', lvl: 99, cost: 0, gstat: p.id, w: 1, h: 1, xp: 0, appeal: 0, max: 1 });
 
   // ---------- goals: a short list of its own; what the main zoo has taught is not taught again ----------
@@ -64,12 +65,17 @@
     ...MEET.slice(1),
     ...chain('a_plot', [8, 14, 20], n => 'Own ' + n + ' plots', s => s.chunks.length, (n, i) => ({ coins: 3000 * Math.pow(4, i), gems: 3 + i })),
     ...chain('a_rare', [1, 2, 4, 6, 9, 12].filter(n => n < N).concat(N), n => n === 1 ? 'Find a rare colour' : 'Find ' + n + ' rare colours', rares, (n, i) => ({ coins: 5000 * Math.pow(2.4, i), gems: 3 + 2 * i })).map((g, i) => i ? g : { ...g, lvl: 4, after: 'a_nest' }), // c279 (c278 FTUE #1): it stood there from the first minute and led to a Nursery that opens at level 4
+    ...chain('a_wild', [1, 3, 6, 10, 15, 20, 24], n => 'Fund ' + n + ' wild plot' + (n > 1 ? 's' : ''), s => Object.keys(Object(s.stats.wl)).length, (n, i) => ({ gems: 5 + i })).map((g, i) => i ? g : { ...g, lvl: 26 }), // c283
     { id: 'a_album', lvl: Math.max(...SPECIES.map(p => p.lvl)), text: 'Album: ' + N + ' animals', chk: s => s.album.length >= N, prog: s => [s.album.length, N], r: { coins: 20000, gems: 10 } },
     ...chain('a_fam', [1, 3, 6, 10, N], n => 'All-rare families ' + n, fam, (n, i) => ({ coins: 200000 * (i + 1), gems: 10 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_rare6' }),
   ].map(g => { if (g.id === 'a_star5' || g.id === 'a_plot8') g.lvl = 4; if (g.after === undefined) delete g.after; return g; });
   const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t) && +l < 24)]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); // as Z.maxStars gives them
 
-  const SETS = [null, { SPECIES, HYBRIDS: [{ a: 'serval', b: 'caracal', r: 'caraval', hint: 'two cats with fine ears' }], DECOR, GOALS, RARE, LVL_EXTRA: EXTRA, FUND_LVL: 99, WILDS: [], WVARS: [] }];
+  EXTRA[26] = ['Wild projects'];
+  // c283 (c278 Econ #3, c281 Loop #1): from level 26 the projects make wild land here too, from the first one on; when every plot is used the island itself grows (Z.risePlot)
+  const WLAND = [{ id: 'oatgrass', name: 'Red Oat Grass', fly: 0, snd: 'w:wings', at: [[2, 3], [3, 3], [3, 2], [2, 2]] }, { id: 'mudpan', name: 'Mud Pan', wet: 1, fly: 1, snd: 'w:frog', at: [[2, 2], [1, 1], [2, 1], [1, 2]] }, { id: 'thorns', name: 'Thorn Grove', high: 1 /* two rows before an animal stay low, not one (render.js) */, fly: 2, snd: 'w:bird', at: [[3, 3], [3, 2], [2, 3], [3, 1], [1, 3]] }, { id: 'kopje', name: 'Red Kopje', fly: 0, snd: 'w:bird', at: [[2, 2], [3, 3], [2, 3], [3, 2]] }];
+
+  const SETS = [null, { SPECIES, HYBRIDS: [{ a: 'serval', b: 'caracal', r: 'caraval', hint: 'two cats with fine ears' }], DECOR, GOALS, RARE, LVL_EXTRA: EXTRA, FUND_LVL: 26, WILDS: [], WVARS: [] /* both: savanna.js */, WLAND }];
   { const L = Z.SPECIES; Z.SPECIES = SPECIES; Z.applyEcon(); Z.SPECIES = L; }
   for (const p of SPECIES) Z.SP[p.id] = p;
   for (const d of DECOR) Z.DC[d.id] = d;

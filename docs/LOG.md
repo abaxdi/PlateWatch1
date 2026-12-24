@@ -5,6 +5,17 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 283 — 2026-12-24 — wild land on Amber Island (council c278 Econ #3, c281 Loop #1, Econ #1/#2; promised to the owner)
+- From level 26 the wild projects are open on the island, with four kinds of land of its own: Red Oat Grass, Mud Pan, Thorn Grove, Red Kopje. No small pieces first: every 40 points (4 more each time) turn an empty plot into one of them, the player chooses which.
+- On each lives an animal of its own, called for half the points: Grey Crowned Crane, Shoebill, Senegal Bushbaby, Red-headed Agama; the second plot of a kind calls the young one, the third the lucky one. Twelve to collect, each with its own move and voice.
+- When no empty plot is left, the island grows: the next plot rises from the sea, wild from the start; its points are its price. 24 wild plots, then the island is whole. New goals: Fund 1, 3, 6, 10, 15, 20, 24 wild plots.
+- The seven late pens of the island pay up to 1.6 rounds after a longer gap, so a third visit a day earns something (it earned as much as two).
+- Under the hood: what a kind of land is (water in the middle, sand at its cliffs, what flies there, its sound, where its animal lives) is said in Z.WLAND, one list per island; it was a number in nine places.
+- Measured with the test player on the island, c282 → c283. Three visits a day, 70 days: unused coins on day 63 149 rounds → .1, level 30 → 37, 16 wild plots. Six visits, 49 days: 170 rounds on day 42 → 0, level 32 → 38, level 30 on day 25 → 20 (the limit was: not before day 20). No visit without a finished card except one of 210.
+- Frame rate on the island with 24 wild plots against none: 59 against 60 far out, 49 to 57 against 55 to 59 close.
+- Tests: 6 new checks; 18 lines broken in copies, all noticed (three only after the checks had been sharpened). Four full runs. First: two older checks that forbade projects on the island; adapted, the border at level 26 is still checked. Second: the Sweeper Cart's counter-test waited 8 s, now up to 20. Third: "two open tabs" once with 26 reloads; found with a recorder in the 40th repeat: the test set each window's clock to 10:00 without waiting for it, one window in some hundreds kept the real time, and after midnight two windows were ten hours apart (not possible for a player, whose windows share a clock). Every window now waits. Fourth run clean. Also img/blink.webp was missing from the files kept for a start without a network (c282).
+- Metrics, 14 days (c282 → c283): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 513/513 → 519/519. Late unspent rounds .25 → 0.25. fps 45, fps_z1 46, fps_z15 40. Slop 33/72/55 → 33/72/55, late Shop 106 → 106, Menu 134 → 134, toasts/session 0.5 → 0.5.
+
 ## Cycle 282 — 2026-12-23 — what council c281 found: legs for sleepers, a mute that stays a mute, music that repeats less
 - Council c281 (8 seats): Econ 9, Loop 9.5, Art 9, FTUE 9.5, QA 8.5, Advocate 9, Style 9, Slop 9; average 9.06 (c278: 8.88).
 - Animals that lie down have legs (Style #1, Art #2): a real thigh, a shin and a foot, forelegs of hoofed animals folded under, paws in front of the chin; all 36. They stay asleep while one zooms, and nobody lies down where a badge would cover its face (QA #3).
