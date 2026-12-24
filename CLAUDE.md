@@ -21,7 +21,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/wildland.js` — wild land of both islands: what late projects make of empty plots, baked into the lawn (loaded after wild.js; the kinds are `Z.WLAND` in data.js and isles.js)
 - `js/water.js` — the waterhole of Amber Island: who drinks there, which pairs have met (loaded after wildland.js; the pond itself is drawn in amber.js)
 - `js/tales.js` — the ten stories at the waterhole: key frames, stage, splashes and hearts (loaded after water.js, which picks the pairs)
-- `js/guests.js` — guests from home: land animals of the first zoo at the waterhole of Amber Island, one a day, and the scenes they play (loaded after tales.js)
+- `js/guests.js` — guests from home: land animals of the first zoo at the waterhole of Amber Island, one a day, the scenes they play, and their second visits (loaded after tales.js)
 - `js/ferry.js` — babies by boat: the first baby of each species raised for the daily card waits on the jetty of the other zoo (loaded after guests.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
