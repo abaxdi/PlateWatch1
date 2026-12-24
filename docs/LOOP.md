@@ -97,3 +97,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c284) A scene (js/tales.js) stays on the ground of its own object, |x| + 2|y| <= 3 tiles at the waterhole: beyond that a pen may stand in front of it. Film it with pens on all sides before calling it done.
 - (c285) A check of something one sees must look at what is drawn (wrap A.animalCached, the context, sfx.voice for a few seconds), not at the notes the code keeps about it.
 - (c285) A change of the first goals is measured with ten seeds at six and at three visits a day (empty visits in week 1), not with one or two: three good ideas of the council failed there.
+- (c288) The camera has an owner. Whatever moves it by itself (a story, a landing) remembers where it was and goes back; only a finger (R.finger) ends that. Never compare numbers to find out who moved it.
+- (c288) A new thing is tried with the usual player before it ships: "babies by boat" (c287) stood behind a condition that nobody met for six weeks.

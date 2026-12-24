@@ -251,6 +251,7 @@ window.Z = window.Z || {};
     { id: 'g5b', text: 'Reach Bronze II', chk: s => Z.gradeBest(s) >= 1, prog: s => [Math.min(Z.GRADE_AT[1], Math.max(s.gradePts || 0, Z.gradePoints(s))), Z.GRADE_AT[1]], lvl: 3, r: { coins: 100 } }, /* c168 (c165 FTUE #1): the grade gets a first goal; c169 (c168 FTUE #2 / Econ #1): after the Sheep, when 5 animals make it 0–1 points away; coins only (the +10 XP put seed 4242 at L26) */
     { id: 'g12', lvl: 5, text: 'Build a Plains Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
     { id: 'g13', lvl: 5 /* c251: at level 2 it was the phone's one card and took every coin for twelve trees; level 3 came three minutes later */, text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
+    { id: 'g35a', lvl: 5, text: 'Find a rare colour', chk: s => (s.rares || []).length >= 1, r: { gems: 2 } }, // c288 (c287 Econ #2): the second visit of the game brought the first rare one and finished no card
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', lvl: 8 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an African Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
     { id: 'g16', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
