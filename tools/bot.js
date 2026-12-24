@@ -11,7 +11,7 @@
   B.seed = n => { let x = n >>> 0 || 1; Z.rand = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
   B.reset = () => { B.seed(12345); const base = Date.UTC(2026, 0, 1, B.from || 0 /* c260: 8 = the first visit of a day is at 08:00 */); /* c85 Econ #3: fixed start at midnight, so the same seed gives the same days */ Z.now = () => base + Z.timeOffset; Z.timeOffset = 0; if (Z.setIsle) { Z.home = null; Z.setIsle(B.isle || 0); } /* c275: B.isle = 1 plays the second island */ Z.S = B.isle ? Z.newIsle() : Z.newState(); Z.R.visitors = []; B.log = { levels: { 1: 0 }, firsts: {}, sessions: [], events: [], errors: [] }; B.lastHud = 0; };
 
-  const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.starLeft(h) : 0; }; // c85: a player saves for the named star
+  const jobStarCost = s => { const jb = (s.jobs || []).find(j => j.k === 'star' && j.sp), h = jb && s.habs.find(q => q.sp === jb.sp); return h && (h.stars || 0) < Z.maxStars(h) ? Z.starLeft(h) : Z.goalStar ? Z.goalStar(s) : 0; }; // c85: a player saves for the named star; c295: or for the open star goal
   function act(session) {
     const s = Z.S; let did = 0;
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
@@ -135,6 +135,7 @@
       for (const d of Z.DECOR.filter(d => d.gstat && Z.statueOpen(d.gstat) && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > free * .7) break; const at = Z.trophySpot(); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.statues = (session.statues || 0) + 1; }
       for (const g of Z.activeGoals()) { const j = g.job && s.jobs.find(q => q.id === g.id && q.k === 'plinth'), o = j && s.decor.find(d => d.t === 'gs_' + j.sp), p = o && Z.plinthNext(o); if (p && p.cost <= s.coins && Z.raisePlinth(o.id).ok) { did++; session.plinths = (session.plinths || 0) + 1; } }
     }
+    if (Z.isle && Z.amberHere && Z.amberHere() && Z.digAmber()) did++; /* c295 */
     if (Z.isle && Z.canGift && Z.canGift(s) && s.lvl < Z.FUND_LVL) { if (Z.pondReady() && Z.growPond().ok) did++; if (s.gems >= 70 && s.stats.giftDay !== Z.zooDay() && Z.donate('pledge').ok) did++; } /* c294: from the waterhole's sheet */
     if (s.lvl >= Z.FUND_LVL) {
       const want = Z.SPECIES.filter(p => !p.hybrid && p.lvl <= s.lvl && !Z.count(s, p.id)).sort((a, b) => a.cost - b.cost)[0], reserve = Math.max(jobStarCost(s), want ? Z.habCost(want.id) : 0, !s.land && Z.nextChunk() ? Z.chunkInfo().cost : 0, !want && Z.bdOwned('nursery') && Z.bdOwned('nursery') < Z.bdMax(Z.BD.nursery) ? Z.bdCost(Z.BD.nursery) : 0); /* c45 Econ #2: save for the next nest once no new species is waiting */
