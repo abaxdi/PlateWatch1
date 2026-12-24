@@ -7,7 +7,7 @@
   const land = (id, name, lvl, cost, w, herd, cyc, ground, art, o = {}) => ({ id, name, zone: 'land', lvl, cost, w, h: w, cap: 1, herd, cyc, inc: 1, xp: 1, payMul: Z.ISLES[1].pay, ground, isle: 1, ...(lvl <= 3 ? { starter: 1 } : {}), art, ...o });
   // prices and rhythms are those of the main zoo's animals of the same level, so the pace is known
   const SPECIES = [
-    land('meerkat', 'Meerkat', 1, 40, 2, 4, 30, 'clay', { real: .55, t: 'hopper', run: 1, b: '#d8b483', l: '#f7ead2', a: '#4a3222', s: .56, half: .62 }),
+    land('meerkat', 'Meerkat', 1, 40, 2, 4, 30, 'clay', { real: .55, t: 'hopper', run: 1, sips: 1, b: '#d8b483', l: '#f7ead2', a: '#4a3222', s: .56, half: .62 }),
     land('fennec', 'Fennec Fox', 2, 150, 2, 3, 90, 'clay', { real: .62, t: 'quad', b: '#ecc78f', l: '#fff6e4', a: '#6b4a30', s: .62 }),
     land('warthog', 'Warthog', 3, 400, 2, 2, 300, 'sage', { real: .75, t: 'quad', b: '#a9826a', l: '#d2b39b', a: '#4a3128', s: .72 }),
     land('ostrich', 'Ostrich', 4, 900, 3, 3, 720, 'savanna', { real: 1.0, t: 'bird', b: '#38322f', l: '#fbf6ec', a: '#e8a08e', s: .86, half: .92 }),
@@ -32,8 +32,9 @@
     serval: { name: 'White Serval', b: '#f1ece2', l: '#ffffff', a: '#8a7c6c', spots: '#a3978a' }, wildebeest: { name: 'Golden Wildebeest', b: '#dcaa58', l: '#f6e2b4', a: '#8a5520' }, caracal: { name: 'Black Caracal', b: '#4c4040', l: '#8d7a70', a: '#171011' },
     caraval: { name: 'Silver Caraval', b: '#b4bac6', l: '#f2f5f8', a: '#3a3f4a', spots: '#5d6472' }, aardvark: { name: 'Plum Aardvark', b: '#946f94', l: '#e2cbe0', a: '#52354f' }, secretarybird: { name: 'Blue Secretary Bird', b: '#7fa9dc', l: '#eef5fd', a: '#27406b', face: '#f7c04a' }, leopard: { name: 'Black Leopard', b: '#45404e', l: '#77707f', a: '#211d28', spots: '#221e2a' },
   };
-  // c290 (c287 Econ #3): what the waterhole can become, one after the other, for gems: looks only, no appeal, XP or coins. 40, 90 and 160 gems cost half a level at home by day 28 (the daily Wild gift went without), these .13. It stays when the waterhole is sold
-  Z.POND = [null, { name: 'Water Lilies', gems: 25, lvl: 10 }, { name: 'Little Waterfall', gems: 50, lvl: 16 }, { name: 'Lanterns', gems: 80, lvl: 22 }];
+  // c290 (c287 Econ #3): what the waterhole can become, one after the other, for gems: looks only, no appeal, XP or coins. 40, 90 and 160 gems cost half a level at home by day 28 (the daily Wild gift went without), 25, 50 and 80 .13. It stays when the waterhole is sold.
+  // c293 (c290 Econ #3): the Wild gift no longer goes without: its 30 gems count here as well, so the prices are for some days of gifts
+  Z.POND = [null, { name: 'Water Lilies', gems: 60, lvl: 10 }, { name: 'Little Waterfall', gems: 120, lvl: 16 }, { name: 'Lanterns', gems: 180, lvl: 22 }, { name: 'Desert Roses', gems: 240, lvl: 26 }, { name: 'Rainbow', gems: 300, lvl: 30 }];
   const keep = ids => ids.map(id => Z.DECOR.find(d => d.id === id));
   const DECOR = [
     { id: 'acaciat', name: 'Acacia', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12 },
