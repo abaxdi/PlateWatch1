@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 286 — 2026-12-24 — guests from home: the two islands meet (council c284)
+- Guests from home (Advocate #1): the 34 land animals of the first zoo come over to the waterhole of Amber Island, one new guest a day after the story of the day, the lowest level first, in the coat they wear at home, with a little boat over their head. Greeting both plays a scene that suits the guest: ten kinds (jump, swim, race, ride, carry, copy, joke, dive, nap, and the elephant's shower), fitted to the size of the two; 270 pairs possible. Pay as for a fresh pair, a gem for every fifth; four goals (1, 6, 15, 30), gems only. The Menu lists them and plays each again; the boat at home shows a star when one waits. New file js/guests.js.
+- The view of a scene fits itself to the two: on a phone the elephant stood half outside.
+- Moves (Art): the wolf sits down to howl, the okapi goes up on its hind legs for leaves, the penguin stretches with both wings, the bison throws its head up; the share of the picture that changes .28/.22/.29/.29 → .84/.74/.58/.52. The hind leg of heavy animals lying down is a leg again, not an egg as high as the body.
+- Pace of the island, one seed: level 30 on day 20 (six visits a day) and 34 (three), as before; unspent coins 0 to .3 rounds; one visit without a finished card in 126 at three a day (0 before).
+- Tests: 6 new checks (all 270 scenes for jumps, ground and end; the elephant's shower on the screen); 21 lines broken in copies, all noticed. First full run: 3 failures, two of them real slips of this cycle, found by older checks: the wolf lost its pale feet while howling, and the badges did not know how high wolf and okapi rise now (table measured anew, penguin and bison too); the third was a count (45 → 47 animals with a picture in between). Second run clean.
+- Metrics, 14 days (c285 → c286): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 535/535 → 541/541. Late unspent rounds .27 → 0.27. fps 50, fps_z1 43, fps_z15 44. Slop 33/72/55 → 33/72/55, late Shop 106 → 106, Menu 134 → 134, toasts/session 0.6 → 0.6.
+
 ## Cycle 285 — 2026-12-24 — a clean stage for the stories, guests who look at the animals (council c284)
 - Council c284 (8 seats): Econ 9.5, Loop 9.5, Art 9.5, FTUE 9, QA 8.5, Advocate 9.5, Style 9, Slop 8.5; average 9.19 (c281: 9.06).
 - The stories (Style #1, Art #1, QA #1, FTUE #3, Loop #2): the view comes closer and goes back afterwards, unless a finger has moved it; pens in front are faint and lie under the actors, the zoo's guests step aside, coins, badges and goal cards wait; nobody runs on the water; a tap on the pond does nothing meanwhile; "Level up!" waits for the end. A star over the two guests, and on the boat at home, says that a new story waits; the Menu says Now, Soon or Tomorrow.
