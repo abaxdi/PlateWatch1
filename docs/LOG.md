@@ -5,6 +5,14 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 289 — 2026-12-24 — trees that fit the ground, a real crossing, one kind of water (council c287, Style)
+- Trees (Style #1): what is drawn live over the ground is now the very plant painted into it: on the second island every one was another kind or look (the seed of the land was missing). A plant that stands in front of a live one is drawn live too; no tufts and daisies under rocks and bushes.
+- The crossing (Style #2): the lighthouse and the baobab stand on their feet, nothing floats on them; painted gulls instead of two strokes; the wake is two arms of foam. Own change: the baobab a third smaller, its crown left the picture on a wide screen.
+- Water in the scenes (Style #3, Art #1): one kind everywhere: a crown of round tongues behind the animal that dives, drops with tails that fall along their path. The elephant's shower is one ribbon that reaches out, holds and lets go of the trunk, with a crown on the head it hits as long as water comes; it starts only when the trunk is up. The splash grows with the animal (a hippo's is twice a duck's).
+- Guests from home (Loop #3): first a guest of a kind of scene not seen yet, then by level: all ten kinds by the 10th guest instead of the 23rd. A tap on tomorrow's guest in the Menu opens all that can come; one tap picks who comes, and it shows its face there.
+- Tests: 4 new checks (one compares every live tree of both islands with the painted ones); 12 lines broken in copies, all noticed in the end (two only after the check was aimed better). First full run clean. Its frame rate zoomed in read 25 instead of 37; measured alone, old and new in turn, both make 55 to 56 there (script 8.5 to 9.1 ms per frame): noise of the run, no loss.
+- Metrics, 14 days (c288 → c289): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 556/556 → 560/560. Late unspent rounds .27 → 0.27. fps 38, fps_z1 39, fps_z15 25; ms per frame side by side with c288: no difference. Slop 33/72/55 → 33/72/55, late Shop 106 → 106, Menu 138 → 138, toasts/session 0.6 → 0.6.
+
 ## Cycle 288 — 2026-12-24 — the boat for everybody, a short Menu, a view that finds its way back (council c287)
 - Council c287 (8 seats): Econ 9.5, Loop 9.5, Art 9.5, FTUE 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 8.5; average 9.19 (c284: 9.19).
 - Babies by boat (Advocate #1, Loop #2, Econ #1): nobody saw them for six weeks, because the card needs every family golden. Now the first baby of a day for which no pen has room, and whose species has not sailed yet, takes the boat, with or without the card; the Nursery shows a small boat on its chip and says "Sails to Amber Island". First sailings on day 7 to 10 at three visits a day (none in 42 days before).

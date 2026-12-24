@@ -21,12 +21,7 @@ AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
 - [med/S] (c276) Checks that measure time fail by chance when the machine is busy (first pictures of a full zoo, pinch, bubble over a standing animal, tap that starts a move): run their block once more alone before calling it a failure, and say so in the report
 - [low/S] (c275 Art) Smallest moves of the main zoo: okapi, wolf, bison, penguin; the Sea Lion's face slides to the rim of its head in its move. Animals still close to their floor: camel 18, snow leopard 19, polar bear 22, lion, rhino 23, liger 24
 
-COUNCIL c287 (bugs and art first; done in c288: QA #1/#2/#3, Art #1/#2/#3 without the water, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Loop #1/#2, Econ #1 in the form of Advocate #1, Econ #2)
-- [high/S] (c287 Style #1) Trees drawn live do not match those painted into the ground: on the second island R.talls lacks land().seed (11 of 11 plants differ at the first landing); a pine is not redrawn when the bush behind it is; tufts and daisies under rocks. A tested patch: scratch c287/style/style.patch
-- [high/S] (c287 Style #2) The crossing: a bush floats on the lighthouse, gulls are two strokes, the wake is a dotted line. Same patch
-- [med/M] (c287 Style #3, Art #1) One kind of water in the scenes: a crown of round tongues, drops with tails, the elephant's shower as one ribbon. Same patch, to be tuned in motion
-- [med/S] (c287 Loop #3a) farNext: guests whose kind of scene has not been seen first, then by level (all ten kinds by the 10th guest instead of the 23rd)
-- [med/M] (c287 Loop #3b) A tap on the next guest's chip opens the portraits of those who have not come yet; one tap picks tomorrow's guest
+COUNCIL c287 (bugs and art first; done in c288: QA #1/#2/#3, Art #1/#2/#3 without the water, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Loop #1/#2, Econ #1 in the form of Advocate #1, Econ #2; in c289: Style #1/#2/#3, Loop #3)
 - [med/M] (c287 Econ #3) Gems have almost nothing to buy (2200 earned in 49 days, 1950 of them into Wild gifts): the waterhole grows for gems on its own sheet: reeds and lilies 40 (level 10), a little waterfall 90 (level 16), floating lanterns 160 (level 22); no appeal, XP or coins; REVERT if the home level on day 28 moves by more than .2
 - [low/M] (c287 Art) Weakest moves now: turtle (hardly moves), sheep, rhino
 

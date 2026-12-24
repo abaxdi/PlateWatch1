@@ -40,8 +40,8 @@
       fx: [[.9, 'say', 'a'], [1.0, 'dust', 'a'], [1.8, 'splash', -.25, .05], [1.85, 'splash', .3, .1], [1.9, 'bang', 'b'], [2.4, 'sweat', 'b'], [2.6, 'say', 'a'], [3.1, 'say', 'b'], [3.3, 'heart', 'b'], [3.75, 'splash', -.25, .05]] }),
     // the trunk: a long drink, and a shower for the other one
     spray: () => ({ A: [[0, n, n, { f: 'head' }], [1.3, n, n, { d: 1 }], [1.5, n, n, { f: 'act', d: 1 }], [3.4, n, n, { d: 1 }], [4.6, n, n]],
-      B: [[0, n, n, { d: -1 }], [1.95, n, n, { m: 'hop', h: .45, n: 3, d: -1 }], [3.1, n, n, { d: -1 }], [3.4, n, n, { f: 'act', d: -1 }], [4.6, n, n, { d: -1 }]],
-      fx: [[1.55, 'say', 'a'], [1.65, 'jet', 'a', 'b'], [2.0, 'bang', 'b'], [2.2, 'jet', 'a', 'b'], [3.1, 'sweat', 'b'], [3.4, 'say', 'b'], [3.5, 'heart', 'b'], [3.7, 'heart', 'a']] }),
+      B: [[0, n, n, { d: -1 }], [2.1, n, n, { m: 'hop', h: .4, n: 3, d: -1 }], [3.2, n, n, { d: -1 }], [3.4, n, n, { f: 'act', d: -1 }], [4.6, n, n, { d: -1 }]],
+      fx: [[1.55, 'say', 'a'], [1.65, 'jet', 'a', 'b'], [2.15, 'bang', 'b'], [3.3, 'sweat', 'b'], [3.4, 'say', 'b'], [3.5, 'heart', 'b'], [3.7, 'heart', 'a']] }),
     nap: (a, b, on) => { const q = Math.max(.2, .75 - b.u * .5), l = Math.max(-1.1, q - 1.2 * b.u - a.u * .5); return { A: [[0, n, n, { d: 1 }], [1.9, n, n, { m: 'run' }], [2.6, l, .95, { d: 1 }], [2.8, l, .95, { m: 'hop', h: .8 }], [3.25, 0, 0, { on, f: 'blink' }], [5.0, 0, 0, { on, m: 'hop', h: .6, d: -1 }], [5.35, l, .95, { m: 'run' }], [6.0, n, n]],
       B: [[0, n, n, { m: 'run' }], [.7, q, .97, { f: 'act', d: -1 }], [1.7, q, .97, { f: 'nap', d: -1 }], [5.3, q, .97, { m: 'run' }], [6.0, n, n]],
       fx: [[.8, 'say', 'b'], [2.2, 'zzz', 'b'], [2.9, 'zzz', 'b'], [3.5, 'heart', 'a'], [3.7, 'zzz', 'b'], [4.4, 'zzz', 'b'], [4.9, 'say', 'a']] }; },
@@ -50,12 +50,16 @@
 
   // ---------- the rules (water.js asks them) ----------
   Z.farAll = () => Z.isleSet(0).SPECIES.filter(p => p.zone === 'land' && WHO[p.id]);
+  Z.farKind = sp => (WHO[sp] || [])[0];
   Z.isFar = sp => !!WHO[sp] && !!Z.SP[sp];
   const seen = s => { const D = obj(s.stats && s.stats.far); return Object.keys(D).filter(k => Z.isFar(k) && WHO[k][1].includes(D[k])); };
   Z.farSeen = (s = Z.S) => { const D = seen(s); return Z.farAll().filter(p => D.includes(p.id)).map(p => p.id); };
   const atHome = (s, sp) => { const r = Z.root(); return !!r && r !== s && r.habs.some(h => h.sp === sp); }, sides = (sp, w) => RIGHT[WHO[sp][0]] ? [w, sp] : [sp, w];
   // the next guest and the one it meets: of those that suit it, the one that has met the fewest guests
-  Z.farNext = (s = Z.S) => { if (!(+s.stats.meetN >= 1)) return null; /* the first two at the pond live here */ const D = obj(s.stats.far), was = seen(s), own = new Set(s.habs.map(h => h.sp)); for (const p of Z.farAll().sort((a, b) => a.lvl - b.lvl)) { if (was.includes(p.id) || !atHome(s, p.id)) continue; const c = WHO[p.id][1].filter(k => own.has(k)); if (!c.length) continue; const met = k => was.filter(q => D[q] === k).length, w = c.reduce((a, b) => met(b) < met(a) ? b : a); return { sp: p.id, who: sides(p.id, w) }; } return null; };
+  Z.farNext = (s = Z.S) => { if (!(+s.stats.meetN >= 1)) return null; /* the first two at the pond live here */ const D = obj(s.stats.far), was = seen(s), own = new Set(s.habs.map(h => h.sp)); const kinds = new Set(was.map(k => WHO[k][0])), first = p => p.id === s.stats.farPick ? 0 : kinds.has(WHO[p.id][0]) ? 2 : 1; /* c289 (c287 Loop #3): the elephant's shower came with guest 23 */ for (const p of Z.farAll().sort((a, b) => first(a) - first(b) || a.lvl - b.lvl)) { if (was.includes(p.id) || !atHome(s, p.id)) continue; const c = WHO[p.id][1].filter(k => own.has(k)); if (!c.length) continue; const met = k => was.filter(q => D[q] === k).length, w = c.reduce((a, b) => met(b) < met(a) ? b : a); return { sp: p.id, who: sides(p.id, w) }; } return null; };
+  // c289 (c287 Loop #3b): those who could come next, for the player to choose from
+  Z.farList = (s = Z.S) => { const was = seen(s), own = new Set(s.habs.map(h => h.sp)); return !(+s.stats.meetN >= 1) ? [] : Z.farAll().filter(p => !was.includes(p.id) && atHome(s, p.id) && WHO[p.id][1].some(k => own.has(k))).sort((a, b) => a.lvl - b.lvl).map(p => p.id); };
+  Z.farChoose = sp => { const s = Z.S; if (!Z.farList(s).includes(sp)) return false; s.stats.farPick = sp; Z.save(); return true; };
   // the guest that stands there now, if there is one that still belongs to the first zoo
   Z.farGuest = (w, s = Z.S) => { const k = w && w.who && w.who.length === 2 && w.who.find(q => Z.isFar(q)); return k && atHome(s, k) && WHO[k][1].includes(w.who.find(q => q !== k)) ? k : null; };
   Z.farToday = s => s.stats.farDay === Z.zooDay();

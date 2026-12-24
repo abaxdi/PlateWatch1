@@ -99,3 +99,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c285) A change of the first goals is measured with ten seeds at six and at three visits a day (empty visits in week 1), not with one or two: three good ideas of the council failed there.
 - (c288) The camera has an owner. Whatever moves it by itself (a story, a landing) remembers where it was and goes back; only a finger (R.finger) ends that. Never compare numbers to find out who moved it.
 - (c288) A new thing is tried with the usual player before it ships: "babies by boat" (c287) stood behind a condition that nobody met for six weeks.
+- (c289) What is drawn twice (painted into the ground and live above it) needs a check that compares the two; the eye does not find it. R.warmTale returns false also when a frame has no time left (A.over): a loop that waits for "all painted" must not count that.
