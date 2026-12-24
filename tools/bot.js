@@ -17,6 +17,7 @@
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
     if (!B.rude && Z.spotOpen(s) && !Z.spotStar(s)) Z.hello(Z.spotlight(s)); /* c260: the tap that Collect all used to spare */
     for (const g of Z.activeGoals().slice(0, 3)) if (g.job) { Z.sawJob(g.id); const j = (s.jobs || []).find(q => q.id === g.id); if (!B.rude && j && j.k === 'hello') { Z.hello(j.sp); did++; } } /* c260: it sees the three cards, as the HUD tells the engine, and greets who asks for it */
+    if (!B.rude) for (const g of Z.activeGoals()) if (g.find && !g.chk(s)) { Z.hello(g.find); did++; } // c287: it finds the crab and the hedgehog
     if ((s.jobs || []).some(j => j.k === 'fund') && Z.fundCost('mid') && Z.fundCost('mid') <= s.coins && Z.donate('mid').ok) { did++; session.funds = (session.funds || 0) + 1; } // c128 Econ #1: the fund job is done right after collecting
     if (B.gold && Z.wildNext && Z.wildNext() && Z.goldPlan && (B.gold > 1 || Z.activeGoals().some(g => (s.jobs.find(j => j.id === g.id) || {}).k === 'fund'))) { const g = B.gold > 2 ? Z.givePlan() : Z.goldPlan(); if (g.ids.length && Z.give(g.cost).ok) did++; } /* c273: a player who taps the gold button first: 1 when the card asks, 2 on every visit, 3 the whole purse */
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }
@@ -125,6 +126,7 @@
     // keep the builders busy first (c18 Econ: donations ate the coins and the island stopped at 35/56)
     if (!Z.findSpot(3, 3, 'land') || Z.chunkInfo().cost <= s.coins * .5 || (s.lvl >= Z.FUND_LVL && Z.chunkInfo().cost <= s.coins)) expand('land');
     // Wild projects (Menu): the late coin sink (still saves for the next animal not owned yet, and for the next plot)
+    if (Z.ferryWait && !B.rude) for (const q of Z.ferryWait()) Z.ferryHi(q.sp); // c287
     if (Z.isle && Z.waterhole) { /* c279 */ const d = Z.DC.waterhole; if (s.lvl >= d.lvl && !Z.waterhole(s) && s.coins >= d.cost * 1.5) { const at = Z.findSpot(3, 3, 'land'); if (at && Z.buyDecor(d.id, at.x, at.y).ok) did++; } if (!B.rude && Z.drinkers(s)) for (const i of [0, 1]) { const r = Z.drink(i); if (r && r.pair) { did++; session.met = (session.met || 0) + 1; } } }
     if (Z.isle && s.lvl >= 10) { // c276: the second island has no projects; Trophies and plinths once nothing better is open
       const free = s.coins - (s.habs.some(h => (h.stars || 0) < Z.maxStars(h)) ? jobStarCost(s) : 0);

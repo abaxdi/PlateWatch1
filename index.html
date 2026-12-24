@@ -18,7 +18,7 @@
   <div class="tbar" role="progressbar" aria-label="Loading"><i></i></div><button class="tplay big" hidden>Play</button>
   <button class="tog tsnd" hidden aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="c" fill="#ffc93c" d="M5 13h6l9-7v22l-9-7H5z"/><path d="M24 12q4 5 0 10M28 8q7 9 0 18"/><path class="no" d="M5 30L30 5" stroke-width="3.4"/></svg></button>
 </div>
-<script>/* c281: the title page; not in a test, unless it asks for it (window.TITLE) */ (() => { if (/bot=1/.test(location.search) || (window.QUIET && !window.TITLE)) return; const el = document.getElementById('title'), fill = el.querySelector('.tbar i'), T = window.TTL = { t0: performance.now(), n: 0, all: 21, kb: 1222 /* of scripts; a check compares */, q: [], p: 0, set(p) { if (p <= T.p) return; T.p = p; fill.style.width = Math.round(p * 100) + '%'; el.querySelector('.tbar').setAttribute('aria-valuenow', Math.round(p * 100)); } }; document.documentElement.classList.add('ttl'); T.shut = v => { for (const q of ['hud', 'goals', 'bar', 'sheet', 'toasts']) { const n = document.getElementById(q); if (n) n.inert = v; } }; /* c282 (c281 QA #1): the Tab key walked into the Shop behind it */
+<script>/* c281: the title page; not in a test, unless it asks for it (window.TITLE) */ (() => { if (/bot=1/.test(location.search) || (window.QUIET && !window.TITLE)) return; const el = document.getElementById('title'), fill = el.querySelector('.tbar i'), T = window.TTL = { t0: performance.now(), n: 0, all: 22, kb: 1233 /* of scripts; a check compares */, q: [], p: 0, set(p) { if (p <= T.p) return; T.p = p; fill.style.width = Math.round(p * 100) + '%'; el.querySelector('.tbar').setAttribute('aria-valuenow', Math.round(p * 100)); } }; document.documentElement.classList.add('ttl'); T.shut = v => { for (const q of ['hud', 'goals', 'bar', 'sheet', 'toasts']) { const n = document.getElementById(q); if (n) n.inert = v; } }; /* c282 (c281 QA #1): the Tab key walked into the Shop behind it */
   for (const g of el.querySelectorAll('img')) { const f = () => g.classList.add('in'); if (g.complete && g.naturalWidth) f(); else g.onload = f; } /* c282 (c281 FTUE #3): a picture comes when it is whole, not in slices */
   try { let by = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (/\.js$/.test(e.name)) by += e.decodedBodySize || 0; T.set(.7 * Math.min(1, by / T.kb / 1000)); }).observe({ type: 'resource', buffered: true }); } catch (e) {} /* and the bar follows what has arrived; it stood still while the scripts came all at once */
   document.addEventListener('load', e => { if (e.target.tagName === 'SCRIPT') T.set(.7 * ++T.n / T.all); }, true); /* on the document: these never reach the window */
@@ -79,6 +79,7 @@
 <script src="js/water.js"></script>
 <script src="js/tales.js"></script>
 <script src="js/guests.js"></script>
+<script src="js/ferry.js"></script>
 <script src="js/config.js"></script>
 <script src="js/social.js"></script>
 <script src="js/voice.js"></script>

@@ -254,3 +254,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 @keyframes numin { from { transform: scale(.3); opacity: 0; } } /* c285 */ @media (prefers-reduced-motion: reduce) { .levelup .num { animation: none; } }
 @media (min-height: 641px) { .levelup .rrow > * { width: 116px; } .levelup .rrow canvas { width: 108px; height: 96px; } .levelup .rrow:has(> :nth-child(-n+3):last-child) > * { flex-basis: 116px; } } /* c285 (c284 Art #3): a little larger */
 #goals, #spotBtn { transition: opacity .2s; } body.tale #goals, body.tale #spotBtn { opacity: 0; pointer-events: none; }
+#isleBtn canvas.kid { position: absolute; top: -13px; right: -12px; width: 30px; height: 30px; margin: 0; border-radius: 50%; border: 2px solid var(--ink); background: #fff; box-sizing: border-box; } #isleBtn canvas.kid[hidden] { display: none; }
