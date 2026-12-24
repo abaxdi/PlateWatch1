@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 284 — 2026-12-24 — ten stories at the waterhole (council c281 Advocate #1)
+- Ten pairs of Amber Island have a scene of four to six seconds at the waterhole: Free Ride (the Meerkat on the Warthog's back), The Race (Ostrich and Gazelle round the pond), A Good Joke (the Hyena rolls on its back), Copycat, Too Close (the Crocodile snaps at the Gazelle), High Jump, Big Splash (the Wildebeest jumps in, the Crocodile flies out), Hide and Seek (the Aardvark digs itself under), Trampoline, Sweet Dreams (the Lemur asleep on the Leopard). New file js/tales.js: key frames, stage, splashes, dust, notes, hearts, all drawn in code.
+- One new story a day at most: that day its pair comes to drink, greeting both starts it. Seen ones stand in the Menu under "Waterhole stories 3/10", a tap plays them again; the next one is shown as two shadows with its level.
+- While a story plays, whatever stands before the pond turns see-through and the badges around it wait; the camera goes to the pond. All scenes stay on the pond's own ground, so they work between pens on every side. With reduced motion the two only show their own move.
+- The guests at the pond are drawn at about .8 of their size in the pen (they were half as large), a Meerkat smaller beside an Ostrich.
+- Goals: "30, 50, 75, 105 pairs at the waterhole" (four of the same) became "See 1, 3, 6, 10 waterhole stories".
+- The island's pace is the same (test player, two weeks at three and six visits a day: levels and first animals within a visit or two).
+- Tests: 6 new checks (one samples all ten stories sixty times a second for jumps); 16 lines broken in copies, all noticed. First full run clean.
+- Metrics, 14 days (c283 → c284): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 519/519 → 525/525. Late unspent rounds .25 → 0.25. fps 45, fps_z1 45, fps_z15 38. Slop 33/72/55 → 33/72/55, late Shop 106 → 106, Menu 134 → 134, toasts/session 0.5 → 0.5.
+
 ## Cycle 283 — 2026-12-24 — wild land on Amber Island (council c278 Econ #3, c281 Loop #1, Econ #1/#2; promised to the owner)
 - From level 26 the wild projects are open on the island, with four kinds of land of its own: Red Oat Grass, Mud Pan, Thorn Grove, Red Kopje. No small pieces first: every 40 points (4 more each time) turn an empty plot into one of them, the player chooses which.
 - On each lives an animal of its own, called for half the points: Grey Crowned Crane, Shoebill, Senegal Bushbaby, Red-headed Agama; the second plot of a kind calls the young one, the third the lucky one. Twelve to collect, each with its own move and voice.

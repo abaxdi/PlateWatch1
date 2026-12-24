@@ -94,3 +94,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c283) A plot of lawn is one picture that ends at its left and right corner: nothing wider than a tile may stand on those two tiles (A.wildOn clamps acacias and oat grass).
 - (c283) A check that fails once is looked into with a recorder in the test, not repeated until it passes: the cause was the test's own clock.
 - (c283) What a list entry can do belongs into the entry (Z.WLAND: wet, raw, high, fly, snd, at), never into its number: both islands use the same rules with other lists.
+- (c284) A scene (js/tales.js) stays on the ground of its own object, |x| + 2|y| <= 3 tiles at the waterhole: beyond that a pen may stand in front of it. Film it with pens on all sides before calling it done.

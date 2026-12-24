@@ -15,7 +15,6 @@ ART REVAMP (owner, 2026-12-21): finished in c217–c219 (js/beasts.js, js/scener
 AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
 - NAMES (owner, 2026-12-23): real wild species, as specific as Woodpecker or Humpback Whale; no dogs, no farm animals
 - [med/M] (owner's own example) A Humpback Whale (tank or free in the sea). The Woodpecker is there since c280
-- [high/M] (c281 Advocate #1) Waterhole stories: ten named pairs with a scene of three seconds of their own (Meerkat on the Warthog's back, the Crocodile snaps at the Wildebeest, the race of Ostrich and Gazelle …), at most one a day, "Stories 3/10" in the Menu, tap to see again; pair goals 30 to 105 become stories 1, 3, 6, 10; the drinkers at .8 of their pen size
 - [high/L] (c278 Advocate #1) "Open the gate": a golden pen at ★8 loses its front fence and gets two empty plots as its range, in place of its ★9 and ★10. Still one big animal with its badge
 - [high/M] (owner, c275 Loop #2, Econ #2b, Advocate #3c) The link between the islands: a baby raised on one for a card on the other, or a crossbreed of Fox and Fennec Fox. Pay always as a share of a round of the island that receives it, once a day. REVERT if the main zoo's day 28 moves by more than .2 of a level
 - [med/S] (c275 Loop #1d) Two report-only numbers in the playtest: visits without a finished card and empty goal lists on the island
