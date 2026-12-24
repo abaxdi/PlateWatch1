@@ -51,6 +51,7 @@
   const second = (sp, r) => { const p = SPECIES.find(q => q.id === sp); return { id: 'a2_' + sp, lvl: p.lvl, after: 'ab_' + sp, text: 'Add a second ' + p.name, chk: s => s.habs.some(h => h.sp === sp && h.n >= 2), r }; }, level = (n, r) => ({ id: 'a_l' + n, lvl: n - 1, text: 'Reach level ' + n, chk: s => s.lvl >= n, prog: s => s.lvl >= n ? [1, 1] : s.lvl === n - 1 ? [Math.floor(s.xp), Z.xpNeed(n - 1)] : [0, 1], r });
   const chain = (id, L, text, of, pay) => L.map((n, i) => ({ id: id + n, after: i ? id + L[i - 1] : undefined, text: text(n), chk: s => of(s) >= n, prog: s => [of(s), n], r: pay(n, i) }));
   const MEET = chain('a_meet', [1, 5, 15] /* c284: up to all 105 they were four goals of the same; now the stories are */, n => n === 1 ? 'Greet both at the waterhole' : n + ' pairs at the waterhole', s => Z.meets(s), (n, i) => ({ coins: 1500 * Math.pow(4, i), gems: 1 + i })).map((g, i) => i ? g : { ...g, after: 'a_water' }); // the pairs at the waterhole
+  const TALE = chain('a_tale', [1, 3, 6, 10], n => n === 1 ? 'See a waterhole story' : 'See ' + n + ' waterhole stories', s => Z.talesSeen(s).length, (n, i) => ({ coins: [1000, 20000, 324000, 2916000][i], gems: 2 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_meet1' }); // c284 (c281 Advocate #1); c285 (c284 Econ #2): the first two stand where they are met, not behind every star goal
   const GOALS = [
     build('meerkat', { coins: 60, xp: 12 }), build('fennec', { coins: 150, xp: 40 }),
     second('meerkat', { coins: 40, xp: 10 }), second('fennec', { coins: 80, xp: 10 }), level(3, { coins: 100, gems: 1 }), // c276 (c275 FTUE #1): the phone's one card went straight to 'Reach 5 habitat stars', the worst buy of the first ten minutes
@@ -58,25 +59,25 @@
     build('warthog', { coins: 300, xp: 40 }), second('warthog', { coins: 150, xp: 20 }), level(4, { coins: 150, gems: 1 }),
     { id: 'a_nest', lvl: 4, text: 'Build the Nursery', chk: s => s.builds.some(b => b.t === 'nursery'), prog: s => s.builds.some(b => b.t === 'nursery') ? [1, 1] : [Math.min(s.coins, Z.BD.nursery.cost), Z.BD.nursery.cost], r: { coins: 400, xp: 30 } },
     { id: 'a_water', lvl: 5, text: 'Place the Waterhole', chk: s => !!Z.waterhole(s), prog: s => Z.waterhole(s) ? [1, 1] : [Math.min(s.coins, Z.DC.waterhole.cost), Z.DC.waterhole.cost], r: { coins: 500, gems: 1 } },
-    MEET[0], // c282 (c281 FTUE #1): it pays for itself at once and brings the Ostrich nearer; it stood fourth in the list, and no card ever led there
-    build('ostrich', { coins: 500, xp: 60 }), build('gazelle', { coins: 700, xp: 80 }), build('hyena', { coins: 1200, xp: 120 }), build('lemur', { coins: 2500, xp: 200 }), build('crocodile', { coins: 5000, gems: 3 }),
+    MEET[0], TALE[0], // c282 (c281 FTUE #1): it pays for itself at once and brings the Ostrich nearer; it stood fourth in the list, and no card ever led there
+    build('ostrich', { coins: 500, xp: 60 }), build('gazelle', { coins: 700, xp: 80 }), build('hyena', { coins: 1200, xp: 120 }), TALE[1], build('lemur', { coins: 2500, xp: 200 }), build('crocodile', { coins: 5000, gems: 3 }),
     build('serval', { coins: 8000, xp: 250 }), build('wildebeest', { coins: 9000, xp: 300 }), build('caracal', { coins: 10000, xp: 350 }), { id: 'a_mix', lvl: 15, text: 'Crossbreed a Caraval', chk: s => Z.count(s, 'caraval') + (s.inv.caraval || 0) >= 1, r: { coins: 30000, gems: 5 } }, build('aardvark', { coins: 12000, xp: 400 }), build('secretarybird', { coins: 14000, xp: 450 }), build('leopard', { coins: 18000, gems: 5 }),
     ...chain('a_star', [5, 10, 15, 20, 25, 32, 40, 48, 56, 64, 72, 80, 88, 96, 110, 125, 140, 160, 12 * N], n => 'Reach ' + n + ' habitat stars', stars, (n, i) => ({ coins: Math.round(2000 * Math.pow(1.75, Math.min(i, 13)) * Math.pow(1.2, Math.max(0, i - 13)) / 100) * 100, gems: 2 + (Math.min(i, 14) >> 1) })),
     ...MEET.slice(1),
-    ...chain('a_tale', [1, 3, 6, 10], n => n === 1 ? 'See a waterhole story' : 'See ' + n + ' waterhole stories', s => Z.talesSeen(s).length, (n, i) => ({ coins: 4000 * Math.pow(9, i), gems: 2 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_meet1' }), // c284 (c281 Advocate #1)
+    ...TALE.slice(2),
     ...chain('a_plot', [8, 14, 20], n => 'Own ' + n + ' plots', s => s.chunks.length, (n, i) => ({ coins: 3000 * Math.pow(4, i), gems: 3 + i })),
     ...chain('a_rare', [1, 2, 4, 6, 9, 12].filter(n => n < N).concat(N), n => n === 1 ? 'Find a rare colour' : 'Find ' + n + ' rare colours', rares, (n, i) => ({ coins: 5000 * Math.pow(2.4, i), gems: 3 + 2 * i })).map((g, i) => i ? g : { ...g, lvl: 4, after: 'a_nest' }), // c279 (c278 FTUE #1): it stood there from the first minute and led to a Nursery that opens at level 4
-    ...chain('a_wild', [1, 3, 6, 10, 15, 20, 24], n => 'Fund ' + n + ' wild plot' + (n > 1 ? 's' : ''), s => Object.keys(Object(s.stats.wl)).length, (n, i) => ({ gems: 5 + i })).map((g, i) => i ? g : { ...g, lvl: 26 }), // c283
+    ...chain('a_wild', [1, 3, 6, 10, 15, 20, 24], n => 'Fund ' + n + ' wild plot' + (n > 1 ? 's' : ''), s => Object.keys(Object(s.stats.wl)).length, (n, i) => ({ gems: 5 + i })).map((g, i) => i ? g : { ...g, lvl: 23 }), // c283
     { id: 'a_album', lvl: Math.max(...SPECIES.map(p => p.lvl)), text: 'Album: ' + N + ' animals', chk: s => s.album.length >= N, prog: s => [s.album.length, N], r: { coins: 20000, gems: 10 } },
     ...chain('a_fam', [1, 3, 6, 10, N], n => 'All-rare families ' + n, fam, (n, i) => ({ coins: 200000 * (i + 1), gems: 10 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_rare6' }),
   ].map(g => { if (g.id === 'a_star5' || g.id === 'a_plot8') g.lvl = 4; if (g.after === undefined) delete g.after; return g; });
   const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t) && +l < 24)]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); // as Z.maxStars gives them
 
-  EXTRA[26] = ['Wild projects'];
+  (EXTRA[23] || (EXTRA[23] = [])).push('Wild projects');
   // c283 (c278 Econ #3, c281 Loop #1): from level 26 the projects make wild land here too, from the first one on; when every plot is used the island itself grows (Z.risePlot)
-  const WLAND = [{ id: 'oatgrass', name: 'Red Oat Grass', fly: 0, snd: 'w:wings', at: [[2, 3], [3, 3], [3, 2], [2, 2]] }, { id: 'mudpan', name: 'Mud Pan', wet: 1, fly: 1, snd: 'w:frog', at: [[2, 2], [1, 1], [2, 1], [1, 2]] }, { id: 'thorns', name: 'Thorn Grove', high: 1 /* two rows before an animal stay low, not one (render.js) */, fly: 2, snd: 'w:bird', at: [[3, 3], [3, 2], [2, 3], [3, 1], [1, 3]] }, { id: 'kopje', name: 'Red Kopje', fly: 0, snd: 'w:bird', at: [[2, 2], [3, 3], [2, 3], [3, 2]] }];
+  const WLAND = [{ id: 'oatgrass', name: 'Red Oat Grass', fly: 0, snd: 'w:wings', at: [[2, 3], [3, 3], [3, 2], [2, 2]] }, { id: 'mudpan', name: 'Mud Pan', lip: ['#c08d5c', '#6f452a', '#e6c296'] /* what hangs over its cliff */, wet: 1, fly: 1, snd: 'w:frog', at: [[2, 2], [1, 1], [2, 1], [1, 2]] }, { id: 'thorns', name: 'Thorn Grove', lip: ['#98a349', '#4c5422', '#c6cf7c'], high: 1 /* two rows before an animal stay low, not one (render.js) */, fly: 2, snd: 'w:bird', at: [[3, 3], [3, 2], [2, 3], [3, 1], [1, 3]] }, { id: 'kopje', name: 'Red Kopje', lip: ['#c4704a', '#7a3420', '#e2a07a'], fly: 0, snd: 'w:bird', at: [[2, 2], [3, 3], [2, 3], [3, 2]] }];
 
-  const SETS = [null, { SPECIES, HYBRIDS: [{ a: 'serval', b: 'caracal', r: 'caraval', hint: 'two cats with fine ears' }], DECOR, GOALS, RARE, LVL_EXTRA: EXTRA, FUND_LVL: 26, WILDS: [], WVARS: [] /* both: savanna.js */, WLAND }];
+  const SETS = [null, { SPECIES, HYBRIDS: [{ a: 'serval', b: 'caracal', r: 'caraval', hint: 'two cats with fine ears' }], DECOR, GOALS, RARE, LVL_EXTRA: EXTRA, FUND_LVL: 23 /* c285 (c284 Econ #1): at 26 the wild land came after most of the island was over */, WILDS: [], WVARS: [] /* both: savanna.js */, WLAND }];
   { const L = Z.SPECIES; Z.SPECIES = SPECIES; Z.applyEcon(); Z.SPECIES = L; }
   for (const p of SPECIES) Z.SP[p.id] = p;
   for (const d of DECOR) Z.DC[d.id] = d;

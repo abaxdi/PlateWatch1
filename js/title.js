@@ -4,7 +4,7 @@
 (function (Z) {
   const T = window.TTL, el = document.getElementById('title'); if (!T || !el || T.err /* a script is missing: only 'Try again' is left (c282, c281 QA #1) */) return; T.shut(true);
   const A = Z.art, bar = el.querySelector('.tbar'), go = el.querySelector('.tplay'), snd = el.querySelector('.tsnd'), t1 = performance.now(), fresh = !Z.root().habs.length && Z.root().lvl < 2 && !Z.loadFailed; let quiet = 0, done = false; T.taken = true;
-  const leave = () => { if (T.gone) return; T.gone = true; T.shut(false); el.classList.add('out'); setTimeout(() => { el.remove(); document.documentElement.classList.remove('ttl'); }, 380); setTimeout(() => { for (const f of T.q.splice(0)) f(); }, 160); };
+  const leave = () => { if (T.gone) return; T.gone = true; el.classList.add('out'); setTimeout(() => { T.shut(false); /* c285 (c284 QA #3): Play lies right over the Shop button, a double tap opened it unseen */ el.remove(); document.documentElement.classList.remove('ttl'); }, 380); setTimeout(() => { for (const f of T.q.splice(0)) f(); }, 160); };
   const ready = () => { if (done) return; done = true; T.set(1); if (!fresh) return void setTimeout(leave, 180); setTimeout(() => { bar.hidden = true; go.hidden = false; snd.hidden = false; snd.setAttribute('aria-pressed', !!Z.sfx.on); if (window === window.top) go.focus({ preventScroll: true }); }, 220); };
   snd.addEventListener('click', () => { Z.sfx.set(!Z.sfx.on); snd.setAttribute('aria-pressed', !!Z.sfx.on); }); // c282 (c281 FTUE #2)
   go.addEventListener('click', () => { if (Z.sfx) Z.sfx.pop(); leave(); });

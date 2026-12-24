@@ -95,3 +95,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c283) A check that fails once is looked into with a recorder in the test, not repeated until it passes: the cause was the test's own clock.
 - (c283) What a list entry can do belongs into the entry (Z.WLAND: wet, raw, high, fly, snd, at), never into its number: both islands use the same rules with other lists.
 - (c284) A scene (js/tales.js) stays on the ground of its own object, |x| + 2|y| <= 3 tiles at the waterhole: beyond that a pen may stand in front of it. Film it with pens on all sides before calling it done.
+- (c285) A check of something one sees must look at what is drawn (wrap A.animalCached, the context, sfx.voice for a few seconds), not at the notes the code keeps about it.
+- (c285) A change of the first goals is measured with ten seeds at six and at three visits a day (empty visits in week 1), not with one or two: three good ideas of the council failed there.

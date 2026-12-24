@@ -6,7 +6,7 @@
   const obj = q => q && typeof q === 'object' && !Array.isArray(q) ? q : {};
   const hole = (s = Z.S) => s.decor.find(d => d.t === 'waterhole'), pair = (a, b) => [a, b].sort().join('+'), here = k => !!Z.SP[k] && !!Z.SP[k].isle;
   const list = s => Object.keys(obj(s.stats.meet)).filter(k => { const [a, b, x] = k.split('+'); return !x && a < b && here(a) && here(b); });
-  Z.waterhole = hole;
+  Z.waterhole = hole; Z.drinkWait = WAIT;
   Z.meetAll = () => { const n = Z.isleSet(1).SPECIES.length; return n * (n - 1) / 2; };
   Z.meets = (s = Z.S) => list(s).length;
   // how many others a species has met
@@ -18,6 +18,8 @@
   Z.drinkers = (s = Z.S) => { if (Z.visiting || !s.isle || !hole(s)) return null; const own = [...new Set(s.habs.map(h => h.sp))].filter(here), now = Z.now(); if (!own.length) return null; let w = s.stats.wh;
     const good = w && Array.isArray(w.who) && Array.isArray(w.hi) && w.who.length && w.who.length < 3 && w.who.every(k => own.includes(k)) && (w.who.length === 2 || own.length === 1); if (good && w.done > now) w.done = now; /* a clock that was set back */
     if (!good || (w.done && now - w.done >= WAIT)) { const q = Z.taleNext && !told(s) && Z.taleNext(s); /* c284: once a day the pair of a story that is still to come */ w = s.stats.wh = { who: q ? [q.a, q.b] : pick(s, own), hi: [0, 0], done: 0 }; } return w; };
+  // the next story: 'now' = its pair stands there and waits, 'day' = one was told today, 'soon' = it comes when these two have gone; '' = an animal is still missing
+  Z.taleWhen = (s = Z.S) => { const q = Z.taleNext && hole(s) && Z.taleNext(s); if (!q) return ''; const w = Z.drinkers(s); if (w && w.who.length === 2 && untold(s, ...w.who) && !(w.hi[0] && w.hi[1])) return 'now'; return told(s) ? 'day' : 'soon'; };
   // a tap on one of them: null = nobody there, otherwise what it brought
   Z.drink = i => { const s = Z.S, w = Z.drinkers(s), sp = w && w.who[i]; if (!sp) return null; Z.hello(sp); if (w.hi[i]) return { sp }; w.hi[i] = 1; const zi = Z.zooIncome(s), out = { sp, coins: Math.max(5, Math.round(zi * .01)) };
     if (w.who.every((_, k) => w.hi[k])) { w.done = Z.now(); if (w.who.length === 2) { const k = pair(...w.who), M = s.stats.meet = obj(s.stats.meet); out.pair = w.who.slice(); out.fresh = !M[k]; M[k] = Math.min(99, (+M[k] || 0) + 1); s.stats.meetN = (+s.stats.meetN || 0) + 1; out.coins += Math.max(20, Math.round(zi * (out.fresh ? .05 : .02))); if (out.fresh && Z.meets(s) % 5 === 0) { out.gems = 1; s.gems++; } const q = Z.taleOf && Z.taleOf(...w.who); if (q) { out.tale = q; if (!Z.talesSeen(s).includes(q)) { s.stats.tales = { ...obj(s.stats.tales), [q.id]: 1 }; s.stats.taleDay = Z.zooDay(); out.told = 1; } } } }
@@ -30,4 +32,6 @@
   R.drink = () => { const w = Z.drinkers(), o = w && hole(); if (!o || R.tale /* c284: they are on stage */) return []; const m = R.iso((o.x + 1.5) * T, (o.y + 1.5) * T); return w.who.map((sp, i) => { const g = R.guest(sp, i); return { ...g, i, sips: Z.SP[sp].art.t === 'quad' /* it has a picture with its head down */, dir: i ? -1 : 1, hi: !!w.hi[i], x: m.x + g.dx, y: m.y + g.dy, z: m.y + .6 + i * .1 }; }); };
   R.drinkHit = ip => (R.drink() || []).slice().reverse().find(q => Math.abs(ip.x - q.x) < q.u * (q.wade ? 1.7 : 1.15) && ip.y < q.y + 8 && ip.y > q.y - q.top - (q.hi ? 0 : 30));
   R.drinkTap = {};
+  // c285 (c284 QA #1): while a story plays, a tap on the pond, or on a pen around it that has no coins ready, does nothing
+  R.taleTap = o => !!R.tale && !!o && (o.k === 'decor' && o.o.t === 'waterhole' || o.k === 'hab' && !!R.taleHush && R.taleHush.has(o.o.id) && !Z.habReady(o.o));
 })(window.Z);

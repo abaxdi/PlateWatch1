@@ -6,7 +6,7 @@
   const Z = window.Z, C = Z.CFG, cfg = window.WT_SOCIAL || { backend: 'local' };
   const DAY = 864e5; /* c183: Z.zooDay (engine) is the player's own day, rolling over at 04:00 local */
   const today = () => Z.zooDay();
-  const me = () => { const s = Z.root(); return s.social || (s.social = { name: (a => a[Math.floor(Math.random() * a.length)])(['Sunny', 'Breezy', 'Mossy', 'Misty', 'Fern', 'Juniper', 'Willow', 'Tidal']) + ' ' + (a => a[Math.floor(Math.random() * a.length)])(['Paws', 'Grove', 'Glade', 'Haven', 'Meadow', 'Reef', 'Ridge', 'Harbor']) /* c160 (c159 Slop #2): a name, not 'Zoo 6281' */, helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
+  const me = () => { const s = Z.root(); return s.social || (s.social = { name: (a => a[Math.floor(Math.random() * a.length)])(['Sunny', 'Breezy', 'Mossy', 'Misty', 'Fern', 'Juniper', 'Willow', 'Tidal']) + ' ' + (a => a[Math.floor(Math.random() * a.length)])(['Paws', 'Grove', 'Glade', 'Haven', 'Meadow', 'Reef', 'Ridge', 'Harbour']) /* c160 (c159 Slop #2): a name, not 'Zoo 6281' */, helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
   const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rng = seed => () => ((seed = (seed + 0x6D2B79F5) | 0, seed = Math.imul(seed ^ (seed >>> 15), seed | 1), seed ^= seed + Math.imul(seed ^ (seed >>> 7), seed | 61), ((seed ^ (seed >>> 14)) >>> 0) / 4294967296));
   const roundOf = s => Math.max(1000, Math.round(Z.zooIncome(s)));
