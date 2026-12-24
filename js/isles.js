@@ -59,7 +59,7 @@
   const GOALS = [
     build('meerkat', { coins: 60, xp: 12 }), build('fennec', { coins: 150, xp: 40 }),
     ...[['a_find1', 2, 'guineafowl', 'Helmeted Guineafowl'], ['a_find2', 3, 'hyrax', 'Rock Hyrax']].map(([id, lvl, w, nm]) => ({ id, lvl, find: 'w:' + w, when: s => (Z.WILDS || []).some(q => q.id === w && Z.wildHere(q, s)), text: 'Find the ' + nm, chk: s => !!Object(s.stats.hello)['w:' + w], r: { gems: 1 } })), // c288 (c287 FTUE #1): as the crab and the hedgehog on the first island
-    second('meerkat', { coins: 40, xp: 10 }), second('fennec', { coins: 80, xp: 10 }), level(3, { coins: 100, gems: 1 }), // c276 (c275 FTUE #1): the phone's one card went straight to 'Reach 5 habitat stars', the worst buy of the first ten minutes
+    second('meerkat', { coins: 40, xp: 10 }), second('fennec', { coins: 80, xp: 20 }), level(3, { coins: 100, gems: 1 }), // c276 (c275 FTUE #1): the phone's one card went straight to 'Reach 5 habitat stars', the worst buy of the first ten minutes
     { id: 'a_land', text: 'Expand your island', chk: s => s.chunks.length > 4 || !!s.land, prog: s => s.land ? [1, 1] : [Math.min(s.coins, Z.chunkInfo().cost), Z.chunkInfo().cost], r: { coins: 200, gems: 1 } },
     build('warthog', { coins: 300, xp: 40 }), second('warthog', { coins: 150, xp: 20 }), level(4, { coins: 150, gems: 1 }),
     { id: 'a_nest', lvl: 4, text: 'Build the Nursery', chk: s => s.builds.some(b => b.t === 'nursery'), prog: s => s.builds.some(b => b.t === 'nursery') ? [1, 1] : [Math.min(s.coins, Z.BD.nursery.cost), Z.BD.nursery.cost], r: { coins: 400, xp: 30 } },

@@ -28,7 +28,7 @@ const pics = await p.evaluate(() => {
   put(g, 'zebra', 248, 884, 118, 1); put(g, 'kangaroo', 1350, 872, 96, -1);
   put(g, 'panda', 372, 966, 132, 1); put(g, 'tiger', 1284, 958, 134, -1);
   put(g, 'lion', 826, 1004, 170, 1);
-  put(g, 'bunny', 190, 992, 74, 1); put(g, 'penguin', 1100, 1056, 88, -1); put(g, 'meerkat', 536, 1056, 80, 1); put(g, 'fox', 1330, 1030, 74, -1); /* c282 (c281 Advocate #2): one that is met early, not at level 33 */
+  put(g, 'bunny', 190, 992, 74, 1); put(g, 'penguin', 1100, 1056, 88, -1); put(g, 'meerkat', 492, 1062, 80, -1); put(g, 'fox', 1330, 1030, 74, -1); /* c282 (c281 Advocate #2): one that is met early, not at level 33 */
   // out of the water, and in the air
   { const wat = (x, y, w) => { g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.ellipse(x, y, w, w * .2, 0, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); for (const [a, q] of [[-.9, 16], [-.4, 22], [.35, 20], [.95, 14]]) { g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x + a * w, y - 26 - q, q * .5, q * .66, a * .5, 0, 7); g.fill(); } }; const q = mk(W, H), n = q.getContext('2d'), WLN = 1178; put(n, 'dolphin', 330, 1190, 118, 1, 7);
     g.drawImage(q, 0, 0, W, WLN, 0, 0, W, WLN); g.save(); g.globalAlpha = .34; g.filter = 'saturate(.8)'; g.drawImage(q, 0, WLN, W, H - WLN, 0, WLN, W, H - WLN); g.restore();
