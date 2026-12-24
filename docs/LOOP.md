@@ -103,3 +103,9 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c290) Gems are not free: what is bought with them is missing from the daily Wild gift, and that is worth levels. A new thing for gems is measured with a player who saves for it (scratch two290.mjs), and its price set by that.
 - (c291) The test player must do what the screen asks first. For 200 cycles it ignored the phone's first card, and week 1 was tuned for nobody.
 - (c291) A variant run counts only after the file has been read back. Two variants gave the same numbers to the last digit: one had never been written, and the explanation it seemed to confirm was wrong. One cause at a time, each variant verified (scratch var291b.py).
+- (c296) A new move is filmed from both edges of the pen before it ships: bent down, a giraffe is twice as long, and a penguin slid through its fence. Whatever is loose in a sprite (drops, snow) is inked by the pass for the outline: draw it beside the sprite (c271 said so, and it was forgotten).
+- (c298) Read what a check prints, not only PASS: "0,0,390" meant that the title picture was 0 wide, in three runs. A helper that cuts long output hides the FAIL at its end.
+- (c298) The full run needs the machine for itself after its speed part too: a check that counts frames failed beside other work, three of three times it passed alone.
+- (c298) What moves with an animal (its coin, its sign) is tapped in the checks while the animal moves, and where it hung a moment ago.
+- (c299) An animal that is given away is income for ever: one Mallard after two hours moved level 10 by eleven hours. Give something to look at instead.
+- (c299) A number of the council belongs to its own test player. Rebuild that player whole before judging the idea; half of it gave the opposite answer.

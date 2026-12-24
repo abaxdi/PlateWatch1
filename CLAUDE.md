@@ -24,6 +24,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/guests.js` — guests from home: land animals of the first zoo at the waterhole of Amber Island, one a day, the scenes they play, and their second visits (loaded after tales.js)
 - `js/ferry.js` — babies by boat: the first baby of each species raised for the daily card waits on the jetty of the other zoo (loaded after guests.js)
 - `js/digs.js` — amber: the twelve pieces the Meerkat of Amber Island digs up, one a day (loaded after ferry.js)
+- `js/egg.js` — the egg in the Mallard's pen: laid in minute 3, hatched by a tap two hours later (loaded after digs.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
