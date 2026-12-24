@@ -98,7 +98,7 @@
       s.xp -= Z.xpNeed(s.lvl); s.lvl++;
       const g = C.gemsPerLevel + (s.lvl % 5 === 0 ? C.gemsEvery5 : 0);
       s.gems += g;
-      const unlocks = [...Z.SPECIES.filter(p => p.lvl === s.lvl && !p.hybrid).map(p => p.name),
+      const unlocks = [...(s.isle && Z.waterhole(s) ? Z.POND.filter(q => q && q.lvl === s.lvl).map(q => q.name) : []) /* c290 */, ...Z.SPECIES.filter(p => p.lvl === s.lvl && !p.hybrid).map(p => p.name),
         ...Z.DECOR.filter(p => p.lvl === s.lvl).map(p => p.name), ...Z.BUILDINGS.filter(p => p.lvl === s.lvl).map(p => p.name), ...(Z.LVL_EXTRA[s.lvl] || []).map(Z.extraText)];
       Z.emit('levelup', { lvl: s.lvl, gems: g, unlocks });
     }
@@ -250,6 +250,9 @@
   Z.wildKind = (id, s = Z.S) => { const nw = s.stats.wildPlaced || 0, t = { small: 'mangrove', mid: 'turtlenest', big: 'palmgrove' }[id]; if (nw < 12) return t || ['mangrove', 'turtlenest', 'palmgrove'][nw % 3]; const L = s.decor.filter(d => Z.DC[d.t] && Z.DC[d.t].wild && (d.g || 0) < 3).sort((a, b) => (a.g || 0) - (b.g || 0) || a.id - b.id); return ((t && L.find(d => d.t === t)) || L[0] || { t: t || 'mangrove' }).t; /* c267 (c266 QA): once its own kind is grown up, a project names the piece it will grow */ }; // c264: what a project leaves or grows; the gem project takes the smallest piece
   Z.plinthLvl = p => Z.isle ? 17 + 2 * Z.PLINTHS.indexOf(p) : p.lvl; // c276: 19, 21 and 23 on the second island
   Z.plinthNext = o => { const d = Z.DC[o.t], p = d && d.gstat && Z.PLINTHS[(o.pl || 0) + 1]; return p && Z.S.lvl >= Z.plinthLvl(p) ? { ...p, cost: Math.max(10000, Math.round(zooIncome(Z.S) * p.k / 1000) * 1000) } : null; }; // c236
+  Z.pond = (s = Z.S) => { const n = s.stats.pond; return s.isle && Number.isInteger(n) && n > 0 && n < 4 ? n : 0; };
+  Z.pondNext = (s = Z.S) => { const p = s.isle && Z.waterhole(s) && Z.POND[Z.pond(s) + 1]; return p && s.lvl >= p.lvl ? p : null; };
+  Z.growPond = () => { const s = Z.S, p = Z.pondNext(s); if (!p) return no('Locked'); const e = pay(0, p.gems); if (e) return no(e); s.stats.pond = Z.pond(s) + 1; Z.ver++; Z.emit('pond', { n: s.stats.pond, name: p.name }); Z.save(); return ok({ n: s.stats.pond, name: p.name }); }; // c290
   Z.raisePlinth = id => { const o = Z.S.decor.find(q => q.id === id), p = o && Z.plinthNext(o); if (!p) return no('Locked'); const e = pay(p.cost); if (e) return no(e); o.pl = (o.pl || 0) + 1; o.paid = (o.paid || 0) + p.cost; Z.ver++; Z.checkGoals(); Z.save(); return ok({ o, name: p.name }); };
   Z.zooIncome = s => zooIncome(s || Z.S); /* c151: one full collect round (tools measure late coins in rounds) */
   Z.decorCost = d => d.hole ? d.cost /* c279: the waterhole comes early */ : d.big ? Math.max(10000, Math.round(zooIncome(Z.S) * .3 / 1000) * 1000) /* c266 */ : d.gstat ? Math.max(10000, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) : d.id === 'sweeper' ? Math.max(d.cost, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) /* c161 (c159 Econ #1): a cart costs a quarter round late */ : d.cost; /* c151: a gold statue costs a quarter of a collect round (a full round was never in hand: stars take it first) */

@@ -5,6 +5,13 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 290 — 2026-12-24 — a waterhole that grows, three livelier animals (council c287, Econ #3 and Art)
+- The waterhole grows for gems (Econ #3), one step after the other: Water Lilies and cattails (level 10, 25 gems), a Little Waterfall (level 16, 50), Lanterns on the water (level 22, 80). Looks only: no appeal, XP or coins; it stays when the waterhole is sold. Ways to it: the waterhole's own sheet, one card at the top of the Shop's Decor tab, a picture on the level card. No pen's badge or coin lies on the fall.
+- Prices by the revert rule (home level on day 28 may move by .2): the council's 40/90/160 cost .48 of a level (30.21 → 29.73, five seeds, three visits a day, a player who saves every gem for it, so the daily Wild gift goes without); 25/50/80 cost .13 (30.08), 20/35/50 .14. The island itself does not change (26.07 → 26.06).
+- The three weakest moves (Art): the Bighorn Sheep rears up and drives its horns down (it only lowered its head), the White Rhino scrapes and throws its horn up, the Green Sea Turtle rises out of the water with both flippers up like wings.
+- Tests: 5 new checks; 15 lines broken in copies, all noticed (one break had to be replaced, it never came into play). First full run: 6 failures. Two were real: one step in the new moves of rhino and sheep was too large (a second picture in between, a lower rise), and a badge slipped under a coin. The cause was older: the badge kept off the place where the coin was at that instant, but the coin goes where its animal goes; now all its places count, as for the faces, and badges under coins with eight pens went from two or three to none or one. The others knew the old rhino. Second run clean.
+- Metrics, 14 days (c289 → c290): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 560/560 → 565/565. Late unspent rounds .27 → 0.27. fps 39, fps_z1 41, fps_z15 38. Slop 33/72/55 → 33/72/55, late Shop 106 → 106, Menu 138 → 138, toasts/session 0.6 → 0.6.
+
 ## Cycle 289 — 2026-12-24 — trees that fit the ground, a real crossing, one kind of water (council c287, Style)
 - Trees (Style #1): what is drawn live over the ground is now the very plant painted into it: on the second island every one was another kind or look (the seed of the land was missing). A plant that stands in front of a live one is drawn live too; no tufts and daisies under rocks and bushes.
 - The crossing (Style #2): the lighthouse and the baobab stand on their feet, nothing floats on them; painted gulls instead of two strokes; the wake is two arms of foam. Own change: the baobab a third smaller, its crown left the picture on a wide screen.

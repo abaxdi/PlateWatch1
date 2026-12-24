@@ -100,3 +100,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c288) The camera has an owner. Whatever moves it by itself (a story, a landing) remembers where it was and goes back; only a finger (R.finger) ends that. Never compare numbers to find out who moved it.
 - (c288) A new thing is tried with the usual player before it ships: "babies by boat" (c287) stood behind a condition that nobody met for six weeks.
 - (c289) What is drawn twice (painted into the ground and live above it) needs a check that compares the two; the eye does not find it. R.warmTale returns false also when a frame has no time left (A.over): a loop that waits for "all painted" must not count that.
+- (c290) Gems are not free: what is bought with them is missing from the daily Wild gift, and that is worth levels. A new thing for gems is measured with a player who saves for it (scratch two290.mjs), and its price set by that.

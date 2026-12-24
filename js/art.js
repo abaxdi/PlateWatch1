@@ -264,7 +264,7 @@
     if (!e) { A.sprBudget--; A.baked++; const b0 = performance.now(), cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc); A.noBox = /^gs_|statue$/.test(id); /* c237: the shadow of a statue lies on the ground, not in its picture */ try { A.decorStill(g, id, mx, my, T, 0, v); } finally { A.noBox = false; }
       const b = crop(cv); e = { sc, cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); DGC.set(idv + '|' + T + '|any', e); A.bakeMs += performance.now() - b0; }
-    A.blit(c, e, x - e.ox, y - e.oy, sc); A.decorLive(c, id, x, y, T, t); /* c219: fountains, the lighthouse beam and glints move on top of a baked picture */
+    A.blit(c, e, x - e.ox, y - e.oy, sc); A.decorLive(c, id, x, y, T, t, v); /* c219: fountains, the lighthouse beam and glints move on top of a baked picture */
   };
   // the drawn pixel box of a decor (relative to the x,y passed to decor/decorCached), measured once: taps hit what you see
   const DBOX = new Map();
