@@ -53,6 +53,7 @@
       if (pick && Z.startBreed(n.id, pick[0], pick[1]).ok) { did++; mark('breed:' + pick.join('+')); }
     }
     if (B.shop && Z.starCards) for (let k = 0; k < 40; k++) { const q = Z.starCards(s, null)[0]; if (!q || q.no || q.wait || !Z.upgradeHab(q.h.id).ok) break; did++; mark('upgrade:' + q.h.sp); } /* c246 (c245 Econ #3): a player who buys the first gold star in the Shop before anything else */
+    { const g = !B.rude && Z.activeGoals().slice(0, 3).find(g => g.id === 'g6'), h = g && s.habs.find(q => q.sp === 'bunny'); if (h && s.coins >= Z.upgradeCost(h) && Z.upgradeHab(h.id).ok) { did++; mark('upgrade:bunny'); } } // c291 (c290 Econ #1): it is the phone's one card in the first minutes, so a player taps it; the bot never did
     // spend
     const goalTxt = Z.activeGoals().map(g => g.text.toLowerCase()).join(' '), goalSp = new Set(Z.activeGoals().map(g => (Z.spInText(g.text) || {}).id)); /* c149 QA #2: 'Sea Lion' goals are not Lion goals */
     for (let guard = 0; guard < 20; guard++) {
@@ -138,7 +139,7 @@
       for (const d of Z.DECOR.filter(d => d.big && d.lvl <= s.lvl && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > s.coins - reserve) break; const at = Z.findSpot(3, 3, 'land'); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.big = (session.big || 0) + 1; } // c266
       for (const d of Z.DECOR.filter(d => d.gstat && Z.statueOpen(d.gstat) && !s.decor.some(q => q.t === d.id))) { if (Z.decorCost(d) > (s.coins - reserve) * .7) break; const at = Z.trophySpot(); if (!at || !Z.buyDecor(d.id, at.x, at.y).ok) break; did++; session.statues = (session.statues || 0) + 1; } // c151: a collector buys the gold statue of each all-rare family
       for (const g of Z.activeGoals()) { const j = g.job && s.jobs.find(q => q.id === g.id && q.k === 'plinth'), o = j && s.decor.find(d => d.t === 'gs_' + j.sp), p = o && Z.plinthNext(o); if (p && p.cost <= s.coins - reserve && Z.raisePlinth(o.id).ok) { did++; session.plinths = (session.plinths || 0) + 1; } } // c237: only the plinth the card names
-      if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
+      if (Z.pondNext && Z.pondNext() && s.gems >= Z.pondNext().gems && Z.growPond().ok) did++; /* c291 */ if (s.gems >= 70) { if (Z.donate('pledge').ok) { did++; session.funds = (session.funds || 0) + 1; } } // keeps a gem buffer for gem decor and rushes
       if (Z.wildNext()) { const r = Z.give((s.coins - reserve) * .97); if (r.ok) { did++; session.funds = (session.funds || 0) + r.n; } } else for (let k = 0; k < 3; k++) { const id = ['big', 'mid', 'small'].find(q => Z.fundCost(q) <= (s.coins - reserve) * .7); if (!id || !Z.donate(id).ok) break; did++; session.funds = (session.funds || 0) + 1; }
     }
     // proactively expand if land is cramped

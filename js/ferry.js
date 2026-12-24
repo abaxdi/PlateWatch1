@@ -46,7 +46,7 @@
 
   // ---------- a tap ----------
   R.ferryTap = q => { const was = { x: q.x, y: q.y }, r = Z.ferryHi(q.sp) || {}; R.ferryHop = { sp: q.sp, t0: performance.now() }; if (Z.sfx && !(Z.sfx.voice && Z.sfx.voice(q.sp)) && Z.sfx.pop) Z.sfx.pop(); R.floatIso(q.x, q.y - T * .85, 'Baby ' + Z.SP[q.sp].name + ' ♥', '#ff6b8b'); if (!r.coins) return; R.floatIso(q.x, q.y - T * 1.25, '+' + Z.fmt(r.coins), '#ffd23f', null, 160); for (let k = 0; k < 4; k++) R.pops.push({ x: q.x + (k - 1.5) * 22, y: q.y - 26 - (k % 2) * 14, t0: performance.now() + k * 60 }); if (!R.calm) R.ferryRun = { sp: q.sp, x: was.x, y: was.y, t0: performance.now() + 750 };
-    if (!Z.ferryWait().length && R.ferryBack) { const b = R.ferryBack, on = Z.isle; setTimeout(() => { if (R.ferryBack === b && Z.isle === on && !Z.visiting && !R.placing) { R.ferryBack = null; R.moveView(b, 700); } }, 2600); } };
+    if (!Z.ferryWait().length && R.ferryBack) { R.wayBack('ferryBack', 2600); } }; // c291 (c290 QA #2b): it left while a pen's sheet was open
   // where the view lands while a baby waits: close to them (c287 Advocate #2, FTUE #2: they were 18 px high in the corner of a phone, or under the cards when it is held sideways)
   R.ferryView = () => { const K = R.ferryKids(); if (!K.length) return null; const W = innerWidth, H = innerHeight, z = W < 600 ? 1.3 : 1.1, mx = K.reduce((a, q) => a + q.x, 0) / K.length, my = K.reduce((a, q) => a + q.y, 0) / K.length - T * .4; return { z, x: mx - (W / 2 + (H < 460 ? 130 : 0)) / z, y: my - H * (H < 460 ? .55 : .5) / z }; };
 

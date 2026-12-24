@@ -233,7 +233,7 @@ window.Z = window.Z || {};
     { id: 'g3', text: 'Plant 2 trees', chk: s => s.decor.filter(d => d.t === 'tree').length >= 2, prog: s => [s.decor.filter(d => d.t === 'tree').length, 2], r: { coins: 40, xp: 4 } },
     { id: 'g4', text: 'Build a Mallard habitat', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Clean up a piece of litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
-    { id: 'g6', text: 'Add a star to your Cottontail habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), prog: s => { const h = s.habs.find(q => q.sp === 'bunny'); if (!h || (h.stars || 0) >= 1) return [1, 1]; const n = Z.upgradeCost(h); return [Math.min(n, s.coins + (h.starPaid || 0)), n]; }, r: { coins: 120, xp: 10 } }, /* c113 tried 'Add a 2nd Bunny': whale_h 147 (fail), reverted */
+    { id: 'g6', text: 'Add a star to your Cottontail habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), prog: s => { const h = s.habs.find(q => q.sp === 'bunny'); if (!h || (h.stars || 0) >= 1) return [1, 1]; const n = Z.upgradeCost(h); return [Math.min(n, s.coins + (h.starPaid || 0)), n]; }, r: { coins: 40 } /* c291 (c290 Econ #1): 120 and 10 XP; whoever tapped this first card was at level 10 on the first evening */ }, /* c113 tried 'Add a 2nd Bunny': whale_h 147 (fail), reverted */
     { id: 'g37', text: 'Build an Onager habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
     { id: 'g12f', lvl: 2, after: 'g38', text: 'Add a second Cottontail', chk: s => s.habs.some(h => h.sp === 'bunny' && h.n >= 2), r: { coins: 40 } }, // c285 (c284 FTUE #2): after a fast 45 seconds there was nothing to buy for two and a half minutes
@@ -254,7 +254,8 @@ window.Z = window.Z || {};
     { id: 'g35a', lvl: 5, text: 'Find a rare colour', chk: s => (s.rares || []).length >= 1, r: { gems: 2 } }, // c288 (c287 Econ #2): the second visit of the game brought the first rare one and finished no card
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', lvl: 8 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an African Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
-    { id: 'g16', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
+    { id: 'g16a', lvl: 5, after: 'g9', text: 'Own 5 plots', chk: s => s.chunks.length >= 5, prog: s => [s.chunks.length, 5], r: { gems: 1 } }, // c291 (c290 Loop #1): the plot begun on the first visit is ready on the second; half of those visits finished no card
+    { id: 'g16', after: 'g16a', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
     { id: 'g17', lvl: 10 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Harbour Seal tank', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
     { id: 'g18', lvl: 11 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an African Elephant habitat', chk: s => Z.count(s, 'elephant') >= 1, r: { coins: 4000, gems: 2 } },
     { id: 'g19', lvl: 14 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Bottlenose Dolphin tank', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },

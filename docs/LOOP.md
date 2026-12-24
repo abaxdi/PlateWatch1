@@ -101,3 +101,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c288) A new thing is tried with the usual player before it ships: "babies by boat" (c287) stood behind a condition that nobody met for six weeks.
 - (c289) What is drawn twice (painted into the ground and live above it) needs a check that compares the two; the eye does not find it. R.warmTale returns false also when a frame has no time left (A.over): a loop that waits for "all painted" must not count that.
 - (c290) Gems are not free: what is bought with them is missing from the daily Wild gift, and that is worth levels. A new thing for gems is measured with a player who saves for it (scratch two290.mjs), and its price set by that.
+- (c291) The test player must do what the screen asks first. For 200 cycles it ignored the phone's first card, and week 1 was tuned for nobody.
+- (c291) A variant run counts only after the file has been read back. Two variants gave the same numbers to the last digit: one had never been written, and the explanation it seemed to confirm was wrong. One cause at a time, each variant verified (scratch var291b.py).

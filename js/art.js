@@ -295,6 +295,8 @@
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
     A.curPx = px; if (id === 'nursery') { if (busy) A.building(c, 'nursery:baby', x, y, T, t, busy); A.buildingCached(c, 'nursery:front', x, y, T, t, null, px); } /* c142: baby between the back and front fences */
   };
+  // c291: the drawn pixels of a building, back and front, for taps (the same anchor as buildingCached)
+  const BBOX = new Map(); A.buildBox = (id, T) => { const k = id + '|' + T; let e = BBOX.get(k); if (e) return e; const mx = T * .3, my = T * 1.4, cv = document.createElement('canvas'); cv.width = Math.ceil(2 * T + mx * 2); cv.height = Math.ceil(2 * T + my + T * .3); const g = cv.getContext('2d', { willReadFrequently: true }); A.baking = true; try { A.nurseryBack = id === 'nursery'; A.building(g, id, mx, my, T, 0, null); A.nurseryBack = false; if (id === 'nursery') A.building(g, 'nursery:front', mx, my, T, 0, null); } finally { A.baking = false; A.nurseryBack = false; } const b = crop(cv); e = { ox: mx - b.x0, oy: my - b.y0, w: b.cv.width, h: b.cv.height, cv: b.cv }; BBOX.set(k, e); return e; };
   /* c227: A.medal lives in objects.js */
   A.heart = (c, x, y, r) => {
     c.fillStyle = '#ff5c8a'; c.beginPath(); c.moveTo(x, y + r * .8);

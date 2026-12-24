@@ -21,6 +21,14 @@ AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
 - [med/S] (c276) Checks that measure time fail by chance when the machine is busy (first pictures of a full zoo, pinch, bubble over a standing animal, tap that starts a move): run their block once more alone before calling it a failure, and say so in the report
 - [low/S] (c275 Art) Smallest moves of the main zoo: okapi, wolf, bison, penguin; the Sea Lion's face slides to the rim of its head in its move. Animals still close to their floor: camel 18, snow leopard 19, polar bear 22, lion, rhino 23, liger 24
 
+COUNCIL c290 (bugs and art first; done in c291: Style #1/#2/#3, Art #1/#2, Slop #1/#2/#3, Advocate #1/#2, the crab of #3, QA #1/#2, most of #3, FTUE #1/#3, #2a, Loop #1, Econ #1; tried and taken back with numbers in the log: Advocate #3a, Loop #3 as goal cards, FTUE #2b)
+- [med/M] (c290 Art #3) Weakest moves among the first animals: Mallard (rears up, both wings wide, beats them twice), Onager (dust bath: rolls on its back); then Meerkat and Warthog. Target .9 of the outline
+- [high/M] (c290 Loop #2) After the 34th guest from home (day 34 to 57) the daily scene ends for good: "second visits", each guest once more with another partner and another kind of scene (swim, dive, copy, race, jump; not carry and nap): s.stats.far2, one line in the Menu, goals 45/60/68 for gems. REVERT if the island's day 56 moves by more than .2
+- [med/S] (c290 Econ #3, answers Loop #3) Every Wild gift also counts its 30 gems toward the open look of the waterhole and still pays its XP; prices then 60/120/180, later two more looks (240, 300) at island levels 26 and 30. REVERT if day 28 at home falls more than .2 below a run without looks
+- [high/M each] (c290 Econ #2) Three late pens for the island: Cape Buffalo (24), Ground Pangolin (27, rolls into a ball), Humpback Whale (30, own tank; owner's example), each 2.5 rounds. REVERT if island level 30 comes before day 20 at six visits a day or home moves by more than .2
+- [low/S] (c290 QA #3, the rest) Checks that still miss a broken line: the 1.5 s wait after a tap in wildCame, no badge on the stage, babies hidden during a story, no flowers under rocks, the order of live trees
+- [low/S] (c290 FTUE #2b) The island's first quarter of an hour still has waits of over 200 s; finds sooner emptied day 4, so it needs something else
+
 COUNCIL c287 (bugs and art first; done in c288: QA #1/#2/#3, Art #1/#2/#3 without the water, Advocate #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2/#3, Loop #1/#2, Econ #1 in the form of Advocate #1, Econ #2; in c289: Style #1/#2/#3, Loop #3; in c290: Econ #3 with lower prices, the weakest of Art). Nothing of it is left
 
 COUNCIL c284 (bugs and art first; done in c285: Style #1/#2/#3, Art #1/#2/#3, QA #1/#2/#3, FTUE #1/#2/#3, Slop #1/#2, half of #3, Loop #2, Advocate #3, Econ #1/#2; tried and taken back with numbers in the log: Advocate #2, the star card of Slop #3, Econ #3)
