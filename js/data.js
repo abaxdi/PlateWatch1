@@ -255,7 +255,8 @@ window.Z = window.Z || {};
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', lvl: 8 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an African Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
     { id: 'g16a', lvl: 5, after: 'g9', text: 'Own 5 plots', chk: s => s.chunks.length >= 5, prog: s => [s.chunks.length, 5], r: { gems: 1 } }, // c291 (c290 Loop #1): the plot begun on the first visit is ready on the second; half of those visits finished no card
-    { id: 'g16', after: 'g16a', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
+    { id: 'g16b', lvl: 5, after: 'g16a', text: 'Own 6 plots', chk: s => s.chunks.length >= 6, prog: s => [s.chunks.length, 6], r: { gems: 1 } }, { id: 'g16c', lvl: 5, after: 'g16b', text: 'Own 7 plots', chk: s => s.chunks.length >= 7, prog: s => [s.chunks.length, 7], r: { gems: 1 } }, // c294 (council c293 Loop #1): the visit after the first day finished no card in 8 of 8 runs
+    { id: 'g16', after: 'g16c', text: 'Own 8 plots', chk: s => s.chunks.length >= 8, prog: s => [s.chunks.length, 8], r: { coins: 3000, gems: 3 } },
     { id: 'g17', lvl: 10 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Harbour Seal tank', chk: s => Z.count(s, 'seal') >= 1, r: { coins: 2500, xp: 80 } },
     { id: 'g18', lvl: 11 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an African Elephant habitat', chk: s => Z.count(s, 'elephant') >= 1, r: { coins: 4000, gems: 2 } },
     { id: 'g19', lvl: 14 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Bottlenose Dolphin tank', chk: s => Z.count(s, 'dolphin') >= 1, r: { coins: 6000, gems: 3 } },
