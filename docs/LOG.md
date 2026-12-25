@@ -5,6 +5,18 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 306 — 2026-12-25 — Old Bones, and what council c305 saw (average 9.19)
+- "Old Bones" on Amber Island (c302 Loop #1): three beds of sand on levels 31, 33 and 35. After the twelve pieces of amber the Meerkat digs up one bone a day, it flies to its bed, thirty in all, three skeletons (Sivatherium 12, Elephant Bird 9, Sabre-tooth 9 bones). 2% of a round each, 5 gems a skeleton, a rattle on tap, "Bones 3/30" in the Menu of the island only.
+- Evening (Style #2, Art #1): a little of the light (.45) while the guest waits and after the scene, all of it only for the scene; animals drawn again before a badge get the light of the evening, they had stood there in blocks of daylight in 85 to 100% of the evening pictures.
+- Babies (Art #2, Style #1): the little one copies the move of its parent .45 s later (29 of 51 have their own picture, the others hop) and lies down beside a sleeper; sea babies sit in the ring with foam in front; calves of bison, buffalo, wildebeest and bear in their own colours. Swan and Owl have feathered wings, Ostrich and Secretary Bird from the first step of the move.
+- Taps (QA #1): the heart of a ready nest goes before a baby that walks behind it (20 of 40 taps had gone to the cub); zoomed out, a tap on an animal in a tank no longer goes to its baby (Seal: 22 of 30 had); a second tap on the hatching egg gives a heart, not the sheet of the Mallard.
+- No room (QA #2, Slop #1, Advocate #2): storage and huts say it too, "Expand · 1.3k" with the price of the plot, gold only when it can be paid, "Plot in 1h 5m" in cream leads to the plot; a goal for an animal that fits nowhere leaves the first card to one that can be done.
+- Words (Slop #2/#3): no "Built!" and "Moved" (it lay on the eyes of the animal that greets), names ride above the head, "Give a star" on card and button, the row of the waterhole as high as its neighbours.
+- "Finish now" on a pen pays exactly one round (Econ #3): two gems just before the end had paid up to 1.9.
+- Pace, pairs of the same seed over 42 days, 6 seeds (c305 → c306): six a day, day 28 home -.02, island -.01, day 42 -.06 / +.04; three a day, day 28 +.20 / -.02, day 42 +.08 / +.02. Empty visits: home 3.5 → 2.8 and 1.8 → 1.3, island .5 → 1.5 of 252 and 0 → 0.
+- Tests: 11 new checks, 38 lines broken in copies, all noticed. Four of them only after their checks were sharpened; one line turned out to do nothing and is gone. First full run 680/683: three checks still held the old words and the old plot sheet. Second run clean.
+- Metrics, 14 days (c305 → c306): 20/20 PASS, L25, whale 159 h. No js errors. Smoke 672/672 → 683/683. Late unspent rounds .20 → 0.35. fps 48, fps_z1 46, fps_z15 37. Slop 33/72/55 → 33/72/57, late Shop 106 → 106, Menu 26 → 26, toasts/session 0.5 → 0.6.
+
 ## Cycle 305 — 2026-12-25 — room on days 2 to 5, cards that wait (council c302: Economy, First-Time, Loop)
 - Plots take at most 3 hours up to the 18th added one, 6 from there (Econ #1a): with four visits a day a third of the visits of week 1 ended with an animal one could pay for and no place for it. Empty visits of week 1, 13 seeds: at four a day 2.08 → .31, at six .62 → 0.
 - Where an animal can be paid for and fits nowhere, its button in the Shop says "Plot in 1h 5m" or "Expand" and opens the plots (Econ #1b); it had said "Buy" and laid a red ghost over three pens.

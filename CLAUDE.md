@@ -26,6 +26,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/digs.js` — amber: the twelve pieces the Meerkat of Amber Island digs up, one a day (loaded after ferry.js)
 - `js/egg.js` — the egg in the Mallard's pen: laid in minute 3, hatched by a tap two hours later, grown after three days, then a free Mallard on the lawn (loaded after digs.js)
 - `js/kids.js` — babies in the pens: the youngest of each pen until it is grown, on land about its mother's feet, in a tank in its swimming ring (loaded after egg.js)
+- `js/bones.js` — old bones: three skeletons of Amber Island the Meerkat digs up from level 31 on, one bone a day (loaded after kids.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot

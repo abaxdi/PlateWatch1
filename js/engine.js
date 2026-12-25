@@ -143,7 +143,7 @@
     if (!free && h.n >= Z.BUY_MAX) return no('Breed the 3rd and 4th in the Nursery');
     let rare = false; if (free) { if (!(Z.S.inv[h.sp] > 0)) return no('None in storage'); Z.S.inv[h.sp]--; if ((Z.S.invRare || {})[h.sp] > 0) { Z.S.invRare[h.sp]--; rare = true; } }
     else { if (p.hybrid) return no('Only from the Nursery'); const c = Z.animalCost(h.sp), e = pay(c); if (e) return no(e); h.paid = (h.paid || 0) + c; }
-    h.n++; if (rare) h.rare = (h.rare || 0) + 1; if (free) { h.kids = (h.kids || []).concat(Z.now()); h.kr = rare ? 1 : 0; /* c304: the coat of the youngest */ } else Z.addXp(Math.ceil(Z.animalCost(h.sp) * Z.ECON.xpPerCoinSpent));
+    h.n++; if (rare) h.rare = (h.rare || 0) + 1; if (free) { h.kids = (h.kids || []).concat(Z.now()); h.kr = rare || h.kr === 1 && h.kids.length > 1 /* c306: a plain one after it does not send the rare one away */ ? 1 : 0; /* c304: the coat of the one that is shown */ } else Z.addXp(Math.ceil(Z.animalCost(h.sp) * Z.ECON.xpPerCoinSpent));
     Z.emit('added', { hab: h }); Z.checkGoals(); return ok();
   };
   // babies: a bred animal arrives small and grows up; until then it earns half (fits one or two 3h check-ins)
@@ -367,7 +367,7 @@
         let rel = 0; if (Z.noRoom(r)) { rel = Z.releaseValue(r); Z.S.coins += rel; } else Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; // the common one goes to storage, or is released
         Z.emit('baby', { sp: r, placed: true, rare, first, swapped: rel ? 'released' : true, coins: rel, hab: tgt }); /* c119 QA #3: the pen hops when a rare moves in */ Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r }); }
     }
-    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); room.kr = rare ? 1 : 0; if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare, first, hab: room }); }
+    if (room) { room.n++; room.kids = (room.kids || []).concat(Z.now()); room.kr = rare || room.kr === 1 && room.kids.length > 1 ? 1 : 0; if (rare) room.rare = (room.rare || 0) + 1; Z.emit('baby', { sp: r, placed: true, rare, first, hab: room }); }
     else if (!rare && Z.noRoom(r)) { const c = Z.releaseValue(r); Z.S.coins += c; Z.emit('released', { sp: r, coins: c, bred: true, to: to() }); Z.addXp(Math.ceil(Z.breedCost(r) * Z.ECON.xpPerCoinSpent)); Z.checkGoals(); return ok({ r }); } // released: XP for the coins it cost, not a baby's XP (c26 QA: was a 20× XP pump)
     else { Z.S.inv[r] = (Z.S.inv[r] || 0) + 1; if (rare) { Z.S.invRare = Z.S.invRare || {}; Z.S.invRare[r] = (Z.S.invRare[r] || 0) + 1; } Z.emit('baby', { sp: r, placed: false, rare, first }); }
     Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r });
@@ -399,7 +399,7 @@
     const h = Z.S.habs.find(q => q.id === hid); if (!h) return no('No habitat');
     if (Z.habReady(h)) return no('Already ready');
     const e = pay(0, Z.rushCost(Z.habLeft(h))); if (e) return no(e);
-    h.last -= Z.SP[h.sp].cyc * 1000; return ok();
+    h.last = Z.now() - Z.SP[h.sp].cyc * 1000 /* c306 (council c305 Econ #3): one round, no more; two gems just before the end had paid up to 1.9 */; return ok();
   };
 
   /* ---------- litter ---------- */
@@ -479,7 +479,7 @@
   const at = (s, home, isle) => s.lvl >= (Z.isle ? isle : home); // c276 (c275 Econ #1, Loop #1, Advocate #1): its goal list ran empty after three weeks
   const JOBS = [
     { k: 'collect', text: n => 'Collect coins ' + n + ' times', /* c143 Slop #1: shorter cards */ stat: s => s.stats.collects, n: s => Math.max(10, Math.min(60, s.habs.length)), half: 1 /* c238 (c236 Loop #2): one round, one visit, for half the pay */, ok: s => s.lvl < 18 && !(s.lvl >= 10 && Z.slow(s) && rarePick(s)) /* c228 (c227 Advocate #2): once a day it was the card that always waited, at 19/N, for a tap you make anyway */ }, // from L18 Collect all makes it free: star/breed jobs alternate // one or two check-ins, not 156 taps
-    { k: 'star', text: (n, j) => { const h = j && j.sp && Z.S.habs.find(q => q.sp === j.sp); return h ? Z.SP[h.sp].name + ' ★' + ((j.base || 0) + 1) /* c143 Slop #1: 'Snow Leopard ★6' (one line) */ : 'Add a star to any habitat'; }, stat: (s, j) => { if (!j || !j.sp) return s.stats.stars || 0; const h = s.habs.find(q => q.sp === j.sp); return h ? h.stars || 0 : 0; }, n: () => 1, ok: s => !(Z.isle && s.lvl < 12) /* c276 (c275 Slop #3): beside 'Reach 10 habitat stars' it asked for the same star */ && s.habs.some(h => (h.stars || 0) < Z.maxStars(h)),
+    { k: 'star', text: (n, j) => { const h = j && j.sp && Z.S.habs.find(q => q.sp === j.sp); return h ? Z.SP[h.sp].name + ' ★' + ((j.base || 0) + 1) /* c143 Slop #1: 'Snow Leopard ★6' (one line) */ : 'Give any habitat a star' /* c306 (council c305 Slop #3) */; }, stat: (s, j) => { if (!j || !j.sp) return s.stats.stars || 0; const h = s.habs.find(q => q.sp === j.sp); return h ? h.stars || 0 : 0; }, n: () => 1, ok: s => !(Z.isle && s.lvl < 12) /* c276 (c275 Slop #3): beside 'Reach 10 habitat stars' it asked for the same star */ && s.habs.some(h => (h.stars || 0) < Z.maxStars(h)),
       /* c85 Loop #1: from L19 the star job names one pen, the highest-starred one below its cap that costs at most ~3 collect rounds, and pays 30% of that star */
       pick: s => { if (!at(s, 19, 12)) return undefined; const cs = s.habs.filter(h => (h.stars || 0) < Z.maxStars(h)), zi = zooIncome(s), G = s.goals || [];
         /* c85 Loop #2: a pen an open star goal needs comes first (3★ whale, then the ★6–★9 chain), up to one collect round */
@@ -553,7 +553,7 @@
     Z.emit('fund', { p, coins: c, xp }); Z.checkGoals(); return ok({ coins: c, xp, grew, land });
   };
   const zooIncome = s => s.habs.reduce((a, h) => a + Z.SP[h.sp].inc * h.n * Z.starMult(h), 0) * Z.incomeMult(s);
-  const gfrac = g => { try { const [c, n] = g.prog(Z.S); return n ? c / n : 0; } catch (e) { return 0; } }, pinnable = g => !!g.prog && !g.job && !/^(build|expand|add a star|give the cottontail)/i.test(g.text);
+  const gfrac = g => { try { const [c, n] = g.prog(Z.S); return n ? c / n : 0; } catch (e) { return 0; } }, pinnable = g => !!g.prog && !g.job && !/^(build|expand|give any habitat|give the cottontail)/i.test(g.text);
   // c238 (c236 Loop #2): levels 10 to 17, three goals and none of them close: the third card is a zoo job for everyone
   const far = () => { const s = Z.S; if (s.lvl < (Z.isle ? 6 : 8) /* c279 (c278 Loop #1): on the island three Build cards nobody could pay stood there for a day */ /* c247 (c245 Loop #1): the last visit of day 1 finished nothing */ || s.lvl >= 18) return false; const L = Z.GOALS.filter(g => !s.goals.includes(g.id) && (!g.lvl || s.lvl >= g.lvl) && (!g.after || s.goals.includes(g.after))).slice(0, 3); return L.length === 3 && !L.some(g => g.chk(s) || gfrac(g) >= .85); };
   const halfPay = (d, s) => typeof d.half === 'function' ? d.half(s) : !!d.half;

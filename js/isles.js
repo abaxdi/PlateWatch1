@@ -49,6 +49,7 @@
     { id: 'mound', name: 'Termite Mound', lvl: 6, cost: 300, w: 1, h: 1, xp: 6, appeal: 6, max: 12 },
     { id: 'baobab', name: 'Baobab', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25, max: 3 },
     ...keep(['sweeper', 'arch', 'rainbow']),
+    ...[['siva', 'Sivatherium Dig', 31], ['ebird', 'Elephant Bird Dig', 33], ['sabre', 'Sabre-tooth Dig', 35]].map(([k, name, lvl]) => ({ id: 'bed_' + k, name, lvl, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 })), // c306 (bones.js)
   ];
   for (const p of SPECIES) if (p.cyc >= 7200) p.late = 1; // c283 (c281 Econ #1): after a longer gap they pay up to 1.6 rounds (Z.habRounds); a third visit a day earned nothing here
   for (const p of SPECIES) DECOR.push({ id: 'gs_' + p.id, name: p.name + ' Trophy', lvl: 99, cost: 0, gstat: p.id, w: 1, h: 1, xp: 0, appeal: 0, max: 1 });
@@ -62,6 +63,7 @@
   const FAR = chain('a_far', [1, 6, 15, 30], n => n === 1 ? 'Greet a guest from home' : 'Greet ' + n + ' guests from home', s => Z.farSeen(s).length, (n, i) => ({ gems: [2, 4, 6, 10][i] })).map((g, i) => i ? g : { ...g, after: 'a_tale1' }).concat(chain('a_two', [11, 26, 34], n => 'Greet ' + n + ' guests again', s => Z.farSeen2(s).length, (n, i) => ({ gems: [10, 12, 15][i] })).map((g, i) => i ? g : { ...g, after: 'a_far30' })) /* c294 (council c293 Slop #2): 'Greet 45 guests from home', and there are 34 */; // c286: the land animals of the first zoo come over, one a day (guests.js)
   const TALE = chain('a_tale', [1, 3, 6, 10], n => n === 1 ? 'See a waterhole story' : 'See ' + n + ' waterhole stories', s => Z.talesSeen(s).length, (n, i) => ({ coins: [1000, 20000, 324000, 2916000][i], gems: 2 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_meet1' }); // c284 (c281 Advocate #1); c285 (c284 Econ #2): the first two stand where they are met, not behind every star goal
   const GOALS = [
+    { id: 'a_bone', lvl: 31, text: 'Tap the bone', when: s => !!Z.bonesAll && (Z.bonesAll(s) > 0 || s === Z.S && !!Z.boneHere()), chk: s => !!Z.bonesAll && Z.bonesAll(s) > 0, r: { gems: 1 } }, // c306
     { id: 'a_amb', text: 'Tap the amber', when: s => !!Z.amber && (Z.amber(s).length > 0 || s === Z.S && !!Z.amberHere()), chk: s => !!Z.amber && Z.amber(s).length > 0, r: { gems: 1 } }, // c305 (council c302 FTUE #3): the first piece only; it was made for the quiet waits and no card named it; first in the list, or it is neither shown nor paid
     build('meerkat', { coins: 60, xp: 12 }), build('fennec', { coins: 150, xp: 40 }),
     ...[['a_find1', 2, 'guineafowl', 'Helmeted Guineafowl'], ['a_find2', 3, 'hyrax', 'Rock Hyrax']].map(([id, lvl, w, nm]) => ({ id, lvl, find: 'w:' + w, when: s => (Z.WILDS || []).some(q => q.id === w && Z.wildHere(q, s)), text: 'Find the ' + nm, chk: s => !!Object(s.stats.hello)['w:' + w], r: { gems: 1 } })), // c288 (c287 FTUE #1): as the crab and the hedgehog on the first island
