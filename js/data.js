@@ -200,7 +200,7 @@ window.Z = window.Z || {};
     return out.sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); })();
   Z.chunkInfo = () => { // price and build time of the next plot
     const E = Z.ECON, own = Z.S ? Z.S.chunks : Z.CFG.startChunks, n = own.length - Z.CFG.startChunks.length;
-    return { ocean: false, lvl: 1, n, cost: Math.round(Math.max(Math.min(E.landCap || Infinity, E.landBase * Math.pow(E.landGrowth, n)), Z.S && Z.dailyIncome && Z.SPECIES.every(p => p.hybrid || p.lvl > Z.S.lvl || Z.count(Z.S, p.id)) && Z.S.lvl >= 24 ? Math.min(2e6, .06 * Z.dailyIncome(Z.S)) : 0)), /* c68 Econ #3: once every species is owned, land costs ~6% of a day (cap 2M) */ time: Math.round(Math.min(E.landTimeCap, E.landTime0 * Math.pow(E.landTimeGrowth, n))) };
+    return { ocean: false, lvl: 1, n, cost: Math.round(Math.max(Math.min(E.landCap || Infinity, E.landBase * Math.pow(E.landGrowth, n)), Z.S && Z.dailyIncome && Z.SPECIES.every(p => p.hybrid || p.lvl > Z.S.lvl || Z.count(Z.S, p.id)) && Z.S.lvl >= 24 ? Math.min(2e6, .06 * Z.dailyIncome(Z.S)) : 0)), /* c68 Econ #3: once every species is owned, land costs ~6% of a day (cap 2M) */ time: Math.round(Math.min(n < 18 ? E.landTimeCap / 2 /* c305 (council c302 Econ #1): on days 2 to 5 every third visit ended with an animal one could pay for and no place for it */ : E.landTimeCap, E.landTime0 * Math.pow(E.landTimeGrowth, n))) };
   };
 
   // rare colour variants: a same-species Nursery baby is rare 1 time in 12 (palette swap, earns +50%)
