@@ -120,6 +120,7 @@
       }
     }
     if (Z.eggDue && Z.eggDue() && Z.hatchEgg()) did++; // c299
+    if (Z.flyDue && Z.flyDue() && Z.letFly()) did++; // c301
     // goal: trees
     if (goalTxt.includes('tree') && s.coins >= Z.DC.tree.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('tree', sp.x, sp.y).ok) did++; }
     if (goalTxt.includes('bench') && s.coins >= Z.DC.bench.cost) { const sp = Z.findSpot(1, 1, 'land'); if (sp && Z.buyDecor('bench', sp.x, sp.y).ok) did++; }

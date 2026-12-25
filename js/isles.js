@@ -23,6 +23,10 @@
     land('aardvark', 'Aardvark', 17, 42000, 3, 3, 9000, 'sage', { real: .8, t: 'quad', b: '#cda28e', l: '#f0d8c8', a: '#7d5a4e', s: .86, half: 1.42 }, { payMul: 1 }),
     land('secretarybird', 'Secretary Bird', 19, 50000, 3, 3, 9000, 'savanna', { real: .9, t: 'bird', b: '#b9c0ca', l: '#f8f7f3', a: '#2b2930', face: '#f0843a', leg: '#e6b596', s: .84, half: .95 }, { payMul: 1 }),
     land('leopard', 'African Leopard', 21, 60000, 3, 3, 9000, 'jungle', { real: .92, t: 'quad', b: '#e9ad4a', l: '#fff2d8', a: '#4a2c16', spots: '#4a2c16', s: .92 }, { payMul: 1 }),
+    // c301 (council c296 Econ #2): three pens for the weeks after the Leopard, with the numbers of the Economy seat; each still earns more than those before it
+    land('buffalo', 'Cape Buffalo', 24, 372000, 4, 3, 9000, 'savanna', { real: 1.05, t: 'quad', b: '#6b5d58', l: '#94857b', a: '#2c2322', s: 1.02 }, { payMul: .25 }),
+    land('pangolin', 'Ground Pangolin', 27, 485000, 3, 3, 9000, 'steppe', { real: .95, t: 'hopper', run: 1, b: '#b98a52', l: '#ecd9bd', a: '#6e4a28', s: .84, half: 1.0 }, { payMul: .28 }),
+    land('humpback', 'Humpback Whale', 30, 530000, 4, 3, 9000, 'deep', { t: 'whale', b: '#48566c', l: '#f1f5f7', a: '#28323f', s: 1.5 }, { payMul: .37, zone: 'ocean' }),
   ];
   const RARE = {
     meerkat: { name: 'Snow Meerkat', b: '#efe9df', l: '#ffffff', a: '#6d5c50' }, fennec: { name: 'Rose Fennec', b: '#e98f8f', l: '#ffe9e4', a: '#7d2f3c' },
@@ -31,6 +35,7 @@
     lemur: { name: 'Red Lemur', b: '#b5532f', l: '#fdf3e6', a: '#2a1a18' }, crocodile: { name: 'Golden Crocodile', b: '#dcae42', l: '#fbeeb8', a: '#8a6420' },
     serval: { name: 'White Serval', b: '#f1ece2', l: '#ffffff', a: '#8a7c6c', spots: '#a3978a' }, wildebeest: { name: 'Golden Wildebeest', b: '#dcaa58', l: '#f6e2b4', a: '#8a5520' }, caracal: { name: 'Black Caracal', b: '#4c4040', l: '#8d7a70', a: '#171011' },
     caraval: { name: 'Silver Caraval', b: '#b4bac6', l: '#f2f5f8', a: '#3a3f4a', spots: '#5d6472' }, aardvark: { name: 'Plum Aardvark', b: '#946f94', l: '#e2cbe0', a: '#52354f' }, secretarybird: { name: 'Blue Secretary Bird', b: '#7fa9dc', l: '#eef5fd', a: '#27406b', face: '#f7c04a' }, leopard: { name: 'Black Leopard', b: '#45404e', l: '#77707f', a: '#211d28', spots: '#221e2a' },
+    buffalo: { name: 'Red Buffalo', b: '#b8633a', l: '#e0a27c', a: '#54241a' }, pangolin: { name: 'Rose Pangolin', b: '#d98a94', l: '#fbe6e2', a: '#8a3f52' }, humpback: { name: 'White Humpback', b: '#e9eef0', l: '#ffffff', a: '#93a5b0' },
   };
   // c290 (c287 Econ #3): what the waterhole can become, one after the other, for gems: looks only, no appeal, XP or coins. 40, 90 and 160 gems cost half a level at home by day 28 (the daily Wild gift went without), 25, 50 and 80 .13. It stays when the waterhole is sold.
   // c293 (c290 Econ #3): the Wild gift no longer goes without: its 30 gems count here as well, so the prices are for some days of gifts
@@ -50,7 +55,7 @@
 
   // ---------- goals: a short list of its own; what the main zoo has taught is not taught again ----------
   const N = SPECIES.length, stars = s => Z.totalStars(s), rares = s => (s.rares || []).length, fam = s => s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length;
-  const build = (sp, r) => { const p = SPECIES.find(q => q.id === sp); return { id: 'ab_' + sp, lvl: p.lvl, text: 'Build a' + (/^[AEIOU]/.test(p.name) ? 'n ' : ' ') + p.name + ' habitat', chk: s => Z.count(s, sp) >= 1, prog: s => Z.count(s, sp) ? [1, 1] : [Math.min(s.coins, Z.habCost(sp)), Z.habCost(sp)], r }; };
+  const build = (sp, r) => { const p = SPECIES.find(q => q.id === sp); return { id: 'ab_' + sp, lvl: p.lvl, text: 'Build a' + (/^[AEIOU]/.test(p.name) ? 'n ' : ' ') + p.name + (p.zone === 'ocean' ? ' tank' : ' habitat'), chk: s => Z.count(s, sp) >= 1, prog: s => Z.count(s, sp) ? [1, 1] : [Math.min(s.coins, Z.habCost(sp)), Z.habCost(sp)], r }; };
   const second = (sp, r) => { const p = SPECIES.find(q => q.id === sp); return { id: 'a2_' + sp, lvl: p.lvl, after: 'ab_' + sp, text: 'Add a second ' + p.name, chk: s => s.habs.some(h => h.sp === sp && h.n >= 2), r }; }, level = (n, r) => ({ id: 'a_l' + n, lvl: n - 1, text: 'Reach level ' + n, chk: s => s.lvl >= n, prog: s => s.lvl >= n ? [1, 1] : s.lvl === n - 1 ? [Math.floor(s.xp), Z.xpNeed(n - 1)] : [0, 1], r });
   const chain = (id, L, text, of, pay) => L.map((n, i) => ({ id: id + n, after: i ? id + L[i - 1] : undefined, text: text(n), chk: s => of(s) >= n, prog: s => [of(s), n], r: pay(n, i) }));
   const MEET = chain('a_meet', [1, 5, 15] /* c284: up to all 105 they were four goals of the same; now the stories are */, n => n === 1 ? 'Greet both at the waterhole' : n + ' pairs at the waterhole', s => Z.meets(s), (n, i) => ({ coins: 1500 * Math.pow(4, i), gems: 1 + i })).map((g, i) => i ? g : { ...g, after: 'a_water' }); // the pairs at the waterhole
@@ -67,16 +72,16 @@
     { id: 'a_water', lvl: 5, text: 'Place the Waterhole', chk: s => !!Z.waterhole(s), prog: s => Z.waterhole(s) ? [1, 1] : [Math.min(s.coins, Z.DC.waterhole.cost), Z.DC.waterhole.cost], r: { coins: 500, gems: 1 } },
     MEET[0], TALE[0], // c282 (c281 FTUE #1): it pays for itself at once and brings the Ostrich nearer; it stood fourth in the list, and no card ever led there
     build('ostrich', { coins: 500, xp: 60 }), build('gazelle', { coins: 700, xp: 80 }), build('hyena', { coins: 1200, xp: 120 }), TALE[1], FAR[0], build('lemur', { coins: 2500, xp: 200 }), build('crocodile', { coins: 5000, gems: 3 }),
-    build('serval', { coins: 8000, xp: 250 }), build('wildebeest', { coins: 9000, xp: 300 }), build('caracal', { coins: 10000, xp: 350 }), { id: 'a_mix', lvl: 15, text: 'Crossbreed a Caraval', chk: s => Z.count(s, 'caraval') + (s.inv.caraval || 0) >= 1, r: { coins: 30000, gems: 5 } }, build('aardvark', { coins: 12000, xp: 400 }), build('secretarybird', { coins: 14000, xp: 450 }), build('leopard', { coins: 18000, gems: 5 }),
-    ...chain('a_star', [5, 10, 15, 20, 25, 32, 40, 48, 56, 64, 72, 80, 88, 96, 110, 125, 140, 160, 12 * N], n => 'Reach ' + n + ' habitat stars', stars, (n, i) => ({ coins: Math.round(2000 * Math.pow(1.75, Math.min(i, 13)) * Math.pow(1.2, Math.max(0, i - 13)) / 100) * 100, gems: 2 + (Math.min(i, 14) >> 1) })),
+    build('serval', { coins: 8000, xp: 250 }), build('wildebeest', { coins: 9000, xp: 300 }), build('caracal', { coins: 10000, xp: 350 }), { id: 'a_mix', lvl: 15, text: 'Crossbreed a Caraval', chk: s => Z.count(s, 'caraval') + (s.inv.caraval || 0) >= 1, r: { coins: 30000, gems: 5 } }, build('aardvark', { coins: 12000, xp: 400 }), build('secretarybird', { coins: 14000, xp: 450 }), build('leopard', { coins: 18000, gems: 5 }), build('buffalo', { coins: 60000, gems: 5 }), build('pangolin', { coins: 80000, gems: 5 }), build('humpback', { coins: 100000, gems: 10 }), /* c301 */
+    ...chain('a_star', [5, 10, 15, 20, 25, 32, 40, 48, 56, 64, 72, 80, 88, 96, 110, 125, 140, 160, 180, 200, 12 * N], n => 'Reach ' + n + ' habitat stars', stars, (n, i) => ({ coins: Math.round(2000 * Math.pow(1.75, Math.min(i, 13)) * Math.pow(1.2, Math.max(0, i - 13)) / 100) * 100, gems: 2 + (Math.min(i, 14) >> 1) })),
     ...MEET.slice(1),
     ...TALE.slice(2),
     ...FAR.slice(1),
     ...chain('a_plot', [8, 14, 20], n => 'Own ' + n + ' plots', s => s.chunks.length, (n, i) => ({ coins: 3000 * Math.pow(4, i), gems: 3 + i })),
-    ...chain('a_rare', [1, 2, 4, 6, 9, 12].filter(n => n < N).concat(N), n => n === 1 ? 'Find a rare colour' : 'Find ' + n + ' rare colours', rares, (n, i) => ({ coins: 5000 * Math.pow(2.4, i), gems: 3 + 2 * i })).map((g, i) => i ? g : { ...g, lvl: 4, after: 'a_nest' }), // c279 (c278 FTUE #1): it stood there from the first minute and led to a Nursery that opens at level 4
+    ...chain('a_rare', [1, 2, 4, 6, 9, 12, 15].filter(n => n < N).concat(N), n => n === 1 ? 'Find a rare colour' : 'Find ' + n + ' rare colours', rares, (n, i) => ({ coins: 5000 * Math.pow(2.4, i), gems: 3 + 2 * i })).map((g, i) => i ? g : { ...g, lvl: 4, after: 'a_nest' }), // c279 (c278 FTUE #1): it stood there from the first minute and led to a Nursery that opens at level 4
     ...chain('a_wild', [1, 3, 6, 10, 15, 20, 24], n => 'Fund ' + n + ' wild plot' + (n > 1 ? 's' : ''), s => Object.keys(Object(s.stats.wl)).length, (n, i) => ({ gems: 5 + i })).map((g, i) => i ? g : { ...g, lvl: 23 }), // c283
     { id: 'a_album', lvl: Math.max(...SPECIES.map(p => p.lvl)), text: 'Album: ' + N + ' animals', chk: s => s.album.length >= N, prog: s => [s.album.length, N], r: { coins: 20000, gems: 10 } },
-    ...chain('a_fam', [1, 3, 6, 10, N], n => 'All-rare families ' + n, fam, (n, i) => ({ coins: 200000 * (i + 1), gems: 10 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_rare6' }),
+    ...chain('a_fam', [1, 3, 6, 10, 15, N], n => 'All-rare families ' + n, fam, (n, i) => ({ coins: 200000 * (i + 1), gems: 10 + 2 * i })).map((g, i) => i ? g : { ...g, after: 'a_rare6' }),
   ].map(g => { if (g.id === 'a_star5' || g.id === 'a_plot8') g.lvl = 4; if (g.after === undefined) delete g.after; return g; });
   const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t) && +l < 24)]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); // as Z.maxStars gives them
 

@@ -4,10 +4,10 @@
 (function (Z) {
   const R = Z.R, T = Z.CFG.tile, WAIT = 2.2 * 36e5;
   const obj = q => q && typeof q === 'object' && !Array.isArray(q) ? q : {};
-  const hole = (s = Z.S) => s.decor.find(d => d.t === 'waterhole'), pair = (a, b) => [a, b].sort().join('+'), here = k => !!Z.SP[k] && !!Z.SP[k].isle;
+  const hole = (s = Z.S) => s.decor.find(d => d.t === 'waterhole'), pair = (a, b) => [a, b].sort().join('+'), here = k => !!Z.SP[k] && !!Z.SP[k].isle && Z.SP[k].zone === 'land' /* c301: the Humpback Whale stays in its tank */;
   const list = s => Object.keys(obj(s.stats.meet)).filter(k => { const [a, b, x] = k.split('+'); return !x && a < b && here(a) && here(b); });
   Z.waterhole = hole; Z.drinkWait = WAIT;
-  Z.meetAll = () => { const n = Z.isleSet(1).SPECIES.length; return n * (n - 1) / 2; };
+  Z.meetAll = () => { const n = Z.isleSet(1).SPECIES.filter(p => p.zone === 'land').length; return n * (n - 1) / 2; };
   Z.meets = (s = Z.S) => list(s).length;
   // how many others a species has met
   Z.metBy = (sp, s = Z.S) => list(s).filter(k => k.split('+').includes(sp)).length;

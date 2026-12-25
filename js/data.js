@@ -234,6 +234,7 @@ window.Z = window.Z || {};
     { id: 'g4', text: 'Build a Mallard habitat', chk: s => Z.count(s, 'duck') >= 1, r: { coins: 80, xp: 20 } },
     { id: 'g5', text: 'Tap the litter', chk: s => s.stats.trash >= 1, r: { coins: 60, gems: 1 } },
     { id: 'g_egg', when: s => !!Z.eggDue && (Z.eggDue(s) || s.stats.egg === 1), text: 'Hatch the egg', chk: s => s.stats.egg === 1, r: { gems: 1 } }, /* c299: js/egg.js; c300 (council c299 Slop #3): among the first for everybody who has one, it came up a minute late; its name gave the surprise away */
+    { id: 'g_fly', when: s => !!Z.flyDue && (Z.flyDue(s) || !!s.stats.flown), text: 'Let the Mallard fly', chk: s => !!s.stats.flown, r: { gems: 1 } }, /* c301: js/egg.js */
     { id: 'g6', text: 'Add a star to your Cottontail habitat', chk: s => s.habs.some(h => h.sp === 'bunny' && (h.stars || 0) >= 1), prog: s => { const h = s.habs.find(q => q.sp === 'bunny'); if (!h || (h.stars || 0) >= 1) return [1, 1]; const n = Z.upgradeCost(h); return [Math.min(n, s.coins + (h.starPaid || 0)), n]; }, r: { coins: 40 } /* c291 (c290 Econ #1): 120 and 10 XP; whoever tapped this first card was at level 10 on the first evening */ }, /* c113 tried 'Add a 2nd Bunny': whale_h 147 (fail), reverted */
     { id: 'g37', text: 'Build an Onager habitat', chk: s => Z.count(s, 'donkey') >= 1, r: { coins: 100, xp: 40 } },
     { id: 'g38', text: 'Place a bench', chk: s => s.decor.some(d => d.t === 'bench'), r: { coins: 40, xp: 15 } },
