@@ -34,7 +34,8 @@
   Z.appeal = s => s.decor.reduce((n, d) => n + Z.DC[d.t].appeal, 0);
   // appeal needed for the full bonus grows with the zoo (6 per habitat, at least 30)
   Z.appealNeed = s => Math.max(30, 6 * s.habs.length); /* c70 QA #1: the c67 stars term made a star lower total income; reverted */
-  Z.incomeMult = s => 1 + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100 + (s.isle ? GOLD * Z.goldStars(s) : 0);
+  Z.WILD_PAY = s => s.isle ? 1 : 2; Z.wildPay = s => Z.WILD_PAY(s) * Object.keys(Object(Object(s.stats).wl)).length / 100; // c308 (council c305 Econ #2): from day 35 to 49 on a coin bought nothing that earns; every finished wild plot draws guests: +2% coins, on the island +1%
+  Z.incomeMult = s => 1 + Z.wildPay(s) + Math.min(1, Z.appeal(s) / Z.appealNeed(s)) * C.appealIncomeAt100 + (s.isle ? GOLD * Z.goldStars(s) : 0);
   // repeated habitats of one species earn less: -10% per extra habitat, floor 60% (applies to all of them)
   Z.rand = Math.random; // game-rule randomness only (the bot seeds this; drawing keeps Math.random so screenshots never change the run)
   Z.MAX_PENS = 1; // per species: a varied zoo instead of a wall of the best earner (replaces a hidden -10%/pen penalty)
@@ -382,12 +383,15 @@
     const can = (a, b) => { const r = Z.breedResult(a, b); return !!r && !taken.has(r) && Z.breedCost(r) <= left && !Z.canBreed(a, b) && (a === b || (room(r) && !((s.inv[r] || 0) > 0))); }; /* never the same baby in two nests; a crossbreed only with room for it */
     const own = Z.ownedSpecies(), best = (f, cmp) => own.filter(r => f(r) && can(r, r)).sort(cmp)[0], jb = (s.jobs || []).find(j => (j.k === 'rarebreed' || j.k === 'home' /* c270 (c269 Advocate #3) */) && j.sp);
     const gf = Z.activeGoals().filter(g => /^f_/.test(g.id)).map(g => g.id.slice(2)); /* c245 (c242 Loop #1): 'Snow Leopard family 4' stood at 3 of 4 for 27 visits while the button bred others */
+    // c308 (council c305 Econ #1): from the 4th nest on one of them always works on the family that lacks the fewest; they had spread their tries over all pens: 1 golden family on day 21, 2 on day 24, 40 on day 42
+    const lack = r => pen(r).n - (pen(r).rare || 0), gold = r => { const h = pen(r); return !!h && h.n >= Z.habCap(h) && !miss(r) && family(r); }, near = (x, y) => lack(x) - lack(y) || sure(x) - sure(y);
     for (const n of nests) { if (n.job) continue; const l = n.last; let p = null, r;
       if (jb && can(jb.sp, jb.sp)) p = [jb.sp, jb.sp]; /* the animal the goal card names */
       else if (r = gf.find(q => room(q) && pen(q).n >= 3 && can(q, q))) p = [r, r];
+      else if (nests.length >= 4 && ![...taken].some(gold) && (r = best(gold, near))) p = [r, r];
       else if (l && can(l.a, l.b) && (l.a !== l.b || room(l.a) || miss(l.a))) p = [l.a, l.b]; /* the last pair while it still has something to give */
       else { const hy = Z.HYBRIDS.find(h => s.album.includes(h.r) && Z.count(s, h.r) < 2 && can(h.a, h.b)); /* a second of a crossbreed you already found (new ones stay yours to discover) */
-        if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, (x, y) => sure(x) - sure(y) || (pen(x).n - (pen(x).rare || 0)) - (pen(y).n - (pen(y).rare || 0))))) p = [r, r]; }
+        if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, near))) p = [r, r]; }
       if (!p) continue; r = Z.breedResult(p[0], p[1]); const c = Z.breedCost(r); taken.add(r); left -= c; out.push({ id: n.id, a: p[0], b: p[1], r, cost: c }); }
     return out; };
   // c245 (c242 Advocate #2): the stars the Shop offers when there is no animal to buy, the four that pay back soonest. c246 (c245 Econ #1): not while an animal in either tab, a second one in a pen or a Nursery is still to be had (a player who followed the cards earned 30% less by day 14); the star on the goal card comes first, and while it cannot be paid the others wait

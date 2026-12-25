@@ -28,6 +28,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/kids.js` — babies in the pens: the youngest of each pen until it is grown, on land about its mother's feet, in a tank in its swimming ring (loaded after egg.js)
 - `js/bones.js` — old bones: three skeletons of Amber Island the Meerkat digs up from level 31 on, one bone a day (loaded after kids.js)
 - `js/pup.js` — the first pup of Amber Island: it looks out of a burrow in the Meerkat's pen two hours after the second one moved in (loaded after bones.js)
+- `js/sip.js` — the first drink: after a birth on Amber Island the calf comes with its mother to the waterhole (loaded after pup.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
@@ -36,6 +37,8 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)
 - `docs/COUNCIL.md` — the six-seat review council
 - `docs/targets.json`, `docs/LOG.md`, `docs/BACKLOG.md`
+- `docs/PAUSE.md` — while it exists the loop is paused by the owner; where the work stands and the first steps after "go"
+- `tools/council/` — the brief of the last council
 
 ## Run
 Open `index.html` in a browser. `?bot=1` disables saving. Playtest: `node tools/playtest.mjs 14`.

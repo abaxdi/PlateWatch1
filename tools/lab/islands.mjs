@@ -1,9 +1,10 @@
-// node tools/lab/islands.mjs <folder> <visits a day> <days> <seed>
+// node tools/lab/islands.mjs <folder> <visits a day> <days> <seed> [button]
+// button: the test player breeds with the green Breed button (Z.nestPlan); without it a change of that plan shows nothing (c308)
 // The test player with both islands: every visit first the main zoo, then (from level 15) the boat. Prints the levels (home/island), the empty visits, the visits with something new, stars and gems.
 // Compare two versions pair by pair on the same seeds; three seeds for a first look, six or more for a decision.
 import path from 'path';
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
-const root = path.resolve(process.argv[2]), per = +process.argv[3], days = +process.argv[4], seed = +(process.argv[5]||0), patch = 'window.REL={}';
+const root = path.resolve(process.argv[2]), per = +process.argv[3], days = +process.argv[4], seed = +(process.argv[5]||0), patch = 'window.REL={}' + (process.argv[6] === 'button' ? '; BOT.button = true' : '');
 const b = await chromium.launch(); const p = await b.newPage(); await p.goto('file://' + root + '/index.html?bot=1');
 let src = (await import('fs')).readFileSync(root + '/tools/bot.js','utf8').replace('/* play: sessions', 'B.act = act; /* play: sessions');
 await p.addScriptTag({ content: src });

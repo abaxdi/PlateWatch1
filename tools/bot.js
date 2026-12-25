@@ -139,6 +139,7 @@
       for (const g of Z.activeGoals()) { const j = g.job && s.jobs.find(q => q.id === g.id && q.k === 'plinth'), o = j && s.decor.find(d => d.t === 'gs_' + j.sp), p = o && Z.plinthNext(o); if (p && p.cost <= s.coins && Z.raisePlinth(o.id).ok) { did++; session.plinths = (session.plinths || 0) + 1; } }
     }
     if (Z.isle && Z.pupHere && Z.pupHere() && Z.meetPup()) did++; /* c307 */
+    if (Z.isle && Z.sipNow) Z.sipNow(); /* c308 */
     if (Z.isle && Z.amberHere && Z.amberHere() && Z.digAmber()) did++; /* c295 */
     if (Z.isle && Z.BEDS) { const b = Z.openBig(s), d = b && Z.DC[b]; if (d && /^bed_/.test(b) && Z.decorCost(d) <= s.coins * .5) { const at = Z.findSpot(3, 3, 'land'); if (at && Z.buyDecor(b, at.x, at.y).ok) did++; } if (Z.boneHere() && Z.digBone()) did++; } /* c306 */
     if (Z.isle && Z.canGift && Z.canGift(s) && s.lvl < Z.FUND_LVL) { if (Z.pondReady() && Z.growPond().ok) did++; if (s.gems >= 70 && s.stats.giftDay !== Z.zooDay() && Z.donate('pledge').ok) did++; } /* c294: from the waterhole's sheet */

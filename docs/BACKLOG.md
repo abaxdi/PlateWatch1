@@ -1,5 +1,7 @@
 # Backlog
 
+PAUSED by the owner since 2026-12-25: read docs/PAUSE.md first. Of the list c305 below, Advocate #1/#3, Econ #1, the coins of Econ #2 and the small pens of Art #2c are built in c308.
+
 
 Format: [impact/effort] item — source/evidence
 
