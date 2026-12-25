@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 307 — 2026-12-25 — the first pup, and what a returning player sees (council c305: Loop #1/#2, First-Time #1/#2/#3)
+- "The first pup" (Loop #2): the second landing on Amber Island had been the emptiest visit of the game, one tap and 407 coins against 720. Two hours after the second Meerkat has moved in a pup looks out of a burrow in their pen, a heart over it; a tap, it hops out, one more in the pen, 320 coins. Once in a zoo, on the first six levels; it waits.
+- The first picture of a visit (Loop #1) shows what waited: a ready nest, the egg or the pup count most, then the newest pen, the animal of the day and every pen with coins; sea costs. It had been the newest pen at the edge of the island. In the test zoo of 18 pens: 5 pens and no nest before, 11 of 11 possible and the nest now.
+- Minutes 10 to 16 (FTUE #1): "Reach 5 habitat stars" before the ten (800 coins, a gem), "Find 2 rare colours" after the first; with the only nest busy the card says "Baby Cottontail 1m 50s" and counts down.
+- Right after "Place" the Nursery and the Fountain stay on the phone's screen (FTUE #2); the view steps back a little when that is needed (.75 at most).
+- The second to fifth piece of amber have a card while they lie there, 40 coins each (FTUE #3).
+- Pace, pairs of the same seed (c306 → c307): six a day, 6 seeds, day 28 home -.01, island +.26, day 42 +.02 / +.13; three a day, day 28 over 15 seeds home -.09, island +.12. The amber cards alone move the island by +.09 on day 28, the pup by +.17. Empty visits: home 2.8 → 2.7 and 1.3 → 1.2, island as before.
+- Tests: 6 new checks, 27 lines broken in copies, all noticed. First full run 686/689: one check of the order of the goals; two that failed by chance, both older: lanterns and fireflies were counted in different moments (c306, now in neighbouring frames, median of 16), and on a busy computer two or three hidden portraits of the Menu come a moment early, in c306 too (up to 5 of 60 allowed). Second run clean.
+- Metrics, 14 days (c306 → c307): 20/20 PASS, L25, whale 168 h. No js errors. Smoke 683/683 → 689/689. Late unspent rounds .35 → 0.23. fps 56, fps_z1 51, fps_z15 49. Slop 33/72/57 → 33/72/57, late Shop 106 → 106, Menu 26 → 26, toasts/session 0.6 → 0.5.
+
 ## Cycle 306 — 2026-12-25 — Old Bones, and what council c305 saw (average 9.19)
 - "Old Bones" on Amber Island (c302 Loop #1): three beds of sand on levels 31, 33 and 35. After the twelve pieces of amber the Meerkat digs up one bone a day, it flies to its bed, thirty in all, three skeletons (Sivatherium 12, Elephant Bird 9, Sabre-tooth 9 bones). 2% of a round each, 5 gems a skeleton, a rattle on tap, "Bones 3/30" in the Menu of the island only.
 - Evening (Style #2, Art #1): a little of the light (.45) while the guest waits and after the scene, all of it only for the scene; animals drawn again before a badge get the light of the evening, they had stood there in blocks of daylight in 85 to 100% of the evening pictures.

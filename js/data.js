@@ -253,6 +253,7 @@ window.Z = window.Z || {};
     { id: 'g5b', text: 'Reach Bronze II', chk: s => Z.gradeBest(s) >= 1, prog: s => [Math.min(Z.GRADE_AT[1], Math.max(s.gradePts || 0, Z.gradePoints(s))), Z.GRADE_AT[1]], lvl: 3, r: { coins: 100 } }, /* c168 (c165 FTUE #1): the grade gets a first goal; c169 (c168 FTUE #2 / Econ #1): after the Sheep, when 5 animals make it 0–1 points away; coins only (the +10 XP put seed 4242 at L26) */
     { id: 'g12', lvl: 5, text: 'Build a Plains Zebra habitat', chk: s => Z.count(s, 'zebra') >= 1, r: { coins: 500, xp: 30 } },
     { id: 'g13', lvl: 5 /* c251: at level 2 it was the phone's one card and took every coin for twelve trees; level 3 came three minutes later */, text: 'Reach 30 appeal', chk: s => Z.appeal(s) >= 30, prog: s => [Z.appeal(s), 30], r: { coins: 600, gems: 1 } },
+    { id: 'g27a', lvl: 5, text: 'Reach 5 habitat stars', chk: s => Z.totalStars(s) >= 5, prog: s => [Z.totalStars(s), 5], r: { coins: 800, gems: 1 } }, // c307 (council c305 FTUE #1): from minute 10 to 16 three cards were blocked at once while five to ten stars could be paid for
     { id: 'g35a', lvl: 5, text: 'Find a rare colour', chk: s => (s.rares || []).length >= 1, r: { gems: 2 } }, // c288 (c287 Econ #2): the second visit of the game brought the first rare one and finished no card
     { id: 'g14', text: 'Crossbreed a Zonkey', chk: s => Z.count(s, 'zonkey') + (s.inv.zonkey || 0) >= 1, r: { coins: 1000, gems: 3 } },
     { id: 'g15', lvl: 8 /* c131 Loop #1: not before the animal unlocks */, text: 'Build an African Lion habitat', chk: s => Z.count(s, 'lion') >= 1, r: { coins: 1500, xp: 60 } },
@@ -267,9 +268,9 @@ window.Z = window.Z || {};
     { id: 'g23', text: 'Give a habitat 2 stars' /* c228 (c227 FTUE #2): 'its first star' was already met at 10 s and paid 2,000 coins for nothing visible */, chk: s => s.habs.some(h => (h.stars || 0) >= 2), r: { coins: 2000, gems: 2 } },
     { id: 'g24', text: 'Build a Masai Giraffe habitat', chk: s => Z.count(s, 'giraffe') >= 1, r: { coins: 5000, gems: 2 } },
     { id: 'g25', text: 'Album: 12 animals', chk: s => s.album.length >= 12, prog: s => [s.album.length, 12], r: { coins: 8000, gems: 3 } },
-    { id: 'g35', text: 'Find 2 rare colours', chk: s => (s.rares || []).length >= 2, prog: s => [(s.rares || []).length, 2], r: { coins: 20000, gems: 3 } },
+    { id: 'g35', after: 'g35a', text: 'Find 2 rare colours', chk: s => (s.rares || []).length >= 2, prog: s => [(s.rares || []).length, 2], r: { coins: 20000, gems: 3 } },
     { id: 'g26', lvl: 13 /* c131 Loop #1: not before the animal unlocks */, text: 'Build a Polar Bear habitat', chk: s => Z.count(s, 'polarbear') >= 1, r: { coins: 12000, gems: 3 } },
-    { id: 'g27', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
+    { id: 'g27', after: 'g27a', text: 'Reach 10 habitat stars', chk: s => Z.totalStars(s) >= 10, prog: s => [Z.totalStars(s), 10], r: { coins: 15000, gems: 3 } },
     { id: 'g28', lvl: 16, text: 'Build a Great White Shark tank', chk: s => Z.count(s, 'shark') >= 1, r: { coins: 20000, gems: 3 } },
     { id: 'g22', lvl: 22, /* c49 QA #1: the whale unlocks at 21; c138: 22 */ text: 'Build a Blue Whale tank', chk: s => Z.count(s, 'whale') >= 1, prog: s => [Math.min(s.coins, Z.habCost('whale')), Z.habCost('whale')], /* c46: saving shows */ r: { coins: 40000, gems: 10 } },
     { id: 'g29', lvl: 18 /* c131 Loop #1: not before the animal unlocks */, text: 'Crossbreed a Wholphin', chk: s => Z.count(s, 'wholphin') + (s.inv.wholphin || 0) >= 1, r: { coins: 60000, gems: 5 } },
