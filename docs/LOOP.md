@@ -129,3 +129,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c312) Whether something lies over a figure is measured with a plain coloured box in its place, not by comparing pictures: half a pixel of shift reads as 20% covered.
 - (c313) A picture that must change softly is measured frame by frame with a stepped clock (`performance.now` held still) and a view that stands still: when the island grows, `R.centerOn` may go further and moves the whole picture.
 - (c313) A check that repeats a tap until it works notices nothing; it taps once.
+- (c313) A change made to satisfy a number is filmed again before the full run: a late cross-fade passed every check and looked wrong.
