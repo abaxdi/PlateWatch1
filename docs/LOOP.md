@@ -117,3 +117,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c308) The plain test player does not press the green Breed button: a change of the nest plan showed nothing, the numbers were the same to the digit. `node tools/lab/islands.mjs <folder> 3 42 101 button`.
 - (c308) A new measuring script runs once, short, before the long one: eight minutes went into 24 runs that had all broken off at the first line.
 - (c308) A check that films a pen sets the camera in every frame (the view glides to a new wild visitor) and clears `R.visitors` before a tap beside a fence. While the big animal does its move the baby copies it and does not walk: wait for that, do not count seconds.
+- (c309) A new counted goal is not free: three goals "5 / 15 / 34 days out" lay on a card for days without XP and cost .80 of a level by day 28. What only counts belongs in the Menu; a goal needs the same pairs as a price.
+- (c309) A reward in per cent is checked against the prices: +2% coins raised every price by 2%, because both came from the same function.
+- (c309) What a script rewrites (the list of broken lines also mended the checks) runs before the last copy is made, never after.

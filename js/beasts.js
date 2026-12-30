@@ -30,16 +30,24 @@
   const path = S => { const P = new Path2D(); for (const s of S) { P.moveTo(s[0][0], s[0][1]); for (let i = 1; i < s.length; i++) P.lineTo(s[i][0], s[i][1]); P.closePath(); } return P; };
   // ---------- painting ----------
   // one mass: inked outline, then the coat (and its pattern) three times — shade, light rim, base — each clipped to a shifted copy of the silhouette
+  // c309: where two tones of a mass with a pattern meet, the coat under a stripe, sock or hoof showed as a dashed line (it was painted three times, each time coat first, then pattern, at the same soft edge).
+  // Such a mass is painted once; its shade and its light are one colour each (tone() mixes to these two), laid over it from a spare canvas the size of the mass
+  let TN = null; const tones = (c, S, P, d, sh, hi) => { const M = c.getTransform(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of S) for (const [x, y] of q) { const X = M.a * x + M.c * y + M.e, Y = M.b * x + M.d * y + M.f; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; }
+    x0 = Math.max(0, Math.floor(x0) - 2); y0 = Math.max(0, Math.floor(y0) - 2); const w = Math.min(c.canvas.width, Math.ceil(x1) + 2) - x0, h = Math.min(c.canvas.height, Math.ceil(y1) + 2) - y0; if (w <= 0 || h <= 0) return; if (!TN) TN = document.createElement('canvas'); if (TN.width < w || TN.height < h) { TN.width = Math.max(TN.width, w); TN.height = Math.max(TN.height, h); }
+    const q = TN.getContext('2d'), at = (dx, dy) => q.setTransform(M.a, M.b, M.c, M.d, M.e - x0 + M.a * dx + M.c * dy, M.f - y0 + M.b * dx + M.d * dy), lay = f => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= Math.abs(f); c.drawImage(TN, 0, 0, w, h, x0, y0, w, h); c.restore(); };
+    const start = () => { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, w, h); };
+    if (sh) { start(); q.fillStyle = sh < 0 ? '#3b2248' : '#fff4d6'; q.fillRect(0, 0, w, h); q.globalCompositeOperation = 'destination-out'; at(-d * .8 * D, -d); q.fill(P); lay(sh); }
+    if (hi) { start(); q.fillStyle = hi < 0 ? '#3b2248' : '#fff4d6'; at(-d * .8 * D, -d); q.fill(P); q.globalCompositeOperation = 'destination-out'; at(d * .42 * D, d * .5); q.fill(P); lay(hi); } };
   let OPN = null; const mass = (c, S, col, o = {}) => {
     const P = path(S), d = o.d == null ? .075 : o.d; c.lineJoin = 'round'; c.lineCap = 'round';
     if (o.line !== 0) { c.save(); if (o.open) { const q = new Path2D(); q.rect(-9, -9, 18, 18); q.arc(...o.open, 0, 7); c.clip(q, 'evenodd'); } /* c264 (c263 Style #3): an arm grows out of the body, no ink where it starts */ c.strokeStyle = o.ink || ink(col); c.lineWidth = LW * 2 * (o.line || 1); c.stroke(P); if (o.ink2) { c.save(); c.clip(path(o.ink2[1])); c.strokeStyle = o.ink2[0]; c.stroke(P); c.restore(); } /* c261: dark legs keep a dark ink */ c.restore(); }
     c.save(); c.clip(P);
     const coat = f => { c.fillStyle = tone(col, f); c.fillRect(-6, -6, 12, 12); if (o.pat) { c.save(); o.pat(h => tone(h, f)); c.restore(); } };
-    const paint = () => { coat(o.sh == null ? -.3 : o.sh);
+    const paint = () => { const sh = o.sh == null ? -.3 : o.sh, hi = o.hi == null ? (lum(col) > .85 ? .5 : .3) : o.hi; if (o.pat) { coat(0); tones(c, S, P, d, sh, hi); } else { coat(sh);
     const clipAt = (dx, dy) => { c.translate(dx, dy); c.clip(P); c.translate(-dx, -dy); };
     const e1 = Math.max(.012, LW * .55); /* c219: the base reaches a hair past the light pass, so no pale line leaks along the shade */
-    c.save(); clipAt(-d * .8 * D, -d); coat(o.hi == null ? (lum(col) > .85 ? .5 : .3) : o.hi); c.restore();
-    c.save(); clipAt((-d * .8 + e1) * D, -d + e1); clipAt(d * .42 * D, d * .5); coat(0); c.restore();
+    c.save(); clipAt(-d * .8 * D, -d); coat(hi); c.restore();
+    c.save(); clipAt((-d * .8 + e1) * D, -d + e1); clipAt(d * .42 * D, d * .5); coat(0); c.restore(); }
     if (o.soft !== 0 && (!o.open || o.roll)) { let y0 = 9, y1 = -9; if (o.roll) [y0, y1] = o.roll; else for (const s of S) for (const q of s) { y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(255,246,214,.2)'); g.addColorStop(.45, 'rgba(255,246,214,0)'); g.addColorStop(.6, 'rgba(52,26,60,0)'); g.addColorStop(1, 'rgba(52,26,60,.2)'); c.fillStyle = g; c.fillRect(-6, -6, 12, 12); } }; // a soft roll of light over the cel tones
     if (!o.open) paint(); else { const [ox, oy, or] = o.open, cv = c.canvas, q = (OPN || (OPN = document.createElement('canvas'))).getContext('2d'); OPN.width = cv.width; OPN.height = cv.height; q.drawImage(cv, 0, 0); q.globalCompositeOperation = 'destination-in'; q.setTransform(c.getTransform()); const g = q.createRadialGradient(ox, oy, or * .78, ox, oy, or); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(-9, -9, 18, 18); paint(); c.restore(); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(OPN, 0, 0); c.restore(); c.save(); c.clip(P); } /* c265: what was under the arm comes back where it joins the body, without an edge (a disc of one flat tone showed at every shoulder) */
     if (o.over) o.over(); c.restore(); };
