@@ -20,7 +20,7 @@
     let best = null, bs = -1e9; for (const [x, y] of L) for (const [a, b] of [[0, 0], [2, 2], [-2, -2], [2, -2], [-2, 2]]) { R.centerOn((x + a) * T, (y + b) * T); let v = 0; for (const [u, w, k] of L) { if (!k) continue; const q = R.toScreen(u * T, w * T); if (q.x > box[0] && q.x < box[2] && q.y > box[1] && q.y < box[3] && (ph || q.x > 280 || q.y > 250 /* the cards */)) v += k; } let sea = 0; for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) { const q = R.toWorld(box[0] + (box[2] - box[0]) * i / 5, box[1] + (box[3] - box[1]) * j / 7); if (!Z.unlocked(Math.floor(q.x / T), Math.floor(q.y / T))) sea++; } v -= sea / 8; if (v > bs) { bs = v; best = [x + a, y + b]; } } Object.assign(R.cam, keep); return best; };
   R.init = canvas => {
     cv = canvas; c = cv.getContext('2d', { alpha: false }); /* c179 (perf): every frame paints the whole canvas (the baked ground starts with the sea), so it can be opaque: cheaper to composite */
-    const fit = () => { const W0 = W, H0 = H; dpr0 = Math.min(window.devicePixelRatio || 1, 2); dpr = dpr0 * (R.rs || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; if (W0 > 0 && H0 > 0 && R.cam.z && (W0 !== W || H0 !== H)) { R.cam.x += (W0 - W) / 2 / R.cam.z; R.cam.y += (H0 - H) / 2 / R.cam.z; for (const v of [Z.visiting && Z.visiting.cam, R.tale && R.tale.back, R.taleBack, R.ferryBack, R.findBack] /* c288 (c287 QA #2) */) if (v && v.z) { v.x += (W0 - W) / 2 / v.z; v.y += (H0 - H) / 2 / v.z; } if (R.liftY != null) { R.liftY += (H0 - H) / 2 / R.liftZ; if (R.liftX != null) R.liftX += (W0 - W) / 2 / R.liftZ; if (W0 !== W && R.turned) R.turned(); } /* c240 (c239 QA #3): the camera kept for closing a panel, or for coming home, had the old screen's numbers */ if (R.placing) R.centerOn((R.placing.x + R.placing.w / 2) * T, (R.placing.y + R.placing.h / 2) * T); } /* c237 (c236 FTUE #1): what was in the middle stays there when the phone is turned (the zoo was off the screen) */ R.clampCam(); };
+    const fit = () => { const W0 = W, H0 = H; dpr0 = Math.min(window.devicePixelRatio || 1, 2); dpr = dpr0 * (R.rs || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; if (W0 > 0 && H0 > 0 && R.cam.z && (W0 !== W || H0 !== H)) { R.cam.x += (W0 - W) / 2 / R.cam.z; R.cam.y += (H0 - H) / 2 / R.cam.z; for (const v of [Z.visiting && Z.visiting.cam, R.tale && R.tale.back, R.taleBack, R.ferryBack, R.findBack, R.outBack, R.walkBack /* c312 */] /* c288 (c287 QA #2) */) if (v && v.z) { v.x += (W0 - W) / 2 / v.z; v.y += (H0 - H) / 2 / v.z; } if (R.liftY != null) { R.liftY += (H0 - H) / 2 / R.liftZ; if (R.liftX != null) R.liftX += (W0 - W) / 2 / R.liftZ; if (W0 !== W && R.turned) R.turned(); } /* c240 (c239 QA #3): the camera kept for closing a panel, or for coming home, had the old screen's numbers */ if (R.placing) R.centerOn((R.placing.x + R.placing.w / 2) * T, (R.placing.y + R.placing.h / 2) * T); } /* c237 (c236 FTUE #1): what was in the middle stays there when the phone is turned (the zoo was off the screen) */ R.clampCam(); };
     new ResizeObserver(fit).observe(cv); fit(); R.refit = fit;
     R.cam.z = 1; R.centerOn(10 * T, 10 * T); // phones too: the first animals must be readable; pinch out to see more
     if (W < 600) R.cam.y -= 40 / R.cam.z; // frame the start plot between the HUD/goals and the bottom bar
@@ -278,7 +278,7 @@
   R.poke = h => { const ok = R.startAct(h); if ((ok || R.calm) /* c267 (c266 QA #3): fewer movements, not fewer sounds */ && Z.sfx && Z.sfx.voice) Z.sfx.voice(h.sp); return ok; }; // c266: a tap that starts a move is heard too; idle moves and Collect all are not
   const greeted = h => { R.lookAt = null; R.bump[h.id] = performance.now(); R.poke(h); const t0 = performance.now(), land = Z.SP[h.sp].zone !== 'ocean', rise = up => { const q = overHead(h), n = performance.now(), b = R.box && R.box[h.id], full = !!b && !!b.e && b.e.fr === 6; if (!q) return; if (land && n - t0 < 1000 && !(full && up && n - up > 130)) return void setTimeout(rise, 50, full ? up || n : 0); /* c258 (c257 QA #3): until the full picture has stood for a moment, however slow the frames */ floatIso(q.x, q.y, '♥', '#ff6b8b', null, 0, true); }; setTimeout(rise, 420, 0); /* once it has stopped rising: a bear stands up under it */ if (Z.sfx && Z.sfx.pop) Z.sfx.pop(); }; /* c256 (c254 Advocate #2): it answers with its own move */
   R.startAct = h => { const p = Z.SP[h.sp], t = performance.now() / 1000, k = R.clk[h.id] || (R.clk[h.id] = { off: 0, t0: null, sea: 0 }); if (R.calm || !p) return false; if (p.zone === 'ocean') { const s = (h.id * 7.31) % 5, P0 = 8 + s, q = (((t + k.sea + s * 2) % P0) + P0) % P0; if (R.seaAct(h.id, t + k.sea, h.sp) != null || q > P0 - .3 || k.ask) return false; k.ask = t; k.go = () => { const q2 = (((performance.now() / 1000 + k.sea + s * 2) % P0) + P0) % P0; if (R.seaAct(h.id, performance.now() / 1000 + k.sea, h.sp) == null) k.sea += Math.max(0, P0 - .25 - q2); }; return true; } if (k.t0 != null && t < k.t0 + ACTS) return false; if (R.flip) R.flip[h.id] = 0; /* c259: it looks ahead again before it starts; the turn back swallowed the first pictures of the move */ penT(h.id, t); k.t0 = t + .3; return true; };
-  R.room = (sp, w, h, u) => { const c = penCorners(0, 0, w, h); return Math.max(20, Math.min(76, ((c.right.x - c.left.x) / 2 - u * .75 - 6) * .5)) * (sp.art.wade ? .6 /* c276: it stays off the bank */ : 1); }; // c265 (c263 Art #1): it was 20 px at most, half of a large pen was never entered
+  R.room = (sp, w, h, u) => { const c = penCorners(0, 0, w, h); return Math.max(20, Math.min(76, ((c.right.x - c.left.x) / 2 - u * .75 - 6) * .5)) * (sp.art.wade ? .45 /* c276: it stays off the bank */ : 1); }; // c265 (c263 Art #1): it was 20 px at most, half of a large pen was never entered
   R.gait = (id, t, u, hopper, room, sp) => { const s = (id * 7.31) % 5, per = 4.8 + s * .45 /* c267: it walks faster, so it sets out more often */, tt = t + (id * 2.17) % per + 100 * per, k = Math.floor(tt / per), f = tt - k * per, pt = j => [[1, .1, -1, -.1][j & 3] /* c234 (c233 Art #1): right, middle, left, middle: every second walk goes on the same way, so half the turns */ * room * (.62 + .38 * hash(id * 31 + j * 7, id + j * 13)), (hash(id + j * 5, id * 17 + j * 3) - .5) * Math.min(room, 24 + room * .3) * .7];
     const a = pt(k), b = pt(k + 1), d = Math.hypot(b[0] - a[0], b[1] - a[1]), v = Math.max(24, Math.min(66, u * .75)), T1 = d / v, g = Math.min(1, f / T1), e = g * .6 + g * g * (3 - 2 * g) * .4, dir = b[0] > a[0] ? 1 : -1, out = { x: a[0] + (b[0] - a[0]) * e, y: a[1] + (b[1] - a[1]) * e, dir, moving: g < 1, fr: 0, f: 0 };
     if (g < 1) { const n = Math.floor(e * d / (u * (hopper ? .15 : .17))); out.fr = (hopper ? [2, 1, 2, 0] : [1, 0, 2, 0])[n % 4]; if (!hopper) out.fine = [0, 12, 1, 12, 0, 13, 2, 13][Math.floor(e * d / (u * .085)) % 8]; /* c265: with half steps, twice as many pictures */ return out; }
@@ -674,7 +674,7 @@
       for (const [A, B, nn] of [[pc.left, pc.bottom, o.w], [pc.bottom, pc.right, o.h]]) for (let i = 0; i < nn; i++) {
         const a = { x: A.x + (B.x - A.x) * i / nn, y: A.y + (B.y - A.y) * i / nn }, b = { x: A.x + (B.x - A.x) * (i + 1) / nn, y: A.y + (B.y - A.y) * (i + 1) / nn };
         const xr = [a.x - (i === 0 ? T * .3 : 0), b.x + (i === nn - 1 ? T * .3 : 0)];
-        items.push({ ph: o, y: Math.max(a.y, b.y) + 1, f: oc ? () => R.bornAge('hab', o.o.id) < 330 || fenceEdge(a, b, 1, 'rail', i === 0, i === nn - 1) : () => dropIn(o, 'front', xr, () => fenceCached(o, 'front', xr)) });
+        items.push({ ph: o, y: oc ? Math.max(a.y, b.y) + 1 : Math.max(Math.min(a.y, b.y) + 1, Math.max(pc.left.y, pc.right.y) + 2.8) /* c312: its lower post lay across whoever walked past */, f: oc ? () => R.bornAge('hab', o.o.id) < 330 || fenceEdge(a, b, 1, 'rail', i === 0, i === nn - 1) : () => dropIn(o, 'front', xr, () => fenceCached(o, 'front', xr)) });
       }
       const ocf = oc && 'front';
       { const ap0 = R.apos && R.apos[o.o.id]; var bAx = ap0 ? ap0.x : pc.bottom.x, bAy = ap0 ? ap0.y + 8 : pc.bottom.y + 10; } /* c66 Art #3: badges sit at the animal's feet, not the pen corner */
@@ -825,7 +825,7 @@
       c.restore();
     }
   }
-  const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n < 1e4 ? 1 : 0).replace('.0', '') + 'k' : String(Math.round(n)); // one format everywhere: 950, 2.1k, 11k, 1.5M
+  const fmt = n => n >= 999500 /* c312: '1000k' */ ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n < 1e4 ? 1 : 0).replace('.0', '') + 'k' : String(Math.round(n)); // one format everywhere: 950, 2.1k, 11k, 1.5M
   Z.fmt = fmt;
   const time = ms => { const s = Math.ceil(ms / 1000); if (s < 60) return s + 's'; const m = Math.floor(s / 60); if (m < 60) return m + 'm' + (s % 60 ? ' ' + (s % 60) + 's' : ''); const h = Math.floor(m / 60); return h + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); }; // same as the panels
 
@@ -847,7 +847,7 @@
         const dx = e.offsetX - drag.sx, dy = e.offsetY - drag.sy;
         if (Math.hypot(dx, dy) > 8) drag.moved = true;
         if (drag.moved) { R.finger();
-          if (R.placing && R.placing.grab) { hoverPlace(e.offsetX, e.offsetY); return; }
+          if (R.placing && R.placing.grab) { const P = R.placing, roll = !P.at; P.at = [e.offsetX, e.offsetY]; hoverPlace(e.offsetX, e.offsetY); if (roll) edge(performance.now()); return; }
           R.cam.x = drag.cx - dx / R.cam.z; R.cam.y = drag.cy - dy / R.cam.z; R.clampCam();
         }
       }
@@ -856,6 +856,7 @@
       if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
       if (pts.size < 2) pinch = null;
       if (drag && !drag.moved && pts.size === 0) tap(e.offsetX, e.offsetY);
+      if (R.placing && !R.placing.grab && pts.size === 0) { const P = R.placing, c = R.toScreen((P.x + P.w / 2) * T, (P.y + P.h / 2) * T), seen = q => q.x > 40 && q.x < W - 40 && q.y > 130 && q.y < H - 110; if (!seen(c)) { const m = R.toWorld(W / 2, H * .5), s = Z.findSpot(P.w, P.h, P.zone, { x: m.x / T, y: m.y / T }), q = s && R.toScreen((s.x + P.w / 2) * T, (s.y + P.h / 2) * T); if (s && seen(q)) { P.x = s.x; P.y = s.y; } else { P.x = Math.round(m.x / T - P.w / 2); P.y = Math.round(m.y / T - P.h / 2); } P.again = null; } }
       if (R.placing) R.placing.grab = false;
       if (pts.size === 0) drag = null;
     };
@@ -864,16 +865,19 @@
     cv.addEventListener('pointerdown', e => { // start dragging the ghost if pressing on it
       const P = R.placing; if (!P || P.x == null) return;
       const w = R.toWorld(e.offsetX, e.offsetY), gx = Math.floor(w.x / T), gy = Math.floor(w.y / T);
-      if (gx >= P.x - 1 && gy >= P.y - 1 && gx < P.x + P.w && gy < P.y + P.h) P.grab = true; // one tile toward the back: the drawn fence and animal stand up there
+      const c0 = R.toScreen((P.x + P.w / 2) * T, (P.y + P.h / 2) * T), z = R.cam.z, up = (P.sp ? Z.art.topU(Z.SP[P.sp].art) * (R.penU ? R.penU(Z.SP[P.sp]) : T * .36 * P.w) : T * 1.6) * z, body = Math.abs(e.offsetX - c0.x) < P.w * T * .55 * z && e.offsetY < c0.y && e.offsetY > c0.y - up;
+      if (gx >= P.x - 1 && gy >= P.y - 1 && gx < P.x + P.w && gy < P.y + P.h || body) { P.grab = { x: P.x + P.w / 2 - w.x / T, y: P.y + P.h / 2 - w.y / T }; P.at = null; } // one tile toward the back: the drawn fence and animal stand up there
     });
   }
-  R.finger = () => { if (R.tale) R.tale.back = null; R.taleBack = R.ferryBack = R.findBack = null; }; // c288 (c287 QA #2): whoever moves the view keeps it; anything else, a turned phone, a sheet, a frozen tab, does not
+  R.finger = () => { if (R.tale) R.tale.back = null; R.taleBack = R.ferryBack = R.findBack = R.outBack = R.walkBack = null; }; // c288 (c287 QA #2): whoever moves the view keeps it; anything else, a turned phone, a sheet, a frozen tab, does not
   function zoomAt(sx, sy, z) { R.finger(); R.dragSince = true; // c143 QA #2: a zoom counts as moving the view
     z = Math.min(1.8, Math.max(.35, z)); const w = toIso(sx, sy);
     R.cam.z = z; R.cam.x = w.x - sx / z; R.cam.y = w.y - sy / z; R.clampCam();
   }
+  // c312 (council c311 FTUE #1): a pen is held where the finger took it, the animal can be taken by its head; one that a swipe left behind comes back into the picture; at the edge of the screen the zoo rolls on
+  const edge = t0 => requestAnimationFrame(t => { const P = R.placing; if (!P || !P.grab || !P.at) return; const [x, y] = P.at, f = v => Math.max(0, Math.min(1, v / 56)), dt = Math.min(50, t - t0), vx = f(x - (W - 56)) - f(56 - x), vy = f(y - (H - 150)) - f(150 - y); P.e0 = vx || vy ? P.e0 || t : 0; if (P.e0 && t - P.e0 > 300 /* not while it only passes by */) { R.cam.x += vx * .42 * dt / R.cam.z; R.cam.y += vy * .42 * dt / R.cam.z; R.clampCam(); hoverPlace(x, y); } edge(t); });
   function hoverPlace(sx, sy) {
-    const P = R.placing, w = R.toWorld(sx, sy);
+    const P = R.placing, w = R.toWorld(sx, sy); if (P.grab && P.grab.x != null) { w.x += P.grab.x * T; w.y += P.grab.y * T; }
     P.x = Math.round(w.x / T - P.w / 2); P.y = Math.round(w.y / T - P.h / 2);
   }
   R.tapAt = (x, y) => tap(x, y); // for tests

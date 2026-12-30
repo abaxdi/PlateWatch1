@@ -17,7 +17,7 @@
   Z.letFly = () => { if (Z.isle || Z.visiting || !Z.flyDue()) return null; const s = Z.S, h = own(s); s.stats.flown = Z.now(); Z.ver++; Z.emit('flown', { hab: h }); Z.checkGoals(); Z.save(); return { hab: h }; };
   // the grown one on the lawn: one more wild visitor, only in a zoo where it hatched
   const MALLARD = { id: 'mallard', name: 'Young Mallard' /* c303: two more stand in the pen */, h: .74, sea: 1, sh: .28, own: 1 }; Z.OWNW = [MALLARD]; A.wildKit.more.push(MALLARD); Z.ownWilds = s => s && !s.isle && s.stats && s.stats.flown ? [MALLARD] : [];
-  A.wildKit.D.mallard = (c, k, a) => { const z = c.getTransform().a, act = A.act, lw = K.lw(); c.save(); c.scale(1 / z, 1 / z); A.act = a ? 1 : 0; try { A.d_bird(c, Z.SP.duck.art, z * .5, 0, false); } finally { A.act = act; K.set(1, lw); c.restore(); } };
+  A.wildKit.D.mallard = (c, k, a) => { const z = c.getTransform().a, act = A.act, lw = K.lw(); c.save(); c.scale(1 / z, 1 / z); A.act = a; /* c312 */ try { A.d_bird(c, Z.SP.duck.art, z * .5, 0, false); } finally { A.act = act; K.set(1, lw); c.restore(); } };
 
   // ---------- the drawing (in tiles, the foot of the nest at 0, 0) ----------
   const STRAW = '#d9a94a', DARK = '#6d4a18', SHELL = '#e4ecd4', back = c => { mass(c, [oval(0, -.05, .27, .12)], tone(STRAW, -.2), { d: .03, ink: DARK, line: 1.1 }); dab(c, oval(0, -.05, .2, .075), '#8a6224'); },

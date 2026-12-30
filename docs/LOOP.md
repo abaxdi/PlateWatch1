@@ -124,3 +124,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c310) A check has to ask from the same place as the game: the Waterhole's spot was only ever wrong without a "near" point, and the check gave one; breaking the line on purpose showed it.
 - (c311) Something that needs room on the lawn is tried on played zoos, not on ones put together for the picture: `tools/lab/played.mjs` saves a zoo after so many days. In the test zoo the walk was always seen, in a real one on a phone in 5 of 30 cases.
 - (c311) A check that fails after a change is read before it is called old: five of six were, the sixth was a sheet that covered what one had just been promised to see.
+- (c312) A new scene that moves the view needs its way back in four places: `R.finger`, the list in `fit` (a turned phone), `R.wayBack` (waits for a sheet) and the `cams` line of `sail` in ui.js. Days out had none of them.
+- (c312) What looks up many tiles in one go builds a set of tiles first; `Z.objectAt` makes its list anew for every question.
+- (c312) Whether something lies over a figure is measured with a plain coloured box in its place, not by comparing pictures: half a pixel of shift reads as 20% covered.
