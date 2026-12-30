@@ -5,14 +5,15 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
-## Cycle 308 — 2026-12-25 — the first drink, births one can see (council c305: Advocate #1/#3, Economy #1/#2, Art #2c) — SAVED, LAST FULL TEST MISSING (docs/PAUSE.md)
+## Cycle 308 — 2026-12-25 — the first drink, births one can see (council c305: Advocate #1/#3, Economy #1/#2, Art #2c)
 - "The first drink" (Advocate #3, js/sip.js): after a birth on Amber Island the mother brings her calf to the waterhole. A tap, it runs into the shallow water, jumps twice, shakes itself, a heart, and stays in there until the two have gone. Once for each land species, no coins, no XP, no card; never with a story or a guest from home; a calf nobody taps comes again.
 - Births (Advocate #1): 67 of 78 babies fetched with "Collect all" had been born off the screen and told as "+2 babies". Now up to four round baby faces stand over the button; a tap goes to the pen and the little one hops; gone after 20 s or with a sheet.
 - Golden families (Econ #1): from the 4th nest on the green Breed button keeps one nest at the family that lacks the fewest. With the button, 6 seeds: three a day 1.0 → 3.3 golden families on day 21, six a day 1.0 → 4.7 on day 14.
 - Every finished wild plot brings +2% coins at home, +1% on the island (Econ #2a).
 - In pens of 2x2 and 3x3 the little one keeps to the side of the tail and changes over on foot when the big one has turned (Art #2c).
 - Pace, pairs of the same seed (c307 → c308), day 28: with the Breed button three a day home +.28, island +.13, six a day +.17 / -.01 (alone: the families +.17, the wild plots +.04); without the button +.04 / -.03 and +.03 / +.09. Empty visits with the button: home 1.7 → 1.0 and 2.0 → 1.7.
-- Tests: 6 new checks, 31 lines broken in copies, all noticed. First full run 690/695, 20/20 targets, no js errors, fps 45, fps_z1 42; three of the five failures held old texts or the old rule, two were real (the baby hardly walked in small pens). Mended, their blocks passed three times; the second full run was stopped for the owner's break after 2 of 16 lanes.
+- Tests: 6 new checks, 31 lines broken in copies, all noticed. First full run 690/695: three checks held old texts or the old rule ("a wild plot pays nothing"), two failures were real, the baby hardly walked in small pens. Second full run after the break, 694/695: "a return opens on what waited" failed because 30 December is a star day, whose pen counts more; the check now closes star days too, and its block passed twice. The game itself did not change after that run.
+- Metrics, 14 days (c307 → c308): 19/20 PASS (the last one counts failed checks), L25, whale 168 h. No js errors. Smoke 689/689 → 694/695. Late unspent rounds .23 → 0.23. fps 48, fps_z1 48, fps_z15 48. Slop 33/72/57 → 33/72/57, late Shop 106 → 106, Menu 26 → 26, toasts/session 0.5 → 0.5.
 
 ## Cycle 307 — 2026-12-25 — the first pup, and what a returning player sees (council c305: Loop #1/#2, First-Time #1/#2/#3)
 - "The first pup" (Loop #2): the second landing on Amber Island had been the emptiest visit of the game, one tap and 407 coins against 720. Two hours after the second Meerkat has moved in a pup looks out of a burrow in their pen, a heart over it; a tap, it hops out, one more in the pen, 320 coins. Once in a zoo, on the first six levels; it waits.

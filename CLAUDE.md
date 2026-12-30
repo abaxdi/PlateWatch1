@@ -37,7 +37,6 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `docs/LOOP.md` — the self-improvement loop (READ THIS FIRST when woken by the scheduled task)
 - `docs/COUNCIL.md` — the six-seat review council
 - `docs/targets.json`, `docs/LOG.md`, `docs/BACKLOG.md`
-- `docs/PAUSE.md` — while it exists the loop is paused by the owner; where the work stands and the first steps after "go"
 - `tools/council/` — the brief of the last council
 
 ## Run

@@ -1,7 +1,5 @@
 # Backlog
 
-PAUSED by the owner since 2026-12-25: read docs/PAUSE.md first. Of the list c305 below, Advocate #1/#3, Econ #1, the coins of Econ #2 and the small pens of Art #2c are built in c308.
-
 
 Format: [impact/effort] item — source/evidence
 
@@ -23,13 +21,10 @@ AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
 - [med/S] (c276) Checks that measure time fail by chance when the machine is busy (first pictures of a full zoo, pinch, bubble over a standing animal, tap that starts a move): run their block once more alone before calling it a failure, and say so in the report
 - [low/S] (c275 Art) Smallest moves of the main zoo: okapi, wolf, bison, penguin; the Sea Lion's face slides to the rim of its head in its move. Animals still close to their floor: camel 18, snow leopard 19, polar bear 22, lion, rhino 23, liger 24
 
-COUNCIL c305, average 9.19 (Economy 9.5, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9; bugs and art first; done in c306: QA #1/#2, the checks of #3 named there, Style #1/#2/#3, Art #1/#3, #2 without the place of the baby in small pens, Slop #1/#2/#3, Advocate #2, Econ #3; in c307: Loop #1/#2, FTUE #1/#2/#3; full reports: the workflow wf_a43aae0a-f58)
-- [high/S] (c305 Advocate #1) 67 of 78 births through "Collect all" happen off screen: up to four round baby faces above the button instead of the toast "+N babies", a tap moves the view to the pen, the baby hops; gone after 20 s or with a sheet. REVERT if it covers a card or button at 360 px, or fps_z1 < 30
-- [high/S] (c305 Econ #1) Golden families hardly come for weeks, then in a flood: from the 4th nest on one nest works on the family nearest to done (Z.nestPlan). REVERT if day 28 falls by more than .2 over six seeds, or rares on day 28 by more than 5
+COUNCIL c305, average 9.19 (Economy 9.5, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9; bugs and art first; done in c306: QA #1/#2, the checks of #3 named there, Style #1/#2/#3, Art #1/#3, #2 without the place of the baby in small pens, Slop #1/#2/#3, Advocate #2, Econ #3; in c307: Loop #1/#2, FTUE #1/#2/#3; in c308: Advocate #1/#3, Econ #1, #2a, Art #2c; full reports: the workflow wf_a43aae0a-f58)
 - [high/M] (c305 Loop #3) "Day out" at home from the first finished plot on: once a day a land animal of the pens stands on a wild plot beside the animal that lives there, a tap plays a scene of about 5 s, one per ground, evening light after 17:00; .05 of a round, goals 5/15/34, one Menu line. REVERT if fps_z1 < 30, slop_words_menu_d14 > 26, or home on day 56 moves by more than .2
-- [med/S] (c305 Econ #2) Second month: +2% coins at home, +1% on the island per finished wild plot, shown on its picture; an island level that opens nothing gives 10 points to the next plot. REVERT if day 28 moves by more than .2 at home or .3 on the island, or late_unspent_rounds > .4
-- [med/M] (c305 Advocate #3) "First drink": after a birth on the island the calf comes with its mother to the waterhole
-- [low/S] (c305 Art #2c and the rest) In pens of 2x2 and 3x3 the baby lies on its parent's face (serval 34%, goat 28%, wolf 23% of the time): only the points of its path on the tail side; a small kick for the young kangaroo, a small beat of the wings for the duckling; the young Crocodile's snout under its own badge; chimp, seal and orangutan move only an arm
+- [low/S] (c305 Econ #2b) An island level that opens nothing (37, 40 to 43; 31, 33 and 35 have beds since c306) gives 10 points to the next wild plot, with its picture and bar on the level sheet
+- [low/S] (c305 Art #2, the rest) A small kick for the young kangaroo, a small beat of the wings for the duckling; the young Crocodile's snout under its own badge; chimp, seal and orangutan move only an arm
 
 COUNCIL c302, average 9.06 (Economy 9, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 8.5; bugs and art first; done in c303: QA #1/#2, the checks of #3 named there, Style #1/#2/#3, Art #1/#2 without the kangaroo's leaps, #3, FTUE #1; in c304: Advocate #1/#2/#3 without the button for Trophies placed before, Slop #1/#2/#3; in c305: Econ #1/#2/#3, Loop #3, FTUE #2 without the words "3 more appeal", #3; in c306: Loop #1; full reports: the workflow wf_7126c8fe-8ca)
 - [high/M] (c302 Loop #2) "Five in a row" at home the day after the flight (and in zoos that never had the egg): a nest with five eggs, one hatches each day, the row behind the free Mallard grows and stays. REVERT if empty visits of week1.mjs rise, or fps_z1 < 30
