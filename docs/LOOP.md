@@ -130,3 +130,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c313) A picture that must change softly is measured frame by frame with a stepped clock (`performance.now` held still) and a view that stands still: when the island grows, `R.centerOn` may go further and moves the whole picture.
 - (c313) A check that repeats a tap until it works notices nothing; it taps once.
 - (c313) A change made to satisfy a number is filmed again before the full run: a late cross-fade passed every check and looked wrong.
+- (c314) A check that gives a card or presses the button of the bar fixes both first: the game puts up a card for one of the animals of the test zoo, a finished one is replaced at once (`n: 99`), and the button says "Breed" beside an empty nest and nothing at all when a single thing is ready.
+- (c314) What is measured on a moving animal starts at the same step of its walk in every run (a held clock with a fixed number, not the time of day).
+- (c314) A scene on open land asks played zoos on a phone first: the opening view is full of pens there.

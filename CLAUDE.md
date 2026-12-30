@@ -31,6 +31,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/sip.js` — the first drink: after a birth on Amber Island the calf comes with its mother to the waterhole (loaded after pup.js)
 - `js/dayout.js` — days out: once a day a land animal of the first zoo visits a finished wild plot; a tap plays a scene with the one that lives there (loaded after sip.js, stage of its own)
 - `js/walk.js` — the little ones' walk: babies without a room line up on the path and walk to the jetty in single file (loaded after dayout.js)
+- `js/herd.js` — the herd of Amber Island: babies of golden families that stay and run through the picture once per landing (loaded after walk.js, uses its kit `R.walkKit`)
 - `js/plot.js` — the moment of a new plot: the bank grows out of the sea, the site falls into place, the lawn spreads (loaded after walk.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
