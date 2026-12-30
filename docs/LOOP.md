@@ -120,3 +120,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c309) A new counted goal is not free: three goals "5 / 15 / 34 days out" lay on a card for days without XP and cost .80 of a level by day 28. What only counts belongs in the Menu; a goal needs the same pairs as a price.
 - (c309) A reward in per cent is checked against the prices: +2% coins raised every price by 2%, because both came from the same function.
 - (c309) What a script rewrites (the list of broken lines also mended the checks) runs before the last copy is made, never after.
+- (c310) Six seeds said −.21 of a level, fourteen said −.09: before a change is taken back or kept for its pace at six visits a day, run at least twelve seeds.
+- (c310) A check has to ask from the same place as the game: the Waterhole's spot was only ever wrong without a "near" point, and the check gave one; breaking the line on purpose showed it.

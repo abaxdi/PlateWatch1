@@ -184,7 +184,7 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 
 /* c125: folded album and found rares in the Menu */
 #sheet details { margin: 8px 0; }
-#sheet summary { cursor: pointer; font-weight: 700; font-size: 16px; padding: 6px 0; }
+#sheet summary { cursor: pointer; font-weight: 700; font-size: 16px; padding: 6px 0; } #sheet details.done > details { margin-left: 14px; }
 
 /* c127 (c125 FTUE #2): on phones the HUD stays one row and the Spotlight chip stays clear of the goal card */
 @media (max-width: 600px) { #hud { flex-wrap: nowrap; } .spot { max-width: calc(40vw - 36px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
@@ -196,6 +196,7 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 .goal.more { border-left-color: var(--ink); box-shadow: inset 5px 0 0 #cdbb98, 0 3px 0 rgba(59,42,26,.35); }
 #visitBar { border: 2px solid var(--ink); box-shadow: 0 3px 0 rgba(59,42,26,.35); }
 .big, .small { border: 2px solid var(--ink); }
+#collectBtn[data-x] { position: relative; } #collectBtn[data-x]::after { content: '×' attr(data-x); position: absolute; top: -9px; right: -7px; min-width: 26px; height: 22px; padding: 0 4px; box-sizing: border-box; border-radius: 11px; background: #fff6e4; border: 2px solid var(--ink); font-size: 13px; line-height: 18px; text-align: center; color: var(--ink); } /* c310 */
 #menuBtn.has-try { position: relative; } #menuBtn.has-try::after { content: ''; position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 13px; background: #ffd23f var(--spark) center / 18px no-repeat; border: 2px solid var(--ink); font-size: 12px; line-height: 20px; text-align: center; } /* c210 (c203 Loop #2): today's rare try is open (gold, not the red inbox count) */
 @media (max-width: 600px) { .pill { padding: 0 8px 0 4px; } } /* c211 (c209 QA): the c207 ink border took 4 px from each pill; on a 390 px phone "Platinum II" lost its last letter, so phone pills give 2 px of padding back each side */
 /* c213 (c209 Style #1): sheets join the ink kit: buttons, the close ×, tabs, cards and the panel edge get the 2 px ink line (each keeps its own drop colour) */
@@ -245,7 +246,7 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 #title .tplay { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; /* c285: its pulse drew it to the left */ bottom: max(4.5%, env(safe-area-inset-bottom)); min-width: 190px; font-size: 26px; padding: 12px 34px; animation: ttlpop 1.5s ease-in-out infinite; } #title .tplay:active { animation: none; translate: 0 3px; }
 @media (max-width: 600px) and (orientation: portrait) { #title .tpic { width: 100%; } #title .tlogo { max-width: calc(100% - 130px); } } /* c300 (council c299 QA #3): a small phone with the bar of its browser */
 @media (max-height: 460px) { #title .tpic { width: 80cqh; bottom: 19%; } #title .tplay { font-size: 20px; padding: 7px 26px; min-width: 150px; bottom: max(2.5%, env(safe-area-inset-bottom)); } #title .tbar { bottom: 5%; height: 18px; } #title .cl { width: 24%; } }
-#title .tpic { position: absolute; display: block; pointer-events: none; aspect-ratio: 1240 / 786; } #title .tpic img { left: 0; top: 0; width: 100%; } #title .blink { opacity: 0; animation: ttlblink 3.7s steps(1) infinite; } @keyframes ttlblink { 0%, 93%, 97.5%, 100% { opacity: 0; } 94%, 97% { opacity: 1; } }
+#title .tpic { position: absolute; display: block; pointer-events: none; aspect-ratio: 1240 / 786; } #title .tpic img { left: 0; top: 0; width: 100%; } #title .blink { opacity: 0; animation: ttlblink 3.7s steps(1) infinite; clip-path: inset(0 61% 0 0); } #title .blink.b2 { clip-path: inset(0 31% 0 39%); animation-duration: 4.6s; animation-delay: -1.6s; } #title .blink.b3 { clip-path: inset(0 0 0 69%); animation-duration: 5.3s; animation-delay: -3.1s; } /* c310 (council c308 Art #3): they all shut their eyes in the same moment */ @keyframes ttlblink { 0%, 93%, 97.5%, 100% { opacity: 0; } 94%, 97% { opacity: 1; } }
 @keyframes ttlspin { to { rotate: 360deg; } } @keyframes ttldrift { from { translate: -14px 0; } to { translate: 60px 0; } } @keyframes ttlwave { from { translate: calc(-50% - 7px) 0; } to { translate: calc(-50% + 7px) 0; } } @keyframes ttlbob { from { translate: 0 0; } to { translate: 0 6px; } } @keyframes ttlin { from { scale: .7; opacity: 0; } } @keyframes ttlpop { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
 @media (prefers-reduced-motion: reduce) { #title, #title * { animation: none !important; } }
 /* c282: three switches at the head of the Menu */
