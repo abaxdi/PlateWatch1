@@ -127,3 +127,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c312) A new scene that moves the view needs its way back in four places: `R.finger`, the list in `fit` (a turned phone), `R.wayBack` (waits for a sheet) and the `cams` line of `sail` in ui.js. Days out had none of them.
 - (c312) What looks up many tiles in one go builds a set of tiles first; `Z.objectAt` makes its list anew for every question.
 - (c312) Whether something lies over a figure is measured with a plain coloured box in its place, not by comparing pictures: half a pixel of shift reads as 20% covered.
+- (c313) A picture that must change softly is measured frame by frame with a stepped clock (`performance.now` held still) and a view that stands still: when the island grows, `R.centerOn` may go further and moves the whole picture.
+- (c313) A check that repeats a tap until it works notices nothing; it taps once.
