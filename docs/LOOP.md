@@ -122,3 +122,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c309) What a script rewrites (the list of broken lines also mended the checks) runs before the last copy is made, never after.
 - (c310) Six seeds said −.21 of a level, fourteen said −.09: before a change is taken back or kept for its pace at six visits a day, run at least twelve seeds.
 - (c310) A check has to ask from the same place as the game: the Waterhole's spot was only ever wrong without a "near" point, and the check gave one; breaking the line on purpose showed it.
+- (c311) Something that needs room on the lawn is tried on played zoos, not on ones put together for the picture: `tools/lab/played.mjs` saves a zoo after so many days. In the test zoo the walk was always seen, in a real one on a phone in 5 of 30 cases.
+- (c311) A check that fails after a change is read before it is called old: five of six were, the sixth was a sheet that covered what one had just been promised to see.

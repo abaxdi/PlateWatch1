@@ -10,9 +10,10 @@
   Z.boneN = (b, s = Z.S) => num(s, b); Z.bonesAll = (s = Z.S) => Z.BEDS.reduce((a, b) => a + num(s, b), 0); Z.BONES = Z.BEDS.reduce((a, b) => a + b.n, 0);
   // the bed the next bone belongs to
   const bedNow = s => Z.BEDS.find(b => num(s, b) < b.n && s.decor.some(d => d.t === b.id));
+  Z.boneNow = bedNow; // c311
   // the Meerkat's pen in which a bone lies now, or null; one find a day, the amber first
   Z.boneHere = () => { const s = Z.S; if (Z.visiting || !s.isle || !Z.amberAll(s) || !bedNow(s)) return null; const h = s.habs.find(q => q.sp === 'meerkat'), st = s.stats; if (!h) return null; return st.boneDay === Z.zooDay() || st.amberDay === Z.zooDay() ? null : h; }; // it waits in the pen until it is tapped
-  Z.digBone = () => { const h = Z.boneHere(); if (!h) return null; const s = Z.S, st = s.stats, b = bedNow(s), n = num(s, b) + 1, coins = Math.max(20, Math.round(Z.zooIncome(s) * .02)), all = n >= b.n; st.bones = { ...Object(st.bones), [b.k]: n }; st.boneDay = Z.zooDay(); s.coins += coins; st.coinsEarned = (st.coinsEarned || 0) + coins; if (all) s.gems += 5; const out = { bed: b, n, all, coins, gems: all ? 5 : 0, h }; Z.emit('bone', out); Z.checkGoals(); Z.save(); return out; };
+  Z.digBone = () => { const h = Z.boneHere(); if (!h) return null; const s = Z.S, st = s.stats, b = bedNow(s), n = num(s, b) + 1, coins = Math.max(20, Math.round(Z.zooIncome(s) * .02)), all = n >= b.n; st.bones = { ...Object(st.bones), [b.k]: n }; st.boneDay = Z.zooDay(); s.coins += coins; st.coinsEarned = (st.coinsEarned || 0) + coins; /* c311: the 5 gems of a whole skeleton come with its goal */ const out = { bed: b, n, all, coins, h }; Z.emit('bone', out); Z.checkGoals(); Z.save(); return out; };
 
   // ---------- the skeletons, in tiles, feet on y = .1, looking to the right; every bone a picture of its own, in the order they are found ----------
   const BONE = '#f4e9d0', FARB = '#d3c09a', INKB = '#5f4a30', st = (c, shapes, far, o = {}) => mass(c, shapes, far ? FARB : BONE, { d: .035, ink: INKB, line: 1.15, soft: 0, ...o });
