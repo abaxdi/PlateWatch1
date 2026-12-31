@@ -41,7 +41,7 @@
 
   // ---------- the parade ----------
   const V = 2.1; // tiles a second: a brisk walk; at 1.75 the view was away for 22 seconds
-  R.parRun = (q, least = 0, any) => { if (!q || R.calm || !home(Z.S) || R.herdBusy()) return false; const w = R.herdWay(); if (!w || w.see < least || !any && !(w.ends[0] && w.ends[1])) return false; const l = KIT.line(KIT.down(w.P), R.parWho(q), { par: q.id, col: q.c, v: V, gap: .3 }); if (Z.sfx && Z.sfx.march) Z.sfx.march(); return l; };
+  R.parRun = (q, least = 0, any) => { if (!q || R.calm || !home(Z.S) || R.herdBusy()) return false; const w = R.herdWay(); if (!w || w.see < least || !any && !(w.ends[0] && w.ends[1])) return false; const l = KIT.line(KIT.down(w.P), KIT.order(KIT.down(w.P), R.parWho(q)), { par: q.id, col: q.c, v: V, gap: .3 }); if (Z.sfx && Z.sfx.march) Z.sfx.march(); return l; };
   // called from the Menu, or by itself for a new one: where it is seen best
   R.parCall = (id, again) => { const q = Z.parades().find(q => q.id === id && q.full); if (!q) return false; if (!again) KIT.clear(); return !!R.parRun(q, KIT.GOOD()) || !R.calm && home(Z.S) && !R.herdBusy() && KIT.trip(() => R.parRun(q, 0, true), again); };
   let st = { s: null };

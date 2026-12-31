@@ -139,3 +139,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c315) A test zoo with golden families gets a card from the game ("Breed a Meerkat"): give it one for another animal with `n: 99`, before every birth.
 - (c316) A test zoo that gets all goals at once also gets all wild visitors at once, and the view glides to them a second later: compare a returned view with `R.walkBack` as the trip began, not with a camera noted before.
 - (c316) After animals were redrawn: `node tools/title.mjs` paints the title page anew and prints the two lines LOOK and MAP of js/title.js; pictures and lines belong together.
+- (c317) Film a line from the front and from the side before calling a walk finished: `front317` showed in one look what a check of numbers had missed for two cycles (side and front in turn, four times a second).
