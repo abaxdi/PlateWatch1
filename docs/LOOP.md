@@ -173,3 +173,7 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c328) Lengths on the screen are tiles times K1 (.7 and a bit): a limit written in T alone is wrong.
 - (c329) Whoever changes where a view opens looks for everything that asks "what is in the picture now": the player's babies at a neighbour were placed by the first frame.
 - (c329) What a rank or a number promises must stand there when one goes and looks.
+- (c330) A broken line counts as noticed only when the same check fails twice; on a busy machine an unrelated check fails by chance and takes the credit.
+- (c330) A list of build steps is made from the files that exist, not typed: a step had been missing from two trial copies and its checks "failed".
+- (c330) Generated things that come back (a neighbour's zoo) are built from their name alone, step by step; whoever seeds with the level gets another one at each level.
+- (c330) Where a check waits for a move, it asks whether the move was started; within half a second a busy machine may not draw one frame.

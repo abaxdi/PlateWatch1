@@ -52,7 +52,7 @@
     { id: 'wall', name: 'Stone Wall', lvl: 16, cost: 2000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 },
     ...keep(['steps']), // one object for both islands: Z.DC holds one per id
     { id: 'cactbed', name: 'Cactus Bed', lvl: 22, cost: 12000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 }, // c319 (js/garden.js)
-    ...[['siva', 'Sivatherium Dig', 31], ['ebird', 'Elephant Bird Dig', 33], ['sabre', 'Sabre-tooth Dig', 35]].map(([k, name, lvl]) => ({ id: 'bed_' + k, name, lvl, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 })), // c306 (bones.js)
+    ...[['siva', 'Sivatherium Dig', 31], ['ebird', 'Elephant Bird Dig', 33], ['sabre', 'Sabre-toothed Dig', 35]].map(([k, name, lvl]) => ({ id: 'bed_' + k, name, lvl, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 })), // c306 (bones.js)
   ];
   for (const p of SPECIES) if (p.cyc >= 7200) p.late = 1; // c283 (c281 Econ #1): after a longer gap they pay up to 1.6 rounds (Z.habRounds); a third visit a day earned nothing here
   for (const p of SPECIES) DECOR.push({ id: 'gs_' + p.id, name: p.name + ' Trophy', lvl: 99, cost: 0, gstat: p.id, w: 1, h: 1, xp: 0, appeal: 0, max: 1 });
