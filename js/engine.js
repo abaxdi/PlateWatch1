@@ -383,10 +383,10 @@
     Z.addXp(Z.SP[r].xp * (Z.ECON.babyXp || 3)); Z.checkGoals(); return ok({ r });
   };
   /* c215 (c209 Advocate #1): a zoo with 2+ nests does the whole nest round in two taps */
-  Z.manyNests = () => Z.S.builds.filter(b => b.t === 'nursery').length >= 2;
+  Z.manyNests = () => { const n = Z.S.builds.filter(b => b.t === 'nursery').length; return n >= 2 || n === 1 && (Z.S.stats.bred || 0) >= 3; }; /* c321 (council c320 FTUE #1): from the fourth baby on "Collect all" fetches it too; on 28 of 28 visits of the first days it had been left in the nest */
   Z.readyNests = () => Z.S.builds.filter(b => b.t === 'nursery' && b.job && Z.breedLeft(b) === 0);
   Z.nestPlan = () => { // c216 (c215 Econ/Loop/Advocate #1, QA #3): what each idle nest should breed next. Repeating the last pair blindly halved a player's rares by day 14
-    const s = Z.S, out = []; let left = s.coins, herdNest = false; if (!Z.manyNests()) return out;
+    const s = Z.S, out = []; let left = s.coins, herdNest = false; if (!Z.manyNests() || Z.isle && s.builds.filter(b => b.t === 'nursery').length < 2 /* c321: with one Nursery the island's few coins went into babies, it came .8 of a level late in the first week */) return out;
     const R0 = s.rares || [], pity = s.pity || {}, nests = s.builds.filter(b => b.t === 'nursery'), taken = new Set(nests.filter(n => n.job).map(n => n.job.r)), pen = r => s.habs.find(h => h.sp === r);
     const room = r => { const h = pen(r); return !!h && h.n < Z.habCap(h); }, miss = r => !!Z.RARE[r] && !R0.includes(r), family = r => { const h = pen(r); return !!Z.RARE[r] && !!h && (h.rare || 0) < h.n; }, sure = r => Z.pityFor(r) - (pity[r] || 0), earn = r => Z.SP[r].inc / Z.SP[r].cyc;
     const can = (a, b) => { const r = Z.breedResult(a, b); return !!r && !taken.has(r) && Z.breedCost(r) <= left && !Z.canBreed(a, b) && (a === b || (room(r) && !((s.inv[r] || 0) > 0))); }; /* never the same baby in two nests; a crossbreed only with room for it */

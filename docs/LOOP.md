@@ -148,3 +148,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c320) New checks go into the shortest lane of the playtest, not always into the same one: `grep took` in the output of a full run names the longest. Splitting a lane: every block has its own page, so any order works.
 - (c320) A test zoo whose card (`s.jobs`) asks for an animal that has no pen: the game throws the card away and puts up one of its own.
 - (c320) What stands on a wild plot asks `R.famSpots` / `R.famAt`; a new free thing on wild land keeps off these tiles through `R.lawnProp`.
+- (c321, council c320 QA #1) A way is looked at every twentieth of a step, not at its points: the check that asked the points passed with the fault and without it.
+- (c321) The picture store of the decor does not know the island: a piece that looks different there needs a number of its own (`GV` in render.js).
+- (c321) Who leads the view away sets `R.walkBack`; the goal cards step aside and `fitPens` keeps still as long as it is set. A line that has to be seen: `R.lineKit.on('first')`.
