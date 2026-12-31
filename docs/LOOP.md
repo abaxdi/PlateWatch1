@@ -161,3 +161,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c324) Bot saves count from 1 January 2026: open them with `Z.timeOffset = Date.UTC(2026, 0, 1) + off - Date.now()`, else the zoo is a year older and everything in it is finished.
 - (c325) Two rules of one council item go through the pace pairs one by one: of Economy #1 one half was good, the other cost what the whole seemed to cost.
 - (c325) A test that wants the herd at a certain place must close the other ways first (`R.herdWay = () => null`): it runs wherever it is seen well.
+- (c326) What a player buys most must be the thing that changes most in the picture: 496 stars in seven weeks had shown as a cap and a flag of ten pixels.
+- (c326) A timer that shows something "when the sheet has closed" asks again whether it is still closed.
+- (c326) Nothing runs beside a full playtest, not even screenshots: four checks of timing failed on a game that had passed them, and the run had to be made again.
