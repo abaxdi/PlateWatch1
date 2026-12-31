@@ -164,3 +164,8 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c326) What a player buys most must be the thing that changes most in the picture: 496 stars in seven weeks had shown as a cap and a flag of ten pixels.
 - (c326) A timer that shows something "when the sheet has closed" asks again whether it is still closed.
 - (c326) Nothing runs beside a full playtest, not even screenshots: four checks of timing failed on a game that had passed them, and the run had to be made again.
+- (c327) After each cycle its own lines are broken on purpose BY SOMEBODY ELSE'S list, not only by the one written beside the check: the council broke ten lines of c325 and c326 and no check saw one.
+- (c327) A list that is filtered first and sorted afterwards loses what the filter does not know: put the wanted ones in, then sort. The check must use the real plan, not a stub the filter lets through.
+- (c327) A step that depends on a number of stars asks where the stars of each animal end.
+- (c327) A test that keeps an element across a redraw taps on nothing and passes: ask for it again right before the tap, and check that something moved.
+- (c327) JavaScript with `delete` in a shell heredoc is stopped by the safety check: write such files with the file tool.
