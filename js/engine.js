@@ -348,7 +348,7 @@
     const err = Z.canBreed(a, b); if (err) return no(err);
     const r = Z.breedResult(a, b), e = pay(Z.breedCost(r)); if (e) return no(e);
     n.job = { a, b, r, start: Z.now(), dur: Z.breedTime(r) * 1000, sure: (Z.S.stats.lastRareAt || 0) && Z.now() - Z.S.stats.lastRareAt > Z.rareWait() ? Z.S.stats.lastRareAt : 0 /* c225 (c224 QA): 'next baby' was promised at the start; it holds until another rare arrives */ }; if (a === b && Z.RARE[a]) { if (!(Z.S.rares || []).includes(a)) Z.S.stats.rareTries = (Z.S.stats.rareTries || 0) + 1; (Z.S.stats.rareTryBy || (Z.S.stats.rareTryBy = {}))[a] = (Z.S.stats.rareTryBy[a] || 0) + 1; Z.checkGoals(); } /* c139: a found rare's re-roll counts for the family job too */ /* c55 QA #1: the job pays at once */
-    if (Z.famBegin) Z.famBegin(a, b); /* c320 */ if (Z.herdBegin) Z.herdBegin(a, b); /* c315 */ if (Z.parBegin) Z.parBegin(a, b); Z.emit('breed', { n }); return ok({ r });
+    const forFam = !!Z.famBegin && Z.famBegin(a, b); /* c320 */ if (Z.herdBegin) Z.herdBegin(a, b); /* c315 */ if (Z.parBegin && !forFam /* c322: one baby, one place */) Z.parBegin(a, b); Z.emit('breed', { n }); return ok({ r });
   };
   Z.breedLeft = n => n.job ? Math.max(0, n.job.dur - (Z.now() - n.job.start)) : 0;
   Z.rushCost = ms => Math.max(1, Math.ceil(ms / 1000 / C.rushSecPerGem));
@@ -386,8 +386,9 @@
   Z.manyNests = () => { const n = Z.S.builds.filter(b => b.t === 'nursery').length; return n >= 2 || n === 1 && (Z.S.stats.bred || 0) >= 3; }; /* c321 (council c320 FTUE #1): from the fourth baby on "Collect all" fetches it too; on 28 of 28 visits of the first days it had been left in the nest */
   Z.readyNests = () => Z.S.builds.filter(b => b.t === 'nursery' && b.job && Z.breedLeft(b) === 0);
   Z.nestPlan = () => { // c216 (c215 Econ/Loop/Advocate #1, QA #3): what each idle nest should breed next. Repeating the last pair blindly halved a player's rares by day 14
-    const s = Z.S, out = []; let left = s.coins, herdNest = false; if (!Z.manyNests() || Z.isle && s.builds.filter(b => b.t === 'nursery').length < 2 /* c321: with one Nursery the island's few coins went into babies, it came .8 of a level late in the first week */) return out;
+    const s = Z.S, out = []; let left = s.coins, herdNest = false, famNest = false; if (!Z.manyNests() || Z.isle && s.builds.filter(b => b.t === 'nursery').length < 2 /* c321: with one Nursery the island's few coins went into babies, it came .8 of a level late in the first week */) return out;
     const R0 = s.rares || [], pity = s.pity || {}, nests = s.builds.filter(b => b.t === 'nursery'), taken = new Set(nests.filter(n => n.job).map(n => n.job.r)), pen = r => s.habs.find(h => h.sp === r);
+    /* c322 (council c320 Econ #1): with every family golden the card, the family of a wild plot and the parade all began on the first visit of the day, on the others no nest had work. Who comes three times a day and more gets one of the three at a time */ const share = !Z.slow(s) && (!Z.isle || !!Z.famReady && Z.famReady(s)) /* on the island from the last calf on */; if (share && nests.some(n => n.job && n.job.a === n.job.b && (h => !!h && h.n >= Z.habCap(h) && (h.rare || 0) >= h.n)(pen(n.job.a)))) herdNest = true;
     const room = r => { const h = pen(r); return !!h && h.n < Z.habCap(h); }, miss = r => !!Z.RARE[r] && !R0.includes(r), family = r => { const h = pen(r); return !!Z.RARE[r] && !!h && (h.rare || 0) < h.n; }, sure = r => Z.pityFor(r) - (pity[r] || 0), earn = r => Z.SP[r].inc / Z.SP[r].cyc;
     const can = (a, b) => { const r = Z.breedResult(a, b); return !!r && !taken.has(r) && Z.breedCost(r) <= left && !Z.canBreed(a, b) && (a === b || (room(r) && !((s.inv[r] || 0) > 0))); }; /* never the same baby in two nests; a crossbreed only with room for it */
     const own = Z.ownedSpecies(), best = (f, cmp) => own.filter(r => f(r) && can(r, r)).sort(cmp)[0], jb = (s.jobs || []).find(j => (j.k === 'rarebreed' || j.k === 'home' /* c270 (c269 Advocate #3) */) && j.sp);
@@ -395,9 +396,10 @@
     // c308 (council c305 Econ #1): from the 4th nest on one of them always works on the family that lacks the fewest; they had spread their tries over all pens: 1 golden family on day 21, 2 on day 24, 40 on day 42
     const lack = r => pen(r).n - (pen(r).rare || 0), gold = r => { const h = pen(r); return !!h && h.n >= Z.habCap(h) && !miss(r) && family(r); }, near = (x, y) => lack(x) - lack(y) || (Z.parLeft ? Z.parLeft(x) - Z.parLeft(y) : 0) /* c318 (council c317 Econ #2): the set of a parade that lacks the fewest */ || sure(x) - sure(y);
     for (const n of nests) { if (n.job) continue; const l = n.last; let p = null, r;
-      if (jb && can(jb.sp, jb.sp)) p = [jb.sp, jb.sp]; /* the animal the goal card names */
+      if (jb && can(jb.sp, jb.sp) && !(share && jb.k === 'home' && herdNest)) { p = [jb.sp, jb.sp]; if (share && jb.k === 'home') herdNest = true; } /* the animal the goal card names */
       else if (r = gf.find(q => room(q) && pen(q).n >= 3 && can(q, q))) p = [r, r];
       else if (nests.length >= 4 && !herdNest && Z.parSet && (r = Z.parSet(can))) { p = [r, r]; herdNest = true; } /* c318: a set whose animals are all golden is bred for before the last family of the zoo is */
+      else if (!Z.isle && !share && !famNest && Z.famNext && (r = Z.famNext(can))) { p = [r, r]; famNest = true; } /* c322: who comes once or twice a day gets card, parade and family with one tap */
       else if (nests.length >= 4 && ![...taken].some(gold) && (r = best(gold, near))) p = [r, r];
       else if (l && can(l.a, l.b) && (l.a !== l.b || room(l.a) || miss(l.a))) p = [l.a, l.b]; /* the last pair while it still has something to give */
       else { const hy = Z.HYBRIDS.find(h => s.album.includes(h.r) && Z.count(s, h.r) < 2 && can(h.a, h.b)); /* a second of a crossbreed you already found (new ones stay yours to discover) */

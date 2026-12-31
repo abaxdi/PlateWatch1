@@ -151,3 +151,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c321, council c320 QA #1) A way is looked at every twentieth of a step, not at its points: the check that asked the points passed with the fault and without it.
 - (c321) The picture store of the decor does not know the island: a piece that looks different there needs a number of its own (`GV` in render.js).
 - (c321) Who leads the view away sets `R.walkBack`; the goal cards step aside and `fitPens` keeps still as long as it is set. A line that has to be seen: `R.lineKit.on('first')`.
+- (c322) ONLY_BOT=1 writes reports/latest.* anew: read speeds in a copy, or bring the report back from the text output of the full run (it is latest.md, word for word).
+- (c322) `Z.nestPlan` shares the late nests among the visits of a day; a check that wants card and family in one plan sets `Z.slow = () => true`.
+- (c322) What stays low before a family is asked in `wlOn` (render.js); the ground picture knows the families by its key (`zooKey`).
