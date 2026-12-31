@@ -171,3 +171,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c327) JavaScript with `delete` in a shell heredoc is stopped by the safety check: write such files with the file tool.
 - (c328) A check that compares pictures looks only at the spot that must change, and first waits for two equal looks: the label, a guest or a glide changes the rest.
 - (c328) Lengths on the screen are tiles times K1 (.7 and a bit): a limit written in T alone is wrong.
+- (c329) Whoever changes where a view opens looks for everything that asks "what is in the picture now": the player's babies at a neighbour were placed by the first frame.
+- (c329) What a rank or a number promises must stand there when one goes and looks.
