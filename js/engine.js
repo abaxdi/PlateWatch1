@@ -235,7 +235,9 @@
     const a = Math.floor(Math.min(amt, s.coins, Z.starLeft(h) - 1)); if (a <= 0) return no('Nothing to put in');
     s.coins -= a; s.stats.spent = (s.stats.spent || 0) + a; h.starPaid = (h.starPaid || 0) + a; h.paid = (h.paid || 0) + a; Z.addXp(Math.ceil(a * Z.ECON.xpPerCoinSpent)); s.stats.chipIns = (s.stats.chipIns || 0) + 1;
     Z.emit('chipin', { hab: h, coins: a }); return ok({ coins: a, left: Z.starLeft(h) }); };
-  Z.sellValue = (kind, o) => Math.round((kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1)) : o.paid != null ? o.paid : (kind === 'decor' ? Z.DC : Z.BD)[o.t].cost) * C.sellRefund); // what is paid back
+  // c323 (council c320 Advocate #3): pieces that give no appeal and no XP go back for what they cost: rearranging forty hedges had cost 60k for nothing
+  Z.forLooks = o => { const d = Z.DC[o.t]; return !!d && !d.gems && (!!d.garden || !!d.upTo && Z.decorN(o.t) > d.max); };
+  Z.sellValue = (kind, o) => kind === 'decor' && Z.forLooks(o) ? (o.paid != null ? o.paid : Z.DC[o.t].cost) : Math.round((kind === 'hab' ? (o.paid != null ? o.paid : Z.habCost(o.sp) + Z.SP[o.sp].cost * (o.n - 1)) : o.paid != null ? o.paid : (kind === 'decor' ? Z.DC : Z.BD)[o.t].cost) * C.sellRefund); // what is paid back
   Z.sell = (kind, id) => {
     const s = Z.S, list = kind === 'hab' ? s.habs : kind === 'decor' ? s.decor : s.builds;
     const i = list.findIndex(o => o.id === id); if (i < 0) return no('Not found');

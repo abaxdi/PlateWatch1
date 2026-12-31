@@ -154,3 +154,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c322) ONLY_BOT=1 writes reports/latest.* anew: read speeds in a copy, or bring the report back from the text output of the full run (it is latest.md, word for word).
 - (c322) `Z.nestPlan` shares the late nests among the visits of a day; a check that wants card and family in one plan sets `Z.slow = () => true`.
 - (c322) What stays low before a family is asked in `wlOn` (render.js); the ground picture knows the families by its key (`zooKey`).
+- (c323) A line of one's own (not a set of the parades) gets its name into `OWN` of parade.js, else it pays or uses up the parade of the day.
+- (c323) Copying a script for the next cycle: replace the number in names only, the folder of the scratch files holds "322".
