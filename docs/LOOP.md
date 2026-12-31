@@ -137,3 +137,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c315) Whoever leads the view away asks first what waits: a guest, a story, a baby on the jetty, another way back (`R.taleBack`, `R.ferryBack`, `R.findBack`, `R.outBack`, `R.walkBack`), and the last touch (`R.touchT`, any touch, not only one on the map).
 - (c315) Something new that walks over open land goes into the list `gs` in render.js, or it runs over the crowns of the trees.
 - (c315) A test zoo with golden families gets a card from the game ("Breed a Meerkat"): give it one for another animal with `n: 99`, before every birth.
+- (c316) A test zoo that gets all goals at once also gets all wild visitors at once, and the view glides to them a second later: compare a returned view with `R.walkBack` as the trip began, not with a camera noted before.
+- (c316) After animals were redrawn: `node tools/title.mjs` paints the title page anew and prints the two lines LOOK and MAP of js/title.js; pictures and lines belong together.

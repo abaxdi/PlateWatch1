@@ -326,6 +326,7 @@
       if (sp.zone === 'ocean') { ellNo(c, W / 2, H * .72, W * .45, H * .16, '#bfe6f5'); }
       c.fillStyle = 'rgba(40,30,20,.16)'; if (sp.zone !== 'ocean') { c.beginPath(); c.ellipse(W / 2, (H - h) / 2 + h * .94, w * .4, h * .07, 0, 0, 7); c.fill(); } c.imageSmoothingQuality = 'high'; c.drawImage(kind === 'kidg' ? secret(e.cv) : e.cv, (W - w) / 2, (H - h) / 2, w, h);
     } else if (kind === 'decor') { const dd = Z.DC[id], e = decorPic(id, v), k0 = Math.min(W, H) / Math.max(dd.w, dd.h) * .85 / e.T, k = Math.min(k0, (W - 6) / e.cv.width, (H - 6) / e.cv.height), w = e.cv.width * k, h = e.cv.height * k; c.imageSmoothingQuality = 'high'; c.drawImage(e.cv, (W - w) / 2, Math.min(H - h - 3, Math.max(3, (H - h) / 2 + (k === k0 ? H * .04 : 0))), w, h); } /* c217: palms and lamps no longer lose their tops */
+    else if (kind === 'par') { A.parFlag(c, W * .5, H * .52, Math.min(W, H) / 58, id); } /* c316: the flag of a parade */
     else if (kind === 'build') { const T = Math.min(W, H) / 2 * .9; A.building(c, id, W / 2 - T, H / 2 - T * .95, T, 0); }
     else if (kind === 'chunk') { c.fillStyle = '#8fcf63'; c.fillRect(8, 8, W - 16, H - 16); }
   };
