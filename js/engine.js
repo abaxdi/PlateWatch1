@@ -31,7 +31,12 @@
   /* ---------- helpers ---------- */
   Z.count = (s, sp) => s.habs.reduce((n, h) => n + (h.sp === sp ? h.n : 0), 0);
   Z.totalStars = s => s.habs.reduce((n, h) => n + (h.stars || 0), 0);
-  Z.appeal = s => s.decor.reduce((n, d) => n + Z.DC[d.t].appeal, 0);
+  Z.appeal = s => { const N = {}; return s.decor.reduce((n, o) => { const d = Z.DC[o.t], k = N[o.t] = (N[o.t] || 0) + 1; return n + (d.upTo && k > d.max ? 0 : d.appeal); }, 0); }; // c319: the first 12 trees, bushes and flower beds count
+  // how many there are, whether the limit is reached, what one more would bring
+  Z.decorN = (t, s = Z.S) => s.decor.reduce((n, o) => n + (o.t === t ? 1 : 0), 0);
+  Z.decorMax = d => d.upTo || d.max || 0;
+  Z.decorFull = d => !!Z.decorMax(d) && Z.decorN(d.id) >= Z.decorMax(d);
+  Z.decorWorth = d => d.appeal && !(d.max && Z.decorN(d.id) >= d.max) ? d.appeal : 0;
   // appeal needed for the full bonus grows with the zoo (6 per habitat, at least 30)
   Z.appealNeed = s => Math.max(30, 6 * s.habs.length); /* c70 QA #1: the c67 stars term made a star lower total income; reverted */
   Z.WILD_PAY = s => s.isle ? 1 : 2; Z.wildPay = s => Z.WILD_PAY(s) * Object.keys(Object(Object(s.stats).wl)).length / 100; // c308 (council c305 Econ #2): from day 35 to 49 on a coin bought nothing that earns; every finished wild plot draws guests: +2% coins, on the island +1%
@@ -274,13 +279,13 @@
   Z.raisePlinth = id => { const o = Z.S.decor.find(q => q.id === id), p = o && Z.plinthNext(o); if (!p) return no('Locked'); const e = pay(p.cost); if (e) return no(e); o.pl = (o.pl || 0) + 1; o.paid = (o.paid || 0) + p.cost; Z.ver++; Z.checkGoals(); Z.save(); return ok({ o, name: p.name }); };
   Z.zooIncome = s => zooIncome(s || Z.S); /* c151: one full collect round (tools measure late coins in rounds) */
   Z.decorCost = d => d.hole ? d.cost /* c279: the waterhole comes early */ : d.big ? Math.max(10000, Math.round(zooIncome(Z.S) * .3 / 1000) * 1000) /* c266 */ : d.gstat ? Math.max(10000, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) : d.id === 'sweeper' ? Math.max(d.cost, Math.round(zooIncome(Z.S) * .25 / 1000) * 1000) /* c161 (c159 Econ #1): a cart costs a quarter round late */ : d.cost; /* c151: a gold statue costs a quarter of a collect round (a full round was never in hand: stars take it first) */
-  Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && dd.max && Z.S.decor.filter(q => q.t === dd.id).length >= dd.max) return no('You have ' + dd.max + ' ' + Z.plural(dd.name)); }
+  Z.buyDecor = (t, x, y) => { { const dd = Z.DC[t]; if (dd && Z.decorFull(dd)) return no('You have ' + Z.decorMax(dd) + ' ' + Z.plural(dd.name)); }
     const d = Z.DC[t]; if (!d) return no('Unknown'); if (!Z.DECOR.includes(d)) return no('Locked'); /* c276 */
     if (d.lvl > Z.S.lvl && !(d.gstat && Z.statueOpen(d.gstat))) return no('Locked');
     if (!Z.canPlace(x, y, d.w, d.h, 'land')) return no("Can't build there");
     const cost = Z.decorCost(d), e = pay(cost, d.gems); if (e) return no(e);
-    const o = { id: Z.S.nextId++, t, x, y }; if (d.gstat || cost !== d.cost) o.paid = cost; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
-    Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; Z.addXp(d.xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o }); // count first, so the 3rd placement completes the job at once
+    const xp = d.upTo && !Z.decorWorth(d) ? 0 : d.xp /* c318 */, o = { id: Z.S.nextId++, t, x, y }; if (d.gstat || cost !== d.cost) o.paid = cost; Z.S.decor.push(o); clearTrashUnder(x, y, d.w, d.h);
+    Z.S.stats.decorPlaced = (Z.S.stats.decorPlaced || 0) + 1; Z.addXp(xp); Z.emit('decor', { o }); Z.checkGoals(); return ok({ o }); // count first, so the 3rd placement completes the job at once
   };
   Z.bdOwned = t => Z.S.builds.filter(b => b.t === t).length;
   Z.bdMax = d => (d.max || 1) + (d.more || []).filter(([l]) => Z.S.lvl >= l && !(Z.isle && l > 23) /* c279 (c278 Loop #2): four are enough for fifteen animals */).length; // c42: extra nests unlock with level

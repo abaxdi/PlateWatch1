@@ -143,3 +143,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c318, council c317 QA #3) A check of a drawing counts what reaches the big canvas (`A.animalCached` with `c.canvas === #world`, pixels of a colour), not the notes the code keeps about it (`w.face`): eleven broken lines had passed.
 - (c318) Five places take the view back or give it away: tale, ferry, dig, day out, line. Whoever leaves the zoo (boat, visit to a neighbour) goes back to the oldest of these views, not to `R.cam`.
 - (c318) `P` of a line has points between the tiles since the way is pulled tight: round them before asking for the tile.
+- (c319) `Z.DC` holds one piece per id for both islands: a piece of both goes into isles.js with `keep(['id'])`, never as a second object.
+- (c319) A test zoo with one animal has it as the animal of the day: its first tap pays and opens no panel. Set `s.stats.spotDay = Z.day()` when a check counts coins or waits for the panel.

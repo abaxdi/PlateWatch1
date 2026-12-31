@@ -145,11 +145,11 @@ window.Z = window.Z || {};
   ];
 
   Z.DECOR = [
-    { id: 'flowers', name: 'Flower Bed', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12 }, // c67 Advocate #3: no plaza carpet
-    { id: 'tree', name: 'Tree', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12 },
+    { id: 'flowers', name: 'Flower Bed', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12, upTo: 60 /* c319 (council c311 Advocate #2): beyond the 12th for the looks alone, no appeal and no XP */ }, // c67 Advocate #3: no plaza carpet
+    { id: 'tree', name: 'Tree', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12, upTo: 60 },
     { id: 'bench', name: 'Bench', lvl: 2, cost: 60, w: 1, h: 1, xp: 2, appeal: 2 },
     { id: 'lamp', name: 'Lamp Post', lvl: 3, cost: 90, w: 1, h: 1, xp: 3, appeal: 3 },
-    { id: 'bush', name: 'Round Bush', lvl: 4, cost: 140, w: 1, h: 1, xp: 4, appeal: 4, max: 12 }, // c68: no tree/bush carpet either
+    { id: 'bush', name: 'Round Bush', lvl: 4, cost: 140, w: 1, h: 1, xp: 4, appeal: 4, max: 12, upTo: 60 }, // c68: no tree/bush carpet either
     { id: 'fountain', name: 'Fountain', lvl: 5, cost: 600, w: 2, h: 2, xp: 15, appeal: 12, max: 3 },
     { id: 'bin', name: 'Litter Bin', lvl: 4, cost: 150, w: 1, h: 1, xp: 3, appeal: 1, max: 12 }, // c156 (owner): no litter within 2 tiles of a bin
     { id: 'sweeper', name: 'Sweeper Cart', lvl: 12, cost: 20000, w: 1, h: 1, xp: 60, appeal: 3, max: 3 }, // c156 (owner): picks up litter within 4 tiles every 2 minutes
@@ -159,6 +159,12 @@ window.Z = window.Z || {};
     { id: 'lighthouse', name: 'Lighthouse', lvl: 18, cost: 50000, w: 2, h: 2, xp: 300, appeal: 130, max: 3 },
     { id: 'rainbow', name: 'Rainbow Arch', lvl: 10, cost: 0, gems: 40, w: 2, h: 2, xp: 50, appeal: 40, max: 3 },
     { id: 'gstatue', name: 'Elephant Statue' /* c225: 'Golden …' names are rare colours */, lvl: 15, cost: 0, gems: 120, w: 2, h: 2, xp: 150, appeal: 100, max: 3 },
+    // c319 (council c311 Advocate #2): for players who decorate, the last ordinary piece had come at level 18. Coins only, no appeal, no XP (js/garden.js)
+    { id: 'hedge', name: 'Hedge', lvl: 19, cost: 2000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 },
+    { id: 'steps', name: 'Stepping Stones', lvl: 21, cost: 3000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1, flat: 1 },
+    { id: 'tulips', name: 'Tulip Bed', lvl: 25, cost: 12000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 },
+    { id: 'gpond', name: 'Garden Pond', lvl: 32, cost: 60000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 },
+    { id: 'topiary', name: 'Topiary Rabbit', lvl: 36, cost: 80000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 },
     // c266 (c263 Advocate #1): seven levels from 28 to 40 opened nothing but two animals. No income, no appeal, no XP; one each, a fixed share of a round (Z.BIGK)
     { id: 'lilypond', name: 'Lily Pond', lvl: 26 /* c267 (c266 Econ #3): 25 to 27 was the longest wait of weeks 3 and 4 */, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 },
     { id: 'rosemaze', name: 'Rose Maze', lvl: 28, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 },

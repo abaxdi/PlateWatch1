@@ -42,13 +42,16 @@
   Z.POND = [null, { name: 'Water Lilies', gems: 60, lvl: 10 }, { name: 'Little Waterfall', gems: 120, lvl: 16 }, { name: 'Lanterns', gems: 180, lvl: 22 }, { name: 'Desert Roses', gems: 240, lvl: 26 }, { name: 'Rainbow', gems: 300, lvl: 30 }];
   const keep = ids => ids.map(id => Z.DECOR.find(d => d.id === id));
   const DECOR = [
-    { id: 'acaciat', name: 'Acacia', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12 },
-    { id: 'aloe', name: 'Aloe', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12 },
+    { id: 'acaciat', name: 'Acacia', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12, upTo: 60 /* c318 */ },
+    { id: 'aloe', name: 'Aloe', lvl: 1, cost: 20, w: 1, h: 1, xp: 1, appeal: 1, max: 12, upTo: 60 },
     ...keep(['bench', 'lamp', 'bin', 'fountain', 'palm']),
     { id: 'waterhole', name: 'Waterhole', lvl: 5, cost: 1500, hole: 1, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 }, // c279 (water.js)
-    { id: 'mound', name: 'Termite Mound', lvl: 6, cost: 300, w: 1, h: 1, xp: 6, appeal: 6, max: 12 },
+    { id: 'mound', name: 'Termite Mound', lvl: 6, cost: 300, w: 1, h: 1, xp: 6, appeal: 6, max: 12, upTo: 60 },
     { id: 'baobab', name: 'Baobab', lvl: 9, cost: 2000, w: 2, h: 2, xp: 30, appeal: 25, max: 3 },
     ...keep(['sweeper', 'arch', 'rainbow']),
+    { id: 'wall', name: 'Stone Wall', lvl: 16, cost: 2000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 },
+    ...keep(['steps']), // one object for both islands: Z.DC holds one per id
+    { id: 'cactbed', name: 'Cactus Bed', lvl: 22, cost: 12000, w: 1, h: 1, xp: 0, appeal: 0, max: 60, garden: 1 }, // c319 (js/garden.js)
     ...[['siva', 'Sivatherium Dig', 31], ['ebird', 'Elephant Bird Dig', 33], ['sabre', 'Sabre-tooth Dig', 35]].map(([k, name, lvl]) => ({ id: 'bed_' + k, name, lvl, cost: 0, big: 1, w: 3, h: 3, xp: 0, appeal: 0, max: 1 })), // c306 (bones.js)
   ];
   for (const p of SPECIES) if (p.cyc >= 7200) p.late = 1; // c283 (c281 Econ #1): after a longer gap they pay up to 1.6 rounds (Z.habRounds); a third visit a day earned nothing here
