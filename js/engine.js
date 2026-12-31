@@ -343,7 +343,7 @@
     const err = Z.canBreed(a, b); if (err) return no(err);
     const r = Z.breedResult(a, b), e = pay(Z.breedCost(r)); if (e) return no(e);
     n.job = { a, b, r, start: Z.now(), dur: Z.breedTime(r) * 1000, sure: (Z.S.stats.lastRareAt || 0) && Z.now() - Z.S.stats.lastRareAt > Z.rareWait() ? Z.S.stats.lastRareAt : 0 /* c225 (c224 QA): 'next baby' was promised at the start; it holds until another rare arrives */ }; if (a === b && Z.RARE[a]) { if (!(Z.S.rares || []).includes(a)) Z.S.stats.rareTries = (Z.S.stats.rareTries || 0) + 1; (Z.S.stats.rareTryBy || (Z.S.stats.rareTryBy = {}))[a] = (Z.S.stats.rareTryBy[a] || 0) + 1; Z.checkGoals(); } /* c139: a found rare's re-roll counts for the family job too */ /* c55 QA #1: the job pays at once */
-    Z.emit('breed', { n }); return ok({ r });
+    if (Z.herdBegin) Z.herdBegin(a, b); /* c315 */ Z.emit('breed', { n }); return ok({ r });
   };
   Z.breedLeft = n => n.job ? Math.max(0, n.job.dur - (Z.now() - n.job.start)) : 0;
   Z.rushCost = ms => Math.max(1, Math.ceil(ms / 1000 / C.rushSecPerGem));
@@ -381,7 +381,7 @@
   Z.manyNests = () => Z.S.builds.filter(b => b.t === 'nursery').length >= 2;
   Z.readyNests = () => Z.S.builds.filter(b => b.t === 'nursery' && b.job && Z.breedLeft(b) === 0);
   Z.nestPlan = () => { // c216 (c215 Econ/Loop/Advocate #1, QA #3): what each idle nest should breed next. Repeating the last pair blindly halved a player's rares by day 14
-    const s = Z.S, out = []; let left = s.coins; if (!Z.manyNests()) return out;
+    const s = Z.S, out = []; let left = s.coins, herdNest = false; if (!Z.manyNests()) return out;
     const R0 = s.rares || [], pity = s.pity || {}, nests = s.builds.filter(b => b.t === 'nursery'), taken = new Set(nests.filter(n => n.job).map(n => n.job.r)), pen = r => s.habs.find(h => h.sp === r);
     const room = r => { const h = pen(r); return !!h && h.n < Z.habCap(h); }, miss = r => !!Z.RARE[r] && !R0.includes(r), family = r => { const h = pen(r); return !!Z.RARE[r] && !!h && (h.rare || 0) < h.n; }, sure = r => Z.pityFor(r) - (pity[r] || 0), earn = r => Z.SP[r].inc / Z.SP[r].cyc;
     const can = (a, b) => { const r = Z.breedResult(a, b); return !!r && !taken.has(r) && Z.breedCost(r) <= left && !Z.canBreed(a, b) && (a === b || (room(r) && !((s.inv[r] || 0) > 0))); }; /* never the same baby in two nests; a crossbreed only with room for it */
@@ -395,7 +395,7 @@
       else if (nests.length >= 4 && ![...taken].some(gold) && (r = best(gold, near))) p = [r, r];
       else if (l && can(l.a, l.b) && (l.a !== l.b || room(l.a) || miss(l.a))) p = [l.a, l.b]; /* the last pair while it still has something to give */
       else { const hy = Z.HYBRIDS.find(h => s.album.includes(h.r) && Z.count(s, h.r) < 2 && can(h.a, h.b)); /* a second of a crossbreed you already found (new ones stay yours to discover) */
-        if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, near))) p = [r, r]; else if (Z.herdNext && (r = Z.herdNext(can, taken))) p = [r, r]; /* c314 (council c311 Advocate #1): every family is golden */ }
+        if (hy) p = [hy.a, hy.b]; else if ((r = best(room, (x, y) => miss(y) - miss(x) || earn(y) - earn(x)) /* a pen with room, missing rares first */ || best(miss, (x, y) => sure(x) - sure(y) || Z.SP[y].lvl - Z.SP[x].lvl) || best(family, near))) p = [r, r]; else if (!herdNest && Z.herdNext && (r = Z.herdNext(can))) { p = [r, r]; herdNest = true; } /* c314 (council c311 Advocate #1): every family is golden */ }
       if (!p) continue; r = Z.breedResult(p[0], p[1]); const c = Z.breedCost(r); taken.add(r); left -= c; out.push({ id: n.id, a: p[0], b: p[1], r, cost: c }); }
     return out; };
   // c245 (c242 Advocate #2): the stars the Shop offers when there is no animal to buy, the four that pay back soonest. c246 (c245 Econ #1): not while an animal in either tab, a second one in a pen or a Nursery is still to be had (a player who followed the cards earned 30% less by day 14); the star on the goal card comes first, and while it cannot be paid the others wait

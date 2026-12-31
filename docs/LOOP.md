@@ -133,3 +133,7 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c314) A check that gives a card or presses the button of the bar fixes both first: the game puts up a card for one of the animals of the test zoo, a finished one is replaced at once (`n: 99`), and the button says "Breed" beside an empty nest and nothing at all when a single thing is ready.
 - (c314) What is measured on a moving animal starts at the same step of its walk in every run (a held clock with a fixed number, not the time of day).
 - (c314) A scene on open land asks played zoos on a phone first: the opening view is full of pens there.
+- (c315) "Once per landing" is tested with two landings on one page: the island is the same object every time (`Z.board` hands it back), so "a new Z.S" never comes.
+- (c315) Whoever leads the view away asks first what waits: a guest, a story, a baby on the jetty, another way back (`R.taleBack`, `R.ferryBack`, `R.findBack`, `R.outBack`, `R.walkBack`), and the last touch (`R.touchT`, any touch, not only one on the map).
+- (c315) Something new that walks over open land goes into the list `gs` in render.js, or it runs over the crowns of the trees.
+- (c315) A test zoo with golden families gets a card from the game ("Breed a Meerkat"): give it one for another animal with `n: 99`, before every birth.

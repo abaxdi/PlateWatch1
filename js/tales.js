@@ -66,7 +66,7 @@
     if (o.r === 2 * PI) p.r = 0;
     if (o.m === 'lap') { const an = (o.from + (o.to - o.from) * f) * PI, rx = Math.abs(g.X), an2 = an - .01; p.x = Math.cos(an) * rx; p.y = Math.sin(an) * .92 + g.Y * Math.abs(Math.cos(an)); p.d = Math.cos(an2) > Math.cos(an) ? 1 : -1; }
     if (o.m === 'hop') { const n = o.n || 1, j = f * n % 1; p.z += 4 * (o.h || .5) * j * (1 - j); }
-    if (o.m === 'run' || o.m === 'lap') { const far = o.m === 'lap' ? 11 * f : Math.hypot(Q[0] - P[0], Q[1] - P[1]) * f; p.fr = [1, 0, 2, 0][Math.floor(far * T / (g.u * .2)) % 4]; if (g.art.t === 'hopper' && !g.art.run) p.z += Math.abs(Math.sin(far * 3)) * .1; }
+    if (o.m === 'run' || o.m === 'lap') { const far = o.m === 'lap' ? 11 * f : Math.hypot(Q[0] - P[0], Q[1] - P[1]) * f; p.fr = A.stepFr(g.art, far * T / (g.u * (g.art.t === 'quad' ? .42 : .2))); if (g.art.t === 'quad') p.z += Math.max(0, Math.sin((far * T / (g.u * .42) - 1.2) * Math.PI / 2)) * g.u * .14 / T; if (g.art.t === 'hopper' && !g.art.run) p.z += Math.abs(Math.sin(far * 3)) * .1; }
     if (o.m === 'run' && p.z < .12) { const w = Math.hypot(p.x / 1.52, (p.y + .085) / .8); if (w < 1 && w > .01) { p.x /= w; p.y = (p.y + .085) / w - .085; } } /* c285 (c284 Art #1): nobody runs on the water, they go round it */
     const q = t - a.t; if (o.f === 'act') p.fr = g.sp === 'meerkat' ? 6 /* c293: it looks out; nobody digs on a warthog's back */ : R.actFr(q < 2 ? q : .14 + (q - .14) % 1.8, g.sp); else if (o.f === 'nap') p.fr = g.art.t === 'quad' ? 15 : 3; else if (o.f === 'head') { p.fr = g.art.t === 'quad' || g.art.sips ? 14 : 0; if (!p.fr) p.r += p.d * .16; } else if (o.f === 'blink') p.fr = 3; else if (o.f) p.fr = o.f; return p; };
   Z.talePose = (S, k, t) => pose(S, k, t);

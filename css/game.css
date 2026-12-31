@@ -70,7 +70,7 @@ button.gpart { display: flex; width: 100%; margin-top: 4px; gap: 8px; align-item
 .tabs button[aria-selected=true] { background: var(--teal); color: #fff; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px 12px; background: #fff; border-radius: 18px; border: 2px solid var(--line); text-align: center; }
-.card canvas { width: 96px; height: 80px; }
+.card canvas { width: 96px; height: 80px; } .card .tros { display: flex; flex-wrap: wrap; justify-content: center; } .card .tros canvas { width: 58px; height: 50px; }
 .card b { font-size: 17px; }
 .card .meta { font-size: 13px; color: #7d6647; line-height: 1.3; }
 .card .price { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 16px; margin-top: 4px; }
