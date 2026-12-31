@@ -145,3 +145,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c318) `P` of a line has points between the tiles since the way is pulled tight: round them before asking for the tile.
 - (c319) `Z.DC` holds one piece per id for both islands: a piece of both goes into isles.js with `keep(['id'])`, never as a second object.
 - (c319) A test zoo with one animal has it as the animal of the day: its first tap pays and opens no panel. Set `s.stats.spotDay = Z.day()` when a check counts coins or waits for the panel.
+- (c320) New checks go into the shortest lane of the playtest, not always into the same one: `grep took` in the output of a full run names the longest. Splitting a lane: every block has its own page, so any order works.
+- (c320) A test zoo whose card (`s.jobs`) asks for an animal that has no pen: the game throws the card away and puts up one of its own.
+- (c320) What stands on a wild plot asks `R.famSpots` / `R.famAt`; a new free thing on wild land keeps off these tiles through `R.lawnProp`.

@@ -35,6 +35,8 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/walk.js` — the little ones' walk: babies without a room line up on the path and walk to the jetty in single file (loaded after dayout.js)
 - `js/herd.js` — the herd of Amber Island: babies of golden families that stay and run through the picture once per landing (loaded after walk.js, uses its kit `R.walkKit`)
 - `js/parade.js` — parades of the main zoo: seven sets of land animals bred for the green button once every family is golden; a finished set walks through the picture (loaded after herd.js, uses its lines `R.lineKit`)
+- `js/opening.js` — the opening parade: once per island, one lap round the lawn of its first new plot (loaded after parade.js)
+- `js/family.js` — families for the wild land of Amber Island: once the herd is complete the Nurseries breed two grown ones and their young for each Mud Pan and Red Kopje; the player picks who (loaded after opening.js)
 - `js/plot.js` — the moment of a new plot: the bank grows out of the sea, the site falls into place, the lawn spreads (loaded after walk.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
