@@ -91,6 +91,8 @@ button.gpart { display: flex; width: 100%; margin-top: 4px; gap: 8px; align-item
 .chip { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 12px 0 4px; border-radius: 14px; background: #fff; border: 2px solid var(--line); font-weight: 600; }
 .chip:not(:has(canvas)) { padding: 0 12px; } /* c324 */
 .chip canvas { width: 40px; height: 40px; }
+/* c328 (council c326 First-Time #3): the animals of a free nest as tiles, three to a row; as chips one or two of seven stood on a short phone */
+.chips.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } .tiles .chip { flex-direction: column; justify-content: center; gap: 0; height: auto; min-height: 78px; padding: 4px 3px 7px; font-size: 13px; line-height: 1.15; text-align: center; position: relative; } .tiles .chip canvas { width: 62px; height: 48px; } .tiles .chip .sails { position: absolute; right: 5px; top: 5px; margin: 0; } .tiles .chip .spk { position: absolute; left: 6px; top: 6px; margin: 0; } .tiles .chip[data-allpairs] { grid-column: 1 / -1; min-height: 46px; } @media (max-height: 660px) { .pair { margin: 4px 0 8px; } .pair .slot { width: 72px; height: 50px; } .pair .slot canvas { width: 66px; height: 46px; } .tiles .chip { min-height: 72px; } .tiles .chip canvas { height: 42px; } }
 .chip[aria-pressed=true] { border-color: var(--teal); background: #e3f6f4; }
 .pair { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 600; font-size: 18px; }
 .pair .slot { width: 84px; height: 72px; background: #fff; border: 2px dashed #d6c6a6; border-radius: 16px; display: grid; place-items: center; color: #b39f7c; font-size: 13px; }

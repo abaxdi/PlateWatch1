@@ -169,3 +169,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c327) A step that depends on a number of stars asks where the stars of each animal end.
 - (c327) A test that keeps an element across a redraw taps on nothing and passes: ask for it again right before the tap, and check that something moved.
 - (c327) JavaScript with `delete` in a shell heredoc is stopped by the safety check: write such files with the file tool.
+- (c328) A check that compares pictures looks only at the spot that must change, and first waits for two equal looks: the label, a guest or a glide changes the rest.
+- (c328) Lengths on the screen are tiles times K1 (.7 and a bit): a limit written in T alone is wrong.
