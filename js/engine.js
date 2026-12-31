@@ -388,10 +388,11 @@
     const own = Z.ownedSpecies(), best = (f, cmp) => own.filter(r => f(r) && can(r, r)).sort(cmp)[0], jb = (s.jobs || []).find(j => (j.k === 'rarebreed' || j.k === 'home' /* c270 (c269 Advocate #3) */) && j.sp);
     const gf = Z.activeGoals().filter(g => /^f_/.test(g.id)).map(g => g.id.slice(2)); /* c245 (c242 Loop #1): 'Snow Leopard family 4' stood at 3 of 4 for 27 visits while the button bred others */
     // c308 (council c305 Econ #1): from the 4th nest on one of them always works on the family that lacks the fewest; they had spread their tries over all pens: 1 golden family on day 21, 2 on day 24, 40 on day 42
-    const lack = r => pen(r).n - (pen(r).rare || 0), gold = r => { const h = pen(r); return !!h && h.n >= Z.habCap(h) && !miss(r) && family(r); }, near = (x, y) => lack(x) - lack(y) || sure(x) - sure(y);
+    const lack = r => pen(r).n - (pen(r).rare || 0), gold = r => { const h = pen(r); return !!h && h.n >= Z.habCap(h) && !miss(r) && family(r); }, near = (x, y) => lack(x) - lack(y) || (Z.parLeft ? Z.parLeft(x) - Z.parLeft(y) : 0) /* c318 (council c317 Econ #2): the set of a parade that lacks the fewest */ || sure(x) - sure(y);
     for (const n of nests) { if (n.job) continue; const l = n.last; let p = null, r;
       if (jb && can(jb.sp, jb.sp)) p = [jb.sp, jb.sp]; /* the animal the goal card names */
       else if (r = gf.find(q => room(q) && pen(q).n >= 3 && can(q, q))) p = [r, r];
+      else if (nests.length >= 4 && !herdNest && Z.parSet && (r = Z.parSet(can))) { p = [r, r]; herdNest = true; } /* c318: a set whose animals are all golden is bred for before the last family of the zoo is */
       else if (nests.length >= 4 && ![...taken].some(gold) && (r = best(gold, near))) p = [r, r];
       else if (l && can(l.a, l.b) && (l.a !== l.b || room(l.a) || miss(l.a))) p = [l.a, l.b]; /* the last pair while it still has something to give */
       else { const hy = Z.HYBRIDS.find(h => s.album.includes(h.r) && Z.count(s, h.r) < 2 && can(h.a, h.b)); /* a second of a crossbreed you already found (new ones stay yours to discover) */

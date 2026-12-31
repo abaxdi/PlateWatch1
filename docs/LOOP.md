@@ -140,3 +140,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c316) A test zoo that gets all goals at once also gets all wild visitors at once, and the view glides to them a second later: compare a returned view with `R.walkBack` as the trip began, not with a camera noted before.
 - (c316) After animals were redrawn: `node tools/title.mjs` paints the title page anew and prints the two lines LOOK and MAP of js/title.js; pictures and lines belong together.
 - (c317) Film a line from the front and from the side before calling a walk finished: `front317` showed in one look what a check of numbers had missed for two cycles (side and front in turn, four times a second).
+- (c318, council c317 QA #3) A check of a drawing counts what reaches the big canvas (`A.animalCached` with `c.canvas === #world`, pixels of a colour), not the notes the code keeps about it (`w.face`): eleven broken lines had passed.
+- (c318) Five places take the view back or give it away: tale, ferry, dig, day out, line. Whoever leaves the zoo (boat, visit to a neighbour) goes back to the oldest of these views, not to `R.cam`.
+- (c318) `P` of a line has points between the tiles since the way is pulled tight: round them before asking for the tile.
