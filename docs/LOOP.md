@@ -159,3 +159,5 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c324) A rule that asks "has X happened since version N" must say what an older zoo answers, and its check must begin with such a zoo: the week's parade never came to any zoo that had its first plot before c320, and its check called that right.
 - (c324) A button that shows "nothing to do until …" has to be watched for a minute, not for a second: the Cottontail was full again after 20.
 - (c324) Bot saves count from 1 January 2026: open them with `Z.timeOffset = Date.UTC(2026, 0, 1) + off - Date.now()`, else the zoo is a year older and everything in it is finished.
+- (c325) Two rules of one council item go through the pace pairs one by one: of Economy #1 one half was good, the other cost what the whole seemed to cost.
+- (c325) A test that wants the herd at a certain place must close the other ways first (`R.herdWay = () => null`): it runs wherever it is seen well.
