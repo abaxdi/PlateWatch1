@@ -156,3 +156,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c322) What stays low before a family is asked in `wlOn` (render.js); the ground picture knows the families by its key (`zooKey`).
 - (c323) A line of one's own (not a set of the parades) gets its name into `OWN` of parade.js, else it pays or uses up the parade of the day.
 - (c323) Copying a script for the next cycle: replace the number in names only, the folder of the scratch files holds "322".
+- (c324) A rule that asks "has X happened since version N" must say what an older zoo answers, and its check must begin with such a zoo: the week's parade never came to any zoo that had its first plot before c320, and its check called that right.
+- (c324) A button that shows "nothing to do until …" has to be watched for a minute, not for a second: the Cottontail was full again after 20.
+- (c324) Bot saves count from 1 January 2026: open them with `Z.timeOffset = Date.UTC(2026, 0, 1) + off - Date.now()`, else the zoo is a year older and everything in it is finished.

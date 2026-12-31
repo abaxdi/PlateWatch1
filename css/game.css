@@ -89,6 +89,7 @@ button.gpart { display: flex; width: 100%; margin-top: 4px; gap: 8px; align-item
 .hero canvas { width: 120px; height: 100px; flex: none; background: #fff; border-radius: 18px; border: 2px solid var(--line); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 12px 0 4px; border-radius: 14px; background: #fff; border: 2px solid var(--line); font-weight: 600; }
+.chip:not(:has(canvas)) { padding: 0 12px; } /* c324 */
 .chip canvas { width: 40px; height: 40px; }
 .chip[aria-pressed=true] { border-color: var(--teal); background: #e3f6f4; }
 .pair { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 600; font-size: 18px; }
