@@ -12,6 +12,7 @@ Newest entry first. Each entry: date, picks, metrics before→after, seat scores
 - A sleeping animal rests its head on log and boulder (Art, by id); they had lain over the heads of Bighorn, Mountain Goat, Polar Bear and Red Fox.
 - tools/lab/broken.mjs runs the good version twice more at the end and says FLAKY where a check fails there too; checks for the foam that keeps off a growing bank and the guests that hop (QA #3).
 - Tests: 6 new checks, 21 lines broken in copies: 16 noticed at once, five after a check or the list was sharpened. Full run 800/801: the failure was a c315 check that wanted every calf behind its mother; brought up to date, its block passed four times. The game did not change after that run.
+- After it (council c317, QA #1): a phone turned sideways after a tap on a Shop tab had title, tabs and close button above the screen and nothing to scroll, since c315. The kept height of the sheet now ends at the screen; a check turns the phone on both islands, it failed before the fix and passes after it.
 - Metrics, 14 days (c316 → c317): 19/20 PASS (the last one counts failed checks), L26, whale 153 h. No js errors. Smoke 795/795 → 800/801. Late unspent rounds .28 → 0.28. fps 53 → 46, fps_z1 54 → 49, fps_z15 50 → 42 (side by side at zoom 1.5: 2.6 → 2.8 ms of drawing, 60 → 60 frames). Slop 33/70/57 → 33/70/57, late Shop 107 → 107, Menu 24 → 24, toasts/session 0.7 → 0.7.
 
 ## Cycle 316 — 2026-12-31 — parades for the main zoo, and a title page that answers (council c314: Econ #1, Loop #2, Advocate #1 and #2a)
