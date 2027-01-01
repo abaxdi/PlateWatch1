@@ -6,8 +6,9 @@
   const hash = (a, b) => { let h = (Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }, D8 = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]], V = q => SLOW[q.w] || 5.2,
     SLOW = { tortoise: 2.4, dungbeetle: 3 }, SITS = /^(parrot|woodpecker|roller|hyrax)$/ /* they bring their trunk or rock along: such a one does not run, it stays where it was found until nobody looks */; let gone = null, st = null, run = null, memo = null, stay = null;
 
-  // the open card that sends one to a free animal
-  const card = () => { const s = Z.S; if (!s || Z.visiting || R.calm) return null; return (s.jobs || []).find(j => j && j.k === 'hello' && /^w:/.test(j.sp || '') && !((Object(s.stats.hello)[j.sp] || 0) >= (j.at || Infinity))) || null; };
+  // the open card that sends one to a free animal; c334 (council c332 First-Time #3): the Find goals of the first hour too, but not the crab, the first lesson
+  let F = {}; const first = s => { if (F.s !== s || F.v !== Z.ver) { F = { s, v: Z.ver, j: null }; /* first: the cards ask who is out, and that asks here again */ const g = s.lvl < 19 && Z.activeGoals().find(g => g.find && g.find !== 'w:crab' && !g.job && !g.chk(s)); if (g) F.j = { id: g.id, k: 'hello', at: 1, sp: g.find }; } return F.j; };
+  const card = () => { const s = Z.S; if (!s || Z.visiting || R.calm) return null; return (s.jobs || []).find(j => j && j.k === 'hello' && /^w:/.test(j.sp || '') && !((Object(s.stats.hello)[j.sp] || 0) >= (j.at || Infinity))) || first(s); };
   const keyOf = j => j.id + '|' + j.at + '|' + j.sp.slice(2);
   const open = (x, y) => R.walkKit.open(x, y) && !R.lawnTall(x, y);
 

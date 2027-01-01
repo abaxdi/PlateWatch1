@@ -185,3 +185,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c333) A value that other code reads (here the fading of a piece, which taps ask for) keeps its meaning when the drawing changes: grep for its readers first.
 - (c333) A new rule for zoos that already broke it: count what they have beyond it once, as a gift; test with a zoo of the version before.
 - (c333) "The block broke off" in tools/lab/block.mjs is a result, not noise: run the same block on the version before; only if it breaks off there too it needs the page of the main run.
+- (c334) A rule that gives the player a choice shows the choice where it arises (the level sheet) and where one thinks of it (the pen), in the same words.
