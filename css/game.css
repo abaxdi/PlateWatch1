@@ -276,4 +276,4 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 .sea4k{display:flex;gap:14px;margin:0 0 6px}.sea4k span{display:flex;align-items:center;gap:5px}.sea4k b{width:9px;height:9px}
 .chips.tiles.nm .chip{min-height:46px;justify-content:center}
 .chips.tiles .chip canvas.wide{width:96px;height:64px}
-.chips.tiles .chip .mate{display:flex;align-items:center;gap:3px;color:#e2557a}.chips.tiles .chip .mate canvas{width:26px;height:26px}
+.chips.tiles .chip .mate{display:flex;align-items:center;gap:3px;color:#e2557a}.chips.tiles.nm{margin-top:12px}.chips.tiles .chip .mate canvas{width:26px;height:26px}

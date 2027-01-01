@@ -58,7 +58,7 @@
   const at = (c, x, y, T, f) => { c.save(); c.translate(x + T / 2, y + T * .85); c.scale(T, T); K.set(1, Math.max(.9, Math.min(1.7, T * .021)) / T); try { f(); } finally { c.restore(); } };
   const decor0 = A.decor;
   A.decor = (c, id, x, y, T, t, v = 0) => {
-    if (id === 'mangrove') { if (T > 20) for (const [dx, dy] of [[-.3, -.14], [.3, -.12], [0, -.26]].slice(0, v)) A.decor(c, 'mangrove', x + dx * T + T * .22, y + dy * T + T * .3, T * .56, t, 0); /* c219 (c218 QA #2): grown stages in the new art too */ A.water(c, x + T / 2, y + T * .83, T * .36, T * .12, '#5d8f3e'); at(c, x, y, T, () => { roots(c); c.translate(0, -.12); P.tree(c, t, 0); }); return; }
+    if (id === 'mangrove') { if (T > 20) for (const [dx, dy] of [[-.3, -.14], [.3, -.12], [0, -.26]].slice(0, v)) A.decor(c, 'mangrove', x + dx * T + T * .22, y + dy * T + T * .3, T * .56, t, 0); /* c219 (c218 QA #2): grown stages in the new art too */ A.water(c, x + T / 2, y + T * .83, T * .36, T * .12, ['#5d8f3e', '#8f8f3a', '#aecbd6', '#66a544'][SEA()], SEA() === 2); at(c, x, y, T, () => { roots(c); c.translate(0, -.12); P.tree(c, t, 0); }); return; }
     if (id === 'palmgrove') { if (v && T > 20) for (const [dx, dy] of [[-.3, -.14], [.3, -.12], [0, -.26]].slice(0, v)) A.decor(c, 'palm', x + dx * T + T * .22, y + dy * T + T * .3, T * .56, t, 0); for (const [dx, dy, k] of [[-.22, .04, .75], [.2, .06, .7], [0, .12, .85]]) A.decor(c, 'palm', x + dx * T + T * (1 - k) / 2, y + dy * T + T * (1 - k) * .85, T * k, t); return; }
     if (P[id]) return at(c, x, y, T, () => P[id](c, t, v)); return decor0(c, id, x, y, T, t, v); };
   // lawn plants come from a small set of ready pictures, scaled (a chunk of lawn holds a dozen)

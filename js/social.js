@@ -6,7 +6,7 @@
   const Z = window.Z, C = Z.CFG, cfg = window.WT_SOCIAL || { backend: 'local' };
   const DAY = 864e5; /* c183: Z.zooDay (engine) is the player's own day, rolling over at 04:00 local */
   const today = () => Z.zooDay();
-  const me = () => { const s = Z.root(); return s.social || (s.social = { name: (a => a[Math.floor(Math.random() * a.length)])(['Sunny', 'Breezy', 'Mossy', 'Misty', 'Fern', 'Juniper', 'Willow', 'Tidal']) + ' ' + (a => a[Math.floor(Math.random() * a.length)])(['Paws', 'Grove', 'Glade', 'Haven', 'Meadow', 'Reef', 'Ridge', 'Harbour']) /* c160 (c159 Slop #2): a name, not 'Zoo 6281' */, helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
+  const me = () => { const s = Z.root(); return s.social || (s.social = { name: (a => a[Math.floor(Math.random() * a.length)])(['Sunny', 'Breezy', 'Misty', 'Fern', 'Juniper', 'Willow', 'Tidal']) + ' ' + (a => a[Math.floor(Math.random() * a.length)])(['Paws', 'Grove', 'Glade', 'Haven', 'Meadow', 'Reef', 'Ridge', 'Harbour']) /* c160 (c159 Slop #2): a name, not 'Zoo 6281' */, helped: {}, gifted: {}, inbox: [], inboxDay: 0 }); };
   const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rng = seed => () => ((seed = (seed + 0x6D2B79F5) | 0, seed = Math.imul(seed ^ (seed >>> 15), seed | 1), seed ^= seed + Math.imul(seed ^ (seed >>> 7), seed | 61), ((seed ^ (seed >>> 14)) >>> 0) / 4294967296));
   const roundOf = s => Math.max(1000, Math.round(Z.zooIncome(s)));
@@ -177,6 +177,6 @@
     async claim(ids) { if (Z.visiting || Z.isle) return { coins: 0, cleaned: 0, n: 0 }; /* c159 QA #1: never credit the visited zoo */ const got = await A.claim(ids), s = Z.S; let coins = 0, cleaned = 0, care = null;
       for (const g of got) { if (g.kind === 'care') { care = { from: g.from, rareTry: Z.social.rareTry(), litter: s.trash.splice(0) }; Z.ver++; /* c255 (c254 Advocate #3): looked after means clean too */ if (!care.rareTry) coins += roundOf(s); /* one more round */ } else if (g.kind === 'gift') coins += Math.round(roundOf(s) * .01); else { const k = Math.min(g.n || 1, s.trash.length); s.trash.splice(0, k); cleaned += k; coins += Math.round(roundOf(s) * .0015) * (g.n || 1); } }
       s.coins += coins; Z.save(); Z.checkGrade(); return { coins, cleaned, n: got.length, care }; },
-    rename(name) { const n = String(name || '').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 20); if (n.length < 3) return { ok: false, err: 'Use 3–20 letters or digits' }; me().name = n; Z.save(); return { ok: true, name: n }; },
+    rename(name) { const n = [...String(name || '').normalize('NFC').replace(/[’`´]/g, "'").replace(/[^\p{L}\p{M}\p{N} '&.!-]/gu, '').replace(/ {2,}/g, ' ').trim()].slice(0, 20).join(''); if ([...n.replace(/[^\p{L}\p{N}]/gu, '')].length < 2) return { ok: false, err: 'Two letters or more' }; me().name = n; Z.save(); return { ok: true, name: n }; },
   };
 })();

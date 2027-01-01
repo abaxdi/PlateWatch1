@@ -4,7 +4,7 @@
 (function (Z) {
   const T = Z.CFG.tile, C = Z.CFG, R = Z.R, now = () => performance.now(), wilds0 = R.wilds, pose0 = R.wildPose, hello0 = Z.hello, K1 = R.iso(1, 0).x, K2 = R.iso(1, 0).y;
   const hash = (a, b) => { let h = (Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }, D8 = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]], V = q => SLOW[q.w] || 5.2,
-    SLOW = { tortoise: 2.4, dungbeetle: 3 }, SITS = /^(parrot|woodpecker|roller|hyrax)$/ /* they bring their trunk or rock along: such a one does not run, it stays where it was found until nobody looks */; let gone = null, st = null, run = null, memo = null, stay = null;
+    SLOW = { tortoise: 2.4, dungbeetle: 3 }, SITS = /^(parrot|woodpecker|roller|hyrax|snowyowl|bullfrog)$/ /* they bring their trunk or rock along: such a one does not run, it stays where it was found until nobody looks */; let gone = null, st = null, run = null, memo = null, stay = null;
 
   // the open card that sends one to a free animal; c334 (council c332 First-Time #3): the Find goals of the first hour too, but not the crab, the first lesson
   let F = {}; const first = s => { if (F.s !== s || F.v !== Z.ver) { F = { s, v: Z.ver, j: null }; /* first: the cards ask who is out, and that asks here again */ const g = s.lvl < 19 && Z.activeGoals().find(g => g.find && g.find !== 'w:crab' && !g.job && !g.chk(s)); if (g) F.j = { id: g.id, k: 'hello', at: 1, sp: g.find }; } return F.j; };
@@ -21,7 +21,7 @@
   const along = (P, d) => { for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= l || i === P.length - 1) { const k = Math.max(0, Math.min(1, d / (l || 1))); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])]; } d -= l; } return [...P[0], 0]; };
   const long = P => P.reduce((t, q, i) => i ? t + Math.hypot(q[0] - P[i - 1][0], q[1] - P[i - 1][1]) : 0, 0);
 
-  const look = () => { if (run) return run.st; const j = card(), s = Z.S; if (!j) { st = null; return null; } const id = j.sp.slice(2), k = keyOf(j); if (st && st.s === s && st.k === k && (st.v === Z.ver || st.P && st.P.slice(1).every(q => open(Math.floor(q[0]), Math.floor(q[1]))) /* c333 (council c332 QA #3 i): every tile of the way; the Hedgehog ran home through a Fountain */)) { st.v = Z.ver; return st.P ? st : null; }
+  const look = () => { if (run) return run.st; const j = card(), s = Z.S; if (!j) { st = null; return null; } const id = j.sp.slice(2), k = keyOf(j); if (st && st.s === s && st.k === k && (st.v === Z.ver || st.P && st.P.slice(1).every(q => open(Math.floor(q[0]), Math.floor(q[1]))) && R.lawnFree(Math.floor(st.end[0]), Math.floor(st.end[1])) /* the board with the name may have been put up before it */ /* c333 (council c332 QA #3 i): every tile of the way; the Hedgehog ran home through a Fountain */)) { st.v = Z.ver; return st.P ? st : null; }
     if (st && st.s === s && st.k === k && st.v === Z.ver) return null; const all = wilds0(), w = all.find(q => q.id === id && !q.res); st = { s, k, id, v: Z.ver, P: null }; if (!w) return null; const P = seek(w, Math.floor((j.at || 0) / 6e4) % 99991 + id.length * 7, all); if (!P) return null; const n = long(P), pr = []; for (let d = .7, i = 0; d < n - .75; d += .78, i++) pr.push([...along(P, d), i % 2 ? 1 : -1, d]); Object.assign(st, { P, n, pr, end: P[P.length - 1], w: w.draw || w.id, kid: !!w.kidOf, h: w.h }); return st; };
 
   // one that sits stays at the place where it was found while that is in the picture
@@ -37,7 +37,8 @@
   R.track = () => { const q = look(); return q && q.P ? q : null; }; // for tests
 
   // the prints lie flat in the lawn, one shape a kind of foot; a young one's are small
-  const BIRD = /^(guineafowl|crane|shoebill|roller|woodpecker|heron|flamingo|parrot|pelican|mallard)$/, DARK = () => !Z.isle && Z.art.sea && Z.art.sea() === 2 ? ['rgba(92,126,150,.85)', 'rgba(255,255,255,.9)'] : !Z.isle && Z.art.sea && Z.art.sea() === 1 ? ['rgba(104,88,24,.8)', 'rgba(244,246,180,.7)'] : Z.isle ? ['rgba(96,50,18,.82)', 'rgba(255,242,206,.7)'] : ['rgba(28,72,26,.78)', 'rgba(222,250,182,.65)'];
+  R.trackBird = id => BIRD.test(id); // for tests
+  const BIRD = /^(guineafowl|crane|shoebill|roller|woodpecker|heron|flamingo|parrot|pelican|mallard|hoopoe|stork|snowyowl)$/ /* c342 */, DARK = () => !Z.isle && Z.art.sea && Z.art.sea() === 2 ? ['rgba(92,126,150,.85)', 'rgba(255,255,255,.9)'] : !Z.isle && Z.art.sea && Z.art.sea() === 1 ? ['rgba(104,88,24,.8)', 'rgba(244,246,180,.7)'] : Z.isle ? ['rgba(96,50,18,.82)', 'rgba(255,242,206,.7)'] : ['rgba(28,72,26,.78)', 'rgba(222,250,182,.65)'];
   const foot = (g, k, side, i) => { const O = (x, y, rx, ry, a = 0) => { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.fill(); }, L = (...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let n = 2; n < p.length; n += 2) g.lineTo(p[n], p[n + 1]); g.stroke(); }; g.lineCap = 'round';
     if (BIRD.test(k)) { g.lineWidth = 3; L(-4, side * 5, 9, side * 5); L(-2, side * 5, 6, side * 5 - 6); L(-2, side * 5, 6, side * 5 + 6); return; }
     if (k === 'dungbeetle') { g.lineWidth = 4; L(-12, 0, 12, 0); O(-6, 8, 1.8, 1.8); O(4, -8, 1.8, 1.8); O(6, 8, 1.8, 1.8); O(-4, -8, 1.8, 1.8); return; }
