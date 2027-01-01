@@ -40,6 +40,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/tracks.js` — tracks: while a card "Find the ..." is open, prints in the lawn lead from the free animal's place to where it hides; found, it runs home along them (loaded after family.js, wraps `R.wilds` of wild.js)
 - `js/season.js` — the year of the main zoo: another season every fourteen days since it was founded, the moment it changes, leaves, snow and petals in the air (loaded after tracks.js; palettes for lawn, trees and bushes are asked for with `A.sea`, `A.seaLand`, `A.seaLeaf`); the rains of Amber Island, every other fourteen days (`A.wet`, `A.isleLand`, `A.ground`); single trees that wear the next season three days before (`A.eve`, `A.early`)
 - `js/coats.js` — the free animals wear the time of year: a leaf, snow, a blossom, on Amber Island a flower; the dots on the chips of the Menu (loaded after season.js)
+- `js/evening.js` — evening by the clock of the device on both islands: one layer under the badges, warm pools about lamps, huts and pens, fireflies (loaded after coats.js, wraps `R.duskFx` of tales.js; `Z.testHour` for tests)
 - `js/plot.js` — the moment of a new plot: the bank grows out of the sea, the site falls into place, the lawn spreads (loaded after walk.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
