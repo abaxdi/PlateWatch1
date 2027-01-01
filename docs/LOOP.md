@@ -177,3 +177,6 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c330) A list of build steps is made from the files that exist, not typed: a step had been missing from two trial copies and its checks "failed".
 - (c330) Generated things that come back (a neighbour's zoo) are built from their name alone, step by step; whoever seeds with the level gets another one at each level.
 - (c330) Where a check waits for a move, it asks whether the move was started; within half a second a busy machine may not draw one frame.
+- (c331) A rule that counts over all pens gets a cache before the drawing code asks it for each pen in each frame; the side-by-side frame time shows it, the playtest does not.
+- (c331) No full run before the last broken line is noticed: it has to be repeated anyway.
+- (c331) A check that depends on the kind of day (slow player, odd day, star day) sets all of them.
