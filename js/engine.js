@@ -679,7 +679,7 @@
     try { s = JSON.parse(raw); } catch (e) { return fail(); }
     if (!s || typeof s !== 'object' || s.v !== 1 || !Array.isArray(s.habs)) return fail();
     let lost = false; try {
-      clean(s); if (s.stats && !s.stats.ladder) { s.stats.ladder = 1; for (const h of s.habs) { const p = Z.SP[h.sp]; if (p && !p.isle && p.lvl > 3 && p.lvl <= 9 && h.stars >= 10 && h.stars < 12) h.stars = 12; } } /* c338: ten stars had been their last; nobody loses the gold fence */
+      clean(s); if (s.stats && !s.stats.ladder) { s.stats.ladder = 1; for (const h of s.habs) { const p = Z.SP[h.sp]; if (p && !p.isle && p.lvl > 3 && p.lvl <= 9 && h.stars >= 8 && h.stars < 12) h.stars = h.stars >= 10 ? 12 : 9; /* c339 (QA): and eight had been the stone wall, nine is now */ } } /* c338: ten stars had been their last; nobody loses the gold fence */
       if (s.isle2 != null) { /* c275: the second island passes the same checks with its own lists; if it cannot be read, the main zoo is not lost with it */ const home = Z.S, read = q => Z.withIsle(1, () => { if (!q || typeof q !== 'object' || !Array.isArray(q.habs)) throw new Error('isle2'); clean(q); delete Z.S.isle2; Z.S.isle = 1; Z.S.nextId = Math.max(500001, Z.S.nextId); return Z.S; }); let two = null; try { two = read(s.isle2); } catch (e) { lost = true; if (!dry) try { localStorage.setItem(Z.SAVE_KEY + '-bad', raw); two = read(JSON.parse(localStorage.getItem(Z.SAVE_KEY + '-bak')).isle2); /* c276 (c275 QA #3) */ } catch (x) {} } Z.S = home; if (two) { two.gems = home.gems; home.isle2 = two; } else delete home.isle2; }
       if (!dry && !lost) try { localStorage.setItem(Z.SAVE_KEY + '-bak', raw); } catch (e) {} // back up only a save that loaded
       return true;
