@@ -180,3 +180,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c331) A rule that counts over all pens gets a cache before the drawing code asks it for each pen in each frame; the side-by-side frame time shows it, the playtest does not.
 - (c331) No full run before the last broken line is noticed: it has to be repeated anyway.
 - (c331) A check that depends on the kind of day (slow player, odd day, star day) sets all of them.
+- (c332) A check that takes what a zoo happens to hold on that day (a baby gone to a neighbour, who moves in at which level) sets it itself: three failed on 1 January in the old version too.

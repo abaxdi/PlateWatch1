@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 332 — 2027-01-01 — the open savanna, scenery that stays solid
+- Amber Island: at the twelfth star the wall goes (council c329 Advocate #3, on their draft): a ring of red boulders, dry grass and flame lilies as in a savanna park, no cream stone and no flower box without a rail. Before, the island ended as the same grid of walls as the main zoo. The Crocodile keeps its pool and the star card shows the ring.
+- Big scenery stays solid (Art #2): the Waterfall had stood there as a grey ghost for more than half of the time, because an animal walked behind it. Now only a soft window opens over the animal and goes along with it, for the big pieces and the Lighthouse.
+- After a visit one note after the other (Slop #1): the coins, then the rare try below the cards instead of over the grade, then who moved in. All three had spoken at once.
+- On a phone a visit rests on the zoo: of all places that show every piece of litter the one with the least sea and the most pens. 52 visits: sea 23 to 17% of the picture, more than a third sea in 16 to 9 of them, pens in view 10.8 to 11.9.
+- Conditions of the council: taps along the front edges of all pens on the island hit the same as before (60 and 60 of 192 their own pen, the rest something standing in front of it in both versions); frame time at twelve stars 4.2 and 4.5 ms at full zoom, 3.1 and 3.0 zoomed out.
+- Pace: no rule and no number changed.
+- Tests: 4 new checks, 12 lines broken in copies, all noticed (two after their checks were sharpened). First full run 929/930: the pinch check fails in the old version as often on a busy machine (3 and 4 of 18), a frame later than 130 ms reads as resting fingers; such a pinch is done again now, a real fault is still noticed. Second full run clean.
+- Metrics, 14 days (c331 → c332): 20/20 PASS, L26, whale 168 h. No js errors. Smoke 925/926 → 930/930. fps 48 → 46, fps_z1 47 → 48, fps_z15 46 → 44. Slop 32/69/56 → 32/69/56, late Shop 108 → 108, Decor at full appeal 58 → 58, Menu 24 → 24, toasts/session 0.5 → 0.5.
+
 ## Cycle 331 — 2027-01-01 — late stars that pay, a find every day
 - Late stars of the main zoo (council c329 Economy #1, on their draft): from the eighth star on each star lifts all pens by .4% of their base income, as on the island since c278. A Harbour Seal's tenth star had cost 12M for +7.8k, 1,540 collects, and the gains lay sixfold apart at the same price; now it pays the same on the animal one likes best.
 - Three pens a level go all the way (Economy #2, on their draft): every star step had opened for all pens on one level, so 40 stone walls came in one week, 31 to 38 gold ones in another, then none. From level 25 on each level opens three places, the first star past the seventh takes one (past the sixth for the middle animals); a pen without one says "★8 at level 26" on its sheet. Older zoos keep what they have and go on. Gold fences by day 28 / 35 / 42 at three visits a day: 0 / 7 / 36 to 45 before, 12 to 15 / 25 to 26 / 42 to 45 now; once a day the first one on day 41 or 42, before not within eight weeks.
