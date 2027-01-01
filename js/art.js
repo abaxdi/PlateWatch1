@@ -260,15 +260,18 @@
 
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
   const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove', 'fountain', 'rainbow', 'lighthouse', 'gstatue', 'lilypond', 'rosemaze', 'giantoak', 'waterfall', 'balloon', 'butterbed', 'stonering', 'waterhole', 'bed_siva', 'bed_ebird', 'bed_sabre' /* c306 */, 'hedge', 'wall', 'steps', 'gpond', 'topiary', 'tulips', 'cactbed' /* c318 */, 'acaciat', 'aloe', 'mound', 'baobab' /* c315: the pieces of Amber Island had been forgotten: twelve aloes cost 2,000 clips a frame, 15 instead of 50 frames a second on a wide screen */]) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
+  // c336 (council c335 Art #1): snow lies on what is open to the sky: the upper edge of a baked picture, just under its ink line, turns white. One rule for bench, lamp, statue, arch, hut and Trophy, and only when a picture is baked
+  A.snowOn = (cv, u, m = 1) => { const ink = Math.max(1, u * .022), d = u * .062 * m, g = cv.getContext('2d'), q = document.createElement('canvas'); q.width = cv.width; q.height = cv.height; const k = q.getContext('2d'); k.drawImage(cv, 0, ink); k.globalCompositeOperation = 'destination-out'; for (const [x, y] of [[0, d + ink], [-d * .5, d * .8 + ink], [d * .5, d * .8 + ink]]) k.drawImage(cv, x, y); k.globalCompositeOperation = 'source-in'; k.fillStyle = '#f4fafd'; k.fillRect(0, 0, q.width, q.height); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .55; g.drawImage(q, 0, ink * .9); g.globalAlpha = 1; g.drawImage(q, 0, 0); g.restore(); };
+  const NOSNOW = /^(tree|bush|mangrove|flowers|rosemaze|hedge|topiary|giantoak|lilypond|gpond|steps|rainbow|fountain|butterbed|tulips)$/; // these have a winter of their own, or are water and light
   A.decorCached = (c, idv, x, y, T, t, px) => {
-    const [id, vs] = idv.split(':'), v = +vs || 0; if (A.sea && (id === 'tree' || id === 'bush' || id === 'mangrove') && A.sea()) idv += '~' + A.sea(); // c335: a picture for each season
+    const [id, vs] = idv.split(':'), v = +vs || 0, sea = A.sea ? A.sea() : 0; if (sea && (sea === 2 || /^(tree|bush|mangrove|flowers|giantoak|rosemaze|waterfall|stonering|balloon|lilypond|hedge|topiary|tulips)$/.test(id))) idv += '~' + sea; // c335: a picture for each season
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
     const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * (d.w > 2 ? 1 : .5), my = T * 1.2;
     let e = DGC.get(k); if (!e) for (const q of [1, 1.5, 2]) if (q > sc && (e = DGC.get(idv + '|' + T + '|' + q))) break; /* c231: a sharper picture is only drawn smaller */
     if (!e && (A.sprBudget <= 0 || A.over())) e = DGC.get(idv + '|' + T + '|any');
     if (!e) { A.sprBudget--; A.baked++; const b0 = performance.now(), cv = document.createElement('canvas'); cv.width = Math.ceil((d.w * T + mx * 2) * sc); cv.height = Math.ceil((d.h * T + my + T * .3) * sc);
       const g = cv.getContext('2d'); g.scale(sc, sc); A.noBox = /^gs_|statue$/.test(id); /* c237: the shadow of a statue lies on the ground, not in its picture */ try { A.decorStill(g, id, mx, my, T, 0, v); } finally { A.noBox = false; }
-      const b = crop(cv); e = { sc, cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); DGC.set(idv + '|' + T + '|any', e); A.bakeMs += performance.now() - b0; }
+      if (sea === 2 && !NOSNOW.test(id)) A.snowOn(cv, sc * T); const b = crop(cv); e = { sc, cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; DGC.set(k, e); DGC.set(idv + '|' + T + '|any', e); A.bakeMs += performance.now() - b0; }
     A.blit(c, e, x - e.ox, y - e.oy, sc); A.decorLive(c, id, x, y, T, t, v); /* c219: fountains, the lighthouse beam and glints move on top of a baked picture */
   };
   // the drawn pixel box of a decor (relative to the x,y passed to decor/decorCached), measured once: taps hit what you see
@@ -293,9 +296,9 @@
   // buildings are baked once per size/zoom step; only the moving bits (the sleeping baby) are drawn each frame
   const BGC = new Map();
   A.buildingCached = (c, id, x, y, T, t, busy, px, open = 0 /* 0 to 1: its roof lifted off, because someone stands behind it */) => {
-    const sc = step(px), k = id + '|' + T + '|' + sc; let e = BGC.get(k);
+    const snow = A.sea && A.sea() === 2, sc = step(px), k = id + '|' + T + '|' + sc + (snow ? '~' : ''); let e = BGC.get(k);
     if (!e) { const mx = T * .3, my = T * 1.4, cv = document.createElement('canvas'); cv.width = Math.ceil((2 * T + mx * 2) * sc); cv.height = Math.ceil((2 * T + my + T * .3) * sc);
-      const g = cv.getContext('2d'); g.scale(sc, sc); A.baking = true; A.nurseryBack = id !== 'nursery:front'; try { A.building(g, id, mx, my, T, 0, null); } finally { A.baking = false; A.nurseryBack = false; }
+      const g = cv.getContext('2d'); g.scale(sc, sc); A.baking = true; A.nurseryBack = id !== 'nursery:front'; try { A.building(g, id, mx, my, T, 0, null); } finally { A.baking = false; A.nurseryBack = false; } if (snow) A.snowOn(cv, sc * T, 1.9);
       const b = crop(cv); e = { cv: b.cv, ox: mx - b.x0 / sc, oy: my - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; if (BGC.size > 40) BGC.clear(); BGC.set(k, e); }
     if (open && id === 'nursery') { A.buildingCached(c, 'nursery:open', x, y, T, t, null, px); if (open < 1) { const g0 = c.globalAlpha; c.globalAlpha = g0 * (1 - open); c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h); c.globalAlpha = g0; } } else c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
     A.curPx = px; if (id === 'nursery') { if (busy) A.building(c, 'nursery:baby', x, y, T, t, busy); A.buildingCached(c, 'nursery:front', x, y, T, t, null, px); } /* c142: baby between the back and front fences */

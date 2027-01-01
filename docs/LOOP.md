@@ -187,3 +187,4 @@ Break the one line a new check protects, in a copy, and see the check fail. Fail
 - (c333) "The block broke off" in tools/lab/block.mjs is a result, not noise: run the same block on the version before; only if it breaks off there too it needs the page of the main run.
 - (c334) A rule that gives the player a choice shows the choice where it arises (the level sheet) and where one thinks of it (the pen), in the same words.
 - (c335) "Not repeatable" is not an explanation. A check that fails in one run and passes in thirty the same hour leans on the day or the hour: run it with DAY_OFF before calling it chance.
+- (c336) A list of numbers for tools/lab/broken.mjs is given with spaces. Given with commas it tests nothing and prints "all noticed"; so does a check that reads a sheet closed before (its content stays in the page: empty #sheetBody first).
