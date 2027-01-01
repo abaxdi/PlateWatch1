@@ -171,7 +171,7 @@
     water: ['#5cc4e6', '#4bb4da'], deep: ['#3a93c9', '#2f82b8'],
   }; A.GROUND = GROUND;
   A.habitat = (c, sp, x, y, w, h, T, t, seed, wild) => {
-    L = Math.max(1, T * .03); const g = GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
+    L = Math.max(1, T * .03); const g = A.ground ? A.ground(sp.ground) /* c337 */ : GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
     rr(c, x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25, g[0], false);
     c.save(); c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.clip();
     let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
@@ -264,7 +264,7 @@
   A.snowOn = (cv, u, m = 1) => { const ink = Math.max(1, u * .022), d = u * .062 * m, g = cv.getContext('2d'), q = document.createElement('canvas'); q.width = cv.width; q.height = cv.height; const k = q.getContext('2d'); k.drawImage(cv, 0, ink); k.globalCompositeOperation = 'destination-out'; for (const [x, y] of [[0, d + ink], [-d * .5, d * .8 + ink], [d * .5, d * .8 + ink]]) k.drawImage(cv, x, y); k.globalCompositeOperation = 'source-in'; k.fillStyle = '#f4fafd'; k.fillRect(0, 0, q.width, q.height); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .55; g.drawImage(q, 0, ink * .9); g.globalAlpha = 1; g.drawImage(q, 0, 0); g.restore(); };
   const NOSNOW = /^(tree|bush|mangrove|flowers|rosemaze|hedge|topiary|giantoak|lilypond|gpond|steps|rainbow|fountain|butterbed|tulips)$/; // these have a winter of their own, or are water and light
   A.decorCached = (c, idv, x, y, T, t, px) => {
-    const [id, vs] = idv.split(':'), v = +vs || 0, sea = A.sea ? A.sea() : 0; if (sea && (sea === 2 || /^(tree|bush|mangrove|flowers|giantoak|rosemaze|waterfall|stonering|balloon|lilypond|hedge|topiary|tulips)$/.test(id))) idv += '~' + sea; // c335: a picture for each season
+    const [id, vs] = idv.split(':'), v = +vs || 0, sea = A.sea ? A.sea() : 0; if (sea && (sea === 2 || /^(tree|bush|mangrove|flowers|giantoak|rosemaze|waterfall|stonering|balloon|lilypond|hedge|topiary|tulips)$/.test(id))) idv += '~' + sea; if (A.wet && /^(acaciat|scrub)$/.test(id) && A.wet()) idv += '~R'; /* c337 */ // c335: a picture for each season
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
     const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * (d.w > 2 ? 1 : .5), my = T * 1.2;
     let e = DGC.get(k); if (!e) for (const q of [1, 1.5, 2]) if (q > sc && (e = DGC.get(idv + '|' + T + '|' + q))) break; /* c231: a sharper picture is only drawn smaller */
