@@ -17,7 +17,7 @@
     if (s.habs.length >= 3) { const r = Z.collectAll(); did += r.n || 0; } else for (const h of s.habs) if (Z.habReady(h)) { Z.collect(h.id); did++; } /* c49: a player with 3+ pens taps Collect all */
     if (!B.rude && Z.spotOpen(s) && !Z.spotStar(s)) Z.hello(Z.spotlight(s)); /* c260: the tap that Collect all used to spare */
     for (const g of Z.activeGoals().slice(0, 3)) if (g.job) { Z.sawJob(g.id); const j = (s.jobs || []).find(q => q.id === g.id); if (!B.rude && j && j.k === 'hello') { Z.hello(j.sp); did++; } } /* c260: it sees the three cards, as the HUD tells the engine, and greets who asks for it */
-    if (!B.rude) for (const g of Z.activeGoals()) if (g.find && !g.chk(s)) { Z.hello(g.find); did++; } // c287: it finds the crab and the hedgehog
+    if (!B.rude) for (const g of Z.activeGoals()) if (g.find && !g.chk(s)) { Z.hello(g.find); did++; } else if (g.id === 'g12n' && !g.chk(s)) { Z.nameZoo('Test Harbour'); did++; /* c341 */ } // c287: it finds the crab and the hedgehog
     if ((s.jobs || []).some(j => j.k === 'fund') && Z.fundCost('mid') && Z.fundCost('mid') <= s.coins && Z.donate('mid').ok) { did++; session.funds = (session.funds || 0) + 1; } // c128 Econ #1: the fund job is done right after collecting
     if (B.gold && Z.wildNext && Z.wildNext() && Z.goldPlan && (B.gold > 1 || Z.activeGoals().some(g => (s.jobs.find(j => j.id === g.id) || {}).k === 'fund'))) { const g = B.gold > 2 ? Z.givePlan() : Z.goldPlan(); if (g.ids.length && Z.give(g.cost).ok) did++; } /* c273: a player who taps the gold button first: 1 when the card asks, 2 on every visit, 3 the whole purse */
     for (const t of s.trash.slice()) { Z.cleanTrash(t.id); did++; }

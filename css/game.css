@@ -274,5 +274,6 @@ button .ic { width: 18px; height: 18px; display: inline-block; vertical-align: -
 .chips.tiles .chip small{display:block;font-size:12px;opacity:.72;line-height:1.1;margin-top:1px}
 .chip:has(.sea4){position:relative;padding-bottom:10px}.chip .sea4{position:absolute;left:52px;bottom:4px;display:flex;gap:3px}.chip .sea4 b,.sea4k b{width:6px;height:6px;border-radius:50%;background:#e6dcc6}
 .sea4k{display:flex;gap:14px;margin:0 0 6px}.sea4k span{display:flex;align-items:center;gap:5px}.sea4k b{width:9px;height:9px}
+.chips.tiles.nm .chip{min-height:46px;justify-content:center}
 .chips.tiles .chip canvas.wide{width:96px;height:64px}
 .chips.tiles .chip .mate{display:flex;align-items:center;gap:3px;color:#e2557a}.chips.tiles .chip .mate canvas{width:26px;height:26px}
