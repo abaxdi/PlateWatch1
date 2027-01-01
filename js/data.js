@@ -191,7 +191,7 @@ window.Z = window.Z || {};
   // c232 (c230 Econ #2): from the 125 goal on, a project counts for what it costs (1, 2 or 5); every one counted 1, so five taps on the cheapest row beat everything. The goals up to 20 still count projects
   Z.fundPts = (s = Z.S) => s.stats.fundPts > 0 ? s.stats.fundPts : s.stats.fund || 0;
   Z.showRare = h => (h.rare || 0) > 0 && h.coat !== 'n'; Z.allRare = h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n; Z.habArt = h => Z.showRare(h) ? Z.rareArt(h.sp) : Z.SP[h.sp].art; // c232 (c230 Advocate #3): the coat a pen shows is the player's choice; pay, grade and families read h.rare
-  Z.PLINTHS = [null, { name: 'Marble plinth', lvl: 41, k: 1 }, { name: 'Gold plinth', lvl: 43, k: 1.5 /* c237 (c236 Econ #2): two rounds were in hand on one visit in four */ }, { name: 'Flower ring', lvl: 47, k: 2 } /* c262 (c260 Loop #2): from day 54 no coin changed anything one could see */]; // c236 (c233 Econ #3): a better foot for a Trophy, k = collect rounds; no income, no appeal
+  Z.PLINTHS = [null, { get name() { return Z.isle ? 'Stone plinth' : 'Marble plinth'; } /* c340: red sandstone on Amber Island */, lvl: 41, k: 1 }, { name: 'Gold plinth', lvl: 43, k: 1.5 /* c237 (c236 Econ #2): two rounds were in hand on one visit in four */ }, { name: 'Flower ring', lvl: 47, k: 2 } /* c262 (c260 Loop #2): from day 54 no coin changed anything one could see */]; // c236 (c233 Econ #3): a better foot for a Trophy, k = collect rounds; no income, no appeal
   Z.FUND = [
     { id: 'small', pv: 'decor:mangrove:2', name: 'Mangrove', pts: 1, k: .15, xpPct: .025 },
     { id: 'mid', pv: 'decor:turtlenest:2', name: 'Turtle Nest', pts: 2, kl: .3, k: .35, xpPct: .06 },
@@ -234,7 +234,9 @@ window.Z = window.Z || {};
   const RA = {}; Z.rareArt = sp => RA[sp] || (RA[sp] = Object.assign({}, Z.SP[sp].art, (Z.RAREALL || Z.RARE)[sp] /* c275: kept for good, so whichever island one is on */, { name: undefined })); // one object per species (sprite cache keys on identity)
 
   // goals: shown three at a time, in order
-  const lastF = s => s.habs.filter(h => (h.stars || 0) >= 12).length;
+  const lastF = s => s.habs.filter(h => (h.stars || 0) >= 12).length; Z.goldN = lastF;
+  // c340 (council c338 Loop #1, Economy #3): the longest work of weeks 4 to 9, and nothing said how far one is: how many pens the next reward asks for, and what it pays
+  Z.GOLDS = ['g55', 'g56', 'g57', 'g57s11', 'g57s12']; Z.goldAim = (s = Z.S) => { const n = lastF(s), g = Z.GOLDS.map(id => Z.GOALS.find(q => q.id === id)).find(q => q && !s.goals.includes(q.id)); return { n, to: g ? g.prog({ habs: [] })[1] : 0, gems: g ? g.r.gems : 0 }; };
   Z.GOALS = [
     { id: 'g1', text: 'Build a Cottontail habitat', chk: s => Z.count(s, 'bunny') >= 1, r: { coins: 50, xp: 12 } },
     { id: 'g2', text: 'Collect coins 2 times' /* c228 (c227 Slop #2): it counts pens, not coins */, chk: s => s.stats.collects >= 2, prog: s => [s.stats.collects, 2], r: { coins: 60, xp: 30 } },
