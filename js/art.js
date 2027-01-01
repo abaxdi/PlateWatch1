@@ -170,7 +170,7 @@
     sand: ['#f0d79c', '#e4c584'], savanna: ['#d3c76e', '#bdae55'] /* c219: sun-dried grass (the olive read as mud) */, bamboo: ['#86c66a', '#74b25a'], jungle: ['#66b85c', '#539f4e'], clay: ['#cd7f54', '#b76944'], sage: ['#a7b45a', '#92a04a'], steppe: ['#a7b45a', '#92a04a'] /* the same grass at home: cheetah and giraffe were the two animals closest to their own floor */, river: ['#c39462', '#ae7d4e'] /* c276 (c275 Art #1, Style #1): the floors of Amber Island. Its animals are tan, on sand and dirt they sank into the ground */,
     water: ['#5cc4e6', '#4bb4da'], deep: ['#3a93c9', '#2f82b8'],
   }; A.GROUND = GROUND;
-  A.habitat = (c, sp, x, y, w, h, T, t, seed) => {
+  A.habitat = (c, sp, x, y, w, h, T, t, seed, wild) => {
     L = Math.max(1, T * .03); const g = GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
     rr(c, x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25, g[0], false);
     c.save(); c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.clip();
@@ -206,7 +206,7 @@
       if (sp.ground === 'snow') A.water(c, x + W * .76, y + H * .62, W * .18, H * .13, '#c8dff0', 1); /* c118: off the animal's spot; c119 QA #1: clear of both boulder spots too */
     }
     c.restore();
-    if (sp.zone !== 'ocean') { /* c125 (c122 Style #3): an inked stone kerb edges every land pen, under the fence */
+    if (wild) { /* no cut stone round a savanna: a bank of red earth with a loose rim */ const N = 72, pt = (k, d, am) => { const a = k / N * Math.PI * 2, co = Math.cos(a), si = Math.sin(a), q = 1 + am * (Math.sin(a * 5 + seed) + .7 * Math.sin(a * 9 + seed * 2)); return [x + W / 2 + Math.sign(co) * Math.pow(Math.abs(co), .3) * (W / 2 - d) * q, y + H / 2 + Math.sign(si) * Math.pow(Math.abs(si), .3) * (H / 2 - d) * q]; }, go = (d, am, rev) => { for (let k = 0; k <= N; k++) { const q = pt(rev ? N - k : k, d, am); k || rev ? c.lineTo(...q) : c.moveTo(...q); } }; c.save(); c.lineJoin = 'round'; for (const [d0, d1, col] of [[T * .1, T * .3, '#8a4a2c'], [T * .12, T * .28, '#c9744a'], [T * .13, T * .19, '#e09a6c']]) { c.beginPath(); go(d0, .006); c.closePath(); const Q = []; for (let k = N; k >= 0; k--) Q.push(pt(k, d1, .014)); Q.forEach((q, n) => n ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fillStyle = col; c.fill('evenodd'); } c.restore(); } else if (sp.zone !== 'ocean') {
       const kw = T * .13, ki = pad + T * .12 /* just inside the fence line (.14 T) so it shows */; c.save(); c.lineJoin = 'round'; c.beginPath(); c.roundRect(x + ki, y + ki, W - ki * 2, H - ki * 2, T * .18);
       c.strokeStyle = OUT; c.lineWidth = kw + L * 2; c.stroke(); c.strokeStyle = '#ddd2bb'; c.lineWidth = kw; c.stroke();
       c.strokeStyle = '#b8aa8e'; c.lineWidth = Math.max(1, L * .7); c.setLineDash([Math.max(1, L * .7), T * .3]); c.lineCap = 'butt'; c.lineWidth = kw; c.stroke(); c.restore(); }
