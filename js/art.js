@@ -261,7 +261,7 @@
   /* -------- decor & buildings. (x,y) = top-left px of footprint -------- */
   const DGC = new Map(), STATIC_DECOR = new Set(['bin', 'sweeper', 'tree', 'flowers', 'bush', 'bench', 'arch', 'statue', 'palm', 'lamp', 'mangrove', 'turtlenest', 'palmgrove', 'fountain', 'rainbow', 'lighthouse', 'gstatue', 'lilypond', 'rosemaze', 'giantoak', 'waterfall', 'balloon', 'butterbed', 'stonering', 'waterhole', 'bed_siva', 'bed_ebird', 'bed_sabre' /* c306 */, 'hedge', 'wall', 'steps', 'gpond', 'topiary', 'tulips', 'cactbed' /* c318 */, 'acaciat', 'aloe', 'mound', 'baobab' /* c315: the pieces of Amber Island had been forgotten: twelve aloes cost 2,000 clips a frame, 15 instead of 50 frames a second on a wide screen */]) /* c55: palms and lamps baked (live palms cost ~10 fps at zoom 1) */;
   A.decorCached = (c, idv, x, y, T, t, px) => {
-    const [id, vs] = idv.split(':'), v = +vs || 0;
+    const [id, vs] = idv.split(':'), v = +vs || 0; if (A.sea && (id === 'tree' || id === 'bush' || id === 'mangrove') && A.sea()) idv += '~' + A.sea(); // c335: a picture for each season
     if (!STATIC_DECOR.has(id) && !id.startsWith('gs_')) return A.decor(c, id, x, y, T, t); /* c151: gold statues are baked too */
     const d = Z.DC[id], sc = step(px), k = idv + '|' + T + '|' + sc, mx = T * (d.w > 2 ? 1 : .5), my = T * 1.2;
     let e = DGC.get(k); if (!e) for (const q of [1, 1.5, 2]) if (q > sc && (e = DGC.get(idv + '|' + T + '|' + q))) break; /* c231: a sharper picture is only drawn smaller */

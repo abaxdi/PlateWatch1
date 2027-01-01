@@ -38,6 +38,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/opening.js` — the opening parade: once per island, one lap round the lawn of its first new plot (loaded after parade.js)
 - `js/family.js` — families for the wild land of Amber Island: once the herd is complete the Nurseries breed two grown ones and their young for each Mud Pan and Red Kopje; the player picks who (loaded after opening.js)
 - `js/tracks.js` — tracks: while a card "Find the ..." is open, prints in the lawn lead from the free animal's place to where it hides; found, it runs home along them (loaded after family.js, wraps `R.wilds` of wild.js)
+- `js/season.js` — the year of the main zoo: another season every fourteen days since it was founded, the moment it changes, leaves, snow and petals in the air (loaded after tracks.js; palettes for lawn, trees and bushes are asked for with `A.sea`, `A.seaLand`, `A.seaLeaf`)
 - `js/plot.js` — the moment of a new plot: the bank grows out of the sea, the site falls into place, the lawn spreads (loaded after walk.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
