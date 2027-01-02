@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 353 — 2027-01-02 — who is it today?
+- From day 8 to 28 most cards of the main zoo are stars or breeding, and the animal of the day was a tap on a button that showed its face (council c320 Loop #1). From level 10 to 40 the button shows a piece of its coat under a magnifying glass: a tail, a horn, rosettes, a trunk, never its eyes. Who finds the animal in the zoo and greets it gets the coins as ever; the glass flies from the button to the animal and into the Menu, and the piece becomes a mark on its tile in the album. From then on the button shows that animal's face again, so every animal is asked for once until it was found.
+- Nothing is lost: a tap on the button still leads to the animal and then shows its face, the day pays the same, only the mark waits for another day. Golden animals show golden fur. No word was added, on a desktop the line "Today: Lion" is the glass and the sum. Both islands, 58 pieces, each chosen by hand (`js/riddle.js`; a new animal needs a line in its table).
+- Found while testing, before it went out: the Menu broke when an animal with a mark no longer had a pen.
+- Taken off the list: the opening view that showed the same corner (c311 Advocate #3c) was changed in c328.
+- Pace: the coins of the day are the same, nothing else was touched; no runs were made.
+- Tests: one new block with four checks; 18 lines broken one by one were all noticed; 128 affected older checks pass, one of them asks for the name on the button once the animal was found. The full run has 1,114 of 1,115. The one that failed, the splash in the tanks, is older than this cycle: an animal leaps only once the picture of its leap is painted, and under load 1.2 seconds were not enough for that in 9 of 18 runs, in c352 too. The game is right; the check waits for the picture now and passes 18 of 18 under the same load.
+- Frame rate: the full run ran on a slower machine (31 against 42); side by side, in both orders, c353 and c352 are equal (47 and 49 against 45 and 48 at zoom 1, 60 and 60 at zoom 1.5).
+- Metrics, 14 days (c352 → c353): 19/20 PASS (the last one counts failed checks), L26, whale 168 h. No js errors. Smoke 1111/1111 → 1114/1115. fps 42 → 31, fps_z1 41 → 32, fps_z15 33 → 25. Slop 32/69/56 → 32/69/56, late Shop 108 → 108, Decor at full appeal 58 → 58, Menu 19 → 19, toasts/session 0.6 → 0.6.
+
 ## Cycle 352 — 2027-01-02 — small things by id
 - No council yet, the disk has no room for one; this cycle works off the small remarks of c347 and c344.
 - At a quarter of its points the bank of a wild plot lay in a pale ring of its own; it lies in the shallows of the coast now. No tuft of grass sticks out under what the guests build. Reeds of the ponds have dry stems in winter.

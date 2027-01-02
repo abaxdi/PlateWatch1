@@ -51,6 +51,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/back.js` — back after three days or more: up to ten animals in the picture greet the player once (loaded after rise.js; off in tests unless `Z.testBack`)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
+- `js/riddle.js` — who is it today: from level 10 to 40 the button of the animal of the day shows a piece of its coat under a glass; found in the zoo, the piece becomes a mark on its tile in the album (loaded before album.js; a new animal needs a line in its table)
 - `js/album.js` — the album of the animals in the Menu: a tile for each, its family, gold fence and Trophy; three switches put those that lack it first (loaded before ui.js)
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `js/title.js` — the title page's last part (the page is in index.html and css/game.css; `node tools/title.mjs` paints `img/title.webp`, `img/blink.webp` and `img/logo.webp`)
