@@ -241,7 +241,7 @@
   A.prop = () => {}; // drawn in scenery.js (plants, stones) and objects.js (toys, food)
   const PRC = new Map();
   A.propCached = (c, kind, x, y, s, px) => {
-    const win = A.sea && A.sea() === 2 && !/^(floe|iceberg|boulder|lilies|reeds)$/.test(kind), sc = step(px), k = kind + '|' + Math.round(s) + '|' + sc + (win ? '~W' : ''), m = s * 1.6;
+    const own = /^(lilies|reeds)$/.test(kind) /* c348: they have a winter of their own */, cold = A.sea && A.sea() === 2, win = cold && !own && !/^(floe|iceberg|boulder)$/.test(kind), sc = step(px), k = kind + '|' + Math.round(s) + '|' + sc + (win || cold && own ? '~W' : ''), m = s * 1.6;
     let e = PRC.get(k);
     if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil(m * 2 * sc); cv.height = Math.ceil(m * 2 * sc); const g = cv.getContext('2d'); g.scale(sc, sc); A.prop(g, kind, m, m * 1.5, s, 0); if (win) A.snowOn(cv, sc * s, kind === 'acacia' ? 1.9 : kind === 'frame' || kind === 'bamboo' ? 1 : 1.5);
       const b = crop(cv); e = { cv: b.cv, ox: m - b.x0 / sc, oy: m * 1.5 - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; PRC.set(k, e); }

@@ -14,5 +14,5 @@
   // c339: dots and their key only from the second time of year on (until day 15 there is nothing but summer); the key names each colour once
   const cols = () => Z.isle ? ['#e6b83f', '#62b046'] : ['#ffc83d', '#e2702f', '#7fc4ea', '#f58fb4'], seen = () => Object.values(Object(Z.S.stats.sea4)).reduce((a, b) => a | b, 1 << Z.seaNow(Z.S));
   Z.seaDots = id => { const m = Object(Z.S.stats.sea4)[id] | 0, u = seen(); return u & u - 1 ? `<i class="sea4">${cols().map((q, i) => `<b${m >> i & 1 ? ` style="background:${q}"` : ''}></b>`).join('')}</i>` : ''; };
-  Z.seaKey = () => { const u = seen(), M = Object.values(Object(Z.S.stats.sea4)), N = Z.isle ? ['Dry', 'Rains'] : ['Summer', 'Autumn', 'Winter', 'Spring']; return u & u - 1 ? `<p class="hint sea4k">${cols().map((q, i) => u >> i & 1 ? `<span><b style="background:${q}"></b>${N[i]} ${M.filter(m => m >> i & 1).length}</span>` : '').join('')}</p>` : ''; };
+  Z.seaKey = () => { const u = seen(), N = Z.isle ? ['Dry', 'Rains'] : ['Summer', 'Autumn', 'Winter', 'Spring']; return u & u - 1 ? `<p class="hint sea4k">${cols().map((q, i) => u >> i & 1 ? `<span><b style="background:${q}"></b>${N[i]}</span>` : '').join('')}</p>` : ''; };
 })(window.Z);
