@@ -5,6 +5,16 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Cycle 352 — 2027-01-02 — small things by id
+- No council yet, the disk has no room for one; this cycle works off the small remarks of c347 and c344.
+- At a quarter of its points the bank of a wild plot lay in a pale ring of its own; it lies in the shallows of the coast now. No tuft of grass sticks out under what the guests build. Reeds of the ponds have dry stems in winter.
+- On a desktop the hand was open over everything; it points over whatever answers a click: an animal (its head over the fence too), a ready coin, what is built, litter, land for sale, a wild plot under way, a free animal, the boat.
+- On a phone of 320 by 568 the line "Next: Nursery · Lv 4" of the level sheet lay behind its buttons. The long goal of a skeleton says "Next bone tomorrow" or "in 2 days" where it only had a name.
+- "Add to Home Screen" stands in the Menu of the main zoo from the second day on, only where the browser offers it, gone once it was asked (c347 Loop #2b). The game could be installed since c272 and told nobody. An iPhone has no such event and sees nothing.
+- Pace: nothing was touched.
+- Tests: one new block with six checks, on the smallest phone; 16 lines broken one by one were all noticed; one older check asks for the new words of the skeleton card. The full run has 1,111 of 1,111. The offer of the browser is played by the check; on a real phone it has not been tried.
+- Metrics, 14 days (c351 → c352): 20/20 PASS, L26, whale 168 h. No js errors. Smoke 1105/1105 → 1111/1111. fps 39 → 42, fps_z1 39 → 41, fps_z15 36 → 33. Slop 32/69/56 → 32/69/56, late Shop 108 → 108, Decor at full appeal 58 → 58, Menu 19 → 19, toasts/session 0.6 → 0.6.
+
 ## Cycle 351 — 2027-01-02 — the landing places dress up
 - After the Rainbow of the waterhole (day 36 to 60) 110 to 190 gems a week had nothing to fill (council c347 Economy #3, asked for since c296). The same row goes on, filled by the same daily gift and shown on the same sheet, with four looks of the landing place, each to be seen at both jetties and so on every crossing: Jetty Lamps (200 gems, island level 32), Flower Tubs (240, 34), Fishing Boat (280, 36), Pennants (320, 39). 1,040 gems are about seven weeks. No coins, no XP, no card; the gift keeps its point for the next plot.
 - The lamps hang behind the planks and join the evening light; the one behind a waiting guest gives its light to the water only, not through the guest's face. The flowers of the tubs follow the season. The fishing boat nods on the water, the pennants make a small gate over the steps, higher than whoever waits behind it, and the lawn at the steps stays free of animals. The waterhole keeps its fifth picture (`Z.pond` is that picture, `Z.looks` counts all).

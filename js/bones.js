@@ -11,6 +11,8 @@
   // the bed the next bone belongs to
   const bedNow = s => Z.BEDS.find(b => num(s, b) < b.n && s.decor.some(d => d.t === b.id));
   Z.boneNow = bedNow; // c311
+  // c352: the day of the next one in words, for the long goal behind '2 more goals'; null when nothing is to be said
+  Z.boneSoon = () => { const s = Z.S, d = s.stats.boneDay, t = Z.zooDay(); return Z.visiting || !s.isle || Z.boneHere() || !bedNow(s) || !s.habs.some(h => h.sp === 'meerkat') ? null : d === t ? 'in 2 days' : d === t - 1 ? 'tomorrow' : null; };
   // the Meerkat's pen in which a bone lies now, or null; one find a day, the amber first
   Z.boneHere = () => { const s = Z.S; if (Z.visiting || !s.isle || !Z.amberAll(s) || !bedNow(s)) return null; const h = s.habs.find(q => q.sp === 'meerkat'), st = s.stats; if (!h) return null; return st.boneDay === Z.zooDay() || st.boneDay === Z.zooDay() - 1 /* c336 (council c332 Loop #3): every second day at every level; daily from 31 on, the thirtieth bone came on day 56 and then nothing */ /* c331 (council c329 Loop #3): between the last amber and level 31 the Meerkat had dug up nothing for 28 to 39 days; now the first skeleton, a bone every second day */ || st.amberDay === Z.zooDay() ? null : h; }; // it waits in the pen until it is tapped
   Z.digBone = () => { const h = Z.boneHere(); if (!h) return null; const s = Z.S, st = s.stats, b = bedNow(s), n = num(s, b) + 1, coins = Math.max(20, Math.round(Z.zooIncome(s) * .02)), all = n >= b.n; st.bones = { ...Object(st.bones), [b.k]: n }; st.boneDay = Z.zooDay(); s.coins += coins; st.coinsEarned = (st.coinsEarned || 0) + coins; /* c311: the 5 gems of a whole skeleton come with its goal */ const out = { bed: b, n, all, coins, h }; Z.emit('bone', out); Z.checkGoals(); Z.save(); return out; };
