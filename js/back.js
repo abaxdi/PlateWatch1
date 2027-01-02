@@ -1,0 +1,13 @@
+/* Wildtide Zoo — back after a while (c350, council c347 Loop #2, on the draft of that seat). Whoever came back after a day and whoever came back after a week saw the same screen; nobody had missed them.
+   After three days or more without a coin collected on either island up to ten animals in the picture do their move, the nearest first, each with a heart, every third one heard. Once per break, no words, no pay.
+   It waits until the title, the season ring and every sheet are gone and the animals are painted. Kept: s.stats.missAt of the main zoo, the moment of the last coin before the break. Loaded after rise.js; not in tests unless Z.testBack. */
+(function (Z) {
+  const R = Z.R, A = Z.art, now = () => performance.now(), GAP = 72 * 36e5; let st = { s: null };
+  const last = s => { const L = s.habs.concat(s.isle2 && s.isle2.habs || []).map(h => +h.last || 0); return L.length >= 6 ? Math.max(...L) : 0; };
+  const busy = () => document.hidden || window.TTL && !window.TTL.gone || R.seasonTurning && R.seasonTurning() || R.tale || R.walkBack || R.placing || R.lineKit && !R.lineKit.idle() /* a sheet is open, or somebody walks */ || !R.apos || !R.seen || A.growing && A.growing() || A.lack > 0 || now() - Math.max(R.tapT || -1e9, R.touchT || -1e9) < 350;
+  R.missed = () => { const z = R.cam.z, mx = R.cam.x + innerWidth / 2 / z, my = R.cam.y + innerHeight / 2 / z, at = h => R.apos[h.id], far = h => Math.hypot(at(h).x - mx, at(h).y - my), here = h => { const a = at(h); if (!a || !R.seen.has(h.id)) return false; const x = (a.x - R.cam.x) * z, y = (a.y - R.cam.y) * z; return x > 24 && x < innerWidth - 24 && y > 190 && y < innerHeight - 70; }, s = Z.S, L = s.habs.filter(here).sort((a, b) => far(a) - far(b)).slice(0, 10);
+    L.forEach((h, i) => setTimeout(() => { if (Z.S !== s || !s.habs.includes(h) || !at(h)) return; R.startAct(h); if (i % 3 === 0 && Z.sfx && Z.sfx.voice) Z.sfx.voice(h.sp); const a = at(h); R.floatIso(a.x, (R.top && R.top[h.id] || a.y - 60) - 6, '♥', '#ff6b8b', 0, 0, 1); }, i * 190)); return L.map(h => h.sp); };
+  const o = R.openTick; R.openTick = () => { if (o) o(); if (window.QUIET && !Z.testBack) return; const s = Z.S, r = Z.root(); if (Z.visiting || !s || !s.habs || !r) return;
+    if (st.s !== r) { const l = last(r); st = { s: r, go: l && Z.now() - l >= GAP && r.stats.missAt !== l ? l : 0, from: now() }; } if (!st.go) return; if (now() - st.from > 9e4) { st.go = 0; return; } /* whoever collects first is greeted after that, but not minutes later */
+    if (busy()) { st.t = 0; return; } if (!st.t) st.t = now(); if (now() - st.t < 900) return; r.stats.missAt = st.go; st.go = 0; R.missed(); };
+})(window.Z);
