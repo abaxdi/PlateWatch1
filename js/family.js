@@ -5,7 +5,7 @@
    What a zoo knows: s.stats.fam = { "cx,cy": { sp, n: 1 to 3, d: day the last one came, r: "010" = which are rare } }, s.stats.famPick = { key, sp }, s.stats.famOn = the day the last nest began. Loaded after opening.js; sizes are those of the herd. */
 (function (Z) {
   const T = Z.CFG.tile, C = Z.CFG, N = C.chunk, R = Z.R, A = Z.art, PI = Math.PI, now = () => performance.now(), obj = q => q && typeof q === 'object' && !Array.isArray(q) ? q : {}, KIT = R.lineKit, FULL = 3;
-  const SUIT = { mudpan: ['warthog', 'buffalo', 'wildebeest'], kopje: ['fennec', 'meerkat', 'hyena', 'caracal'], oatgrass: ['gazelle', 'ostrich', 'secretarybird'], thorns: ['serval', 'lemur', 'leopard'], /* main zoo */ meadow: ['bunny', 'deer', 'sheep'], pond: ['hippo', 'duck'], pines: ['wolf', 'brownbear', 'redpanda'], dunes: ['camel', 'kangaroo', 'donkey'] };
+  const SUIT = { mudpan: ['warthog', 'buffalo', 'wildebeest'], kopje: ['fennec', 'meerkat', 'hyena', 'caracal'], oatgrass: ['gazelle', 'ostrich', 'secretarybird'], thorns: ['gerenuk', 'serval', 'lemur', 'leopard'], /* main zoo */ meadow: ['bunny', 'deer', 'sheep'], pond: ['hippo', 'duck'], pines: ['wolf', 'brownbear', 'redpanda'], dunes: ['camel', 'kangaroo', 'donkey'] };
   // ---------- the rules ----------
   const isle = s => !!s && !Z.visiting, suit = k => SUIT[(Z.WLAND[k] || {}).id], gold = (s, r) => s.habs.some(h => h.sp === r && h.n >= Z.habCap(h) && (h.rare || 0) >= h.n);
   const read = s => { const F = obj(s && s.stats && s.stats.fam), W = obj(s && s.stats && s.stats.wl), out = {}; for (const k of Object.keys(F)) { const q = obj(F[k]), L = suit(W[k]); if (L && L.includes(q.sp) && q.n >= 1) out[k] = { sp: q.sp, n: Math.min(FULL, Math.floor(q.n)), d: +q.d || 0, r: String(q.r || '') }; } return out; };

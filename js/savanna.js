@@ -1,5 +1,5 @@
 /* Wildtide Zoo — the free animals of Amber Island (c280, council c278 Econ #2, Loop #2; the woodpecker is the owner's own example).
-   Six wild species, the first two in the first session, the others on levels 8, 12, 16 and 20; their young from 24 to 29, the lucky ones from 30 to 39 (c301). They live on the golden lawn, never in a pen.
+   Six wild species, the first two in the first session, the others on levels 8, 12, 16 and 20; their young from 24 to 29, the lucky ones from 31 to 37 (c301, c344). They live on the golden lawn, never in a pen.
    Same kit and units as wild.js: 1 = the animal's height, feet at y = 0, looking right; k = a young one, a = the picture of its move. Loaded after wild.js. */
 (function (Z) {
   const A = Z.art, K = Z.beasts, { oval, blob, tube, pol, mass, line, dab, tone, mix, blush } = K, { D, foot, grp, two, eye, perch, half } = A.wildKit, ink = h => mix(h, '#23130c', .62);
@@ -115,7 +115,7 @@
   // id, name, height in tiles, likes the coast, shadow half-width
   const L = [['guineafowl', 'Helmeted Guineafowl', .82, 0, .34], ['hyrax', 'Rock Hyrax', .84, 0, .44], ['woodpecker', 'Nubian Woodpecker', 1.02, 0, .2], ['tortoise', 'Leopard Tortoise', .8, 0, .52], ['roller', 'Lilac-breasted Roller', .98, 0, .24], ['dungbeetle', 'Dung Beetle', .8, 0, .46]].map(([id, name, h, sea, sh], i) => ({ id, name, h, sea, sh, isle: 1, ...(i < 2 ? { from: [11, 32][i], min: 2 + i } /* c288 */ : { lvl: [0, 0, 8, 12, 16, 20][i] /* c301 (council c299 Advocate #2): it was 26 to 29; the Find cards of two weeks named the same two animals, while the woodpecker came on day 27 */ }) }));
   L.slice().forEach((p, i) => L.push({ ...p, from: undefined, min: undefined, id: p.id + '2', draw: p.id, kidOf: p.id, name: 'Baby ' + p.name, h: p.h * .7, lvl: 24 + i }));
-  L.slice(0, 6).forEach((p, i) => L.push({ ...p, from: undefined, min: undefined, id: p.id + '3', draw: p.id, gold: 1, name: 'Lucky ' + p.name, lvl: [30, 32, 34, 36, 38, 39][i] }));
+  L.slice(0, 6).forEach((p, i) => L.push({ ...p, from: undefined, min: undefined, id: p.id + '3', draw: p.id, gold: 1, name: 'Lucky ' + p.name, lvl: [31, 32, 34, 35, 36, 37][i] /* c344 (council c341 Economy #1b): 31, 35 and 37 opened nothing at all */ }));
   // in the order of the island's WLAND (isles.js): 1 grown, 2 young, 3 lucky
   const V = [['crane', 'Grey Crowned Crane', 1.1, .3], ['shoebill', 'Shoebill', 1.16, 0], ['bushbaby', 'Senegal Bushbaby', 1.0, .3], ['agama', 'Red-headed Agama', .98, .5]].flatMap(([id, name, h, sh], kind) => [{ id, name, h, sh, kind, res: 1 }, { id: id + '2', draw: id, kidOf: id, name: 'Baby ' + name, h: h * .74, sh, kind, res: 1 }, { id: id + '3', draw: id, gold: 1, name: 'Lucky ' + name, h, sh, kind, res: 1 }]);
   A.wildKit.more.push(...L, ...V); const S = Z.isleSet(1); S.WVARS = V; S.WILDS = L; for (const w of L) if (w.lvl) (S.LVL_EXTRA[w.lvl] || (S.LVL_EXTRA[w.lvl] = [])).push(w.name + ' moves in');

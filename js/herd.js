@@ -4,7 +4,7 @@
    What a zoo knows: s.stats.herd = { species: day it came · 2 + 1 if rare }, s.stats.herd2 = the same for the calves, s.stats.herdGems = the last step that was paid. Loaded after walk.js (its kit finds the way). */
 (function (Z) {
   const T = Z.CFG.tile, C = Z.CFG, R = Z.R, A = Z.art, PI = Math.PI, now = () => performance.now(), obj = q => q && typeof q === 'object' && !Array.isArray(q) ? q : {};
-  const STAY = ['crocodile'], GEMS = { 5: 4, 10: 8, 16: 12 };
+  const STAY = ['crocodile', 'gerenuk'] /* c344: it comes at level 33, the wild land had waited for it */, GEMS = { 5: 4, 10: 8, 16: 12 };
   // ---------- the rules ----------
   Z.herdAll = () => Z.isleSet(1).SPECIES.filter(p => p.zone !== 'ocean' && !STAY.includes(p.id));
   const read = (s, k) => { const H = obj(s && s.stats && s.stats[k]), ok = new Set(Z.herdAll().map(p => p.id)), d = Z.zooDay(); return Object.keys(H).filter(q => ok.has(q) && H[q] > 1).map(q => ({ sp: q, r: H[q] % 2, grown: Math.floor(H[q] / 2) !== d })); };

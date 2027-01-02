@@ -43,7 +43,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/yearly.js` — one free animal for each time of year: Hoopoe, Badger, Snowy Owl, White Stork, after the rains of Amber Island the Bullfrog; it goes with its season and comes back a year later with its young one (loaded after coats.js, hangs on `Z.ownWilds`)
 - `js/evening.js` — evening by the clock of the device on both islands: one layer under the badges, warm pools about lamps, huts and pens, fireflies (loaded after coats.js, wraps `R.duskFx` of tales.js; `Z.testHour` for tests)
 - `js/figure.js` — what the guests build: the animal tapped last, of sand, leaves, snow or blossoms, on free lawn with two children beside it, a new one each morning (loaded after evening.js, wraps `R.trackItems` and `R.lawnFree`; off in tests unless `Z.testFig`)
-- `js/name.js` — the board with the name of the zoo in the front corner of the main zoo, chosen on a card of the first visit (loaded after figure.js)
+- `js/name.js` — the board with the name of the zoo in the front corner of the main zoo, chosen on a card of the first visit; it grows with the grade, and each free animal found in a season hangs a piece of a garland on it (loaded after figure.js)
 - `js/plot.js` — the moment of a new plot: the bank grows out of the sea, the site falls into place, the lawn spreads (loaded after walk.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)

@@ -642,7 +642,7 @@
   Z.GRADE_AT = [0, 15, 22, 30, 37, 44, 51, 58, 65, 72, 80, 88, 98]; /* c216 (c215 Econ #2, Loop #1): Diamond 95 → 98: with the nest plan the families row fills by day 21, and 97 still came on day 27.6 (a grade already reached is kept) */
   Z.gradeTier = i => ['bronze', 'silver', 'gold', 'platinum', 'diamond'][Math.min(4, Math.floor(i / 3))];
   Z.cleanliness = s => Math.max(0, 1 - (s.trash || []).length / 10); /* c156: 10 pieces = a dirty zoo */
-  const STARCAP = {}; Z.starFull = () => STARCAP[Z.isle] || (STARCAP[Z.isle] = Z.starCapAt(Z.isle ? 30 : 45)); /* c275: each island has its own */
+  const STARCAP = {}; Z.starFull = () => STARCAP[Z.isle] || (STARCAP[Z.isle] = Z.starCapAt(Z.isle ? 33 /* c344 */ : 45)); /* c275: each island has its own */
   Z.gradeParts = (s = Z.S) => { const N = Z.SPECIES.length, fam = s.habs.filter(h => (h.n || 0) >= 4 && (h.rare || 0) >= h.n).length;
     return [['Album' /* c210 (c197 Slop #1): the album's count, as the Menu says 'Animal album · 41/45' ('Animals' meant 3 numbers) */, s.album.length / N, .25], ['Rare colours', (s.rares || []).length / Object.keys(Z.RARE).length, .2], ['Stars', Math.min(1, Z.totalStars(s) / Z.starFull()), .3], ['All-rare families', fam / Math.min(20, Object.keys(Z.RARE).length) /* c188 (c184 Econ #1 / Loop #2 / Advocate #3): 20 families fill the row (it scored against all 45 species: 3/10 on day 28) */, .1], ['Appeal', Math.min(1, Z.appeal(s) / Math.max(1, Z.appealNeed(s))), .05], ['Clean', Z.cleanliness(s), .1]]; };
   Z.gradePoints = (s = Z.S) => Z.gradeParts(s).reduce((n, [, v, w]) => n + Math.round(Math.min(1, v) * w * 100), 0); /* c157 (c156 Slop #1): the sum of the rows as shown */
