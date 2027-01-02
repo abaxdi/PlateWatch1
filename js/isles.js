@@ -41,7 +41,8 @@
   };
   // c290 (c287 Econ #3): what the waterhole can become, one after the other, for gems: looks only, no appeal, XP or coins. 40, 90 and 160 gems cost half a level at home by day 28 (the daily Wild gift went without), 25, 50 and 80 .13. It stays when the waterhole is sold.
   // c293 (c290 Econ #3): the Wild gift no longer goes without: its 30 gems count here as well, so the prices are for some days of gifts
-  Z.POND = [null, { name: 'Water Lilies', gems: 60, lvl: 10 }, { name: 'Little Waterfall', gems: 120, lvl: 16 }, { name: 'Lanterns', gems: 180, lvl: 22 }, { name: 'Desert Roses', gems: 240, lvl: 26 }, { name: 'Rainbow', gems: 300, lvl: 30 }];
+  Z.POND = [null, { name: 'Water Lilies', gems: 60, lvl: 10 }, { name: 'Little Waterfall', gems: 120, lvl: 16 }, { name: 'Lanterns', gems: 180, lvl: 22 }, { name: 'Desert Roses', gems: 240, lvl: 26 }, { name: 'Rainbow', gems: 300, lvl: 30 },
+    /* c351 (council c347 Economy #3): from day 36 to 60 on 110 to 190 gems a week had nothing to fill; the landing places of both islands (js/dock.js) */ { name: 'Jetty Lamps', gems: 200, lvl: 32, dock: 1 }, { name: 'Flower Tubs', gems: 240, lvl: 34, dock: 2 }, { name: 'Fishing Boat', gems: 280, lvl: 36, dock: 3 }, { name: 'Pennants', gems: 320, lvl: 39, dock: 4 }];
   const keep = ids => ids.map(id => Z.DECOR.find(d => d.id === id));
   const DECOR = [
     { id: 'acaciat', name: 'Acacia', lvl: 1, cost: 35, w: 1, h: 1, xp: 2, appeal: 2, max: 12, upTo: 60 /* c318 */ },
