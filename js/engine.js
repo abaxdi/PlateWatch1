@@ -157,7 +157,7 @@
   Z.babies = h => (h.kids || []).length;
   Z.effN = h => h.n - .5 * Z.babies(h) + .5 * Math.min(h.rare || 0, h.n); // babies earn half, rare colours +50%
   Z.growLeft = h => (h.kids || []).length ? Math.max(0, Math.min(...h.kids) + Z.growSec(h.sp) * 1000 - Z.now()) : 0;
-  Z.growUp = () => {
+  Z.growUp = () => { if (Z.fundStart) Z.fundStart(); /* c349 */
     for (const h of Z.S.habs) if (h.kids && h.kids.length) {
       const g = Z.growSec(h.sp) * 1000, before = h.kids.length; h.kids = h.kids.filter(b => Z.now() - b < g);
       if (h.kids.length < before) { Z.S.stats.grown = (Z.S.stats.grown || 0) + before - h.kids.length; Z.emit('grown', { hab: h, sp: h.sp, n: before - h.kids.length }); }

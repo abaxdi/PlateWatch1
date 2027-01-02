@@ -49,6 +49,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/rise.js` — a wild plot of Amber Island comes out of the sea in three steps while it is being funded (loaded after plot.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
+- `js/album.js` — the album of the animals in the Menu: a tile for each, its family, gold fence and Trophy; three switches put those that lack it first (loaded before ui.js)
 - `js/ui.js` — HUD, shop, panels, placement, boot
 - `js/title.js` — the title page's last part (the page is in index.html and css/game.css; `node tools/title.mjs` paints `img/title.webp`, `img/blink.webp` and `img/logo.webp`)
 - `tools/` — playtest harness, bot, economy sweep; `tools/lab/` — small tools for one question each (both islands, week 1, some blocks of the playtest, broken lines, moves of animals)
