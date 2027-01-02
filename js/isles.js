@@ -98,7 +98,7 @@
     { id: 'a_album', lvl: Math.max(...SPECIES.map(p => p.lvl)), text: 'Album: ' + N + ' animals', chk: s => s.album.length >= N, prog: s => [s.album.length, N], r: { coins: 20000, gems: 10 } },
     ...chain('a_fam', [1, 3, 6, 10, 15, N], n => 'All-rare families ' + n, fam, (n, i) => ({ coins: 200000 * (i + 1), gems: 10 + 2 * i })).map((g, i) => i ? (g.id === 'a_fam' + N ? { ...g, lvl: Math.max(...SPECIES.map(p => p.lvl)) } : g) : { ...g, after: 'a_rare6' }),
   ].map(g => { if (g.id === 'a_star5' || g.id === 'a_plot8') g.lvl = 4; if (g.after === undefined) delete g.after; return g; });
-  const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t) && +l < 24)]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); // as Z.maxStars gives them
+  const EXTRA = Object.fromEntries(Object.entries(Z.LVL_EXTRA).map(([l, L]) => [l, L.filter(t => /^Nursery/.test(t) && +l < 24)]).filter(([, L]) => L.length)); for (let k = 0; k < 7; k++) (EXTRA[10 + 2 * k] || (EXTRA[10 + 2 * k] = [])).push('★' + (6 + k) + ' for every animal'); EXTRA[15] = ['New crossbreed: Caraval'].concat(EXTRA[15] || []); for (let l = 39; l < 45; l++) EXTRA[l] = ['3 more Flower Rings']; /* c346 */ // as Z.maxStars gives them
 
   (EXTRA[23] || (EXTRA[23] = [])).push('Wild plots');
   // c283 (c278 Econ #3, c281 Loop #1): from level 26 the projects make wild land here too, from the first one on; when every plot is used the island itself grows (Z.risePlot)

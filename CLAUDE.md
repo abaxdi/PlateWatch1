@@ -25,6 +25,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/touch.js` — the world answers a finger: leaves, petals, a ladybird, a leaping fish where nothing else is tapped (loaded after tales.js)
 - `js/guests.js` — guests from home: land animals of the first zoo at the waterhole of Amber Island, one a day, the scenes they play, and their second visits (loaded after tales.js)
 - `js/ferry.js` — babies by boat: the first baby of each species raised for the daily card waits on the jetty of the other zoo (loaded after guests.js)
+- `js/rider.js` — who takes the boat: today's guest from home looks over the rail on the way to Amber Island, tomorrow's waits on the jetty of the main zoo (loaded after ferry.js)
 - `js/digs.js` — amber: the twelve pieces the Meerkat of Amber Island digs up, one a day (loaded after ferry.js)
 - `js/egg.js` — the egg in the Mallard's pen: laid in minute 3, hatched by a tap two hours later, grown after three days, then a free Mallard on the lawn (loaded after digs.js)
 - `js/kids.js` — babies in the pens: the youngest of each pen until it is grown, on land about its mother's feet, in a tank in its swimming ring (loaded after egg.js)
@@ -45,6 +46,7 @@ This repo used to be "PlateWatch1"; that code was deleted on purpose. Nothing he
 - `js/figure.js` — what the guests build: the animal tapped last, of sand, leaves, snow or blossoms, on free lawn with two children beside it, a new one each morning; on Amber Island of red clay, after the rains of straw (loaded after evening.js, wraps `R.trackItems` and `R.lawnFree`; off in tests unless `Z.testFig`)
 - `js/name.js` — the board with the name of the zoo in the front corner of the main zoo, chosen on a card of the first visit; it grows with the grade, and each free animal found in a season hangs a piece of a garland on it (loaded after figure.js)
 - `js/plot.js` — the moment of a new plot: the bank grows out of the sea, the site falls into place, the lawn spreads (loaded after walk.js)
+- `js/rise.js` — a wild plot of Amber Island comes out of the sea in three steps while it is being funded (loaded after plot.js)
 - `js/voice.js` — animal voices, made of oscillators and noise (`node tools/voices.mjs` measures them)
 - `js/ambient.js` — the tune of each island and the sounds of nature, no sound files (`node tools/tunes.mjs` measures them)
 - `js/ui.js` — HUD, shop, panels, placement, boot
