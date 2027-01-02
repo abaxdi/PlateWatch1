@@ -17,6 +17,7 @@ AMBER ISLAND (owner's focus since 2026-12-23; before everything else)
 - [high/L] (c278 Advocate #1) "Open the gate": a golden pen at ★8 loses its front fence and gets two empty plots as its range, in place of its ★9 and ★10. Still one big animal with its badge
 - [high/M] (owner, c275 Loop #2, Econ #2b, Advocate #3c) The link between the islands: a baby raised on one for a card on the other, or a crossbreed of Fox and Fennec Fox. Pay always as a share of a round of the island that receives it, once a day. REVERT if the main zoo's day 28 moves by more than .2 of a level
 - [med/S] (c275 Loop #1d) Two report-only numbers in the playtest: visits without a finished card and empty goal lists on the island
+- [low/S] (c354) The check "the gorilla stands up and drums" failed once among the older blocks: the gorilla was not drawn for the four frames of its first pose 9. About 60 more runs, most of them under load, did not repeat it; painting late is not the cause (tried)
 - [med/S] (c276) Checks that measure time fail by chance when the machine is busy (first pictures of a full zoo, pinch, bubble over a standing animal, tap that starts a move): run their block once more alone before calling it a failure, and say so in the report
 - [low/S] (c275 Art) Smallest moves of the main zoo: okapi, wolf, bison, penguin; the Sea Lion's face slides to the rim of its head in its move. Animals still close to their floor: camel 18, snow leopard 19, polar bear 22, lion, rhino 23, liger 24
 
@@ -50,7 +51,6 @@ COUNCIL c323, average 9.19 (Economy 9.5, Loop 9.5, Art 9, First-Time 9.5, QA 8.5
 - (c323 QA #3, small) "Place 3 decorations" counts hedges, which go back for their full price: left as it is, the pay is the card's and comes once
 
 COUNCIL c320, average 9.19 (Economy 9.5, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9; bugs and art first; done in c321: QA #1/#2/#3, Style #1/#2/#3, Art #1/#2/#3, First-Time #1/#2/#3, Advocate #2, Slop #1/#3; in c322: Economy #1/#2, Loop #3; in c323: Slop #2, Loop #2, Advocate #1/#3b; full reports: the workflow wf_1cad6bc4-569)
-- [med/S] (c320 Advocate #3a) After a Trophy is placed the bar stays: "Another · 4.7M" with the ghost of the next one beside its pen (nine Trophies 12 taps instead of 36). REVERT if one is bought without being wanted
 - [low/S] (c320 Slop) gemdec.png and gemshop.png (1.2 MB, unused, from c11) in the repo root: the owner's word before they go
 - [med/M] (c320 Econ #3) After the last plot coins buy only XP: a finished plot becomes another landscape (the picker stays, price of the next plot, new animal in its next variant, its family walks to the jetty). REVERT if level 50 comes more than a day earlier, or a plot changes without the player's choice
 - [low/S] (c320 Art, by id) sealion (four of six pictures of its move differ in a flipper only), chimp, orangutan and seal (arms only); a lone Stone Wall piece reads as a crate; low bushes should squash under a finger like the trees
@@ -73,7 +73,6 @@ COUNCIL c308, average 9.19 (Economy 9.5, Loop 9.5, Art 9, First-Time 9.5, QA 8.5
 - [low/S] (c308 QA #3c) Lines no check watches: fitPens without its .75 limit, faces that stay while placing, faces for a swapped rare, the calf in its pen during a story, a calf given after one drinker is greeted, the heart of a wet calf, a bone on the other island
 
 COUNCIL c305, average 9.19 (Economy 9.5, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 9; bugs and art first; done in c306: QA #1/#2, the checks of #3 named there, Style #1/#2/#3, Art #1/#3, #2 without the place of the baby in small pens, Slop #1/#2/#3, Advocate #2, Econ #3; in c307: Loop #1/#2, FTUE #1/#2/#3; in c308: Advocate #1/#3, Econ #1, #2a, Art #2c; full reports: the workflow wf_a43aae0a-f58)
-- [low/S] (c305 Econ #2b) An island level that opens nothing (37, 40 to 43; 31, 33 and 35 have beds since c306) gives 10 points to the next wild plot, with its picture and bar on the level sheet
 - [low/S] (c305 Art #2, the rest) A small kick for the young kangaroo, a small beat of the wings for the duckling; the young Crocodile's snout under its own badge; chimp, seal and orangutan move only an arm
 
 COUNCIL c302, average 9.06 (Economy 9, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, Advocate 9.5, Style 9, Slop 8.5; bugs and art first; done in c303: QA #1/#2, the checks of #3 named there, Style #1/#2/#3, Art #1/#2 without the kangaroo's leaps, #3, FTUE #1; in c304: Advocate #1/#2/#3 without the button for Trophies placed before, Slop #1/#2/#3; in c305: Econ #1/#2/#3, Loop #3, FTUE #2 without the words "3 more appeal", #3; in c306: Loop #1; full reports: the workflow wf_7126c8fe-8ca)
@@ -84,7 +83,6 @@ COUNCIL c302, average 9.06 (Economy 9, Loop 9.5, Art 9, First-Time 9.5, QA 8.5, 
 
 COUNCIL c299 (bugs and art first; done in c300: QA #1/#2/#3, Econ #1/#2, Style #1/#2/#3, Loop #1/#2, Slop #1/#2/#3, FTUE #1 without (c), #2, #3 without the close view, Advocate #1a, Art #2; in c301: Art #1, the badge of Art #3, Advocate #1b/#2, Loop #3, three late pens of c296 Econ #2; in c302: the light of Art #3, four of the weak moves; full reports: the workflow wf_c03f1ad8-f14)
 - [med/M] (c299 Advocate #3) "Postcard": a camera on the grade sheet paints the island without HUD, 1200x900, with a white edge, the zoo's name and its medal; navigator.share where there is one, else a download. Never by itself, no reward. REVERT if slop_words_menu_d14 > 26
-- [low/S] (c299 FTUE #1c, #3) After a purchase that began at "Next point: 5 appeal" the bar says "3 appeal to go"
 
 COUNCIL c296 (bugs and art first; done in c297: Art #1/#2, Style #1/#2, QA #1/#2, most of #3, FTUE #3, Slop #1; in c298: most of Art #3, Style #3, FTUE #1/#2, Slop #3, half of Advocate #3; in c299: Loop #1/#2, Slop #2, Advocate #1, Econ #1, the River Hippo; full reports: the workflow wf_2d715509-d56)
 - [low/S] (c296 Advocate #3) OWNER'S CALL: a second tap for "Finish now" on pens ("12 gems for +244k?")
