@@ -18,7 +18,7 @@
   const settleI = () => { const r = Z.root(); if (!r || !r.stats || !r.isle2) return; const day = Z.zooDay(); if (iBorn === r.created && iDay === day) return; iBorn = r.created; iDay = day; wDue = Z.rainNo(r); const was = r.stats.rain; wShown = wDue && !(was >= wDue) ? Number.isInteger(was) && was >= 0 && (wDue - was) % 2 ? was : wDue - 1 : wDue; if (wShown === wDue) r.stats.rain = wDue; ready = 0; };
   A.wet = () => { if (A.seaFor != null ? !A.seaFor : !Z.isle || Z.visiting) return 0; settleI(); return wShown % 2; };
   A.isleLand = L => A.wet() ? wetMix || (wetMix = { ...L, ...WET }) : L;
-  A.ground = k => A.wet() && WETG[k] || A.GROUND[k] || A.GROUND.grass; // the floor of a pen; the grasses of the island turn green too
+  const ISLEJ = [['#98b85a', '#82a24a'], ['#84bd55', '#70a847']]; A.ground = (k, sp) => k === 'jungle' && sp && sp.isle ? ISLEJ[A.wet()] : A.wet() && WETG[k] || A.GROUND[k] || A.GROUND.grass; // the floor of a pen; the grasses of the island turn green too
   A.wetSet = n => { settleI(); wShown = wDue = n; fresh(); }; // for tests and pictures
   const onIsle = () => !!Z.isle && !Z.visiting, open = () => onIsle() ? wShown !== wDue : shown !== due;
   Z.seasonNo = s => Math.max(0, Math.floor((Z.zooDay() - Z.zooDay(s.created)) / DAYS)) || 0; // how many changes since the zoo was founded

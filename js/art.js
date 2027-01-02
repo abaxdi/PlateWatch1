@@ -171,7 +171,7 @@
     water: ['#5cc4e6', '#4bb4da'], deep: ['#3a93c9', '#2f82b8'],
   }; A.GROUND = GROUND;
   A.habitat = (c, sp, x, y, w, h, T, t, seed, wild) => {
-    L = Math.max(1, T * .03); const g = A.ground ? A.ground(sp.ground) /* c337 */ : GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
+    L = Math.max(1, T * .03); const g = A.ground ? A.ground(sp.ground, sp) /* c337 */ : GROUND[sp.ground] || GROUND.grass, W = w * T, H = h * T, pad = T * .12;
     rr(c, x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25, g[0], false);
     c.save(); c.beginPath(); c.roundRect(x + pad, y + pad, W - pad * 2, H - pad * 2, T * .25); c.clip();
     let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
@@ -196,7 +196,7 @@
         else if (gr === 'sand') { if (q < .45) { c.strokeStyle = '#d7b673'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(px - T * .16, py); c.quadraticCurveTo(px - T * .06, py - T * .06, px, py); c.quadraticCurveTo(px + T * .07, py + T * .05, px + T * .16, py - T * .01); c.stroke(); } else if (q < .75) dot(px, py, T * .035, '#d9b272', '#fff1cc'); else if (q < .85) blade(px, py, '#9fb04e', .8); }
         else if (gr === 'savanna') blade(px, py, q < .5 ? '#a59a3f' : q < .8 ? '#e9dd8c' : '#8f9a3c', 1.05);
         else if (gr === 'snow') { if (q < .5) { ellNo(c, px + 2, py + 4, T * .17, T * .075, '#9fbfd8'); ellNo(c, px, py, T * .17, T * .075, '#f3fafe'); } else if (q < .75) { c.strokeStyle = '#8fb3cd'; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(px - T * .1, py); c.lineTo(px, py - T * .04); c.lineTo(px + T * .06, py + T * .03); c.stroke(); } else ellNo(c, px, py, 2.4, 2, '#ffffff'); }
-        else { blade(px, py, A.shade(g[0], q < .6 ? -.2 : .22), gr === 'jungle' ? 1.25 : .95); if (q > .86 && gr !== 'jungle') { const col = ['#ffffff', '#ffd84a', '#ff9ab8'][i % 3]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; ellNo(c, px + 8 + Math.cos(a) * 3.2, py + 2 + Math.sin(a) * 2.6, 2.4, 2, col); } ellNo(c, px + 8, py + 2, 1.7, 1.5, col === '#ffd84a' ? '#d9791e' : '#ffc02e'); } if (gr === 'jungle' && q < .2) { ellNo(c, px + 8, py + 3, T * .09, T * .035, '#3d8f45', .5); ellNo(c, px - 5, py + 5, T * .08, T * .03, '#489c4c', -.4); } }
+        else { blade(px, py, A.shade(g[0], q < .6 ? -.2 : .22), gr === 'jungle' ? 1.25 : .95); if (q > .86 && gr !== 'jungle') { const col = ['#ffffff', '#ffd84a', '#ff9ab8'][i % 3]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; ellNo(c, px + 8 + Math.cos(a) * 3.2, py + 2 + Math.sin(a) * 2.6, 2.4, 2, col); } ellNo(c, px + 8, py + 2, 1.7, 1.5, col === '#ffd84a' ? '#d9791e' : '#ffc02e'); } if (gr === 'jungle' && q < .2) { ellNo(c, px + 8, py + 3, T * .09, T * .035, sp.isle ? '#6f9440' : '#3d8f45', .5); ellNo(c, px - 5, py + 5, T * .08, T * .03, sp.isle ? '#7a9f46' : '#489c4c', -.4); } }
       }
       if (gr === 'savanna') A.water(c, x + W * .7, y + H * .68, W * .16, H * .1, '#c9a86a');
       ellNo(c, x + W * .82, y + H * .82, W * .14, H * .1, A.shade(g[0], .1));
@@ -241,9 +241,9 @@
   A.prop = () => {}; // drawn in scenery.js (plants, stones) and objects.js (toys, food)
   const PRC = new Map();
   A.propCached = (c, kind, x, y, s, px) => {
-    const sc = step(px), k = kind + '|' + Math.round(s) + '|' + sc, m = s * 1.6;
+    const win = A.sea && A.sea() === 2 && !/^(floe|iceberg|boulder|lilies|reeds)$/.test(kind), sc = step(px), k = kind + '|' + Math.round(s) + '|' + sc + (win ? '~W' : ''), m = s * 1.6;
     let e = PRC.get(k);
-    if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil(m * 2 * sc); cv.height = Math.ceil(m * 2 * sc); const g = cv.getContext('2d'); g.scale(sc, sc); A.prop(g, kind, m, m * 1.5, s, 0);
+    if (!e) { const cv = document.createElement('canvas'); cv.width = Math.ceil(m * 2 * sc); cv.height = Math.ceil(m * 2 * sc); const g = cv.getContext('2d'); g.scale(sc, sc); A.prop(g, kind, m, m * 1.5, s, 0); if (win) A.snowOn(cv, sc * s, kind === 'acacia' ? 1.9 : kind === 'frame' || kind === 'bamboo' ? 1 : 1.5);
       const b = crop(cv); e = { cv: b.cv, ox: m - b.x0 / sc, oy: m * 1.5 - b.y0 / sc, w: b.cv.width / sc, h: b.cv.height / sc }; PRC.set(k, e); }
     c.drawImage(e.cv, x - e.ox, y - e.oy, e.w, e.h);
   };
