@@ -5,6 +5,12 @@ Branch: `claude/brave-meitner-3vvsnb`
 
 Newest entry first. Each entry: date, picks, metrics before→after, seat scores (Econ/Loop/Art/FTUE/QA/Advocate, avg), reverts.
 
+## Repair between the cycles — 2027-01-02 — a zoo that did not open any more
+- Council c344 QA #1, a fault since c339: on a new morning a zoo of six pens or more did not open once another animal had been tapped than the one the guests had built. Black picture, level 1, 0 coins, the same after every reload. `Z.figTick` asked for the map of the lawn before anybody had drawn it, and the error ended the start of the game. The save was never touched, so such a zoo is back with everything in it.
+- The map is made first now, and no scene of the day can keep a zoo from opening: the choice of the first picture falls back to the newest pen.
+- Why 1,042 checks had missed it: nearly every page of the playtest sets QUIET, which switches off what the guests build, and the saves of the bot hold neither a figure nor an animal tapped last. New check: a zoo out of the storage, no bot, no QUIET, two mornings.
+- Seen dead and alive with the seat's own script on days 20 and 40 of a played zoo; 28 blocks (126 checks) about openings, the storage and the figure pass. The full run comes with cycle 345.
+
 ## Cycle 344 — 2027-01-02 — the Gerenuk
 - A new pen for Amber Island at level 33 (council c341 Economy #1a): the last new one of both islands had been the Humpback Whale, on day 66 at once a day and day 37 at three. The Gerenuk is a gazelle on stilts with a neck like a swan's; tapped, it stands up on its hind legs and takes a sprig of acacia from where no other gazelle gets to. Silver Gerenuk as its rare colour, a card of its own, at home in the Thorn Grove. It costs 700,000 on the scale of the island (16.2 million at that level) and earns 3% more than the whale; at the seat's price of 800,000 and a fourth more pay the island was .52 of a level ahead after eleven days (limit .5), now .44.
 - Like the Crocodile it stays out of the herd of calves: the herd, and with it the families for the wild land, would otherwise have waited for level 33. The star ceiling of the island counts it (it had stopped at level 30).
